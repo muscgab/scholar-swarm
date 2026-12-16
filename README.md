@@ -19,7 +19,7 @@ pip install -r requirements.txt
 仓库已附带最新端到端完整运行产物 `runs/chenlu3-1216-115102/`（陈露 3 篇代表作：`ACT-SQL`、`META-GUI`、`GMN`，合并 356 篇施引、深读 130 篇、签发 7 条正向证据与 2 处红队核实的官方开源生态仓）：
 
 ```bash
-python3 -m swarm.server        # 默认监听 http://127.0.0.1:8765/
+python3 -m swarm.server        # 默认监听 http://127.0.0.1:8765/（Windows 如无 python3 命令可改用 python）
 ```
 
 浏览器打开 `http://127.0.0.1:8765/` 即可：
