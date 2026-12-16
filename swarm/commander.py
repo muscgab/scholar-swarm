@@ -300,8 +300,24 @@ async def select_papers(ctx, person: dict, req: dict, k_max: int) -> list[dict]:
             sid = m and m.get("paperId")
         if not sid:
             continue
-        short = (p.get("short") or c["title"].split(":")[0])[:40]
-        pats = [re.escape(short)] + ([re.escape(" ".join(c["title"].split(":")[-1].split()[:4]))] if ":" in c["title"] else [re.escape(" ".join(c["title"].split()[:5]))])
+        short = (p.get("short") or c["title"].split(":")[0])[:40].strip()
+        title_clean = " ".join((c["title"] or "").split())
+        pats: list[str] = []
+        if title_clean:
+            pats.append(re.escape(title_clean))
+        if short and short.lower() != title_clean.lower():
+            # 仅在简称具区分度时纳入匹配词（避免过短常用词）
+            if len(short) >= 4 or "-" in short or any(ch.isdigit() for ch in short) or (short.isalpha() and short.isupper() and len(short) >= 3):
+                pats.append(re.escape(short))
+        if ":" in title_clean:
+            sub = " ".join(title_clean.split(":", 1)[1].split()[:7])
+            if len(sub.split()) >= 5:
+                pats.append(re.escape(sub))
+        else:
+            head = " ".join(title_clean.split()[:6])
+            if len(head.split()) >= 5 and head != title_clean:
+                pats.append(re.escape(head))
+        pats = list(dict.fromkeys(pats)) or [re.escape(short or title_clean)]
         chosen.append({"id": sid, "short": short, "title": c["title"], "match_patterns": pats, "selection_note": p.get("reason", ""),
                        "cand": c})
     b.notes["selection_rule"] = {"rule": j.get("rule"), "pool": pool, "chosen": [{k2: v for k2, v in c.items() if k2 != "cand"} for c in chosen],

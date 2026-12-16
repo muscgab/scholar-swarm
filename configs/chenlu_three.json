@@ -33,8 +33,7 @@
    "title": "Neural Graph Matching Networks for Chinese Short Text Matching",
    "match_patterns": [
     "Neural Graph Matching Networks for Chinese Short Text Matching",
-    "Neural Graph Matching Networks",
-    "Chinese Short Text Matching"
+    "Neural Graph Matching Networks"
    ],
    "selection_note": "ACL 2020，陈露第一作者（1/7），图匹配中文短文本匹配方法（OA 65 引），避开此前已调研代表作"
   }

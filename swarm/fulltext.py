@@ -25,10 +25,14 @@ from .net import CACHE, UA
 
 DOCS = CACHE.parent / "docs"
 PARSER_V = "1"  # 解析器改动后加一，旧缓存自动失效
+# PDF 解析单独计版本（2026-12-17 改为 2：旧版每个参考文献块只留前 600 字，列表后半段丢失）。
+# 只让 PDF 缓存失效、重新下载解析；arXiv HTML 的解析没变，缓存照用（避免重新逐篇排队取 export HTML）。
+PDF_PARSER_V = "2"
 
 
 def _path(key: str) -> Path:
-    h = hashlib.sha1(f"{PARSER_V}|{key}".encode()).hexdigest()
+    v = PDF_PARSER_V if key.startswith(("gcs-arxiv:", "pdf:")) else PARSER_V
+    h = hashlib.sha1(f"{v}|{key}".encode()).hexdigest()
     return DOCS / h[:2] / (h + ".json.gz")
 
 
