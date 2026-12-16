@@ -35,7 +35,7 @@
    "quote": "ACT-SQL Zhang et al. (2023) finds this to be an effective way to elaborate on the schema description.",
    "section": "3 Approach › 3.4 Focused Schema",
    "rationale": "仅在3.4节引作“为相关表提供样本数据”这一做法的正面佐证，称其为有效方式；未采用ACT-SQL的思维链提示方法。",
-   "gold_label": ""
+   "gold_label": "positive_eval"
   },
   {
    "src": "filtered",
@@ -50,7 +50,7 @@
    "quote": "Modern methods leverage in-context learning ( Zhang et al., 2023 ; Agarwal et al., 2024 ; Sun et al., 2023 )",
    "section": "2 Related Work",
    "rationale": "全文仅在相关工作与前两类工作并列表述中出现，未采用其方法、未作基线或评价。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -65,7 +65,7 @@
    "quote": "Techniques such as Chain-of-Thought (CoT) ( Zhang et al., 2023 ) and schema linking ( Wang et al., 2024 ; Li et al., 2024b ) have improved logical alignment with underlying databases.",
    "section": "2. Related Work › Prompt Engineering.",
    "rationale": "仅在相关工作将 ACT-SQL 与 schema linking 等工作并列提及为 CoT 提示技术，未采用其方法，也未列为基线。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -80,7 +80,7 @@
    "quote": "recent approaches [10–13,13–16] consider multiple granularities (or layers) of representations for matching or involve complicated interaction mechanisms between the context and the response",
    "section": "2 Related work",
    "rationale": "全文（含相关工作、基线、实验）均未出现GMN或中文短文本匹配；无可见参考文献条目，无法判断引用意图。",
-   "gold_label": ""
+   "gold_label": "unclear"
   },
   {
    "src": "filtered",
@@ -95,7 +95,7 @@
    "quote": "",
    "section": null,
    "rationale": "缺原文：无全文：GCS 无、arXiv HTML 取不到、开放 PDF 下载失败或不开放",
-   "gold_label": ""
+   "gold_label": "unclear"
   },
   {
    "src": "filtered",
@@ -110,7 +110,7 @@
    "quote": "such as ESIM (Huang et al., 2019), MGF (Zhang et al., 2020b), LET (Lyu et al., 2021), MSEM (Huang et al., 2019) and GMN (Chen et al., 2020), outperformed those rely-",
    "section": "4.3.1. Comparative Experiment",
    "rationale": "GMN仅在表4作为多粒度融合对比基线出现（BQ 84.21/84.11，LCQMC 84.62/86.00），方法章节未采用其模型或代码。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "filtered",
@@ -125,7 +125,7 @@
    "quote": "The existing prompting-based methods, ACT-SQL ( Zhang et al., 2023 ) and MAC-SQL ( Wang et al., 2025a ) , use GPT-4 as the base model, while all other baselines use Qwen2.5-Coder-7B.",
    "section": "5 Experiment Results › 5.1 Overall Results",
    "rationale": "ACT-SQL 仅作为 prompting 基线的数值出现在表 3，全文未采用其方法、也未引用其代码或数据。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "filtered",
@@ -140,7 +140,7 @@
    "quote": "DIN-SQL ( Pourreza and Rafiei, 2023 ) , DAIL-SQL ( Gao et al., 2023 ) , ACT-SQL ( Zhang et al., 2023 ) , DEA-SQL ( Xie et al., 2024 )",
    "section": "5 Experiments › 5.2 Baselines and Experimental Setup › Few-shot ICL Methods.",
    "rationale": "ACT-SQL 被列为 few-shot ICL 对比基线，并在表1中报告其 82.9 结果用于比较，正文未采用其方法。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "filtered",
@@ -155,7 +155,7 @@
    "quote": "ACT-SQL (Zhang et al., 2023) applied chain-ofthought reasoning in prompts to handle complex queries.",
    "section": "2 Related Work",
    "rationale": "全文仅此一处，在相关工作中与其他提示方法并列介绍，未采用或对比其方法。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -170,7 +170,7 @@
    "quote": "",
    "section": null,
    "rationale": "缺原文：无全文：GCS 无、arXiv HTML 取不到、开放 PDF 下载失败或不开放",
-   "gold_label": ""
+   "gold_label": "unclear"
   },
   {
    "src": "filtered",
@@ -185,7 +185,7 @@
    "quote": "Recent studies [ 35 , 5 , 21 ] have utilized similar techniques for mobile applications, however, these are often simpler and offer fewer functions compared with full-fledged websites.",
    "section": "5 Related Work",
    "rationale": "META-GUI 仅作为已有工作与数据集在引言、相关工作及表1中被并列对比；o4 只是沿用离线缓存评测惯例，未采用其方法或数据。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "issued",
@@ -200,7 +200,7 @@
    "quote": "we sampled tasks and screenshots from existing single-path datasets—LlamaTouch, MobileGPT, Meta-GUI, and AndroidWorld—and adopted their original annotations as the default trajectory",
    "section": "3. MobiBench › 3.1. Multi-Branch Static Dataset › 3.1.2. Dataset Construction.",
    "rationale": "MobiBench 仅从 Meta-GUI 采样任务与截图并沿用其标注作为默认轨迹（o4/o5 给出统计），未采用其方法；正文其他处仅将其并列为离线单路径基准并作泛化批评。",
-   "gold_label": ""
+   "gold_label": "data_reuse"
   },
   {
    "src": "filtered",
@@ -215,7 +215,7 @@
    "quote": "Other studies ( Tai et al., 2023 ; Zhang et al., 2023 ) focus on enhancing the semantic understanding capabilities of LLMs using chain-of-thought techniques",
    "section": "4 Related Work › In-context Learning for Text-to-SQL",
    "rationale": "仅在相关工作与 Tai et al. 并列泛述其为思维链提升理解类工作，全文无方法名出现于实验或基线，属背景引用。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -230,7 +230,7 @@
    "quote": "41. Zhang, H., Cao, R., Chen, L., Xu, H. & Yu, K. Act-sql: In-context learning for text-to-sql with automatically-generated chain-of-thought.",
    "section": "Approach",
    "rationale": "仅在参考文献表出现；正文相关工作以「40–44」笼统并入编辑式方法一批，无方法继承、基线对比或评价。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -245,7 +245,7 @@
    "quote": "",
    "section": null,
    "rationale": "缺原文：无全文：GCS 无、arXiv HTML 取不到、开放 PDF 下载失败或不开放",
-   "gold_label": ""
+   "gold_label": "unclear"
   },
   {
    "src": "filtered",
@@ -260,7 +260,7 @@
    "quote": "For instance, QDecomp [96] and ACT-SQL [25] employ few-shot learning to guide schema linking and emphasize example construction.",
    "section": "（未识别章节）",
    "rationale": "综述在LLM方法小节中将ACT-SQL与QDecomp并列客观提及，未采用其方法、未做实验对比，也无褒义评价。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -275,7 +275,7 @@
    "quote": "The first category aims to strengthen the reasoning process itself, primarily by optimizing Chain-of-Thought (CoT) reasoning [ 7 , 27 , 28 , 19 , 16 , 17 ]",
    "section": "2 Related Work › 2.1 Reasoning Strategies in Text-to-SQL",
    "rationale": "全文未出现 ACT-SQL 名称，三处均为与多篇 CoT 工作并列的分组引用；o3 中\"事后修正可能覆盖正确SQL\"是对该组工作的泛化评论，未单独指向 ACT-SQL，也未见用作基线或采用其方法。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -290,7 +290,7 @@
    "quote": "",
    "section": null,
    "rationale": "缺原文：无全文：GCS 无、arXiv HTML 取不到、开放 PDF 下载失败或不开放",
-   "gold_label": ""
+   "gold_label": "unclear"
   },
   {
    "src": "filtered",
@@ -305,7 +305,7 @@
    "quote": "GMN Chen et al. (2020) is a neural graph matching network with multi-granular input information.",
    "section": "3 Experiments › 3.2 Experimental Results",
    "rationale": "GMN 仅作为非预训练对比模型列入 Table 1（84.6/86.0），正文只客观描述其结构，未采用其方法也未给出褒义评价。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "filtered",
@@ -320,7 +320,7 @@
    "quote": "Studies (Zhang et al. 2023a; Tai et al. 2023; Pourreza and Rafiei 2024) have applied CoT specialized to text-to-SQL.",
    "section": "Related Work",
    "rationale": "仅在相关工作将 ACT-SQL 与 Tai、DIN-SQL 并列归为 text-to-SQL CoT 研究，方法/实验未采用，也无褒贬评价。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -335,7 +335,7 @@
    "quote": "",
    "section": null,
    "rationale": "缺原文：无全文：GCS 无、arXiv HTML 取不到、开放 PDF 下载失败或不开放",
-   "gold_label": ""
+   "gold_label": "unclear"
   },
   {
    "src": "filtered",
@@ -350,7 +350,7 @@
    "quote": "The BC results are from (Sun et al., 2022)",
    "section": "4 Model › 4.3 Model Architecture",
    "rationale": "表4主结果直接引用 META-GUI 的 BC-single/BC-history 数值作为对比基线；其余[o1][o2]仅为相关工作数据集并列比较。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "filtered",
@@ -365,7 +365,7 @@
    "quote": "LET-BERT (Lyu et al., 2021) and GMN-BERT (Chen et al., 2020) employ semantic graph structures for training.",
    "section": "4.1 Dataset and Baselines",
    "rationale": "GMN-BERT 仅列入基线并在表5中参与对比，方法章节采用的是 MGMN，未使用其词格方法。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "filtered",
@@ -380,7 +380,7 @@
    "quote": "GMN [ 8 ] : A sentence matching framework capable of dealing with multi-granular input information.",
    "section": "4 Experiments › 4.4 Baselines",
    "rationale": "GMN 被列入基线清单并在表1中报告指标对比，相关工作段落仅泛述其字格图与图匹配注意力，方法章节未见沿用。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "filtered",
@@ -395,7 +395,7 @@
    "quote": "We choose META-GUI ( Sun et al., 2022 ) and an existing LLM-based design for UI task automation ( Wang et al., 2023 ) (referred to as LLM-framework) as our main baselines.",
    "section": "6. Evaluation › 6.1. Experimental Setup",
    "rationale": "施引论文自行实现 META-GUI（在 MoTiF 上训练）作为主要实验基线，在动作准确率结果表中与 AutoDroid 对比；o1/o3 中的可扩展性与环境缺失属附带局限描述。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "filtered",
@@ -410,7 +410,7 @@
    "quote": "ACT‐SQL [20] provides a method to automatically generate auto‐CoT text‐to‐SQL exemplars, thereby eliminating the need for manual labelling.",
    "section": "2 CAAI Transactions on Intelligence Technology, 2025",
    "rationale": "全文仅一处提及，位于相关工作“Prompt‐based methods”段落，与C3、DIN‐SQL、DAIL‐SQL等并列客观介绍，无褒义评价，方法/实验未使用该文技术。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "issued",
@@ -425,7 +425,7 @@
    "quote": "was created based on META-GUI ( Sun et al., 2022 ) , a multimodal dataset for task-oriented conversational agents running on Android.",
    "section": "4. Experiments › 4.3. System Configurations › 4.3.3. Pre-training Reranking Models › Synthetic dataset for pre-training",
    "rationale": "正文实质使用META-GUI数据集（对话、轨迹）派生\"如何做\"合成数据预训练排序模型；方法只在相关工作与提示词处笼统致意，未采用其预测模型。",
-   "gold_label": ""
+   "gold_label": "data_reuse"
   },
   {
    "src": "issued",
@@ -440,7 +440,7 @@
    "quote": "META-GUI Sun et al. (2022b) smartphone dataset is originally released for multimodal dialogue generation.",
    "section": "4 Experiments › 4.1 Dataset",
    "rationale": "仅将 META-GUI 数据集与评测指标用于评测，其方法 m-BASH 只作对比基线，未采用其方法。",
-   "gold_label": ""
+   "gold_label": "data_reuse"
   },
   {
    "src": "filtered",
@@ -455,7 +455,7 @@
    "quote": "many studies (Pourreza and Rafiei, 2023; Talaei et al., 2024; Zhang et al., 2023a) have integrated Chain-of-Thought (CoT) (Chu et al., 2024) in LLMs, generating intermediate reasoning steps to mitigate errors in direct mapping.",
    "section": "1 Introduction",
    "rationale": "仅在引言与另两篇工作并列提及\"整合CoT\"的泛泛综述，全文未出现ACT-SQL方法名，也非实验基线。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -470,7 +470,7 @@
    "quote": "the primary challenge in LLM-based Text-to-SQL is the design of an effective prompt template",
    "section": "5 Evaluation › 5.1 SQL Generation",
    "rationale": "给出引用位置为空，全文检索未见 ACT-SQL 或自动生成思维链相关引用，语境缺失，无法判断引用方式。",
-   "gold_label": ""
+   "gold_label": "unclear"
   },
   {
    "src": "filtered",
@@ -485,7 +485,7 @@
    "quote": "Although there are studies that have considered multimodal architecture for processing inputs in different modalities (Sun et al., 2022; Yan et al., 2023), those studies still rely on fine-grained environment parsing to ensure competitive performance.",
    "section": "2 Related Work › 2.2 GUI Control with Natural Language",
    "rationale": "仅在引言与相关工作中与他作并列提及，未采用其方法/数据，也非实验基线；仅顺带指出该类工作仍依赖环境解析。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -500,7 +500,7 @@
    "quote": "Simply evaluating mobile agents using deterministic smartphone states from datasets cannot uncover their true capabilities",
    "section": "1. Introduction",
    "rationale": "META-GUI 仅在引言/背景的并列引用与基准对比表中出现，作为静态数据集类工作被归组提及，未采用其方法或作为实验基线。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -515,7 +515,7 @@
    "quote": "In particular, the Rose-SQL-8B configuration surpasses GPT-3.5-turbo-based methods such as ACT-SQL and CoE-SQL on both SParC and CoSQL under the training-free setting.",
    "section": "4 Main Results",
    "rationale": "ACT-SQL 仅作为 ICL 对比基线列入 Table 1 并参与消融迁移对比，引言仅泛述其提示敏感局限，未采用或扩展其方法。",
-   "gold_label": ""
+   "gold_label": "baseline"
   },
   {
    "src": "issued",
@@ -530,7 +530,7 @@
    "quote": "We conducted experiments on multiple benchmarks, including OS-Kairos [ 31 ] , AITZ [ 23 ] , Meta-GUI [ 45 ], and the AndroidControl [ 46 ] benchmarks.",
    "section": "V EXPERIMENTS › V-A Experiment Setup",
    "rationale": "Meta-GUI 仅作为四个评测基准之一，用于数据集统计、训练/测试划分与结果表格比较，未采用其对话方法。",
-   "gold_label": ""
+   "gold_label": "data_reuse"
   },
   {
    "src": "filtered",
@@ -545,7 +545,7 @@
    "quote": "Several datasets such as Meta-GUI Sun et al. (2022) , AITW Rawles et al. (2023) , GUIAct Chen et al. (2025)",
    "section": "2 Related Work › Screen-to-Action GUI Agent.",
    "rationale": "全文仅此一处提及，作为相关工作中并列列举的 GUI 数据集之一；实验数据为 Android Control、ScreenSpot-Pro 与自建基准，未采用 META-GUI 数据或方法。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "issued",
@@ -560,7 +560,7 @@
    "quote": "Also, we confirm OS-Kairos’s effectiveness on two well-established GUI benchmarks: Meta-GUI Sun et al. (2022) and AITZ Zhang et al. (2024b) .",
    "section": "1 Introduction",
    "rationale": "仅把 Meta-GUI 作为评测/微调基准数据集使用；其对话引导方法未被采用，相关工作还指出其可扩展性受限。",
-   "gold_label": ""
+   "gold_label": "data_reuse"
   },
   {
    "src": "issued",
@@ -575,7 +575,7 @@
    "quote": "setting our method against two recent methods across four expansive UI control benchmark datasets: MoTIF ( Burns et al., 2021 ) , META ( Sun et al., 2022 ) , UGIF ( Venkatesh et al., 2022 ) , and AITW ( Rawles et al., 2023 )",
    "section": "7. Evaluation › 7.2. Performance on One-step Prediction across Public Datasets › 7.2.1. Datasets",
    "rationale": "实验中将 META 数据集作为四个评测基准之一（抽取 95 个任务做一步预测），未采用其方法/模型；o1、o2 仅为相关工作并列提及。",
-   "gold_label": ""
+   "gold_label": "data_reuse"
   },
   {
    "src": "filtered",
@@ -590,7 +590,7 @@
    "quote": "",
    "section": null,
    "rationale": "缺原文：无全文：GCS 无、arXiv HTML 取不到、开放 PDF 下载失败或不开放",
-   "gold_label": ""
+   "gold_label": "unclear"
   },
   {
    "src": "filtered",
@@ -605,7 +605,7 @@
    "quote": "At the core of these advancements are large language models (LLMs), which achieve unprecedented accuracy through in-context learning (ICL) [ 19 , 32 ]",
    "section": "1. Introduction",
    "rationale": "仅在引言中与[19]并列作为ICL泛泛引用，未采用其方法、未做基线，也无论文级褒义评价。",
-   "gold_label": ""
+   "gold_label": "background"
   },
   {
    "src": "filtered",
@@ -620,7 +620,7 @@
    "quote": "GUI-based methods , which seek for automated task execution by simulating interactions with the graphical user interfaces (GUIs)",
    "section": "2. Related Work › 2.1. Automated Task Execution on Mobile Phone",
    "rationale": "仅在相关工作与其他工作并列的归类引用，全文无方法名出现，未作基线或数据使用。",
-   "gold_label": ""
+   "gold_label": "background"
   }
  ]
 }
