@@ -18,6 +18,7 @@ venv/
 CURRENT_RUN.md
 CURRENT_RUN_archive.md
 著名学者引用智能体设计.docx
+handoff/
 
 # Keep only the verified 3-paper benchmark run in git; ignore local demo runs & dynamic index
 runs/*
