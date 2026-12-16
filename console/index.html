@@ -138,7 +138,7 @@ input[type=range]{flex:1;accent-color:var(--fg)}
 .bb-lbl{font:400 9.5px/1 -apple-system,"SF Pro Text",sans-serif;fill:var(--mute)}
 
 /* floating controls */
-.stage-tools{position:absolute;right:16px;top:14px;display:flex;gap:6px}
+.stage-tools{position:absolute;right:16px;top:14px;z-index:15;display:flex;gap:6px}
 .tool-btn{border:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:999px;
   height:28px;padding:0 11px;font:11.5px/1 -apple-system,"SF Pro Text",sans-serif;color:var(--mute2);cursor:pointer;transition:color .15s,border-color .15s}
 .tool-btn:hover{color:var(--fg);border-color:var(--line2)}
@@ -479,7 +479,7 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
       <span class="hint">拖 Commander/You 移整树 · 拖 Gateway 移网关 · 拖连线移子树 · 拖节点移单点（双击复原）· 点节点打开对话</span>
     </div>
     <iframe id="citerIframe" src="/console/citer-graph.html"
-      style="display:none;width:100%;height:100%;border:0;background:#0f1419;position:absolute;inset:0"></iframe>
+      style="display:none;width:100%;height:100%;border:0;background:#fbfbfd;position:absolute;inset:0;z-index:5"></iframe>
   </div>
   <aside>
     <div class="tabs">
@@ -3283,25 +3283,30 @@ function toggleCiterMode(){
   citerMode = !citerMode;
   const svg = document.querySelector("#stage > svg#graph");
   const legend = document.querySelector("#stage > .legend");
+  const btnResetEl = document.getElementById("btnReset");
   btnCiterGraph.classList.toggle("on", citerMode);
   btnCiterGraph.textContent = citerMode ? "返回拓扑" : "引用图谱";
   btnCiterGraph.title = citerMode ? "切回 Agent 拓扑网图" : "切换到引用影响力关系图谱（Stage 内嵌）";
   citerIframe.style.display = citerMode ? "block" : "none";
   if(svg) svg.style.display = citerMode ? "none" : "block";
   if(legend) legend.style.display = citerMode ? "none" : "flex";
+  if(btnHidden) btnHidden.style.display = citerMode ? "none" : "";
+  if(btnResetEl) btnResetEl.style.display = citerMode ? "none" : "";
   if(citerMode) syncCiterRun();
 }
 function syncCiterRun(){
   // 向 iframe 通知当前 runId；iframe 侧 postMessage 监听后自动 loadRun
   const id = citerIframe?.contentWindow;
-  if(!id) return;
-  id.postMessage({type:"scholar-swarm:run", runId: RUN || ""}, "*");
+  if(!id || !RUN) return;
+  id.postMessage({type:"scholar-swarm:run", runId: RUN}, "*");
 }
 btnCiterGraph.onclick = toggleCiterMode;
-btnCiterPop.onclick = () => window.open("/console/citer-graph.html","_blank");
-// iframe 发来"返回拓扑"请求（citer-graph.html 里点"← 返回 Console"按钮）
+btnCiterPop.onclick = () => window.open("/console/citer-graph.html" + (RUN ? "?run=" + encodeURIComponent(RUN) : ""), "_blank");
+// iframe 就绪同步或发来"返回拓扑"请求
 window.addEventListener("message", ev => {
-  if(ev.data && ev.data.type === "scholar-swarm:close-citer" && citerMode) toggleCiterMode();
+  if(!ev.data) return;
+  if(ev.data.type === "scholar-swarm:citer-ready") syncCiterRun();
+  if(ev.data.type === "scholar-swarm:close-citer" && citerMode) toggleCiterMode();
 });
 // run picker 切换 run 时：如果当前在引用图谱模式，同步新 runId
 const _openRunOrig = openRun; // 保存引用以便包装
