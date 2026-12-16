@@ -1,0 +1,49 @@
+{
+ "run_name": "two",
+ "teacher": {
+  "name": "陈露",
+  "name_en": "Lu Chen",
+  "affiliation": "上海交通大学",
+  "note": "demo 占位：老师未最终选定；LGESQL 的作者含陈露与俞凯"
+ },
+ "representative_papers": [
+  {
+   "id": "arXiv:2106.01093",
+   "short": "LGESQL",
+   "match_patterns": [
+    "LGESQL",
+    "Line Graph Enhanced"
+   ],
+   "selection_note": "本次 demo 由用户指定"
+  },
+  {
+   "id": "DOI:10.1609/aaai.v34i05.6250",
+   "short": "Schema-Guided DST",
+   "title": "Schema-Guided Multi-Domain Dialogue State Tracking with Graph Attention Neural Networks",
+   "match_patterns": [
+    "Schema-Guided Multi-Domain Dialogue State Tracking",
+    "Schema-guided multi-domain dialogue state tracking"
+   ],
+   "selection_note": "陈露第一作者；以往两次指令模式运行中 Commander 都选了这篇（对话状态跟踪方法，方向契合、被引高）；本次由用户要求开两篇代表作"
+  }
+ ],
+ "time_window": "代表作发表至今",
+ "quota_bounds": [
+  12,
+  40
+ ],
+ "insurance_cap": null,
+ "random_check_ratio": 0.1,
+ "concurrency": 10,
+ "budget_usd": null,
+ "prestige_thresholds": {
+  "h_index": 50,
+  "citations": 10000
+ },
+ "seed": 7,
+ "mode": "auto",
+ "analyst_fuse_steps": 40,
+ "auditor_fuse_steps": 40,
+ "extra_round_fuse": 3,
+ "insurance_flagged": true
+}

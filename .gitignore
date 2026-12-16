@@ -1,0 +1,25 @@
+# Secrets & machine-specific settings (never commit)
+.env
+.env.*
+!.env.example
+configs/network.json
+
+# Runtime caches, logs & editor files
+cache/
+logs/
+.claude/
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+
+# Local working notes & course handout
+CURRENT_RUN.md
+CURRENT_RUN_archive.md
+著名学者引用智能体设计.docx
+
+# Keep only the verified 3-paper benchmark run in git; ignore local demo runs & dynamic index
+runs/*
+!runs/chenlu3-1216-115102/
+!runs/chenlu3-1216-115102/**

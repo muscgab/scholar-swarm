@@ -1,0 +1,40 @@
+{
+ "run_name": "smoke",
+ "teacher": {
+  "name": "陈露",
+  "name_en": "Lu Chen",
+  "affiliation": "上海交通大学",
+  "note": "demo 占位：老师未最终选定；LGESQL 的作者含陈露与俞凯"
+ },
+ "representative_papers": [
+  {
+   "id": "arXiv:2106.01093",
+   "short": "LGESQL",
+   "match_patterns": [
+    "LGESQL",
+    "Line Graph Enhanced"
+   ],
+   "selection_note": "本次 demo 由用户指定"
+  }
+ ],
+ "time_window": "代表作发表至今",
+ "quota_bounds": [
+  3,
+  3
+ ],
+ "insurance_cap": 1,
+ "random_check_ratio": 0.1,
+ "concurrency": 10,
+ "budget_usd": null,
+ "prestige_thresholds": {
+  "h_index": 50,
+  "citations": 10000
+ },
+ "seed": 7,
+ "mode": "auto",
+ "triage_cap": 25,
+ "analyst_fuse_steps": 40,
+ "auditor_fuse_steps": 40,
+ "extra_round_fuse": 1,
+ "insurance_flagged": false
+}

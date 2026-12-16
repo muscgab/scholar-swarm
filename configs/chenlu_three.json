@@ -1,0 +1,44 @@
+{
+ "run_name": "chenlu3",
+ "teacher": {
+  "name": "陈露",
+  "name_en": "Lu Chen",
+  "affiliation": "上海交通大学",
+  "note": "排除此前已调研的 LGESQL 与 Schema-Guided DST，选取陈露另外 3 篇高被引方法类代表作"
+ },
+ "representative_papers": [
+  {
+   "id": "arXiv:2310.17342",
+   "short": "ACT-SQL",
+   "title": "ACT-SQL: In-Context Learning for Text-to-SQL with Automatically-Generated Chain-of-Thought",
+   "match_patterns": [
+    "ACT-SQL",
+    "Automatically-Generated Chain-of-Thought"
+   ],
+   "selection_note": "EMNLP 2023 Findings，Text-to-SQL 自动思维链方法，高被引（OA 149 引），避开此前已调研代表作"
+  },
+  {
+   "id": "arXiv:2205.11029",
+   "short": "META-GUI",
+   "title": "META-GUI: Towards Multi-modal Conversational Agents on Mobile GUI",
+   "match_patterns": [
+    "META-GUI",
+    "Multi-modal Conversational Agents on Mobile GUI"
+   ],
+   "selection_note": "EMNLP 2022，移动 GUI 多模态对话智能体方法，高被引（OA 130 引），避开此前已调研代表作"
+  },
+  {
+   "id": "10.18653/v1/2020.acl-main.547",
+   "short": "GMN",
+   "title": "Neural Graph Matching Networks for Chinese Short Text Matching",
+   "match_patterns": [
+    "Neural Graph Matching Networks for Chinese Short Text Matching",
+    "Neural Graph Matching Networks",
+    "Chinese Short Text Matching"
+   ],
+   "selection_note": "ACL 2020，陈露第一作者（1/7），图匹配中文短文本匹配方法（OA 65 引），避开此前已调研代表作"
+  }
+ ],
+ "time_window": "代表作发表至今",
+ "mode": "auto"
+}
