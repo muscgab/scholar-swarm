@@ -1,0 +1,631 @@
+"""头衔名单：从官方或公开页面抓取并本地缓存，按姓名（含中文/拼音双键）比对作者；被引/h 指数只用于打“疑似”标记。"""
+from __future__ import annotations
+
+import html as htmllib
+import json
+import re
+import time
+import unicodedata
+from pathlib import Path
+
+from .net import Net
+
+ROOT = Path(__file__).resolve().parent.parent
+LIST_DIR = ROOT / "data" / "lists"
+
+# 每个来源：(抓取 URL, 报告中给人点击核对的页面 URL, 抓取类型 text/json)
+SOURCES: dict[str, tuple[str, str, str]] = {
+    "ACL Fellow": (
+        "https://aclweb.org/aclwiki/ACL_Fellows",
+        "https://aclweb.org/aclwiki/ACL_Fellows",
+        "text",
+    ),
+    "AAAI Fellow": (
+        "https://aaai.org/about-aaai/aaai-awards/the-aaai-fellows-program/elected-aaai-fellows/",
+        "https://aaai.org/about-aaai/aaai-awards/the-aaai-fellows-program/elected-aaai-fellows/",
+        "text",
+    ),
+    "图灵奖": (
+        "https://en.wikipedia.org/w/api.php?action=parse&page=Turing_Award&prop=wikitext&format=json&formatversion=2",
+        "https://en.wikipedia.org/wiki/Turing_Award",
+        "json",
+    ),
+    "ACM Fellow": (
+        "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_fellows_of_the_Association_for_Computing_Machinery&prop=wikitext&format=json&formatversion=2",
+        "https://en.wikipedia.org/wiki/List_of_fellows_of_the_Association_for_Computing_Machinery",
+        "json",
+    ),
+    "ISCA Fellow": (
+        "https://www.isca-speech.org/ISCA-Fellow-Program",
+        "https://www.isca-speech.org/ISCA-Fellow-Program",
+        "text",
+    ),
+    "CCF 会士": (
+        "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E5%9B%BD%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E4%BC%9A%E4%BC%9A%E5%A3%AB%E5%88%97%E8%A1%A8&prop=wikitext&format=json&formatversion=2",
+        "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E4%BC%9A%E4%BC%9A%E5%A3%AB%E5%88%97%E8%A1%A8",
+        "json",
+    ),
+    "中科院信息学部院士": (
+        "https://casad.cas.cn/ysxx2022/ysmd/xxjs/",
+        "https://casad.cas.cn/ysxx2022/ysmd/xxjs/",
+        "text",
+    ),
+    "工程院信息学部院士": (
+        "https://www.cae.cn/cae/html/main/col53/column_53_xb2.html",
+        "https://www.cae.cn/cae/html/main/col53/column_53_xb2.html",
+        "text",
+    ),
+    "美国 NAE 院士（CS）": (
+        "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_members_of_the_National_Academy_of_Engineering_(computer_science)&prop=wikitext&format=json&formatversion=2",
+        "https://en.wikipedia.org/wiki/List_of_members_of_the_National_Academy_of_Engineering_(computer_science)",
+        "json",
+    ),
+    "美国 NAS 院士（CS）": (
+        "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_members_of_the_National_Academy_of_Sciences_(computer_and_information_sciences)&prop=wikitext&format=json&formatversion=2",
+        "https://en.wikipedia.org/wiki/List_of_members_of_the_National_Academy_of_Sciences_(computer_and_information_sciences)",
+        "json",
+    ),
+    "IJCAI 卓越研究奖": (
+        "https://ijcai.org/awards/",
+        "https://ijcai.org/awards/",
+        "text",
+    ),
+    "SIGIR Academy": (
+        "https://sigir.org/awards/sigir-academy/",
+        "https://sigir.org/awards/sigir-academy/",
+        "text",
+    ),
+}
+
+# 常见复姓与多音姓氏校正（仅用于把中文院士/会士姓名转论文常见英文拼音键）
+_COMPOUND_SURNAMES = {
+    "欧阳": "ouyang", "司马": "sima", "上官": "shangguan", "诸葛": "zhuge",
+    "东方": "dongfang", "夏侯": "xiahou", "尉迟": "yuchi", "皇甫": "huangfu",
+    "公孙": "gongsun", "慕容": "murong", "长孙": "zhangsun", "宇文": "yuwen",
+    "司徒": "situ", "端木": "duanmu", "令狐": "linghu", "申屠": "shentu",
+}
+_POLY_SURNAMES = {
+    "单": "shan", "解": "xie", "查": "zha", "仇": "qiu", "曾": "zeng",
+    "区": "ou", "沈": "shen", "俞": "yu", "任": "ren", "翟": "zhai",
+    "乐": "yue", "华": "hua", "纪": "ji", "盖": "ge", "褚": "chu",
+    "缪": "miao", "朴": "piao", "柏": "bai", "秘": "bi", "繁": "po",
+    "折": "she", "隽": "juan", "覃": "qin", "贾": "jia", "宿": "su",
+    "尉": "yu", "万": "wan", "宁": "ning", "盛": "sheng", "种": "chong",
+    "都": "du", "曲": "qu", "应": "ying", "陆": "lu", "吕": "lv",
+}
+
+try:
+    from pypinyin import Style as _PPStyle, lazy_pinyin as _lazy_pinyin
+except ImportError:  # pragma: no cover
+    _lazy_pinyin = None
+    _PPStyle = None
+
+
+def _is_cjk_name(s: str) -> bool:
+    s = (s or "").strip()
+    return bool(s) and bool(re.fullmatch(r"[\u4e00-\u9fff·]{2,6}", s))
+
+
+def zh_pinyin_aliases(zh_name: str) -> list[str]:
+    """中文姓名 → 英文论文常见署名形式（Given Family / G1 G2 Family / Family Given）。"""
+    s = (zh_name or "").strip().replace("·", "")
+    if not _is_cjk_name(s) or _lazy_pinyin is None:
+        return []
+    if len(s) >= 3 and s[:2] in _COMPOUND_SURNAMES:
+        fam = _COMPOUND_SURNAMES[s[:2]]
+        given_chars = s[2:]
+    else:
+        fam = _POLY_SURNAMES.get(s[0]) or _lazy_pinyin(s[0], style=_PPStyle.NORMAL)[0]
+        given_chars = s[1:]
+    if not given_chars:
+        return []
+    gp = [re.sub(r"[^a-z]", "", p.lower()) for p in _lazy_pinyin(given_chars, style=_PPStyle.NORMAL)]
+    gp = [p for p in gp if p]
+    if not gp:
+        return []
+    fam_cands = [fam]
+    if fam == "lv":
+        fam_cands.append("lu")
+    elif fam == "lu":
+        fam_cands.append("lv")
+    out: list[str] = []
+    for f in dict.fromkeys(fam_cands):
+        given_joined = "".join(gp)
+        given_split = " ".join(gp)
+        for cand in (f"{given_joined} {f}", f"{given_split} {f}", f"{f} {given_joined}"):
+            c = " ".join(cand.split())
+            if c and c not in out:
+                out.append(c)
+        # 处理 "lü/lyu" 等常见转写
+        if any(p == "lv" for p in gp):
+            gp2 = ["lu" if p == "lv" else p for p in gp]
+            for cand in (f"{''.join(gp2)} {f}", f"{' '.join(gp2)} {f}"):
+                if cand not in out:
+                    out.append(cand)
+    return out
+
+
+def norm_name(n: str) -> str:
+    s = (n or "").strip()
+    if _is_cjk_name(s):
+        return s
+    n = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    n = re.sub(r"\(.*?\)", " ", n)
+    return " ".join(re.sub(r"[^a-z\s\-]", " ", n).replace("-", " ").split())
+
+
+def name_keys(n: str, aliases: list[str] | None = None) -> set[str]:
+    """全名 + 忽略中间名缩写键；中文名与连字符双字拼音名禁止丢弃中间音节（防 Zhi-Hua Zhou 误撞 周志鑫）。"""
+    keys: set[str] = set()
+    if _is_cjk_name(n):
+        keys.add(n.strip())
+        for al in zh_pinyin_aliases(n):
+            keys.add(norm_name(al))
+    else:
+        raw = (n or "").strip()
+        has_hyphen_given = bool(re.match(r"^[A-Za-z]{1,6}-[A-Za-z]{1,6}\s+", raw))
+        t = norm_name(raw).split()
+        if t:
+            keys.add(" ".join(t))
+            if len(t) == 3 and len(t[0]) <= 6 and len(t[1]) <= 6 and (has_hyphen_given or (len(t[0]) <= 5 and len(t[1]) <= 5)):
+                keys.add(f"{t[0]}{t[1]} {t[2]}")
+            # 仅在非连字符中文双字名时，允许省略真正的英文中间名/中间名缩写（如 Christopher D. Manning）
+            if len(t) >= 3 and not has_hyphen_given and (len(t[1]) == 1 or len(t[0]) >= 5):
+                keys.add(f"{t[0]} {t[-1]}")
+    for al in (aliases or []):
+        if not al:
+            continue
+        if _is_cjk_name(al):
+            keys.add(al.strip())
+        else:
+            k = norm_name(al)
+            if k:
+                keys.add(k)
+    return {k for k in keys if k}
+
+
+def _lines(html: str) -> list[str]:
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", "", html, flags=re.S)
+    t = htmllib.unescape(re.sub(r"<[^>]+>", "\n", t))
+    return [l.strip() for l in t.split("\n") if l.strip()]
+
+
+def _strip_tags(s: str) -> str:
+    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
+
+
+def _clean_wiki_text(s: str) -> str:
+    s = re.sub(r"<ref[^>]*>.*?</ref>", "", s or "", flags=re.S)
+    s = re.sub(r"<ref[^/>]*/>", "", s)
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r"\[\[(?:[^|\]]+\|)?([^\]]+)\]\]", r"\1", s)
+    s = re.sub(r"\{\{sortname\|([^|}]+)\|([^|}]+)(?:\|[^}]*)?\}\}", r"\1 \2", s, flags=re.I)
+    s = re.sub(r"\{\{[^}]+\}\}", "", s)
+    s = re.sub(r"''+", "", s)
+    return " ".join(htmllib.unescape(s).split()).strip()
+
+
+ORG_WORDS = re.compile(
+    r"Universit|Institut|College|School|Lab(?:oratory|s)?\b|Research|Inc\b|Corp|Tech(?:nolog(?:y|ies)|nical)?\b|"
+    r"Polytechnic|Google|Microsoft|IBM|Amazon|Meta|DeepMind|OpenAI|Anthropic|Apple|Intel|Nvidia|Adobe|Xerox|"
+    r"Bosch|Siemens|NEC|Fujitsu|Samsung|Salesforce|Uber|Yahoo|Baidu|Alibaba|Tencent|Huawei|ByteDance|"
+    r"Academy|Center|Centre|Department|Hospital|Foundation|Committee|Fellows|Elected|selected|"
+    r"Systems|Solutions|Services|Association|Society|Council|Ministry|National|Federal|Agency|"
+    r"\b(?:MIT|CMU|ETH|EPFL|INRIA|CNRS|CSIRO|NICTA|DFKI|PARC|BBN|SRI|UCLA|UCSD|NYU|USC|KAIST|NTU|NUS)\b",
+    re.I,
+)
+
+
+def _is_name(s: str) -> bool:
+    s = s.strip()
+    toks = s.split()
+    return (2 <= len(toks) <= 5 and len(s) < 48 and not ORG_WORDS.search(s)
+            and all(t[0].isupper() for t in toks if t[0].isalpha()) and not re.search(r"\d", s))
+
+
+def _split_paren_aff(nm: str, aff: str) -> tuple[str, str]:
+    """将 'Ralph Weischedel (Raytheon BBN Technologies)' 拆干净。"""
+    m = re.match(r"^(.+?)\s*\(([^()]{2,120})\)\s*$", nm.strip())
+    if m and not re.fullmatch(r"\d{4}", m.group(2).strip()):
+        nm2 = m.group(1).strip()
+        extra = m.group(2).strip()
+        if not aff:
+            aff = extra
+        elif extra.lower() not in aff.lower():
+            aff = f"{extra}; {aff}"
+        return nm2, aff
+    return nm.strip(), aff.strip()
+
+
+def _parse_aaai_html(html: str) -> list[dict]:
+    """优先按 AAAI 官方页面段落结构 <p>Name <em>Affiliation</em><br>For ...</p> 解析，避免把 Virginia Tech 等机构误认成人名。"""
+    out: list[dict] = []
+    seen: set[tuple[str, int | None]] = set()
+    year: int | None = None
+    # 按标题与段落顺序扫描
+    tokens = re.findall(r"<h[1-6][^>]*>.*?</h[1-6]>|<p[^>]*>.*?</p>|<li[^>]*>.*?</li>", html, flags=re.S | re.I)
+    for tok in tokens:
+        plain = _strip_tags(tok)
+        ym = re.fullmatch(r"(?:Elected (?:AAAI Fellows )?in |Elected AAAI Fellows )?(\d{4})", plain)
+        if ym:
+            year = int(ym.group(1))
+            continue
+        if "For " not in plain and "for " not in plain[:20]:
+            continue
+        # 结构 1: Name <em>Affiliation</em><br>For ... 或 Name, Affiliation<br>For ...
+        m_br = re.split(r"<br\s*/?>", tok, maxsplit=1, flags=re.I)
+        if len(m_br) == 2:
+            head_html, cit_html = m_br
+            cit = _strip_tags(cit_html)
+            if not cit.startswith("For "):
+                continue
+            em = re.search(r"<(?:em|i)[^>]*>(.*?)</(?:em|i)>", head_html, flags=re.S | re.I)
+            if em:
+                nm = _strip_tags(head_html[:em.start()]).rstrip(",;:- ").strip()
+                aff = _strip_tags(em.group(1)).strip()
+            else:
+                head = _strip_tags(head_html)
+                if "," in head:
+                    nm, aff = [x.strip() for x in head.split(",", 1)]
+                else:
+                    nm, aff = head, ""
+            nm, aff = _split_paren_aff(nm, aff)
+            if _is_name(nm):
+                key = (norm_name(nm), year)
+                if key not in seen:
+                    seen.add(key)
+                    out.append({"name": nm, "affiliation": aff[:160], "year": year, "citation": cit[:240]})
+    if len(out) >= 200:
+        return out
+    return _parse_fellow_page(_lines(html), r"(?:Elected (?:AAAI Fellows )?in |Elected AAAI Fellows )?(\d{4})")
+
+
+def _parse_fellow_page(lines: list[str], year_rx: str) -> list[dict]:
+    """条目形态：姓名 / 机构 / “For …” 引文。"""
+    out, block, year = [], [], None
+    for ln in lines:
+        ym = re.fullmatch(year_rx, ln)
+        if ym:
+            year, block = int(ym.group(1)), []
+            continue
+        if ln.startswith("For ") and block:
+            if len(block) >= 2 and _is_name(block[-2].split(",")[0].split("(")[0]) and not _is_name(block[-1]):
+                name_line, rest = block[-2], [block[-1]]
+            elif _is_name(block[-1].split(",")[0].split("(")[0]):
+                name_line, rest = block[-1], []
+            else:
+                block = []
+                continue
+            if "," in name_line:
+                nm, aff0 = name_line.split(",", 1)
+                aff0 = aff0.strip()
+                aff = (aff0 + ("" if len(aff0) == 1 else " ") + " ".join(rest)).strip()
+            else:
+                nm, aff = name_line, " ".join(rest)
+            nm, aff = _split_paren_aff(nm, aff)
+            if _is_name(nm):
+                out.append({"name": nm, "affiliation": aff[:160], "year": year, "citation": ln[:240]})
+            block = []
+            continue
+        block.append(ln)
+        block = block[-3:]
+    return out
+
+
+def _parse_turing(wikitext: str) -> list[dict]:
+    i = wikitext.find("wikitable")
+    if i < 0:
+        return []
+    out, year = [], None
+    for row in wikitext[i:].split("|-")[1:]:
+        ym = re.search(r'!\s*scope="row(?:group)?"[^|]*\|\s*(\d{4})', row)
+        if ym:
+            year = int(ym.group(1))
+        for f, l in re.findall(r"\{\{sortname\|([^|}]+)\|([^|}]+)", row):
+            out.append({"name": f"{f.strip()} {l.strip()}", "affiliation": "", "year": year, "citation": ""})
+        if "|}" in row:
+            break
+    return out
+
+
+def _parse_acm_fellows_wiki(wikitext: str) -> list[dict]:
+    """解析 Wikipedia List_of_fellows_of_the_Association_for_Computing_Machinery（按 ===YYYY=== 分节）。"""
+    out, seen, year = [], set(), None
+    in_fellows = False
+    for raw in wikitext.splitlines():
+        ln = raw.strip()
+        if re.match(r"^==\s*Fellows\s*==", ln, re.I):
+            in_fellows = True
+            continue
+        if in_fellows and re.match(r"^==\s*(?:See also|References|External links|Notes)\s*==", ln, re.I):
+            break
+        ym = re.match(r"^===\s*(\d{4})\s*===", ln)
+        if ym:
+            year = int(ym.group(1))
+            in_fellows = True
+            continue
+        if not in_fellows or not ln.startswith("*"):
+            continue
+        txt = _clean_wiki_text(ln.lstrip("* ").strip())
+        if not txt:
+            continue
+        # 去掉尾部注释如 ", University of ..." 或 "(died ...)"
+        aff = ""
+        if "," in txt and not re.search(r",\s*(?:Jr\.?|Sr\.?|III|II|IV)\b", txt):
+            nm, aff = [x.strip() for x in txt.split(",", 1)]
+        else:
+            nm = txt
+        nm = re.sub(r"\s*\([^)]*\)\s*", " ", nm).strip()
+        if 2 <= len(nm.split()) <= 6 and len(nm) < 60 and not ORG_WORDS.search(nm):
+            k = (norm_name(nm), year)
+            if k not in seen:
+                seen.add(k)
+                out.append({"name": nm, "affiliation": aff[:160], "year": year, "citation": ""})
+    return out
+
+
+def _parse_isca_html(html: str) -> list[dict]:
+    """解析 ISCA 官网表格：<td>LastName</td><td>FirstName</td>...<td>YYYY</td>...<td>Citation</td>。"""
+    out, seen = [], set()
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, flags=re.S | re.I):
+        tds = [_strip_tags(td).replace("\xa0", " ").strip() for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)]
+        non_empty = [x for x in tds if x]
+        if len(non_empty) < 3:
+            continue
+        # 找年份列（1990–2030）
+        yi = next((idx for idx, x in enumerate(non_empty) if re.fullmatch(r"(?:19\d\d|20[0-3]\d)", x)), None)
+        if yi is None or yi < 2:
+            continue
+        last, first = non_empty[0], non_empty[1]
+        if not last or not first or ORG_WORDS.search(last) or ORG_WORDS.search(first):
+            continue
+        if last.lower() in ("last name", "surname", "name") or first.lower() in ("first name", "given name"):
+            continue
+        nm = f"{first} {last}".strip()
+        yr = int(non_empty[yi])
+        cit = " ".join(non_empty[yi + 1:])[:240]
+        k = (norm_name(nm), yr)
+        if k not in seen and 2 <= len(nm.split()) <= 6:
+            seen.add(k)
+            out.append({"name": nm, "affiliation": "", "year": yr, "citation": cit})
+    return out
+
+
+def _parse_wiki_table_3col(wikitext: str, zh_mode: bool = False) -> list[dict]:
+    """解析标准三列 wikitable（姓名 / 机构 / 年份）：用于 NAE(CS)、NAS(CS)、CCF 会士。"""
+    i = wikitext.find("wikitable")
+    if i < 0:
+        return []
+    out, seen = [], set()
+    for row in wikitext[i:].split("|-")[1:]:
+        if "|}" in row:
+            row = row.split("|}", 1)[0]
+            stop = True
+        else:
+            stop = False
+        # 兼容单行 "||" 与多行 "|" 分列
+        cells: list[str] = []
+        for raw_ln in row.splitlines():
+            ln = raw_ln.strip()
+            if not ln or ln.startswith("!"):
+                continue
+            if ln.startswith("|"):
+                ln = ln[1:]
+            else:
+                continue
+            for part in ln.split("||"):
+                # 去掉单元格样式属性如 bgcolor="#FFFF99"| 或 data-sort-value="..."|
+                p = part.strip()
+                if "|" in p and not p.startswith("[[") and not p.startswith("{{"):
+                    left, right = p.split("|", 1)
+                    if "=" in left or "style" in left.lower() or "scope" in left.lower() or "class" in left.lower():
+                        p = right.strip()
+                cells.append(_clean_wiki_text(p))
+        if len(cells) < 2:
+            if stop:
+                break
+            continue
+        nm = re.sub(r"\s*\((?:died|deceased|[^)]*\d{4}[^)]*)\)\s*", "", cells[0], flags=re.I).strip()
+        aff = cells[1].strip() if len(cells) >= 2 else ""
+        yr_txt = cells[2] if len(cells) >= 3 else ""
+        ym = re.search(r"(\d{4})", yr_txt)
+        yr = int(ym.group(1)) if ym else None
+        if not nm:
+            if stop:
+                break
+            continue
+        if zh_mode:
+            nm_clean = re.sub(r"\s+", "", nm)
+            if not _is_cjk_name(nm_clean):
+                if stop:
+                    break
+                continue
+            k = (nm_clean, yr)
+            if k not in seen:
+                seen.add(k)
+                out.append({"name": nm_clean, "aliases": zh_pinyin_aliases(nm_clean),
+                            "affiliation": aff[:160], "year": yr, "citation": ""})
+        else:
+            nm_clean = re.sub(r"\s*\([^)]*\)\s*", " ", nm).strip()
+            if 2 <= len(nm_clean.split()) <= 6 and len(nm_clean) < 60 and not ORG_WORDS.search(nm_clean):
+                k = (norm_name(nm_clean), yr)
+                if k not in seen:
+                    seen.add(k)
+                    out.append({"name": nm_clean, "affiliation": aff[:160], "year": yr, "citation": ""})
+        if stop:
+            break
+    return out
+
+
+_CN_NAV_STOP = {
+    "学部简介", "学部历史", "学部领导", "院士名单", "全体院士", "外籍院士", "资深院士", "已故院士",
+    "首页", "联系我们", "网站地图", "版权声明", "更多", "查看详情", "上一页", "下一页",
+}
+
+
+def _parse_cas_xxjs(html: str) -> list[dict]:
+    """解析中科院信息技术科学部官网院士列表页。"""
+    out, seen = [], set()
+    for nm in re.findall(r'href="[^"]*t\d+_\d+\.html"[^>]*>\s*([\u4e00-\u9fff·]{2,5})\s*</a>', html):
+        nm = nm.strip()
+        if nm in _CN_NAV_STOP or "学部" in nm or "院士" in nm or nm in seen:
+            continue
+        seen.add(nm)
+        out.append({"name": nm, "aliases": zh_pinyin_aliases(nm), "affiliation": "中国科学院信息技术科学部",
+                    "year": None, "citation": ""})
+    return out
+
+
+def _parse_cae_xb2(html: str) -> list[dict]:
+    """解析中国工程院信息与电子工程学部官网院士列表页。"""
+    out, seen = [], set()
+    # 工程院院士链接一般为 /cae/html/main/colys/<id>.html 或含 name_list
+    matches = re.findall(r'href="[^"]*colys/\d+\.html"[^>]*>\s*([\u4e00-\u9fff·]{2,5})\s*</a>', html)
+    if not matches:
+        matches = re.findall(r'<li[^>]*class="name_list"[^>]*>.*?<a[^>]*>\s*([\u4e00-\u9fff·]{2,5})\s*</a>', html, re.S)
+    for nm in matches:
+        nm = nm.strip()
+        if nm in _CN_NAV_STOP or "学部" in nm or "院士" in nm or nm in seen:
+            continue
+        seen.add(nm)
+        out.append({"name": nm, "aliases": zh_pinyin_aliases(nm), "affiliation": "中国工程院信息与电子工程学部",
+                    "year": None, "citation": ""})
+    return out
+
+
+def _parse_ijcai_excellence(html: str) -> list[dict]:
+    """解析 ijcai.org/awards/ 中的 Award for Research Excellence 历届获奖者。"""
+    lines = _lines(html)
+    out, seen = [], set()
+    # 定位到第二个（正文段）Award for Research Excellence，截止到 Computers and Thought Award
+    idxs = [i for i, l in enumerate(lines) if l == "Award for Research Excellence"]
+    if not idxs:
+        return []
+    start = idxs[-1]
+    end = next((i for i in range(start + 1, len(lines)) if lines[i] in ("Computers and Thought Award", "John McCarthy Award")), len(lines))
+    sec = lines[start:end]
+    i = 0
+    while i < len(sec):
+        ln = sec[i]
+        m_cur = re.fullmatch(r"(\d{4})\s+recipient", ln, re.I)
+        if m_cur and i + 1 < len(sec):
+            yr, nm = int(m_cur.group(1)), sec[i + 1].strip()
+            aff = sec[i + 2].strip() if i + 2 < len(sec) and not re.match(r"^(?:Professor|Dr\.|Past)", sec[i + 2]) else ""
+            if _is_name(nm) and (norm_name(nm), yr) not in seen:
+                seen.add((norm_name(nm), yr))
+                out.append({"name": nm, "affiliation": aff[:160], "year": yr, "citation": ""})
+            i += 2
+            continue
+        m_yr = re.fullmatch(r"(\d{4})", ln)
+        if m_yr and i + 1 < len(sec):
+            yr = int(m_yr.group(1))
+            cand = sec[i + 1].strip()
+            for part in re.split(r"\s*(?:,| and | & )\s*", cand):
+                nm = part.strip()
+                if _is_name(nm) and (norm_name(nm), yr) not in seen:
+                    seen.add((norm_name(nm), yr))
+                    out.append({"name": nm, "affiliation": "", "year": yr, "citation": ""})
+            i += 2
+            continue
+        i += 1
+    return out
+
+
+def _parse_sigir_academy(html: str) -> list[dict]:
+    """解析 sigir.org/awards/sigir-academy/ 历届入选者（停在 Selection Committee 前）。"""
+    lines = _lines(html)
+    out, seen, yr = [], set(), None
+    for ln in lines:
+        if ln.startswith("Selection Committee"):
+            break
+        if re.fullmatch(r"20[1-3]\d", ln):
+            yr = int(ln)
+            continue
+        if yr is None or ln.lower().startswith("inaugural") or ln.startswith("The "):
+            continue
+        if "," in ln:
+            parts = [p.strip() for p in ln.split(",")]
+            if sum(1 for p in parts if _is_name(p)) >= 2:
+                for nm in parts:
+                    nm = nm.strip()
+                    if _is_name(nm) and (norm_name(nm), yr) not in seen:
+                        seen.add((norm_name(nm), yr))
+                        out.append({"name": nm, "affiliation": "", "year": yr, "citation": ""})
+    return out
+
+
+def _parse_source(title: str, data) -> list[dict]:
+    if title == "图灵奖":
+        wt = ((data.get("parse") or {}).get("wikitext") if isinstance(data, dict) else None) or ""
+        return _parse_turing(wt) if wt else []
+    if title == "ACL Fellow":
+        return _parse_fellow_page(_lines(data), r"(\d{4}) Fellows")
+    if title == "AAAI Fellow":
+        return _parse_aaai_html(data)
+    if title == "ACM Fellow":
+        wt = ((data.get("parse") or {}).get("wikitext") if isinstance(data, dict) else None) or ""
+        return _parse_acm_fellows_wiki(wt) if wt else []
+    if title == "ISCA Fellow":
+        return _parse_isca_html(data)
+    if title == "CCF 会士":
+        wt = ((data.get("parse") or {}).get("wikitext") if isinstance(data, dict) else None) or ""
+        return _parse_wiki_table_3col(wt, zh_mode=True) if wt else []
+    if title == "中科院信息学部院士":
+        return _parse_cas_xxjs(data)
+    if title == "工程院信息学部院士":
+        return _parse_cae_xb2(data)
+    if title in ("美国 NAE 院士（CS）", "美国 NAS 院士（CS）"):
+        wt = ((data.get("parse") or {}).get("wikitext") if isinstance(data, dict) else None) or ""
+        return _parse_wiki_table_3col(wt, zh_mode=False) if wt else []
+    if title == "IJCAI 卓越研究奖":
+        return _parse_ijcai_excellence(data)
+    if title == "SIGIR Academy":
+        return _parse_sigir_academy(data)
+    return []
+
+
+async def build_lists(net: Net, refresh: bool = False) -> dict:
+    LIST_DIR.mkdir(parents=True, exist_ok=True)
+    res = {}
+    for title, (fetch_url, display_url, kind) in SOURCES.items():
+        f = LIST_DIR / (re.sub(r"\W+", "_", title).strip("_") + ".json")
+        if f.exists() and not refresh:
+            try:
+                cached = json.loads(f.read_text(encoding="utf-8"))
+                if cached.get("entries"):
+                    res[title] = cached
+                    continue
+            except (json.JSONDecodeError, OSError):
+                pass
+        r = await net.fetch(fetch_url, kind=kind, max_tries=3, per_try_timeout=25.0, total_timeout=90.0)
+        if not r.data:
+            res[title] = {"title": title, "source": display_url, "status": r.status, "entries": []}
+            continue
+        entries = _parse_source(title, r.data)
+        res[title] = {"title": title, "source": display_url, "fetched": time.strftime("%Y-%m-%d"), "entries": entries}
+        if entries:
+            f.write_text(json.dumps(res[title], ensure_ascii=False, indent=1), encoding="utf-8")
+    return res
+
+
+class PrestigeIndex:
+    def __init__(self, lists: dict):
+        self.lists = lists
+        self.idx: dict[str, list[dict]] = {}
+        for title, L in lists.items():
+            for e in L.get("entries", []):
+                for k in name_keys(e["name"], e.get("aliases")):
+                    self.idx.setdefault(k, []).append(e | {"list": title, "source": L["source"]})
+
+    def match(self, name: str) -> list[dict]:
+        hits, seen = [], set()
+        for k in name_keys(name):
+            for e in self.idx.get(k, []):
+                key = (e["list"], e["name"], e.get("year"))
+                if key not in seen:
+                    seen.add(key)
+                    hits.append(e)
+        return hits
+
+    def stats(self) -> dict:
+        return {t: len(L.get("entries", [])) for t, L in self.lists.items()}

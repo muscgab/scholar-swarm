@@ -1,0 +1,1747 @@
+{
+ "title": "AAAI Fellow",
+ "source": "https://aaai.org/about-aaai/aaai-awards/the-aaai-fellows-program/elected-aaai-fellows/",
+ "fetched": "2026-12-16",
+ "entries": [
+  {
+   "name": "Bo An",
+   "affiliation": "Nanyang Technological University",
+   "year": 2026,
+   "citation": "For significant contributions to multi-agent systems."
+  },
+  {
+   "name": "Elias Bareinboim",
+   "affiliation": "Columbia University",
+   "year": 2026,
+   "citation": "For significant contributions to the foundations of the modern theory of causal artificial intelligence and its applications."
+  },
+  {
+   "name": "Roman Barták",
+   "affiliation": "Charles University",
+   "year": 2026,
+   "citation": "For significant contributions to the development and application of constraint-based planning and scheduling techniques and for his sustained education efforts in constraint programming"
+  },
+  {
+   "name": "Tanya Berger-Wolf",
+   "affiliation": "The Ohio State University",
+   "year": 2026,
+   "citation": "For significant contributions to advancing AI for nature, from science to impact in biodiversity and conservation."
+  },
+  {
+   "name": "Sanmay Das",
+   "affiliation": "Virginia Tech",
+   "year": 2026,
+   "citation": "For development of multiagent interaction mechanisms and learning techniques in the public interest, and for leadership service to the profession."
+  },
+  {
+   "name": "Alan Fern",
+   "affiliation": "Oregon State University",
+   "year": 2026,
+   "citation": "For significant contributions to automated planning, reinforcement learning, and pioneering sim-to-real reinforcement learning paradigm for humanoid robots."
+  },
+  {
+   "name": "Irwin King",
+   "affiliation": "The Chinese University of Hong Kong",
+   "year": 2026,
+   "citation": "For significant contributions to the theory and applications of machine learning in social computing."
+  },
+  {
+   "name": "Yan Liu",
+   "affiliation": "University of Southern California",
+   "year": 2026,
+   "citation": "For significant contributions to machine learning and development of widely recognized models for time series and spatiotemporal data analysis."
+  },
+  {
+   "name": "Nathan Sturtevant",
+   "affiliation": "University of Alberta",
+   "year": 2026,
+   "citation": "For significant contributions to the theory and algorithms of heuristic search, pathfinding, and games, as well as benchmarks and educational resources for these areas."
+  },
+  {
+   "name": "Qi Tian",
+   "affiliation": "Guangming Laboratory",
+   "year": 2026,
+   "citation": "For significant contributions to the broad AI community including computer vision, multimedia, and AI for scientific computing."
+  },
+  {
+   "name": "Francesca Toni",
+   "affiliation": "Imperial College London",
+   "year": 2026,
+   "citation": "For significant contributions to the field of computational argumentation and its use towards explainable AI."
+  },
+  {
+   "name": "Ingmar Weber",
+   "affiliation": "Saarland University",
+   "year": 2026,
+   "citation": "For significant contributions to AI for Social Good and the application of AI to computational social science."
+  },
+  {
+   "name": "Maria-Florina (Nina) Balcan",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2025,
+   "citation": "For significant contributions to the foundations of machine learning and its applications to multiagent systems and modern algorithm design."
+  },
+  {
+   "name": "Mohit Bansal",
+   "affiliation": "University of North Carolina at Chapel Hill",
+   "year": 2025,
+   "citation": "For significant contributions to multimodal AI foundations as well as faithful language generation and summarization."
+  },
+  {
+   "name": "J. Christopher Beck",
+   "affiliation": "University of Toronto",
+   "year": 2025,
+   "citation": "For significant contributions to planning and scheduling, constraint programming, and the integration of operations research and AI for combinatorial optimization."
+  },
+  {
+   "name": "Emma Brunskill",
+   "affiliation": "Stanford University",
+   "year": 2025,
+   "citation": "For significant contributions to the field of reinforcement learning, and applications for societal benefit, in particular AI for education."
+  },
+  {
+   "name": "Yixin Chen",
+   "affiliation": "Washington University",
+   "year": 2025,
+   "citation": "For significant contributions to machine learning, pioneering widely used architectures and algorithms for graph neural networks and lightweight deep neural networks."
+  },
+  {
+   "name": "Ernest Davis",
+   "affiliation": "New York University",
+   "year": 2025,
+   "citation": "For significant contributions to automated commonsense reasoning, particularly spatial and physical reasoning, and for writings explaining AI to a general audience."
+  },
+  {
+   "name": "Emilio Ferrara",
+   "affiliation": "University of Southern California",
+   "year": 2025,
+   "citation": "For pioneering contributions to computational social science and the study of online information diffusion and manipulation."
+  },
+  {
+   "name": "Yun Raymond Fu",
+   "affiliation": "Northeastern University",
+   "year": 2025,
+   "citation": "For significant contributions to transformative technology innovation in computer vision, augmented human-machine interaction, and leadership in AI technology commercialization."
+  },
+  {
+   "name": "Gal Kaminka",
+   "affiliation": "Bar Ilan University",
+   "year": 2025,
+   "citation": "For significant contributions to plan- and goal- recognition, to collaborative multi-robot systems, and to multi-agent systems exhibiting social intelligence."
+  },
+  {
+   "name": "Kate Larson",
+   "affiliation": "University of Waterloo",
+   "year": 2025,
+   "citation": "For significant contributions to the foundations of multiagent systems, and for service to the broader AI community."
+  },
+  {
+   "name": "Karen Myers",
+   "affiliation": "SRI International",
+   "year": 2025,
+   "citation": "For significant contributions to the field of AI planning, including the development and application of human-centered planning technologies."
+  },
+  {
+   "name": "Sriraam Natarajan",
+   "affiliation": "University of Texas at Dallas",
+   "year": 2025,
+   "citation": "For significant contributions to statistical relational AI, healthcare adaptations and service to AAAI community."
+  },
+  {
+   "name": "Roberto Navigli",
+   "affiliation": "Sapienza University of Rome",
+   "year": 2025,
+   "citation": "For significant contributions to multilingual Natural Language Understanding, and development of widely recognized methods for knowledge resource construction, text disambiguation, and semantic parsing."
+  },
+  {
+   "name": "Balaraman Ravindran",
+   "affiliation": "Indian Institute of Technology Madras",
+   "year": 2025,
+   "citation": "For significant contributions to reinforcement learning foundations and applications."
+  },
+  {
+   "name": "Hui Xiong",
+   "affiliation": "Hong Kong University of Science and Technology (Guangzhou)",
+   "year": 2025,
+   "citation": "For significant contributions to the field of artificial intelligence and mobile computing, and development of the widely used Informer algorithm."
+  },
+  {
+   "name": "Ming-Hsuan Yang",
+   "affiliation": "University of California at Merced, Google DeepMind",
+   "year": 2025,
+   "citation": "For significant contributions to visual tracking, low-level vision, and visual learning with widely used benchmark datasets and source code."
+  },
+  {
+   "name": "Anima Anandkumar",
+   "affiliation": "Caltech and NVIDIA",
+   "year": 2024,
+   "citation": "For significant contributions to machine learning including neural operators for scientific machine learning and tensor methods for probabilistic models."
+  },
+  {
+   "name": "Claire Cardie",
+   "affiliation": "Cornell University",
+   "year": 2024,
+   "citation": "For significant contributions to co-reference resolution, information and opinion extraction, and to machine learning methods in natural language processing."
+  },
+  {
+   "name": "Nitesh Chawla",
+   "affiliation": "University of Notre Dame",
+   "year": 2024,
+   "citation": "For significant advancements in learning from imbalanced data, learning on graphs, and interdisciplinary applications of AI."
+  },
+  {
+   "name": "Cristina Conati",
+   "affiliation": "University of British Columbia",
+   "year": 2024,
+   "citation": "For significant contributions to human-centered AI and AI-driven personalization, particularly for intelligent tutoring systems and visualization."
+  },
+  {
+   "name": "Jennifer Dy",
+   "affiliation": "Northeastern University",
+   "year": 2024,
+   "citation": "For significant contributions to unsupervised and interpretable machine learning, advancing AI to address health care challenges, and service to the AI community."
+  },
+  {
+   "name": "Ariel Felner",
+   "affiliation": "Ben-Gurion University of the Negev",
+   "year": 2024,
+   "citation": "For significant contributions to the theory, practice and pedagogical aspects of heuristic search."
+  },
+  {
+   "name": "Kristian Kersting",
+   "affiliation": "TU Darmstadt",
+   "year": 2024,
+   "citation": "For significant contributions to the foundations and applications of statistical relational AI and neurosymbolic learning."
+  },
+  {
+   "name": "Ariel Procaccia",
+   "affiliation": "Harvard University",
+   "year": 2024,
+   "citation": "For contributions to AI and society, including foundational work on economic paradigms and practical impact on governance and group decisions."
+  },
+  {
+   "name": "Brian Scassellati",
+   "affiliation": "Yale University",
+   "year": 2024,
+   "citation": "For significant contributions to human-robot interaction and the use of robots to provide cognitive and social support."
+  },
+  {
+   "name": "Kilian Weinberger",
+   "affiliation": "Cornell University",
+   "year": 2024,
+   "citation": "For his contribution to machine learning and deep learning research."
+  },
+  {
+   "name": "Jun Zhu",
+   "affiliation": "Tsinghua University",
+   "year": 2024,
+   "citation": "For significant contributions to the theory and practice of machine learning."
+  },
+  {
+   "name": "Kristian Hammond",
+   "affiliation": "Northwestern University",
+   "year": 2023,
+   "citation": "For significant contributions to Case-Based Reasoning, practical Natural Language Generation linking data to meaning, and methods for safe AI."
+  },
+  {
+   "name": "Vipin Kumar",
+   "affiliation": "University of Minnesota",
+   "year": 2023,
+   "citation": "For significant contributions to advancing AI and ML to address environmental problems."
+  },
+  {
+   "name": "Xuelong Li",
+   "affiliation": "Northwestern Polytechnical University",
+   "year": 2023,
+   "citation": "For contributions to higher-order data analysis theories and applications."
+  },
+  {
+   "name": "Deborah McGuinness",
+   "affiliation": "Rensselaer Polytechnic Institute",
+   "year": 2023,
+   "citation": "For significant contributions to the semantic web, knowledge representation and reasoning environments, and deployed artificial intelligence applications."
+  },
+  {
+   "name": "Risto Miikkulainen",
+   "affiliation": "University of Texas, Austin",
+   "year": 2023,
+   "citation": "For significant contribution to neuroevolution techniques and applications."
+  },
+  {
+   "name": "Ana Paiva",
+   "affiliation": "University of Lisbon",
+   "year": 2023,
+   "citation": "For contributions to the development of embodied agents with social intelligence and their applications."
+  },
+  {
+   "name": "Ronald Parr",
+   "affiliation": "Duke University",
+   "year": 2023,
+   "citation": "For significant contributions to reinforcement learning, including the development of foundational hierarchical, least-squares, factored, and feature selection methods."
+  },
+  {
+   "name": "Matthias Scheutz",
+   "affiliation": "Tufts University",
+   "year": 2023,
+   "citation": "For significant contributions to human-AI interaction, and for service to the AI community."
+  },
+  {
+   "name": "Csaba Szepesvàri",
+   "affiliation": "University of Alberta",
+   "year": 2023,
+   "citation": "For significant contributions to adaptive control, reinforcement learning, and the theory of bandit problems."
+  },
+  {
+   "name": "Jie Tang",
+   "affiliation": "Tsinghua University",
+   "year": 2023,
+   "citation": "For significant contributions to information and social network mining."
+  },
+  {
+   "name": "Kiri Wagstaff",
+   "affiliation": "Jet Propulsion Laboratory",
+   "year": 2023,
+   "citation": "For significant contributions to deployed AI systems in NASA ground and spacecraft operations, AI education, and clustering algorithms."
+  },
+  {
+   "name": "Innderjit Dhillon",
+   "affiliation": "University of Texas at Austin, US",
+   "year": 2022,
+   "citation": "For significant contributions to machine learning and large-scale data analysis."
+  },
+  {
+   "name": "Pascale Fung",
+   "affiliation": "The Hong Kong University of Science & Technology, Hong Kong",
+   "year": 2022,
+   "citation": "For significant contributions to the field of conversational AI and to the development of ethical AI principles and algorithms."
+  },
+  {
+   "name": "Kristina Lerman",
+   "affiliation": "University of Southern California, US",
+   "year": 2022,
+   "citation": "For significant contributions to the field of network science and the application of AI to computational social science."
+  },
+  {
+   "name": "Barry O’Sullivan",
+   "affiliation": "School of Computer Science & IT, University College Cork, Ireland",
+   "year": 2022,
+   "citation": "For significant contributions to constraint programming and outstanding leadership in the AI community."
+  },
+  {
+   "name": "Lynne E. Parker",
+   "affiliation": "University of Tennessee, US",
+   "year": 2022,
+   "citation": "For pioneering research in distributed robotics and exceptional leadership in AI policy."
+  },
+  {
+   "name": "Cynthia Rudin",
+   "affiliation": "Duke University, US",
+   "year": 2022,
+   "citation": "For groundbreaking and pioneering work on interpretable machine learning and trustworthy AI."
+  },
+  {
+   "name": "David Silver",
+   "affiliation": "DeepMind, UK",
+   "year": 2022,
+   "citation": "For significant contributions to machine learning and game theory, and the application of deep learning to game playing."
+  },
+  {
+   "name": "Mary-Anne Williams",
+   "affiliation": "University of New South Wales and Stanford University",
+   "year": 2022,
+   "citation": "For significant contributions to knowledge representation and human-robot interaction and for leadership in the community."
+  },
+  {
+   "name": "Peter Wurman",
+   "affiliation": "Sony Corporation, US",
+   "year": 2022,
+   "citation": "For significant contributions to computational auction theory and multi-agent systems, and for important applications of robotics."
+  },
+  {
+   "name": "Shuicheng Yan",
+   "affiliation": "Sea Ltd., Singapore",
+   "year": 2022,
+   "citation": "For significant contributions to deep learning architectures and computer vision."
+  },
+  {
+   "name": "Michael Bowling",
+   "affiliation": "University of Alberta and DeepMind, Canada",
+   "year": 2021,
+   "citation": "For significant contributions to game-playing theory and practice and to machine learning."
+  },
+  {
+   "name": "Ashok Goel",
+   "affiliation": "Georgia Institute of Technology, USA",
+   "year": 2021,
+   "citation": "For significant contributions to research on cognitive systems, design, and education, and for distinguished leadership and teaching."
+  },
+  {
+   "name": "Malte Helmert",
+   "affiliation": "University of Basel, Switzerland",
+   "year": 2021,
+   "citation": "For significant contributions to the theory and practice of automated planning and combinatorial search."
+  },
+  {
+   "name": "Jörg Hoffmann",
+   "affiliation": "Saarland University, Germany",
+   "year": 2021,
+   "citation": "For significant contributions to AI planning and related areas, particularly in the design and analysis of heuristic functions and other search methods."
+  },
+  {
+   "name": "Ayanna Howard",
+   "affiliation": "The Ohio State University, USA",
+   "year": 2021,
+   "citation": "For significant contributions to human-robot interaction and for improving access and equity through artificial intelligence technologies."
+  },
+  {
+   "name": "Odest Chadwicke Jenkins",
+   "affiliation": "University of Michigan, USA",
+   "year": 2021,
+   "citation": "For significant contributions to the field of human-robot interaction and extensive service in broadening participation in artificial intelligence."
+  },
+  {
+   "name": "Hiroaki Kitano",
+   "affiliation": "Sony Corporation, Sony Computer Science Laboratories, Inc., Sony AI Inc. and Okinawa Institute of Science and Technology Graduate School, Japan",
+   "year": 2021,
+   "citation": "For significant contributions and leadership in robotics, massively parallel AI, and the use of AI for scientific discovery and systems biology."
+  },
+  {
+   "name": "Antonio Torralba",
+   "affiliation": "Massachusetts Institute of Technology, USA",
+   "year": 2021,
+   "citation": "For significant contributions to scene recognition, large-scale visual datasets, and transfer learning."
+  },
+  {
+   "name": "Holly Yanco",
+   "affiliation": "University of Massachusetts Lowell, USA",
+   "year": 2021,
+   "citation": "For foundational contributions to the field of human-robot interaction and for exceptional leadership in education and broadening participation."
+  },
+  {
+   "name": "Yoshua Bengio",
+   "affiliation": "Université de Montréal, Canada",
+   "year": 2020,
+   "citation": "For foundational contributions to development of deep neural networks, scientific leadership in Canada, and service to the AI community."
+  },
+  {
+   "name": "Cynthia Breazeal",
+   "affiliation": "MIT Media Lab, USA",
+   "year": 2020,
+   "citation": "For foundational contributions to the field of socially interactive robots."
+  },
+  {
+   "name": "William T. Freeman",
+   "affiliation": "Massachusetts Institute of Technology and Google Research, USA",
+   "year": 2020,
+   "citation": "For significant contributions to computer vision and machine learning, especially the development of steerable filters, belief propagation, and motion re-rendering."
+  },
+  {
+   "name": "Yann LeCun",
+   "affiliation": "New York University, USA",
+   "year": 2020,
+   "citation": "For significant contributions to deep learning, neural networks, and image recognition, including the introduction of convolutional neural networks."
+  },
+  {
+   "name": "Radhika Nagpal",
+   "affiliation": "Harvard University, USA",
+   "year": 2020,
+   "citation": "For significant contributions to collective intelligence, especially self-organizing systems, including novel robotics and foundational theory."
+  },
+  {
+   "name": "Natasha Noy",
+   "affiliation": "Google, USA",
+   "year": 2020,
+   "citation": "For significant contributions to semantic web and ontology-development research, and for distinguished service to the community."
+  },
+  {
+   "name": "Martha Palmer",
+   "affiliation": "University of Colorado Boulder, USA",
+   "year": 2020,
+   "citation": "For significant contributions to natural language processing and knowledge representation, including widely-used corpora of annotated structures in several languages."
+  },
+  {
+   "name": "Dragomir Radev",
+   "affiliation": "Yale University, USA",
+   "year": 2020,
+   "citation": "For significant contributions to natural language processing and computational linguistics, and development of widely used techniques in text summarization, question answering, and education."
+  },
+  {
+   "name": "Thomas Schiex",
+   "affiliation": "Institut National de Recherche pour l’Agriculture, l’Alimentation et l’Environnement, France",
+   "year": 2020,
+   "citation": "For significant contributions to the theory and algorithms of constraint-based reasoning and to their applications in computational biology."
+  },
+  {
+   "name": "Sylvie Thiébaux",
+   "affiliation": "The Australian National University, Australia",
+   "year": 2020,
+   "citation": "For significant contributions to algorithms and applications of planning and scheduling, and service to the AI community."
+  },
+  {
+   "name": "Vincent Conitzer",
+   "affiliation": "Duke University, USA",
+   "year": 2019,
+   "citation": "For significant contributions to the advancement of artificial intelligence through integration with economics and philosophy, including game theory, mechanism design, social choice, and ethics."
+  },
+  {
+   "name": "Luc De Raedt",
+   "affiliation": "Katholieke Universiteit Leuven, Belgium",
+   "year": 2019,
+   "citation": "For significant contributions to learning and reasoning through the integration of logical and relational representations in machine learning and probabilistic models."
+  },
+  {
+   "name": "Kristen Grauman",
+   "affiliation": "University of Texas at Austin and Facebook AI Research, USA",
+   "year": 2019,
+   "citation": "For significant contributions to computer vision in visual recognition and search."
+  },
+  {
+   "name": "Charles Isbell",
+   "affiliation": "Georgia Institute of Technology, USA",
+   "year": 2019,
+   "citation": "For significant contributions to the field of interactive machine learning, computing education, and for increasing access and diversity in computing."
+  },
+  {
+   "name": "Huan Liu",
+   "affiliation": "Arizona State University, USA",
+   "year": 2019,
+   "citation": "For significant contributions to feature selection and social computing."
+  },
+  {
+   "name": "Jiebo Luo",
+   "affiliation": "University of Rochester, USA",
+   "year": 2019,
+   "citation": "For significant contributions to the fields of computer vision and data mining, and particularly pioneering work on multimodal understanding for sentiment analysis, computational social science, and digital health."
+  },
+  {
+   "name": "Peter Stuckey",
+   "affiliation": "Monash University, Australia",
+   "year": 2019,
+   "citation": "For significant contributions to logic programming and constraint programming."
+  },
+  {
+   "name": "Nancy M. Amato",
+   "affiliation": "Texas A&M University, USA",
+   "year": 2018,
+   "citation": "For significant contributions to the algorithmic foundations of motion planning in robotics and computational biology and leadership in broadening participation in computing."
+  },
+  {
+   "name": "Regina Barzilay",
+   "affiliation": "Massachusetts Institute of Technology, USA",
+   "year": 2018,
+   "citation": "For significant contributions to Natural Language Processing."
+  },
+  {
+   "name": "Kevin Leyton-Brown",
+   "affiliation": "University of British Columbia, Canada",
+   "year": 2018,
+   "citation": "For significant contributions to machine learning for algorithm optimization, and theoretical and practical aspects of computational game theory and market design."
+  },
+  {
+   "name": "Dinesh Manocha",
+   "affiliation": "University of Maryland at College Park, USA",
+   "year": 2018,
+   "citation": "For significant contributions to robotics and multi-agent simulation."
+  },
+  {
+   "name": "Joelle Pineau",
+   "affiliation": "McGill University, Canada",
+   "year": 2018,
+   "citation": "For significant contributions to reinforcement learning, including planning and learning in complex partially-observable domains, and applications in robotics and healthcare."
+  },
+  {
+   "name": "Amit Sheth",
+   "affiliation": "Kno.e.sis, Wright State University, USA",
+   "year": 2018,
+   "citation": "For significant and enduring contribution to semantics and knowledge based techniques to transform diverse data into insights and actions."
+  },
+  {
+   "name": "Gaurav S. Sukhatme",
+   "affiliation": "University of Southern California, USA",
+   "year": 2018,
+   "citation": "For significant contributions in developing novel techniques for designing and understanding large-scale, distributed, networked robotic systems."
+  },
+  {
+   "name": "Ronen I. Brafman",
+   "affiliation": "Ben-Gurion University, Israel",
+   "year": 2017,
+   "citation": "For significant contributions to algorithms, representation, and theoretical foundations of automated decision making in the areas of preference handling, planning under uncertainty, multi-agent planning, and privacy."
+  },
+  {
+   "name": "Eduard H. Hovy",
+   "affiliation": "Carnegie Mellon University, USA",
+   "year": 2017,
+   "citation": "For significant contributions to natural language processing, including text summarization, semantic analysis, entity/event coreference and sentiment analysis."
+  },
+  {
+   "name": "Tommi S. Jaakkola",
+   "affiliation": "Massachusetts Institute of Technology, USA",
+   "year": 2017,
+   "citation": "For significant contributions to the fields of machine learning, computational biology and natural language processing."
+  },
+  {
+   "name": "Maurizio Lenzerini",
+   "affiliation": "Università degli Studi di Roma “La Sapienza,” Italy",
+   "year": 2017,
+   "citation": "For fundamental contributions to knowledge representation, description logics, ontologies, and AI and databases, which have become mainstream in AI."
+  },
+  {
+   "name": "Fangzhen Lin",
+   "affiliation": "Hong Kong University of Science and Technology, Hong Kong",
+   "year": 2017,
+   "citation": "For significant contributions to formal theories of knowledge representation, in particular nonmonotonic logics, answer-set programing, and theories of action."
+  },
+  {
+   "name": "Dale Eric Schuurmans",
+   "affiliation": "University of Alberta, Canada",
+   "year": 2017,
+   "citation": "For significant contributions to machine learning, including foundational methods for model selection, on-line learning, unsupervised learning and sequential decision making."
+  },
+  {
+   "name": "Munindar P. Singh",
+   "affiliation": "North Carolina State University, USA",
+   "year": 2017,
+   "citation": "For significant contributions to multiagent systems, especially via seminal formalizations of the interactions, communications, trust, and commitments among intelligent agents and services."
+  },
+  {
+   "name": "Giuseppe De Giacomo",
+   "affiliation": "University of Rome La Sapienza",
+   "year": 2016,
+   "citation": "For significant contributions to the field of knowledge representation and reasoning, and applications to data integration, ontologies, planning, and process synthesis and verification."
+  },
+  {
+   "name": "Daniel D. Lee",
+   "affiliation": "University of Pennsylvania",
+   "year": 2016,
+   "citation": "For significant contributions to machine learning and robotics, including algorithms for perception, planning, and motor control."
+  },
+  {
+   "name": "Bing Liu",
+   "affiliation": "University of Illinois at Chicago (UIC)",
+   "year": 2016,
+   "citation": "For significant contributions to data mining and development of widely used sentiment analysis, opinion spam detection, and Web mining algorithms."
+  },
+  {
+   "name": "Maja J. Matarić",
+   "affiliation": "University of Southern California",
+   "year": 2016,
+   "citation": "For significant contributions to the advancement of multi-robot coordination, learning in human-robot systems, and socially assistive robotics."
+  },
+  {
+   "name": "Eric Poe Xing",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2016,
+   "citation": "For significant contributions to statistical machine learning, its theoretical analysis, new algorithms for learning probabilistic models, and applications of these to important problems in biology, social network analysis, natural language"
+  },
+  {
+   "name": "Zhi-Hua Zhou",
+   "affiliation": "Nanjing University",
+   "year": 2016,
+   "citation": "For significant contributions to ensemble methods and learning from multi-labeled and partially-labeled data."
+  },
+  {
+   "name": "Rama Chellappa",
+   "affiliation": "University of Maryland",
+   "year": 2015,
+   "citation": "For significant contributions to Markov random fields, 3D recovery from single and mutiple images and image/video-based recognition"
+  },
+  {
+   "name": "Marco Dorigo",
+   "affiliation": "Université Libre de Bruxelles",
+   "year": 2015,
+   "citation": "For seminal contributions to the foundations of swarm intelligence, including ant colony optimization and swarm robotics"
+  },
+  {
+   "name": "Holger H. Hoos",
+   "affiliation": "University of British Columbia",
+   "year": 2015,
+   "citation": "For significant contributions to the field of automated reasoning and the development of widely used methods for algorithm selection and configuration"
+  },
+  {
+   "name": "Adele E. Howe",
+   "affiliation": "(deceased)",
+   "year": 2015,
+   "citation": "For significant contributions to the theory, practice and evaluation of automated planning, scheduling and other AI technologies, as well as service to the AI community"
+  },
+  {
+   "name": "Thorsten Joachims",
+   "affiliation": "Cornell University",
+   "year": 2015,
+   "citation": "For significant contributions to the theory and practice of machine learning and information retrieval"
+  },
+  {
+   "name": "Carla E. Brodley",
+   "affiliation": "Northeastern University",
+   "year": 2014,
+   "citation": "For significant contributions to machine learning and its application to science, engineering and medicine, and to increasing the participation of underrepresented groups in computer science."
+  },
+  {
+   "name": "Jonathan Gratch",
+   "affiliation": "USC Institute for Creative Technologies",
+   "year": 2014,
+   "citation": "For significant contributions to the fields of affective computing, virtual human research and autonomous systems."
+  },
+  {
+   "name": "Michael N. Huhns",
+   "affiliation": "University of South Carolina",
+   "year": 2014,
+   "citation": "For significant contributions to the field of multiagent systems and its applications in information management and service-oriented computing."
+  },
+  {
+   "name": "Kevin Knight",
+   "affiliation": "Information Sciences Institute, University of Southern California",
+   "year": 2014,
+   "citation": "For significant contributions to statistical machine translation, automata for natural language processing, and decipherment of historical manuscripts."
+  },
+  {
+   "name": "James C. Lester",
+   "affiliation": "North Carolina State University",
+   "year": 2014,
+   "citation": "For significant and sustained contributions to artificial intelligence technologies for education."
+  },
+  {
+   "name": "Chih-Jen Lin",
+   "affiliation": "National Taiwan University",
+   "year": 2014,
+   "citation": "For significant contributions to the field of machine learning, and the development of a widely used SVM software."
+  },
+  {
+   "name": "Sridhar Mahadevan",
+   "affiliation": "University of Massachusetts Amherst",
+   "year": 2014,
+   "citation": "For significant contributions to the field of machine learning including pioneering work in robot learning and representation discovery."
+  },
+  {
+   "name": "Mark Maybury",
+   "affiliation": "MITRE Corporation",
+   "year": 2014,
+   "citation": "For advancing natural language text generation and summarization, intelligent multimedia systems, intelligent user interfaces and knowledge management."
+  },
+  {
+   "name": "David C. Parkes",
+   "affiliation": "Harvard University",
+   "year": 2014,
+   "citation": "For significant contributions to multi-agent systems research through advances in auctions and mechanism design and development of the CS-economics research community."
+  },
+  {
+   "name": "Bonnie Dorr",
+   "affiliation": "“Institute for Human and Machine Cognition, Emerita at University of Maryland",
+   "year": 2013,
+   "citation": "For significant contributions to natural language understanding and representation, and development of the widely recognized methods for interlingual machine translation."
+  },
+  {
+   "name": "Tim Finin",
+   "affiliation": "University of Maryland, Baltimore County",
+   "year": 2013,
+   "citation": "For significant contributions to the theory and practice of knowledge sharing in multiagent systems and on the Web, and for sustained service to the AI community."
+  },
+  {
+   "name": "Lise Getoor",
+   "affiliation": "University of Maryland",
+   "year": 2013,
+   "citation": "For significant contributions to methods which combine probabilistic and logical representations in machine learning, knowledge discovery, graph mining, network analysis, and database systems."
+  },
+  {
+   "name": "Sven Koenig",
+   "affiliation": "University of Southern California",
+   "year": 2013,
+   "citation": "For significant contributions to planning, decision making and coordination for robots and other situated agents."
+  },
+  {
+   "name": "Lillian Lee",
+   "affiliation": "Cornell University",
+   "year": 2013,
+   "citation": "For significant contributions to natural language processing, including in sentiment analysis and in drawing connections to the social sciences."
+  },
+  {
+   "name": "Gerald J. Tesauro",
+   "affiliation": "IBM TJ Watson Research Center",
+   "year": 2013,
+   "citation": "For significant contributions to neural computation, game-playing (Backgammon, Chess and Jeopardy!), autonomic computing, and economic agents."
+  },
+  {
+   "name": "Miroslaw Truszczynski",
+   "affiliation": "University of Kentucky",
+   "year": 2013,
+   "citation": "For significant contributions to the theory of nonmonotonic reasoning and to the invention of answer set programming."
+  },
+  {
+   "name": "Qiang Yang",
+   "affiliation": "Hong Kong University of Science and Technology",
+   "year": 2013,
+   "citation": "For significant contributions to fundamental research and practical applications of AI planning, data mining and case-based reasoning"
+  },
+  {
+   "name": "Murray S. Campbell",
+   "affiliation": "IBM T.J. Watson Research Center",
+   "year": 2012,
+   "citation": "For significant contributions to computer game-playing, especially chess, and the associated improvement in public awareness of the AI endeavor."
+  },
+  {
+   "name": "Boi V. Faltings",
+   "affiliation": "Swiss Federal Institute of Technology (EPFL)",
+   "year": 2012,
+   "citation": "For significant contributions to research and applications of spatial reasoning, distributed constraint reasoning, case-based reasoning, design, optimized communication, and social networking."
+  },
+  {
+   "name": "Yolanda Gil",
+   "affiliation": "USC/Information Sciences Institute",
+   "year": 2012,
+   "citation": "For significant contributions to intelligent user interfaces, knowledge capture, representations for web-based science, and for leadership in the AI community."
+  },
+  {
+   "name": "Peter F. Patel-Schneider",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For significant contributions to knowledge representation and reasoning, in particular the exploration of decidable logic fragments, reasoning optimizations, and the application of KR on the web."
+  },
+  {
+   "name": "Francesca Rossi",
+   "affiliation": "Università degli Studi di Padova",
+   "year": 2012,
+   "citation": "For significant contributions to constraint and preference reasoning, and for distinguished leadership and service."
+  },
+  {
+   "name": "Peter H. Stone",
+   "affiliation": "The University of Texas at Austin",
+   "year": 2012,
+   "citation": "For significant contributions to machine learning, multiagent systems, and robotics, and pioneering applications in the robot soccer, trading agents, and autonomous driving domains."
+  },
+  {
+   "name": "Dieter Fox",
+   "affiliation": "University of Washington",
+   "year": 2011,
+   "citation": "For significant contributions to probabilistic state estimation and its application to the fields of robotics and ubiquitous computing."
+  },
+  {
+   "name": "Robert C. Holte",
+   "affiliation": "University of Alberta",
+   "year": 2011,
+   "citation": "For significant contributions to the science and practice of empirical machine learning, and for leadership of the Machine Learning Journal."
+  },
+  {
+   "name": "Sheila A. McIlraith",
+   "affiliation": "University of Toronto",
+   "year": 2011,
+   "citation": "For significant contributions to knowledge representation, reasoning about action, and the formal foundations of the semantic web and diagnostic problem solving."
+  },
+  {
+   "name": "Satinder Singh Baveja",
+   "affiliation": "University of Michigan",
+   "year": 2011,
+   "citation": "For significant contributions to reinforcement learning, including seminal theoretical results on algorithm properties and the foundations of dynamical system representations."
+  },
+  {
+   "name": "Makoto Yokoo",
+   "affiliation": "Kyushu University",
+   "year": 2011,
+   "citation": "For significant contributions to the theory and algorithms for multiagent systems and in particular in pioneering research in distributed constraint reasoning and mechanism design in anonymous environments."
+  },
+  {
+   "name": "Shlomo Zilberstein",
+   "affiliation": "University of Massachusetts Amherst",
+   "year": 2011,
+   "citation": "For significant contributions to decision-theoretic reasoning, resource-bounded reasoning, automated planning, decentralized decision making and multiagent systems."
+  },
+  {
+   "name": "Pedro Domingos",
+   "affiliation": "University of Washington",
+   "year": 2010,
+   "citation": "For significant contributions to the field of machine learning and to the unification of first-order logic and probability."
+  },
+  {
+   "name": "Nicholas R. Jennings",
+   "affiliation": "University of Southampton",
+   "year": 2010,
+   "citation": "For significant contributions to the theory and practice of multi-agent systems, including industrial applications, practical coordination techniques, and market-based control mechanisms."
+  },
+  {
+   "name": "Michael L. Littman",
+   "affiliation": "Rutgers University",
+   "year": 2010,
+   "citation": "For significant contributions to the fields of reinforcement learning, decision making under uncertainty, and statistical language applications."
+  },
+  {
+   "name": "Christopher D. Manning, S",
+   "affiliation": "tanford University",
+   "year": 2010,
+   "citation": "For significant contributions to statistical natural language processing, including in statistical parsing and grammar induction, and education through leading textbooks."
+  },
+  {
+   "name": "Bernhard Nebel",
+   "affiliation": "Albert-Ludwigs-Universitaet Freiburg",
+   "year": 2010,
+   "citation": "For significant contributions to knowledge representation and reasoning, planning, robotics, and services to the international AI community."
+  },
+  {
+   "name": "Yoram Singer",
+   "affiliation": "Google",
+   "year": 2010,
+   "citation": "For significant contributions to the theory and practice of efficient machine learning algorithms."
+  },
+  {
+   "name": "Padhraic Smyth",
+   "affiliation": "University of California, Irvine",
+   "year": 2010,
+   "citation": "For significant contributions to the theory and practice of statistical machine learning."
+  },
+  {
+   "name": "Moshe Tennenholtz",
+   "affiliation": "Technion – Israel Institute of Technology",
+   "year": 2010,
+   "citation": "For significant contributions in the area of multiagent systems and beyond, and for extraordinary service to the AI community."
+  },
+  {
+   "name": "Wolfram Burgard",
+   "affiliation": "Albert-Ludwigs-Universität Freiburg",
+   "year": 2009,
+   "citation": "For significant contributions to mobile robot navigation and environment modeling."
+  },
+  {
+   "name": "Andrew K. McCallum",
+   "affiliation": "University of Massachusetts, Amherst",
+   "year": 2009,
+   "citation": "For significant contributions to the theory and application of information extraction, natural language processing, data mining, machine learning, and their integration."
+  },
+  {
+   "name": "Jeffrey S. Rosenschein",
+   "affiliation": "The Hebrew University of Jerusalem",
+   "year": 2009,
+   "citation": "For significant contributions to multiagent systems, automated negotiation, voting mechanisms, and to bringing game-theoretic mechanism design into computer science."
+  },
+  {
+   "name": "Dan Roth",
+   "affiliation": "University of Illinois at Urbana/Champaign",
+   "year": 2009,
+   "citation": "For significant contributions to the foundations of machine learning and inference and to developing learning-centered solutions to natural language problems."
+  },
+  {
+   "name": "Daniela Rus",
+   "affiliation": "MIT Computer Science and Artificial Intelligence Laboratory (CSAIL)",
+   "year": 2009,
+   "citation": "For significant contributions to the theory and practice of distributed robotics, agents, and sensor networks."
+  },
+  {
+   "name": "Robert E. Schapire",
+   "affiliation": "Princeton University",
+   "year": 2009,
+   "citation": "For significant contributions to machine learning, including the theory and practice of boosting."
+  },
+  {
+   "name": "Venkatramanan Siva Subrahmanian",
+   "affiliation": "University of Maryland, College Park",
+   "year": 2009,
+   "citation": "For significant contributions to the study of probabilistic databases, logic programming and agent-based systems."
+  },
+  {
+   "name": "Pascal R. Van Hentenryck",
+   "affiliation": "Brown University",
+   "year": 2009,
+   "citation": "For significant contributions to constraint satisfaction and reasoning under uncertainty, the development of the widely used CHIP, Numerica, OPL, and Comet systems, and his pioneering role in the inception of constraint programming and its "
+  },
+  {
+   "name": "Yoav S. Freund",
+   "affiliation": "University of California, San Diego",
+   "year": 2008,
+   "citation": "For significant contributions to machine learning including the development of practical boosting algorithms."
+  },
+  {
+   "name": "Maria L. Gini",
+   "affiliation": "University of Minnesota",
+   "year": 2008,
+   "citation": "For significant contributions to coordination and competition in multirobot and multiagent systems, for leadership in the AI community, and for inspiring the next generation."
+  },
+  {
+   "name": "Lydia E. Kavraki",
+   "affiliation": "Rice University",
+   "year": 2008,
+   "citation": "For significant contributions to the field of automated motion planning and the development of widely used probabilistic search algorithms"
+  },
+  {
+   "name": "Tuomas W. Sandholm",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2008,
+   "citation": "For significant contributions to the foundations of multiagent systems and computational game theory, pioneering work in combinatorial auctions, multiagent preference elicitation, and automated mechanism design, and principles and large-sca"
+  },
+  {
+   "name": "Toby Walsh",
+   "affiliation": "University of New South Wales",
+   "year": 2008,
+   "citation": "For significant and sustained contributions to automated deduction and constraint programming, and for extraordinary service to the AI community."
+  },
+  {
+   "name": "Brian C. Williams",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2008,
+   "citation": "For significant contributions to model-based reasoning and autonomous systems, and the innovative application of AI to space exploration."
+  },
+  {
+   "name": "Michael John Wooldridge",
+   "affiliation": "University of Liverpool",
+   "year": 2008,
+   "citation": "For significant contributions to logical foundations and complexity analysis of multiagent systems, including formal theories of teamwork and agent-oriented software engineering."
+  },
+  {
+   "name": "Pierre F. Baldi",
+   "affiliation": "University of California, Irvine",
+   "year": 2007,
+   "citation": "For significant contributions to statistical machine learning and the development of widely used algorithms/architectures to solve problems in the life sciences."
+  },
+  {
+   "name": "Adnan Y. Darwiche",
+   "affiliation": "University of California, Los Angeles",
+   "year": 2007,
+   "citation": "For significant contributions to the development and application of both probabilistic and logical methods in automated reasoning."
+  },
+  {
+   "name": "Hector A Geffner",
+   "affiliation": "ICREA and Universitat Pompeu Fabra",
+   "year": 2007,
+   "citation": "For significant contributions to the fields of planning, reasoning, and knowledge representation."
+  },
+  {
+   "name": "Carla P. Gomes",
+   "affiliation": "Cornell University",
+   "year": 2007,
+   "citation": "For significant contributions to constraint reasoning and the integration of techniques from artificial intelligence, constraint programming, and operations research."
+  },
+  {
+   "name": "Russell Greiner",
+   "affiliation": "University of Alberta",
+   "year": 2007,
+   "citation": "For significant contributions to the theory of statistical machine learning and its applications in bioinformatics and medical informatics."
+  },
+  {
+   "name": "Stephen F. Smith",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2007,
+   "citation": "For significant contributions to heuristic and mixed-initiative scheduling, constraint-based search, and the development of scalable AI systems."
+  },
+  {
+   "name": "Milind Tambe",
+   "affiliation": "University of Southern California",
+   "year": 2007,
+   "citation": "For significant contributions to theory and software infrastructure for multiagent systems and pioneering applications in teamwork systems."
+  },
+  {
+   "name": "Fahiem Bacchus",
+   "affiliation": "University of Toronto",
+   "year": 2006,
+   "citation": "For significant contributions in knowledge representation, automated planning, utility modeling, and algorithms for SAT and constraint satisfaction."
+  },
+  {
+   "name": "Craig Boutilier",
+   "affiliation": "University of Toronto",
+   "year": 2006,
+   "citation": "For significant contributions to default reasoning, belief revision, and decision-theoretic foundations of AI."
+  },
+  {
+   "name": "Anthony G. Cohn",
+   "affiliation": "University of Leeds",
+   "year": 2006,
+   "citation": "For significant contributions to knowledge representation, qualitative spatial reasoning, cognitive vision, and service to the international AI community."
+  },
+  {
+   "name": "Gregory F. Cooper",
+   "affiliation": "University of Pittsburgh",
+   "year": 2006,
+   "citation": "For significant contributions to the theory and applications of Bayesian reasoning and causal modeling, and the promotion of artificial intelligence within medicine."
+  },
+  {
+   "name": "Jude W. Shavlik",
+   "affiliation": "University of Wisconsin",
+   "year": 2006,
+   "citation": "For significant contributions to machine learning, especially knowledge-intensive approaches, and the application of machine learning to problems in computational biology."
+  },
+  {
+   "name": "Oliviero Stock",
+   "affiliation": "ITC-IRST",
+   "year": 2006,
+   "citation": "For wide-ranging, significant contributions to research in computational linguistics and intelligent interfaces, serious work on computational humor, and dedicated service and leadership in support of the European AI community."
+  },
+  {
+   "name": "Sebastian Thrun",
+   "affiliation": "Stanford University",
+   "year": 2006,
+   "citation": "For significant contributions to the theory of probabilistic robot navigation and its successful real-world application."
+  },
+  {
+   "name": "Usama M. Fayyad",
+   "affiliation": "Yahoo, Inc.",
+   "year": 2005,
+   "citation": "For significant research contributions to machine learning, data mining and KDD, exceptional service in founding a new AI subfield/community, and for successfully fielding and commercializing AI and KDD technologies."
+  },
+  {
+   "name": "Raymond J. Mooney",
+   "affiliation": "University of Texas at Austin",
+   "year": 2005,
+   "citation": "For significant contributions to machine learning, particularly explanation-based learning, theory refinement, and learning for natural-language processing."
+  },
+  {
+   "name": "Andrew W. Moore",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2005,
+   "citation": "For significant contributions to machine learning, data mining, and statistical AI, and for major roles in transferring these technologies to industry and government."
+  },
+  {
+   "name": "David E. Smith",
+   "affiliation": "NASA Ames Research Center",
+   "year": 2005,
+   "citation": "For significant contributions to the field of automated planning, including influential techniques for contingent, conformant, and temporal planning."
+  },
+  {
+   "name": "Subbarao Kambhampati",
+   "affiliation": "Arizona State University",
+   "year": 2004,
+   "citation": "For significant contributions to a unified theory of planning, its relation to constraint satisfaction, and development of varied speedup methods and heuristics."
+  },
+  {
+   "name": "Craig A. Knoblock",
+   "affiliation": "University of Southern California",
+   "year": 2004,
+   "citation": "For significant contributions to planning and information integration and the application of AI methods to complex domains."
+  },
+  {
+   "name": "Daphne Koller",
+   "affiliation": "Stanford University",
+   "year": 2004,
+   "citation": "For significant contributions to the integration of logic and probability and development of methods for reasoning, learning, and decision making under uncertainty."
+  },
+  {
+   "name": "Gérard G. Medioni",
+   "affiliation": "University of Southern California",
+   "year": 2004,
+   "citation": "For significant contributions to computer vision, including algorithms for feature extraction, organization, and matching."
+  },
+  {
+   "name": "Stuart M. Shieber",
+   "affiliation": "Harvard University",
+   "year": 2004,
+   "citation": "For significant contributions to the foundations of computational linguistics, to graphical and spokenlanguage interfaces, and to open scientific publishing."
+  },
+  {
+   "name": "Moshe Y. Vardi",
+   "affiliation": "Rice University",
+   "year": 2004,
+   "citation": "For significant contributions to the development of automated-reasoning techniques and to the development of logic as a unifying foundational framework and a tool for modeling computational systems."
+  },
+  {
+   "name": "Oren Etzioni",
+   "affiliation": "University of Washington",
+   "year": 2003,
+   "citation": "For significant contributions to the fields of software agents, web-based technology, and intelligent user interfaces."
+  },
+  {
+   "name": "Scott E. Fahlman",
+   "affiliation": "Carnegie Mellon University and IBM Research",
+   "year": 2003,
+   "citation": "For significant contributions to knowledge representation, artificial neural networks, AI-oriented software tools, and massively parallel architectures for AI."
+  },
+  {
+   "name": "Michael Kearns",
+   "affiliation": "University of Pennsylvania",
+   "year": 2003,
+   "citation": "For significant contributions to computational learning theory, to reinforcement learning and stochastic planning, to dialogue agents, and to the theory of multi-agent systems."
+  },
+  {
+   "name": "Pradeep Khosla",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2003,
+   "citation": "For significant contributions to automated modeling, reconfiguration, and design of robotic and real-time software systems, and for encouraging the field through professional leadership."
+  },
+  {
+   "name": "Michael Pazzani",
+   "affiliation": "University of California, Irvine",
+   "year": 2003,
+   "citation": "For significant contributions to the development and understanding of machine learning algorithms and their relationship to human learning."
+  },
+  {
+   "name": "Reid Simmons",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2003,
+   "citation": "For significant contributions to mobile robot navigation, self-reliant autonomous systems, and the Task Control Architecture."
+  },
+  {
+   "name": "Manuela Veloso",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2003,
+   "citation": "For significant contributions to the development of planning and learning algorithms, and multiagent robot teams for uncertain dynamic environments."
+  },
+  {
+   "name": "Kevin D. Ashley",
+   "affiliation": "University of Pittsburgh",
+   "year": 2002,
+   "citation": "For significant contributions in computationally modeling case-based and analogical reasoning in law and practical ethics."
+  },
+  {
+   "name": "Michael Gelfond",
+   "affiliation": "Texas Tech University",
+   "year": 2002,
+   "citation": "For significant contributions to the development of stable model semantics, answer set semantics, and work in cognitive robotics, logic programming, and nonmonotonic reasoning."
+  },
+  {
+   "name": "Eric Horvitz",
+   "affiliation": "Microsoft Research",
+   "year": 2002,
+   "citation": "For significant contributions to principles and applications of probability and utility in computation, including reasoning and decision making under limited resources, human-computer interaction, and machine learning."
+  },
+  {
+   "name": "Henry E. Kyburg, Jr.",
+   "affiliation": "University of Rochester and Institute for Human and Machine Cognition",
+   "year": 2002,
+   "citation": "For significant contributions to the study of probabilistic, statistical and nonmonotonic inference."
+  },
+  {
+   "name": "Michael I. Jordan",
+   "affiliation": "University of California, Berkeley",
+   "year": 2002,
+   "citation": "For significant contributions to reasoning under uncertainty, machine learning, and human motor control."
+  },
+  {
+   "name": "Sarit Kraus",
+   "affiliation": "Bar-Ilan University and University of Maryland",
+   "year": 2002,
+   "citation": "For significant contributions to modeling of negotiation, collaboration, and non-monotonic reasoning, including theoretical advances and applications in various computational domains."
+  },
+  {
+   "name": "Stephen H. Muggleton",
+   "affiliation": "Imperial College of Science, Technology and Medicine",
+   "year": 2002,
+   "citation": "For significant contributions to the theory and practice of inductive logic programming, especially applied to the discovery of new biomolecular theories from observational data."
+  },
+  {
+   "name": "Katia P. Sycara",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2002,
+   "citation": "For significant contributions to case-based reasoning, autonomous agents, and multiagent systems."
+  },
+  {
+   "name": "Edmund H. Durfee",
+   "affiliation": "University of Michigan",
+   "year": 2001,
+   "citation": "For significant contributions to the field of multiagent systems, distributed computing and real-time intelligent control."
+  },
+  {
+   "name": "David Heckerman",
+   "affiliation": "Microsoft Research",
+   "year": 2001,
+   "citation": "For significant contributions to reasoning and learning under uncertainty."
+  },
+  {
+   "name": "Peter Norvig",
+   "affiliation": "Google, Inc.",
+   "year": 2001,
+   "citation": "For significant contributions to educational materials, natural language processing techniques, web-based technology, and research management and leadership."
+  },
+  {
+   "name": "Reid G. Smith",
+   "affiliation": "Schlumberger Limited",
+   "year": 2001,
+   "citation": "For significant contributions to the science and practice of knowledge management, and for his role as principal architect of the widely cited contract net methodology."
+  },
+  {
+   "name": "Richard S. Sutton",
+   "affiliation": "AT&T Research",
+   "year": 2001,
+   "citation": "For significant contributions to many topics in machine learning, including reinforcement learning, temporal difference techniques, and neural networks."
+  },
+  {
+   "name": "Michael Wellman",
+   "affiliation": "University of Michigan",
+   "year": 2001,
+   "citation": "For significant contributions to decision theory, qualitative probabilistic and utilitarian reasoning, planning, multiagent systems, computational economics, electronic commerce, and editing the Journal of Artificial Intelligence Research."
+  },
+  {
+   "name": "Kenneth Ford",
+   "affiliation": "Institute for Human & Machine Cognition",
+   "year": 2000,
+   "citation": "For leadership in exploring and explaining foundational issues and in establishing large-scale AI research programs and institutions."
+  },
+  {
+   "name": "W. Eric L. Grimson",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2000,
+   "citation": "For significant contributions to the theory and application of computer vision, ranging from algorithms for binocular stereo, surface interpolation and object recognition to deployed systems for computer-assisted surgery."
+  },
+  {
+   "name": "Leslie Pack Kaelbling",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2000,
+   "citation": "For seminal contributions to situated agents, machine learning, planning and mobile robotics."
+  },
+  {
+   "name": "David Poole",
+   "affiliation": "University of British Columbia",
+   "year": 2000,
+   "citation": "For significant contributions to the fields of abductive inference and default and probabilistic reasoning with applications to diagnosis and decision-making."
+  },
+  {
+   "name": "Jonathan Schaeffer",
+   "affiliation": "University of Alberta",
+   "year": 2000,
+   "citation": "For significant contributions to search and game-playing, including the design and implementation of the checker-playing system Chinook, the first program to win a human world championship in any non-trivial game of skill."
+  },
+  {
+   "name": "Bart Selman",
+   "affiliation": "Cornell University",
+   "year": 2000,
+   "citation": "For significant contributions to the field of knowledge representation and reasoning, and the development of widely used randomized methods in reasoning, search, and planning."
+  },
+  {
+   "name": "Harry G. Barrow",
+   "affiliation": "Schlumberger Cambridge Research",
+   "year": 1999,
+   "citation": "For seminal contributions towards understanding the computational nature of vision in humans and machines."
+  },
+  {
+   "name": "James A. Hendler",
+   "affiliation": "University of Maryland and DARPA/ISO",
+   "year": 1999,
+   "citation": "For significant contributions to the field of planning, knowledge representation, and high-performance artificial intelligence."
+  },
+  {
+   "name": "Daniel S. Weld",
+   "affiliation": "University of Washington",
+   "year": 1999,
+   "citation": "For significant contributions to development of qualitative reasoning methods, software agent technology, and plan synthesis algorithms."
+  },
+  {
+   "name": "George A. Bekey",
+   "affiliation": "University of Southern California",
+   "year": 1998,
+   "citation": "For contributions to the theory and practice of intelligent robotics, with applications to health care, space technology and human service."
+  },
+  {
+   "name": "Yoav Shoham",
+   "affiliation": "Stanford University",
+   "year": 1998,
+   "citation": "For fundamental contributions concerning logics of time, knowledge, and belief that have resulted in significant advances in reasoning about time and change."
+  },
+  {
+   "name": "David E. Wilkins",
+   "affiliation": "SRI International",
+   "year": 1998,
+   "citation": "For contributions to both the theory and application of planning, especially for efficient, flexible ways of representing and reasoning about actions."
+  },
+  {
+   "name": "Henry A. Kautz",
+   "affiliation": "University of Washington",
+   "year": 1997,
+   "citation": "For contributions to many areas of artificial intelligence, from plan recognition to knowledge representation to software agents."
+  },
+  {
+   "name": "Pat Langley",
+   "affiliation": "Daimler-Benz Research and Technology Center and Institute for the Study of Learning and Expertise",
+   "year": 1997,
+   "citation": "For his cognitive models of numerous data-driven scientific discoveries and his founding role in the emergence of machine learning."
+  },
+  {
+   "name": "Robert M. MacGregor",
+   "affiliation": "USC/Information Sciences Institute",
+   "year": 1997,
+   "citation": "For contributions to knowledge representation, and development of the loom knowledge representation system"
+  },
+  {
+   "name": "David Allen McAllester",
+   "affiliation": "AT&T Laboratories-Research",
+   "year": 1997,
+   "citation": "For contributions to the fields of knowledge representation, reasoning, search and planning."
+  },
+  {
+   "name": "Stuart Russell",
+   "affiliation": "University of California at Berkeley",
+   "year": 1997,
+   "citation": "For contributions to machine learning, bounded rationality and planning under uncertainty."
+  },
+  {
+   "name": "Piero P. Bonissone",
+   "affiliation": "General Electric Corporation",
+   "year": 1996,
+   "citation": "For his pioneering development of uncertainty calculus and its application to fuzzy-logic based control systems."
+  },
+  {
+   "name": "Dana S. Nau",
+   "affiliation": "University of Maryland",
+   "year": 1996,
+   "citation": "For contributions to the fields of AI search algorithms, AI planning, and AI applications in design and manufacturing."
+  },
+  {
+   "name": "Martha E. Pollack",
+   "affiliation": "University of Pittsburgh",
+   "year": 1996,
+   "citation": "For contributions to planning with limited resources and innovative research in discourse analysis."
+  },
+  {
+   "name": "Charles E. Thorpe",
+   "affiliation": "Carnegie Mellon University",
+   "year": 1996,
+   "citation": "For contributions to outdoor autonomous robots, including development of the highly successful Navlab vehicles."
+  },
+  {
+   "name": "Beverly P. Woolf",
+   "affiliation": "University of Massachusetts",
+   "year": 1996,
+   "citation": "For contributions to the science, technology, and dissemination of multimedia, intelligent tutoring systems and authoring tools."
+  },
+  {
+   "name": "Luigia Carlucci Aiello",
+   "affiliation": "Universitá di Roma",
+   "year": 1995,
+   "citation": "For contributions to the field of meta-level control and reasoning, and promotion of AI in Italy and Europe."
+  },
+  {
+   "name": "Eugene C. Freuder",
+   "affiliation": "University of New Hampshire",
+   "year": 1995,
+   "citation": "For fundamental and sustained contributions to the field of constraint-based reasoning."
+  },
+  {
+   "name": "Michael P. Georgeff",
+   "affiliation": "Australian Artificial Intelligence Institute",
+   "year": 1995,
+   "citation": "For pioneering theory and applications of reactive planning technology and agent architectures."
+  },
+  {
+   "name": "Matthew L. Ginsberg",
+   "affiliation": "University of Oregon",
+   "year": 1995,
+   "citation": "For theoretical and practical advances in nonmonotonic reasoning, planning, and search."
+  },
+  {
+   "name": "Kurt Konolige",
+   "affiliation": "SRI International",
+   "year": 1995,
+   "citation": "For landmark contributions to nonmonotonic logic, reasoning about beliefs, and mobile robotics."
+  },
+  {
+   "name": "John E. Laird",
+   "affiliation": "University of Michigan",
+   "year": 1995,
+   "citation": "For contributions to machine learning, integrated architectures for intelligence, and unified theories of cognition."
+  },
+  {
+   "name": "Douglas R. Smith",
+   "affiliation": "Kestrel Institute",
+   "year": 1995,
+   "citation": "For the development of an effective theory of algorithm design and for creating major new algorithms."
+  },
+  {
+   "name": "Alan W. Biermann",
+   "affiliation": "Duke University",
+   "year": 1994,
+   "citation": "For contributions to the fields of automatic programming and automated natural language understanding, including dialog systems."
+  },
+  {
+   "name": "Thomas O. Binford",
+   "affiliation": "Stanford University",
+   "year": 1994,
+   "citation": "For his role as a founding father in the field of computer vision and model-based perception in robotics; and for his many contributions to the fields."
+  },
+  {
+   "name": "Thomas L. Dean",
+   "affiliation": "Brown University",
+   "year": 1994,
+   "citation": "For contributions to the fields of automated planning, temporal reasoning, and robotics."
+  },
+  {
+   "name": "Rina Dechter",
+   "affiliation": "University of California, Irvine",
+   "year": 1994,
+   "citation": "For contributions to automated problem solving, heuristic search and constraint processing."
+  },
+  {
+   "name": "Daniel C. Dennett",
+   "affiliation": "Tufts University",
+   "year": 1994,
+   "citation": "For contributions to foundational problems in artificial intelligence and the philosophy of mind."
+  },
+  {
+   "name": "Thomas Glen Dietterich",
+   "affiliation": "Oregon State University",
+   "year": 1994,
+   "citation": "For contributions to the science and practice of machine learning, methodology of machine learning research, and for service to the AI community."
+  },
+  {
+   "name": "John S. Gero",
+   "affiliation": "University of Sydney",
+   "year": 1994,
+   "citation": "For pioneering research on AI in architecture and engineering, and outstanding leadership in the AI in design research community."
+  },
+  {
+   "name": "Julia B. Hirschberg",
+   "affiliation": "ATandT Bell Laboratories",
+   "year": 1994,
+   "citation": "For foundational research in discourse and speech processing; and for pioneering development of algorithms for incorporating discourse-level intonational features into speech synthesis systems."
+  },
+  {
+   "name": "Jim Howe",
+   "affiliation": "University of Edinburgh",
+   "year": 1994,
+   "citation": "For contributions to the design of learning environments, AI technology transfer, and the promotion of AI research in the United Kingdom."
+  },
+  {
+   "name": "Paul S. Rosenbloom",
+   "affiliation": "University of Southern California",
+   "year": 1994,
+   "citation": "For contributions to unified theories of cognition, and to integrated architectures for intelligence; and for service to the AI community."
+  },
+  {
+   "name": "Stuart C. Shapiro",
+   "affiliation": "State University of New York at Buffalo",
+   "year": 1994,
+   "citation": "For contributions to theory and practice of knowledge representation and reasoning, and service to the AI community."
+  },
+  {
+   "name": "Judith B. Bachant",
+   "affiliation": "Digital Equipment Corporation",
+   "year": 1993,
+   "citation": "For superior engineering accomplishments in embedding expert configuration systems in Digital’s business processes."
+  },
+  {
+   "name": "Robert Balzer",
+   "affiliation": "University of Southern California Information Sciences Institute",
+   "year": 1993,
+   "citation": "For contributions to automatic programming and rule-based development environments through the development of Gist, FSD, and the transformation based Rederivation Lifecycle."
+  },
+  {
+   "name": "Margaret A. Boden",
+   "affiliation": "University of Sussex",
+   "year": 1993,
+   "citation": "For contributions to the philosophy of AI, links between AI and psychology, social implications of AI, and making AI accessible to non-specialists."
+  },
+  {
+   "name": "Paul R. Cohen",
+   "affiliation": "University of Massachusetts",
+   "year": 1993,
+   "citation": "For leadership in the development of experimental methodologies for AI research, important contributions to real-time planning, and uncertainty management in expert systems."
+  },
+  {
+   "name": "Peter Friedland",
+   "affiliation": "NASA Ames Research Center",
+   "year": 1993,
+   "citation": "For pioneering work in planning, KR languages, scientific discovery, AI applications to molecular biology; and for extraordinary leadership and service."
+  },
+  {
+   "name": "Cordell C. Green",
+   "affiliation": "Kestrel Institute",
+   "year": 1993,
+   "citation": "For the development of the foundation theory for logic programming, the deductive data base field, and many formal-inference-based AI systems; and for his seminal contributions to the field of program synthesis."
+  },
+  {
+   "name": "Joseph Y. Halpern",
+   "affiliation": "International Business Machines",
+   "year": 1993,
+   "citation": "For sustained excellence in theoretical research on the logics of and relationships among knowledge, common knowledge, belief and probability."
+  },
+  {
+   "name": "David Haussler",
+   "affiliation": "University of California, Santa Cruz",
+   "year": 1993,
+   "citation": "For scientific contributions to the theory and practice of machine learning."
+  },
+  {
+   "name": "Ellen Hildreth",
+   "affiliation": "Wellesley College",
+   "year": 1993,
+   "citation": "For contributions to artificial intelligence in the fields of motion vision and natural computation."
+  },
+  {
+   "name": "Ramesh Jain",
+   "affiliation": "University of California San Diego",
+   "year": 1993,
+   "citation": "For pioneering and sustained contributions to computer vision research and applications."
+  },
+  {
+   "name": "Jean-Claude Latombe",
+   "affiliation": "Stanford University",
+   "year": 1993,
+   "citation": "For contributions to robotics, particularly the theory and practice of robot motion planning."
+  },
+  {
+   "name": "Donald W. Loveland",
+   "affiliation": "Duke University",
+   "year": 1993,
+   "citation": "For outstanding contributions to the field of automated reasoning and development of the model elimination theorem-proving procedure."
+  },
+  {
+   "name": "John Mylopoulos",
+   "affiliation": "University of Toronto",
+   "year": 1993,
+   "citation": "For outstanding leadership in Canadian AI; foundational roles in the oldest AI society; and superior productivity in education and research."
+  },
+  {
+   "name": "Ramesh Patil",
+   "affiliation": "University of Southern California Information Sciences Institute",
+   "year": 1993,
+   "citation": "For seminal contributions in medical AI, diagnostic reasoning, and knowledge representation; and for service to AAAI."
+  },
+  {
+   "name": "Christopher K. Riesbeck",
+   "affiliation": "Northwestern University",
+   "year": 1993,
+   "citation": "For pioneering contributions to natural language analysis by computer, and for the development and codification of case-based reasoning."
+  },
+  {
+   "name": "John F. Sowa",
+   "affiliation": "State University of New York at Binghamton",
+   "year": 1993,
+   "citation": "For his outstanding contributions on the theory of conceptual graphs for knowledge representation and reasoning, and for his leadership in inspiring and directing the world-wide efforts of other researchers and students in advancing this th"
+  },
+  {
+   "name": "Mark J. Steedman",
+   "affiliation": "University of Pennsylvania",
+   "year": 1993,
+   "citation": "For contributions to the integration of syntax, semantics, and prosody in human language processing, using the framework of categorial grammars."
+  },
+  {
+   "name": "Austin Tate",
+   "affiliation": "University of Edinburgh",
+   "year": 1993,
+   "citation": "For contributions to the development and use of knowledge-based planning techniques and artificial intelligence technology transfer."
+  },
+  {
+   "name": "Richmond H. Thomason",
+   "affiliation": "University of Pittsburgh",
+   "year": 1993,
+   "citation": "For fundamental contributions to the logical foundations of artificial intelligence and computational linguistics."
+  },
+  {
+   "name": "Wolfgang Wahlster",
+   "affiliation": "German Research Center for AI (DFKI)",
+   "year": 1993,
+   "citation": "For pioneering work in the development of dialog systems, and outstanding service to the artificial intelligence community."
+  },
+  {
+   "name": "Sholom M. Weiss",
+   "affiliation": "Rutgers University",
+   "year": 1993,
+   "citation": "For pioneering contributions to practical systems for causal and expert reasoning, and machine learning, especially in biomedicine."
+  },
+  {
+   "name": "William L. Whittaker",
+   "affiliation": "Carnegie Mellon University",
+   "year": 1993,
+   "citation": "For contributions to robotics education, and research and development of field robotics."
+  },
+  {
+   "name": "Narendra Ahuja",
+   "affiliation": "University of Illinois",
+   "year": 1992,
+   "citation": "For significant contributions to the integration of multiple cues for three-dimensional and active vision; object representation and path planning; and multiprocessor architectures for computer vision."
+  },
+  {
+   "name": "Michael Anthony Arbib",
+   "affiliation": "University of Southern California",
+   "year": 1992,
+   "citation": "For his work in schema theory and neural networks to provide a linking methodology between distributed artificial intelligence and brain theory."
+  },
+  {
+   "name": "William J. Clancey",
+   "affiliation": "Institute for Human & Machine Cognition and NASA/Ames Research Center",
+   "year": 1992,
+   "citation": "For his influential knowledge analyses of expert systems and pioneering work in grounding AI research in scientific and engineering modeling."
+  },
+  {
+   "name": "Philip R. Cohen",
+   "affiliation": "SRI International",
+   "year": 1992,
+   "citation": "For seminal work in the plan-based application of speech acts, and continued excellence in the study of natural language discourse."
+  },
+  {
+   "name": "Gerald Francis DeJong III",
+   "affiliation": "University of Illinois",
+   "year": 1992,
+   "citation": "For seminal technical contributions to natural language processing and machine learning, as well as excellence in teaching future researchers."
+  },
+  {
+   "name": "Lee D. Erman",
+   "affiliation": "Cimflex Teknowledge Corporation",
+   "year": 1992,
+   "citation": "For contributions to the development and dissemination of AI Technology and service to AAAI."
+  },
+  {
+   "name": "Kenneth D. Forbus",
+   "affiliation": "Northwestern University",
+   "year": 1992,
+   "citation": "For contributions to qualitative physics, cognitive modeling, reasoning engine design and machine learning, and general service to the AI community."
+  },
+  {
+   "name": "Frederick Hayes-Roth",
+   "affiliation": "Cimflex Teknowledge Corporation",
+   "year": 1992,
+   "citation": "For leadership in commercialization of expert system technology; for the co-development of Hearsay II and opportunistic-planning; and for the technical management of ROSIE, M.1, S.1, and ABE."
+  },
+  {
+   "name": "Jerry Robert Hobbs",
+   "affiliation": "SRI International",
+   "year": 1992,
+   "citation": "For research in artificial intelligence, particularly natural language understanding and knowledge representation."
+  },
+  {
+   "name": "Laveen N. Kanal",
+   "affiliation": "University of Maryland and L. N. K. Corporation",
+   "year": 1992,
+   "citation": "For contributions to pattern recognition and heuristic search procedures and their application in the machine recognition of patterns."
+  },
+  {
+   "name": "Janet L. Kolodner",
+   "affiliation": "Georgia Institute of Technology",
+   "year": 1992,
+   "citation": "For pioneering research on case-based reasoning and learning, including memory organization, information retrieval, problem solving, and knowledge acquisition."
+  },
+  {
+   "name": "Benjamin J. Kuipers",
+   "affiliation": "University of Texas at Austin",
+   "year": 1992,
+   "citation": "For fundamental contributions to qualitative reasoning about physical systems (QSIM) and qualitative methods for robot exploration and cognitive mapping."
+  },
+  {
+   "name": "Mitchell P. Marcus",
+   "affiliation": "University of Pennsylvania",
+   "year": 1992,
+   "citation": "For work in novel parsing architectures for integrating syntax, semantics, and psycholinguistic phenomena, and the development of learning techniques based on large corpora."
+  },
+  {
+   "name": "Matthew T. Mason",
+   "affiliation": "Carnegie Mellon University",
+   "year": 1992,
+   "citation": "For lasting contributions to robotic manipulation in the areas of compliant force control, planning under uncertainty, the mechanics of pushing, and sensorless manipulation strategies."
+  },
+  {
+   "name": "Ramakant Nevatia",
+   "affiliation": "University of Southern California",
+   "year": 1992,
+   "citation": "For pioneering contributions to many aspects of computer vision, especially in computational descriptions of complex three-dimensional objects."
+  },
+  {
+   "name": "Glenn R. Shafer",
+   "affiliation": "Rutgers University",
+   "year": 1992,
+   "citation": "For the development of the Dempster-Shafer theory of evidence and its applications to AI systems."
+  },
+  {
+   "name": "Howard E. Shrobe",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1992,
+   "citation": "For significant contributions in the development of new problem solving approaches and programming languages, and for service to the field."
+  },
+  {
+   "name": "William R. Swartout",
+   "affiliation": "University of Southern California Information Sciences Institute",
+   "year": 1992,
+   "citation": "For seminal contributions in the areas of knowledge-based machine explanation, and for extraordinary service to the Artificial Intelligence community."
+  },
+  {
+   "name": "Peter Szolovits",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1992,
+   "citation": "For pioneering the application of Artificial Intelligence in Medicine."
+  },
+  {
+   "name": "Leslie G. Valiant",
+   "affiliation": "Harvard University",
+   "year": 1992,
+   "citation": "For the development of computational learning theory, and providing a scientific basis for research in machine learning."
+  }
+ ]
+}

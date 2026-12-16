@@ -1,0 +1,631 @@
+{
+ "title": "ACL Fellow",
+ "source": "https://aclweb.org/aclwiki/ACL_Fellows",
+ "fetched": "2026-12-16",
+ "entries": [
+  {
+   "name": "Rada Mihalcea",
+   "affiliation": "University of Michigan",
+   "year": 2025,
+   "citation": "For significant contributions to graph-based language processing, computational social science, and the advancement of NLP for social good."
+  },
+  {
+   "name": "Hanna Hajishirzi",
+   "affiliation": "University of Washington and Allen Institute for AI",
+   "year": 2025,
+   "citation": "For significant contributions to question answering, scientific applications, multimodal artificial intelligence, and fully open language models."
+  },
+  {
+   "name": "Heng Ji",
+   "affiliation": "University of Illinois at Urbana-Champaign",
+   "year": 2025,
+   "citation": "For significant contributions to information extraction, multimodal and multilingual knowledge extraction and AI for science."
+  },
+  {
+   "name": "Mohit Bansal",
+   "affiliation": "University of North Carolina at Chapel Hill",
+   "year": 2025,
+   "citation": "For significant contributions to multimodal NLP foundations, faithful language generation and summarization, and model interpretability methods."
+  },
+  {
+   "name": "Nizar Habash",
+   "affiliation": "New York University Abu Dhabi",
+   "year": 2025,
+   "citation": "For significant contributions to Arabic NLP, open-source tools and resources for Arabic and morphologically-rich languages, and community building and service."
+  },
+  {
+   "name": "Peter Clark",
+   "affiliation": "Allen Institute for AI",
+   "year": 2025,
+   "citation": "For pioneering contributions to knowledge-based NLP, question answering, and commonsense reasoning, including influential datasets and open AI systems."
+  },
+  {
+   "name": "Yue Zhang",
+   "affiliation": "Westlake University",
+   "year": 2025,
+   "citation": "For his contributions to structured prediction and generalization in NLP, services to the Chinese and global NLP communities, and NLP education."
+  },
+  {
+   "name": "Sadao Kurohashi",
+   "affiliation": "National Institute of Informatics",
+   "year": 2025,
+   "citation": "For significant contributions to Japanese NLP and MT, and advancement of the Asian NLP community."
+  },
+  {
+   "name": "Saif Mohammad",
+   "affiliation": "National Research Council Canada",
+   "year": 2025,
+   "citation": "For significant contributions to computational affective science, emotion detection and sentiment analysis, and responsible NLP."
+  },
+  {
+   "name": "Lori Levin",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2025,
+   "citation": "For pioneering work on the use of phonetics, syntax, lexical semantics and dialogue modeling in machine translation and in the transfer of NLP technologies to low resource languages, as well as an enduring contribution to the North American"
+  },
+  {
+   "name": "Alexander Koller",
+   "affiliation": "Saarland University",
+   "year": 2025,
+   "citation": "For foundational contributions to computational semantics, grammar formalisms, and neurosymbolic architectures."
+  },
+  {
+   "name": "Scott Wen-tau Yih",
+   "affiliation": "Meta Fundamental Artificial Intelligence Research (FAIR)",
+   "year": 2024,
+   "citation": "For significant contributions to information extraction and question answering, neural retrieval and retrieval-augmented generation."
+  },
+  {
+   "name": "Jianfeng Gao",
+   "affiliation": "Microsoft",
+   "year": 2024,
+   "citation": "For significant contributions to machine learning for web search, natural language processing and conversational systems."
+  },
+  {
+   "name": "James Pustejovsky",
+   "affiliation": "Brandeis University",
+   "year": 2024,
+   "citation": "For significant contributions to computational semantics and predicate argument structures and the formalization of lexical, spatial and temporal relations."
+  },
+  {
+   "name": "Dilek Hakkani-Tur",
+   "affiliation": "University of Illinois Urbana-Champaign",
+   "year": 2024,
+   "citation": "For significant contributions to Conversational Dialogue Modeling, Spoken Language Understanding, and Machine Learning Methods for Dialogue Systems."
+  },
+  {
+   "name": "Massimo Poesio",
+   "affiliation": "Queen Mary University of London, and the University of Utrecht",
+   "year": 2024,
+   "citation": "For significant contributions to the theory and practice of anaphora and reference resolution, and to sound methodologies of corpus development."
+  },
+  {
+   "name": "Jimmy Lin",
+   "affiliation": "University of Waterloo",
+   "year": 2024,
+   "citation": "For significant contributions to question answering and information retrieval."
+  },
+  {
+   "name": "Lucy Vanderwende",
+   "affiliation": "Microsoft",
+   "year": 2024,
+   "citation": "For significant contributions to semantic knowledge acquisition from free text, summarization, and information extraction from biomedical text."
+  },
+  {
+   "name": "Min Zhang",
+   "affiliation": "Harbin Institute of Technology (Shenzhen)",
+   "year": 2024,
+   "citation": "For significant contributions to MT, Parsing and sustained service to the growth of NLP in China and Southeast Asia."
+  },
+  {
+   "name": "Mona Diab",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2023,
+   "citation": "For contributions to Arabic language NLP, to lexical semantics, and for democratizing NLP to wider and less privileged communities."
+  },
+  {
+   "name": "Anna Korhonen",
+   "affiliation": "University of Cambridge",
+   "year": 2023,
+   "citation": "For significant contributions to lexical acquisition, multilingual and low resource NLP, socially beneficial language applications, and services to the ACL community"
+  },
+  {
+   "name": "Roberto Navigli",
+   "affiliation": "Sapienza University of Rome",
+   "year": 2023,
+   "citation": "For significant contributions to multilingual lexical-semantic resources and a unifying vision for multilingual lexical and sentence-level semantics."
+  },
+  {
+   "name": "Langboat Ltd.",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For significant contributions to machine translation, language learning, text generation as well as the growth of NLP community in China and Asia"
+  },
+  {
+   "name": "Hinrich Schütze",
+   "affiliation": "University of Munich (LMU)",
+   "year": 2022,
+   "citation": "For significant contributions to statistical and neural language representation models below, beyond and above the word level."
+  },
+  {
+   "name": "Marti Hearst",
+   "affiliation": "University of California Berkeley",
+   "year": 2022,
+   "citation": "For significant contributions to semantics, discourse structure and text data mining."
+  },
+  {
+   "name": "Claire Gardent",
+   "affiliation": "Lorraine Research Laboratory in Computer Science and its Applications (LORIA),  Centre National de la Recherche Scientifique (CNRS)",
+   "year": 2022,
+   "citation": "For significant contributions to linguistically informed computational models for natural language generation, and the curation of NLG benchmarking and evaluation resources."
+  },
+  {
+   "name": "James F Allen",
+   "affiliation": "University of Rochester",
+   "year": 2022,
+   "citation": "For significant contributions to natural language dialogue research, planning and plan recognition."
+  },
+  {
+   "name": "Owen Rambow",
+   "affiliation": "Stony Brook University",
+   "year": 2022,
+   "citation": "For significant contributions to syntax, Tree Adjoining Grammars, dependency processing, natural language generation, and Arabic language processing."
+  },
+  {
+   "name": "Yejin Choi",
+   "affiliation": "University of Washington and Allen Institute for Artificial Intelligence",
+   "year": 2022,
+   "citation": "For significant contributions to research in natural language generation, language and vision, and commonsense reasoning."
+  },
+  {
+   "name": "Maosong Sun",
+   "affiliation": "Tsinghua University",
+   "year": 2022,
+   "citation": "For significant contributions to Chinese NLP, and sustained service to the growth of computational linguistics in China."
+  },
+  {
+   "name": "Tomek Strzalkowski",
+   "affiliation": "Rensselaer Polytechnic Institute",
+   "year": 2022,
+   "citation": "For significant contributions to computational sociolinguistics, metaphor extraction, interactive question answering, and natural language information retrieval."
+  },
+  {
+   "name": "Joakim Nivre",
+   "affiliation": "Uppsala University",
+   "year": 2021,
+   "citation": "For significant contributions to algorithms, models and data resources for dependency parsing, pushing the field to the forefront of multilingual syntactic analysis."
+  },
+  {
+   "name": "Qun Liu",
+   "affiliation": "Huawei",
+   "year": 2021,
+   "citation": "For significant contributions to machine translation and Chinese natural language processing."
+  },
+  {
+   "name": "Luke Zettlemoyer",
+   "affiliation": "University of Washington",
+   "year": 2021,
+   "citation": "For significant contributions to grounded semantics, semantic parsing, and representation learning for natural language processing."
+  },
+  {
+   "name": "Anette Frank",
+   "affiliation": "Heidelberg University",
+   "year": 2021,
+   "citation": "For integrative work in linguistically informed, technically well-founded semantics- and discourse-oriented natural language processing."
+  },
+  {
+   "name": "Joyce Chai",
+   "affiliation": "University of Michigan",
+   "year": 2021,
+   "citation": "For significant contributions to grounded natural language processing and the interaction between language processing and robotics."
+  },
+  {
+   "name": "Eneko Agirre",
+   "affiliation": "University of the Basque Country",
+   "year": 2021,
+   "citation": "For significant contributions to word sense disambiguation, semantic textual similarity, unsupervised machine translation, Basque resources and services to the ACL."
+  },
+  {
+   "name": "Chengqing Zong",
+   "affiliation": "Institute of Automation, Chinese Academy of Sciences",
+   "year": 2021,
+   "citation": "For significant contributions to machine translation and sentiment analysis and sustained service to the growth of natural language processing in China."
+  },
+  {
+   "name": "Amanda Stent",
+   "affiliation": "Colby College",
+   "year": 2021,
+   "citation": "For significant contributions to computational models of multimodal and spoken dialogue, natural language generation and summarization."
+  },
+  {
+   "name": "Philip Cohen (Openstream",
+   "affiliation": "Inc.)",
+   "year": 2020,
+   "citation": "For significant contributions to the study of communicative action and dialogue, and to the theory and practice of multimodal interaction."
+  },
+  {
+   "name": "Pascale Fung",
+   "affiliation": "Hong Kong University of Science and Technology",
+   "year": 2020,
+   "citation": "For significant contributions toward statistical NLP, comparable corpora, and building intelligent systems that can understand and empathize with humans."
+  },
+  {
+   "name": "Iryna Gurevych",
+   "affiliation": "Technische Universität Darmstadt",
+   "year": 2020,
+   "citation": "For theoretical and practical contributions to deep learning models for NLP, and computational argumentation, and for services to the ACL and the German NLP Community."
+  },
+  {
+   "name": "Dan Jurafsky",
+   "affiliation": "Stanford University",
+   "year": 2020,
+   "citation": "For contributions to computational linguistics that both broaden its societal impact and advance our understanding of human communication."
+  },
+  {
+   "name": "Hermann Ney",
+   "affiliation": "RWTH Aachen University",
+   "year": 2020,
+   "citation": "For significant contributions to machine translation and speech recognition."
+  },
+  {
+   "name": "Philip Resnik",
+   "affiliation": "University of Maryland",
+   "year": 2020,
+   "citation": "For significant contributions to symbolic-statistical methods for natural language processing, multilinguality, and the interdisciplinary study of language."
+  },
+  {
+   "name": "Donia Scott",
+   "affiliation": "University of Sussex",
+   "year": 2020,
+   "citation": "For significant contributions to natural language generation, particularly in the areas of discourse processing, multilinguality, and knowledge-editing."
+  },
+  {
+   "name": "Noah Smith",
+   "affiliation": "University of Washington",
+   "year": 2020,
+   "citation": "For significant contributions to linguistic structure prediction, computational social sciences, and improving NLP research methodology."
+  },
+  {
+   "name": "Kam-Fai Wong",
+   "affiliation": "The Chinese University of Hong Kong",
+   "year": 2020,
+   "citation": "For significant contributions to social media processing, particularly in Chinese information retrieval, opinion mining, microblog processing and rumour detection."
+  },
+  {
+   "name": "Barbara Grosz",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For foundational contributions to the computational study of discourse, including discourse structure, centering, and dialogue, as well as for service to ACL and related professional organizations, and energetic support of women in science."
+  },
+  {
+   "name": "Graeme Hirst",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For deep and influential work in numerous topics in NLP, Knowledge Representation, Linguistics, and related areas, as well as for sustained service of ACL as Treasurer and other positions, and for teaching and advising over many years."
+  },
+  {
+   "name": "Mirella Lapata",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For significant developments in methods to extract and represent domain knowledge to support machine and human learning, and for strong contributions to natural language generation."
+  },
+  {
+   "name": "Hang Li",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For foundational contributions in information retrieval, notably learning to rank, for strong contributions on deep learning and generation in dialogue, and for enabling the growth and commercialization of NLP in China."
+  },
+  {
+   "name": "Paola Merlo",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For pioneering research on the fundamental problem of verb predicate-argument structure and the automatic acquisition of the lexical, syntactic and lexical semantic properties of verbs, as well as for valuable service to ACL as editor of th"
+  },
+  {
+   "name": "Michael Strube",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For valuable contributions to the computational treatment of discourse, coreference, and evaluation, for sustained service to ACL in numerous roles, and for effective outreach to the public."
+  },
+  {
+   "name": "Robert Dale",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For significant contributions to research in the generation of referring expressions and in natural language generation more broadly."
+  },
+  {
+   "name": "Jason Eisner",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For significant contributions to probabilistic models and algorithms for finding linguistic structure, especially lexicalized syntax and morphology."
+  },
+  {
+   "name": "Mari Ostendorf",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For significant contributions to prosody, pronunciation, acoustic, language modeling, and developments in using out-of-domain data and discourse structure."
+  },
+  {
+   "name": "Dragomir Radev",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For significant contributions to text summarization and question answering, as well as large scale efforts to expand and diversify the computational linguistics pipeline."
+  },
+  {
+   "name": "Ellen Riloff",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For significant contributions to information extraction, and the analysis of sentiment, subjectivity and affect."
+  },
+  {
+   "name": "Regina Barzilay",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For ground-breaking contributions to language generation, text summarization, reinforcement learning for language applications and multi-lingual core technology."
+  },
+  {
+   "name": "Ralph Grishman",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For significant contributions to information extraction and in particular his leadership role in defining the architecture of modern information extraction."
+  },
+  {
+   "name": "Lillian Lee",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For significant wide-ranging contributions to the rigorous analysis of human social communication and for advancing the field of computational social science."
+  },
+  {
+   "name": "Diane Litman",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For key contributions to dialog systems research, especially the application of reinforcement learning and multimodal analysis to tutoring dialog."
+  },
+  {
+   "name": "Fernando Pereira",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For wide-ranging contributions to sequence modeling, finite-state methods, and dependency and deductive parsing."
+  },
+  {
+   "name": "Stuart Shieber",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For significant contributions to constraint-based grammar formalisms, synchronous grammars, parsing algorithms, and understanding of the formal properties of natural languages."
+  },
+  {
+   "name": "Marilyn Walker",
+   "affiliation": "University of California Santa Cruz",
+   "year": 2016,
+   "citation": "For fundamental contributions to statistical methods for dialog optimization, to centering theory, and to expressive generation for dialog."
+  },
+  {
+   "name": "Haifeng Wang",
+   "affiliation": "Baidu",
+   "year": 2016,
+   "citation": "For significant contributions to MT, NLP and search engines in both academia and industry, and to the growth of the ACL in Asia."
+  },
+  {
+   "name": "Ralph Weischedel",
+   "affiliation": "Raytheon BBN Technologies",
+   "year": 2016,
+   "citation": "For significant contributions in information extraction technologies and for quiet but effective and wide-ranging strategic leadership"
+  },
+  {
+   "name": "Claire Cardie",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For foundational contributions to co-reference resolution, information and opinion extraction, and to machine learning methods in natural language processing."
+  },
+  {
+   "name": "Kenneth Church",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For significant contributions to computational lexicography, statistical natural language processing and the SIGDAT community."
+  },
+  {
+   "name": "Salim Roukos",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For seminal contributions in statistical methods for parsing, machine translation, and information extraction."
+  },
+  {
+   "name": "Janyce Wiebe",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For seminal contributions to Subjectivity and Sentiment analysis, Discourse Processing, and Lexical Semantics."
+  },
+  {
+   "name": "Walter Daelemans",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For significant contributions to the theory, methodology, and applications of machine learning of language."
+  },
+  {
+   "name": "Kevin Knight",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For significant contributions to statistical machine translation, automata for natural language processing, and decipherment of historical manuscripts."
+  },
+  {
+   "name": "Daniel Marcu",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For significant contributions to discourse parsing, summarization, and machine translation and to kickstarting the statistical machine translation industry."
+  },
+  {
+   "name": "Raymond Mooney",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For significant contributions to machine learning for semantic parsing, language generation, and multimodal integration."
+  },
+  {
+   "name": "Martha Palmer",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For significant contributions to computational semantics and the development of semantic corpora."
+  },
+  {
+   "name": "Junichi Tsujii",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For significant contributions to MT, parsing by unification-based grammar and text mining for biology."
+  },
+  {
+   "name": "Dekang Lin",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For significant contributions to natural language parsing and lexical semantics."
+  },
+  {
+   "name": "Candace Sidner",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For seminal contributions to discourse focus and collaborative dialog."
+  },
+  {
+   "name": "Ido Dagan",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For initiating and developing the textual entailment paradigm, contributions to lexical semantics, and leading the creation of the TACL journal."
+  },
+  {
+   "name": "David Yarowsky",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For significant contributions to word-sense disambiguation, the SIGDAT community, and the development of the decision-list learning method."
+  },
+  {
+   "name": "Hwee Tou Ng",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For significant contributions to coreference resolution and semantic processing, and for the development of semantic corpora."
+  },
+  {
+   "name": "Dan Roth",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For significant contributions to machine learning and inference in natural language processing."
+  },
+  {
+   "name": "Richard Sproat",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For significant contributions to computational morphology, text normalization, text-to-speech synthesis, Chinese language processing, and computational approaches to writing systems."
+  },
+  {
+   "name": "Mark Steedman",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For the development of Combinatory Categorial Grammar, and for significant contributions to grammar induction and parsing."
+  },
+  {
+   "name": "Bonnie Webber",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For significant contributions to discourse structure and discourse-based interpretation."
+  },
+  {
+   "name": "Nicoletta Calzolari",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to computational lexicography, and for the creation and dissemination of language resources."
+  },
+  {
+   "name": "Eugene Charniak",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to natural language parsing."
+  },
+  {
+   "name": "Michael Collins",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to natural language parsing and discriminative training."
+  },
+  {
+   "name": "Eva Hajičová",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to theoretical linguistics and topic-focus models of discourse structure."
+  },
+  {
+   "name": "Julia Hirschberg",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to intonation, discourse, text-to-speech systems, and labeling standards for speech corpora."
+  },
+  {
+   "name": "Eduard Hovy",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to natural language generation, summarization and ontologies."
+  },
+  {
+   "name": "Mark Johnson",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to natural language parsing and its applications to text and speech processing."
+  },
+  {
+   "name": "Aravind Joshi",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to the mathematics of natural language and for the development of TAGs (tree-adjoining grammars)."
+  },
+  {
+   "name": "Ronald M. Kaplan",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to augmented transition networks, lexical functional grammar, and finite-state models of morphology and phonology."
+  },
+  {
+   "name": "Lauri Karttunen",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to finite-state morphology and parsing."
+  },
+  {
+   "name": "Christopher D. Manning",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to the probabilistic modeling of natural language syntax and semantics."
+  },
+  {
+   "name": "Mitch Marcus",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to deterministic parsing and The Penn Treebank."
+  },
+  {
+   "name": "Yuji Matsumoto",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to ChaSen and bottom-up parsing."
+  },
+  {
+   "name": "Kathleen R. McKeown",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to natural language generation and multi-document summarization."
+  },
+  {
+   "name": "Robert L. Mercer",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to machine translation and speech recognition."
+  },
+  {
+   "name": "Robert C. Moore",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to unification-based grammar and machine translation."
+  },
+  {
+   "name": "Dekai Wu",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For significant contributions to machine translation and the development of inversion-transduction grammar."
+  }
+ ]
+}

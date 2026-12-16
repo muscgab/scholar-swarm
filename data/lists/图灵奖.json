@@ -1,0 +1,493 @@
+{
+ "title": "图灵奖",
+ "source": "https://en.wikipedia.org/wiki/Turing_Award",
+ "fetched": "2026-12-16",
+ "entries": [
+  {
+   "name": "Alan Perlis",
+   "affiliation": "",
+   "year": 1966,
+   "citation": ""
+  },
+  {
+   "name": "Maurice Wilkes",
+   "affiliation": "",
+   "year": 1967,
+   "citation": ""
+  },
+  {
+   "name": "Richard Hamming",
+   "affiliation": "",
+   "year": 1968,
+   "citation": ""
+  },
+  {
+   "name": "Marvin Minsky",
+   "affiliation": "",
+   "year": 1969,
+   "citation": ""
+  },
+  {
+   "name": "James H. Wilkinson",
+   "affiliation": "",
+   "year": 1970,
+   "citation": ""
+  },
+  {
+   "name": "John McCarthy",
+   "affiliation": "",
+   "year": 1971,
+   "citation": ""
+  },
+  {
+   "name": "Edsger W. Dijkstra",
+   "affiliation": "",
+   "year": 1972,
+   "citation": ""
+  },
+  {
+   "name": "Charles Bachman",
+   "affiliation": "",
+   "year": 1973,
+   "citation": ""
+  },
+  {
+   "name": "Donald Knuth",
+   "affiliation": "",
+   "year": 1974,
+   "citation": ""
+  },
+  {
+   "name": "Allen Newell",
+   "affiliation": "",
+   "year": 1975,
+   "citation": ""
+  },
+  {
+   "name": "Herbert A. Simon",
+   "affiliation": "",
+   "year": 1975,
+   "citation": ""
+  },
+  {
+   "name": "Michael O. Rabin",
+   "affiliation": "",
+   "year": 1976,
+   "citation": ""
+  },
+  {
+   "name": "Dana Scott",
+   "affiliation": "",
+   "year": 1976,
+   "citation": ""
+  },
+  {
+   "name": "John Backus",
+   "affiliation": "",
+   "year": 1977,
+   "citation": ""
+  },
+  {
+   "name": "Robert W. Floyd",
+   "affiliation": "",
+   "year": 1978,
+   "citation": ""
+  },
+  {
+   "name": "Kenneth E. Iverson",
+   "affiliation": "",
+   "year": 1979,
+   "citation": ""
+  },
+  {
+   "name": "Tony Hoare",
+   "affiliation": "",
+   "year": 1980,
+   "citation": ""
+  },
+  {
+   "name": "Edgar F. Codd",
+   "affiliation": "",
+   "year": 1981,
+   "citation": ""
+  },
+  {
+   "name": "Stephen Cook",
+   "affiliation": "",
+   "year": 1982,
+   "citation": ""
+  },
+  {
+   "name": "Dennis Ritchie",
+   "affiliation": "",
+   "year": 1983,
+   "citation": ""
+  },
+  {
+   "name": "Ken Thompson",
+   "affiliation": "",
+   "year": 1983,
+   "citation": ""
+  },
+  {
+   "name": "Niklaus Wirth",
+   "affiliation": "",
+   "year": 1984,
+   "citation": ""
+  },
+  {
+   "name": "Richard M. Karp",
+   "affiliation": "",
+   "year": 1985,
+   "citation": ""
+  },
+  {
+   "name": "John Hopcroft",
+   "affiliation": "",
+   "year": 1986,
+   "citation": ""
+  },
+  {
+   "name": "Robert Tarjan",
+   "affiliation": "",
+   "year": 1986,
+   "citation": ""
+  },
+  {
+   "name": "John Cocke",
+   "affiliation": "",
+   "year": 1987,
+   "citation": ""
+  },
+  {
+   "name": "Ivan Sutherland",
+   "affiliation": "",
+   "year": 1988,
+   "citation": ""
+  },
+  {
+   "name": "William Kahan",
+   "affiliation": "",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "Fernando J. Corbató",
+   "affiliation": "",
+   "year": 1990,
+   "citation": ""
+  },
+  {
+   "name": "Robin Milner",
+   "affiliation": "",
+   "year": 1991,
+   "citation": ""
+  },
+  {
+   "name": "Butler Lampson",
+   "affiliation": "",
+   "year": 1992,
+   "citation": ""
+  },
+  {
+   "name": "Juris Hartmanis",
+   "affiliation": "",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "Richard E. Stearns",
+   "affiliation": "",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "Edward Feigenbaum",
+   "affiliation": "",
+   "year": 1994,
+   "citation": ""
+  },
+  {
+   "name": "Raj Reddy",
+   "affiliation": "",
+   "year": 1994,
+   "citation": ""
+  },
+  {
+   "name": "Manuel Blum",
+   "affiliation": "",
+   "year": 1995,
+   "citation": ""
+  },
+  {
+   "name": "Amir Pnueli",
+   "affiliation": "",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "Douglas Engelbart",
+   "affiliation": "",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "Jim Gray",
+   "affiliation": "",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "Fred Brooks",
+   "affiliation": "",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "Andrew Yao",
+   "affiliation": "",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Ole-Johan Dahl",
+   "affiliation": "",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Kristen Nygaard",
+   "affiliation": "",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Leonard Adleman",
+   "affiliation": "",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Ron Rivest",
+   "affiliation": "",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Adi Shamir",
+   "affiliation": "",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Alan Kay",
+   "affiliation": "",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Vint Cerf",
+   "affiliation": "",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Robert Kahn",
+   "affiliation": "",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Peter Naur",
+   "affiliation": "",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Frances Allen",
+   "affiliation": "",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Edmund M. Clarke",
+   "affiliation": "",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "E. Allen Emerson",
+   "affiliation": "",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Joseph Sifakis",
+   "affiliation": "",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Barbara Liskov",
+   "affiliation": "",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Charles P. Thacker",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Leslie Valiant",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Judea Pearl",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Shafi Goldwasser",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Silvio Micali",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Leslie Lamport",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Michael Stonebraker",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Whitfield Diffie",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Martin Hellman",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Tim Berners-Lee",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "John L. Hennessy",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "David Patterson",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Yoshua Bengio",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Geoffrey Hinton",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Yann LeCun",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Edwin Catmull",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Pat Hanrahan",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Alfred Aho",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Jeffrey Ullman",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Jack Dongarra",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Robert Metcalfe",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Avi Wigderson",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Andrew Barto",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Richard S. Sutton",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Charles H. Bennett",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Gilles Brassard",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  }
+ ]
+}

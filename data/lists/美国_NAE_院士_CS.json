@@ -1,0 +1,2791 @@
+{
+ "title": "美国 NAE 院士（CS）",
+ "source": "https://en.wikipedia.org/wiki/List_of_members_of_the_National_Academy_of_Engineering_(computer_science)",
+ "fetched": "2026-12-16",
+ "entries": [
+  {
+   "name": "Martín Abadi",
+   "affiliation": "Google",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Alex Acero",
+   "affiliation": "Zoom Communications",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Leonard M. Adleman",
+   "affiliation": "University of Southern California",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "Anant Agarwal",
+   "affiliation": "edX",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Rakesh Agrawal",
+   "affiliation": "Data Insights Laboratories",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Alfred V. Aho",
+   "affiliation": "Columbia University",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "Anastasia Ailamaki",
+   "affiliation": "Ecole Polytechnique Federale de Lausanne",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Kurt Akeley",
+   "affiliation": "Oak Ridge National Laboratory",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Frances E. Allen",
+   "affiliation": "IBM Thomas J. Watson Research Center",
+   "year": 1987,
+   "citation": ""
+  },
+  {
+   "name": "Paul G. Allen",
+   "affiliation": "Vulcan Inc.",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Virgilio A. F. Almeida",
+   "affiliation": "Federal University of Minas Gerais",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Gene Myron Amdahl",
+   "affiliation": "Commercial Data Servers, Inc.",
+   "year": 1967,
+   "citation": ""
+  },
+  {
+   "name": "Arthur G. Anderson",
+   "affiliation": "International Business Machines Corporation",
+   "year": 1975,
+   "citation": ""
+  },
+  {
+   "name": "Thomas E. Anderson",
+   "affiliation": "University of Washington",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "John A. Armstrong",
+   "affiliation": "International Business Machines Corporation",
+   "year": 1987,
+   "citation": ""
+  },
+  {
+   "name": "Chieko Asakawa",
+   "affiliation": "International Business Machines Corporation",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Bishnu S. Atal",
+   "affiliation": "University of Washington",
+   "year": 1987,
+   "citation": ""
+  },
+  {
+   "name": "Marc A. Auslander",
+   "affiliation": "IBM Thomas J. Watson Research Center",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "John Backus",
+   "affiliation": "IBM Almaden Research Center",
+   "year": 1977,
+   "citation": ""
+  },
+  {
+   "name": "Paramvir Bahl",
+   "affiliation": "Microsoft Research",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Ruzena K. Bajcsy",
+   "affiliation": "University of Pennsylvania",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "James Karl Baker",
+   "affiliation": "University of Central Florida",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Hari Balakrishnan",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Paul Baran",
+   "affiliation": "NovoVentures, Inc.",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "Luiz André Barroso",
+   "affiliation": "Google",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Regina Barzilay",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Forest Baskett",
+   "affiliation": "New Enterprise Associates",
+   "year": 1994,
+   "citation": ""
+  },
+  {
+   "name": "George A. Bekey",
+   "affiliation": "University of Southern California",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "C. Gordon Bell",
+   "affiliation": "Microsoft Research",
+   "year": 1977,
+   "citation": ""
+  },
+  {
+   "name": "Steven M. Bellovin",
+   "affiliation": "Columbia University",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Marc R. Benioff",
+   "affiliation": "Salesforce",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Marsha J. Berger",
+   "affiliation": "Flatiron Institute",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Elwyn Berlekamp",
+   "affiliation": "Elwyn & Jennifer Berlekamp Foundation",
+   "year": 1977,
+   "citation": ""
+  },
+  {
+   "name": "Timothy Berners-Lee",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Philip A. Bernstein",
+   "affiliation": "Microsoft Corporation",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Thomas A. Berson",
+   "affiliation": "Salesforce",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Joel S. Birnbaum",
+   "affiliation": "Hewlett-Packard Company",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "Donald L. Bitzer",
+   "affiliation": "North Carolina State University",
+   "year": 1974,
+   "citation": ""
+  },
+  {
+   "name": "Gerrit A. Blaauw",
+   "affiliation": "University of Twente",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "Michael Julian Black",
+   "affiliation": "Epic Games",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "James F. Blinn",
+   "affiliation": "Retired-Other",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Erich Bloch",
+   "affiliation": "The Advisory Group at Huron",
+   "year": 1980,
+   "citation": ""
+  },
+  {
+   "name": "Manuel Blum",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Barry W. Boehm",
+   "affiliation": "University of Southern California",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "Dan Boneh",
+   "affiliation": "Stanford University",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "John Michael Brady",
+   "affiliation": "Perspectum",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Lewis M. Branscomb",
+   "affiliation": "University of California, San Diego",
+   "year": 1974,
+   "citation": ""
+  },
+  {
+   "name": "Eric A. Brewer",
+   "affiliation": "University of California, Berkeley",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Daniel S. Bricklin",
+   "affiliation": "Software Garden, Inc.",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Sergey Brin",
+   "affiliation": "Google",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Andrei Z. Broder",
+   "affiliation": "Google",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Frederick P. Brooks Jr.",
+   "affiliation": "University of North Carolina at Chapel Hill",
+   "year": 1976,
+   "citation": ""
+  },
+  {
+   "name": "Rodney A. Brooks",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Randal E. Bryant",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Douglas Christopher Burger",
+   "affiliation": "Microsoft Research",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Michael Burrows",
+   "affiliation": "Google",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Jeffrey P. Buzen",
+   "affiliation": "Independent Consultant",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Pei Cao",
+   "affiliation": "YouTube",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Stuart K. Card",
+   "affiliation": "Stanford University",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Michael J Carey",
+   "affiliation": "University of California, Irvine",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Edwin E. Catmull",
+   "affiliation": "Walt Disney and Pixar Animation Studios",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Vinton G. Cerf",
+   "affiliation": "Google",
+   "year": 1995,
+   "citation": ""
+  },
+  {
+   "name": "Donald D. Chamberlin",
+   "affiliation": "IBM Almaden Research Center",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "Carl C. Chambers",
+   "affiliation": "University of Pennsylvania",
+   "year": 1970,
+   "citation": ""
+  },
+  {
+   "name": "Tony F. Chan",
+   "affiliation": "University of California, Los Angeles",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Natarajan Chandrasekaran",
+   "affiliation": "Tata Sons Private, Ltd.",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "K. Mani Chandy",
+   "affiliation": "California Institute of Technology",
+   "year": 1995,
+   "citation": ""
+  },
+  {
+   "name": "Surajit Chaudhuri",
+   "affiliation": "Microsoft Corporation",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Steve S. Chen",
+   "affiliation": "Information SuperGrid Technology Inc.",
+   "year": 1991,
+   "citation": ""
+  },
+  {
+   "name": "Lili Cheng",
+   "affiliation": "Microsoft Corporation",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "David D. Clark",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "James H. Clark",
+   "affiliation": "No Affiliation",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "Wesley A. Clark",
+   "affiliation": "Clark, Rockoff and Associates",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "Edmund M. Clarke",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "John Cocke",
+   "affiliation": "IBM Thomas J. Watson Research Center",
+   "year": 1979,
+   "citation": ""
+  },
+  {
+   "name": "Edgar F. Codd",
+   "affiliation": "Independent Consultant",
+   "year": 1981,
+   "citation": ""
+  },
+  {
+   "name": "Danny Cohen",
+   "affiliation": "Oracle",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Arthur A. Collins",
+   "affiliation": "Arthur A. Collins Inc.",
+   "year": 1968,
+   "citation": ""
+  },
+  {
+   "name": "Robert P. Colwell",
+   "affiliation": "Defense Advanced Research Projects Agency",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Dorin Comaniciu",
+   "affiliation": "Siemens Healthineers",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Jingsheng Jason Cong",
+   "affiliation": "University of California, Los Angeles",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Lynn A. Conway",
+   "affiliation": "University of Michigan",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "Robert L. Cook",
+   "affiliation": "Pixar Animation Studios",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "James W. Cooley",
+   "affiliation": "IBM Thomas J. Watson Research Center",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Fernando J. Corbato",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1976,
+   "citation": ""
+  },
+  {
+   "name": "George R. Cotter",
+   "affiliation": "Isologic, LLC",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Harvey G. Cragon",
+   "affiliation": "The University of Texas at Austin",
+   "year": 1978,
+   "citation": ""
+  },
+  {
+   "name": "John H. Crawford",
+   "affiliation": "Intel Corporation",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Marian R. Croak",
+   "affiliation": "Google",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Carolina Cruz-Neira",
+   "affiliation": "University of Central Florida",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "David E Culler",
+   "affiliation": "University of California, Berkeley",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "David N. Cutler",
+   "affiliation": "Microsoft Corporation",
+   "year": 1994,
+   "citation": ""
+  },
+  {
+   "name": "Mary Czerwinski",
+   "affiliation": "Microsoft Research",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "William J. Dally",
+   "affiliation": "Nvidia Corporation",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ingrid Daubechies",
+   "affiliation": "Duke University",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Edward Emil David Jr.",
+   "affiliation": "Bedminster, NJ",
+   "year": 1966,
+   "citation": ""
+  },
+  {
+   "name": "Ruth M. Davis",
+   "affiliation": "Pymatuning Group, Inc.",
+   "year": 1976,
+   "citation": ""
+  },
+  {
+   "name": "Carl R. de Boor",
+   "affiliation": "University of Wisconsin-Madison",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "Giovanni Giacomo De Micheli",
+   "affiliation": "EPFL",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Jeffrey Dean",
+   "affiliation": "Google",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Mark E. Dean",
+   "affiliation": "The University of Tennessee, Knoxville",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "James W. Demmel",
+   "affiliation": "University of California, Berkeley",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "Dorothy Elizabeth Denning",
+   "affiliation": "Naval Postgraduate School",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Jack B. Dennis",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael L. Dertouzos",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1990,
+   "citation": ""
+  },
+  {
+   "name": "David J. DeWitt",
+   "affiliation": "University of Wisconsin-Madison",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "Whitfield Diffie",
+   "affiliation": "Gonvill and Caius College",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "David L. Dill",
+   "affiliation": "Retired",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Gerald Paul Dinneen",
+   "affiliation": "Honeywell Inc.",
+   "year": 1975,
+   "citation": ""
+  },
+  {
+   "name": "Leslie C. Dirks",
+   "affiliation": "Hughes Aircraft Company",
+   "year": 1980,
+   "citation": ""
+  },
+  {
+   "name": "Daniel W. Dobberpuhl",
+   "affiliation": "No Affiliation",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Jack J. Dongarra",
+   "affiliation": "The University of Tennessee, Knoxville",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Susan T Dumais",
+   "affiliation": "Microsoft Research",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Cynthia Dwork",
+   "affiliation": "Harvard University",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Susan J. Eggers",
+   "affiliation": "University of Washington",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Taher Elgamal",
+   "affiliation": "Salesforce",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Joel S. Emer",
+   "affiliation": "Nvidia Corporation",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Douglas C. Engelbart",
+   "affiliation": "Bootstrap Alliance/Doug Engelbart Institute",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "Paul England",
+   "affiliation": "Datica Research",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Deborah S. Estrin",
+   "affiliation": "Cornell NYC Tech",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Judith L. Estrin",
+   "affiliation": "JLabs, LLC",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Bob O. Evans",
+   "affiliation": "Rocket Ventures",
+   "year": 1970,
+   "citation": ""
+  },
+  {
+   "name": "David C. Evans",
+   "affiliation": "Evans & Sutherland Computer Corporation",
+   "year": 1978,
+   "citation": ""
+  },
+  {
+   "name": "Robert R. Everett",
+   "affiliation": "MITRE Corporation",
+   "year": 1979,
+   "citation": ""
+  },
+  {
+   "name": "Ronald Fagin",
+   "affiliation": "IBM Almaden Research Center",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "John W. Fairclough",
+   "affiliation": "Rothschild Ventures Ltd.",
+   "year": 1990,
+   "citation": ""
+  },
+  {
+   "name": "Robert M. Fano",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1973,
+   "citation": ""
+  },
+  {
+   "name": "Edward A. Feigenbaum",
+   "affiliation": "Stanford University",
+   "year": 1986,
+   "citation": ""
+  },
+  {
+   "name": "Alexander Feiner",
+   "affiliation": "AT&T Bell Laboratories",
+   "year": 1984,
+   "citation": ""
+  },
+  {
+   "name": "Jean H. Felker",
+   "affiliation": "AT&T Bell Laboratories",
+   "year": 1974,
+   "citation": ""
+  },
+  {
+   "name": "Edward W. Felten",
+   "affiliation": "Princeton University",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "James D. Foley",
+   "affiliation": "Georgia Institute of Technology",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Howard Frank",
+   "affiliation": "University of Maryland, College Park",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Alexander G. Fraser",
+   "affiliation": "Fraser Research",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "William T. Freeman",
+   "affiliation": "Google",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Ivan T. Frisch",
+   "affiliation": "New York University",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Henry Fuchs",
+   "affiliation": "University of North Carolina at Chapel Hill",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "Samuel H. Fuller",
+   "affiliation": "Analog Devices, Inc.",
+   "year": 1991,
+   "citation": ""
+  },
+  {
+   "name": "Zvi Galil",
+   "affiliation": "Georgia Institute of Technology",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Hector Garcia-Molina",
+   "affiliation": "Stanford University",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Bill Gates",
+   "affiliation": "Gates Foundation",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "C. William Gear",
+   "affiliation": "University of Illinois Urbana-Champaign",
+   "year": 1992,
+   "citation": ""
+  },
+  {
+   "name": "Neil Gershenfeld",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Charles M. Geschke",
+   "affiliation": "Adobe Systems Inc.",
+   "year": 1995,
+   "citation": ""
+  },
+  {
+   "name": "Sanjay Ghemawat",
+   "affiliation": "Google",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Darío Gil",
+   "affiliation": "International Business Machines Corporation",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Fred Glover",
+   "affiliation": "Entanglement, Inc.",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Bernard Gold",
+   "affiliation": "MIT Lincoln Laboratory",
+   "year": 1982,
+   "citation": ""
+  },
+  {
+   "name": "Shafrira Goldwasser",
+   "affiliation": "University of California, Berkeley",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Gene H. Golub",
+   "affiliation": "Stanford University",
+   "year": 1990,
+   "citation": ""
+  },
+  {
+   "name": "Ralph E. Gomory",
+   "affiliation": "New York University",
+   "year": 1975,
+   "citation": ""
+  },
+  {
+   "name": "James Goodnight",
+   "affiliation": "SAS Institute, Inc.",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "James Arthur Gosling",
+   "affiliation": "Amazon.com",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Susan L. Graham",
+   "affiliation": "University of California, Berkeley",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "James N. Gray",
+   "affiliation": "Microsoft Corporation",
+   "year": 1995,
+   "citation": ""
+  },
+  {
+   "name": "Albert G. Greenberg",
+   "affiliation": "Uber Technologies, Inc.",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Donald P. Greenberg",
+   "affiliation": "Cornell University",
+   "year": 1991,
+   "citation": ""
+  },
+  {
+   "name": "Diane B. Greene",
+   "affiliation": "The MIT Corporation",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Leslie F. Greengard",
+   "affiliation": "Flatiron Institute",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Irene Greif",
+   "affiliation": "IBM Thomas J. Watson Research Center",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Helen Greiner",
+   "affiliation": "ASA(ALT), US Army",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "William D. Gropp",
+   "affiliation": "University of Illinois Urbana-Champaign",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Barbara J. Grosz",
+   "affiliation": "Harvard University",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Carlos Guestrin",
+   "affiliation": "Stanford University",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Leonidas J. Guibas",
+   "affiliation": "Stanford University",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Laura M. Haas",
+   "affiliation": "University of Massachusetts at Amherst",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Donald J. Haderle",
+   "affiliation": "IBM Silicon Valley Laboratory",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Robert S. Hahn",
+   "affiliation": "Hahn Engineering, Inc.",
+   "year": 1984,
+   "citation": ""
+  },
+  {
+   "name": "Joseph Y. Halpern",
+   "affiliation": "Cornell University",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "James Robert Hamilton",
+   "affiliation": "Amazon",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Richard W. Hamming",
+   "affiliation": "U.S. Naval Postgraduate School",
+   "year": 1980,
+   "citation": ""
+  },
+  {
+   "name": "Patrick M. Hanrahan",
+   "affiliation": "Stanford University",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "Vicki Lynne Hanson",
+   "affiliation": "Association for Computing Machinery",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "David Harel",
+   "affiliation": "Weizmann Institute of Science",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Peter E. Hart",
+   "affiliation": "Ricoh Innovations Corporation",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Juris Hartmanis",
+   "affiliation": "Cornell University",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "Demis Hassabis",
+   "affiliation": "Google DeepMind",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Jozsef Hatvany",
+   "affiliation": "Hungarian Academy of Sciences",
+   "year": 1985,
+   "citation": ""
+  },
+  {
+   "name": "Jeff Hawkins",
+   "affiliation": "Numenta",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Robert A. Henle",
+   "affiliation": "International Business Machines Corporation",
+   "year": 1982,
+   "citation": ""
+  },
+  {
+   "name": "John L. Hennessy",
+   "affiliation": "Stanford University",
+   "year": 1992,
+   "citation": ""
+  },
+  {
+   "name": "Maurice Peter Herlihy",
+   "affiliation": "Brown University",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Nicholas J. Higham",
+   "affiliation": "University of Manchester",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "William Daniel Hillis",
+   "affiliation": "Applied Invention, LLC",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Geoffrey E. Hinton",
+   "affiliation": "University of Toronto",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Julia Hirschberg",
+   "affiliation": "Columbia University",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Tony Hoare",
+   "affiliation": "Microsoft Research",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Urs Hölzle",
+   "affiliation": "Google",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Gerard J. Holzmann",
+   "affiliation": "Nimble Research",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "John E. Hopcroft",
+   "affiliation": "Cornell University",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "Berthold K.P. Horn",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Mark A. Horowitz",
+   "affiliation": "Stanford University",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Eric Horvitz",
+   "affiliation": "Microsoft",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Jen-Hsun Huang",
+   "affiliation": "Nvidia Corporation",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Xuedong D. Huang",
+   "affiliation": "Zoom Video Communications",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "William H. Huggins",
+   "affiliation": "Johns Hopkins University",
+   "year": 1970,
+   "citation": ""
+  },
+  {
+   "name": "Piotr Indyk",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Mary Jane Irwin",
+   "affiliation": "The Pennsylvania State University - University Park",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Farnam Jahanian",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Anil K. Jain",
+   "affiliation": "Michigan State University",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Andy Jassy",
+   "affiliation": "Amazon",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Frederick Jelinek",
+   "affiliation": "Johns Hopkins University",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Lawrence E. Jenkins",
+   "affiliation": "Lockheed Corporation",
+   "year": 1984,
+   "citation": ""
+  },
+  {
+   "name": "Steven P. Jobs",
+   "affiliation": "Apple Inc.",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "David S. Johnson",
+   "affiliation": "Columbia University",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Reynold B. Johnson",
+   "affiliation": "IBM Almaden Research Center",
+   "year": 1981,
+   "citation": ""
+  },
+  {
+   "name": "Anita K. Jones",
+   "affiliation": "University of Virginia",
+   "year": 1994,
+   "citation": ""
+  },
+  {
+   "name": "Michael I. Jordan",
+   "affiliation": "University of California, Berkeley",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Aravind K. Joshi",
+   "affiliation": "University of Pennsylvania",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "Norman P. Jouppi",
+   "affiliation": "Google",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "William N. Joy",
+   "affiliation": "Retired-Other",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "John Michael Jumper",
+   "affiliation": "Google DeepMind",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "M. Frans Kaashoek",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "William M. Kahan",
+   "affiliation": "University of California, Berkeley",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Brewster L. Kahle",
+   "affiliation": "Internet Archive",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Robert E. Kahn",
+   "affiliation": "Corporation for National Research Initiatives",
+   "year": 1987,
+   "citation": ""
+  },
+  {
+   "name": "James T. Kajiya",
+   "affiliation": "Tolt Machine Works Inc.",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Takeo Kanade",
+   "affiliation": "Carnegie Mellon University",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "Anna Karlin",
+   "affiliation": "University of Washington",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Richard M. Karp",
+   "affiliation": "University of California, Berkeley",
+   "year": 1992,
+   "citation": ""
+  },
+  {
+   "name": "Dina Katabi",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Randy H. Katz",
+   "affiliation": "University of California, Berkeley",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Alan C. Kay",
+   "affiliation": "Viewpoints Research Institute Inc.",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "Francis P. Kelly",
+   "affiliation": "University of Cambridge",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Ken Kennedy",
+   "affiliation": "Rice University",
+   "year": 1990,
+   "citation": ""
+  },
+  {
+   "name": "Stephen Thomas Kent",
+   "affiliation": "Raytheon BBN Technologies",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Brian W. Kernighan",
+   "affiliation": "Princeton University",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Raymond W. Ketchledge",
+   "affiliation": "AT&T Bell Laboratories",
+   "year": 1970,
+   "citation": ""
+  },
+  {
+   "name": "Oussama Khatib",
+   "affiliation": "Stanford University",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Pradeep K. Khosla",
+   "affiliation": "University of California, San Diego",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Sara B. Kiesler",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Tom Kilburn",
+   "affiliation": "University of Manchester",
+   "year": 1980,
+   "citation": ""
+  },
+  {
+   "name": "Leon K. Kirchmayer",
+   "affiliation": "General Electric",
+   "year": 1979,
+   "citation": ""
+  },
+  {
+   "name": "David B. Kirk",
+   "affiliation": "Nvidia Corporation",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Peter T. Kirstein",
+   "affiliation": "University College London",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Jon M. Kleinberg",
+   "affiliation": "Cornell University",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Leonard Kleinrock",
+   "affiliation": "University of California, Los Angeles",
+   "year": 1980,
+   "citation": ""
+  },
+  {
+   "name": "Donald E. Knuth",
+   "affiliation": "Stanford University",
+   "year": 1981,
+   "citation": ""
+  },
+  {
+   "name": "Paul C. Kocher",
+   "affiliation": "Cryptography Research Inc.",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Tamara G. Kolda",
+   "affiliation": "Sandia National Laboratories",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Daphne Koller",
+   "affiliation": "Stanford University",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "David J. Kuck",
+   "affiliation": "Intel Corporation",
+   "year": 1991,
+   "citation": ""
+  },
+  {
+   "name": "Jack D. Kuehler",
+   "affiliation": "Independent Consultant",
+   "year": 1984,
+   "citation": ""
+  },
+  {
+   "name": "H. T. Kung",
+   "affiliation": "Harvard University",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "James F. Kurose",
+   "affiliation": "University of Massachusetts at Amherst",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Raymond C. Kurzweil",
+   "affiliation": "Google",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Monica S. Lam",
+   "affiliation": "Stanford University",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Simon S. Lam",
+   "affiliation": "The University of Texas at Austin",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Leslie B. Lamport",
+   "affiliation": "No Affiliation",
+   "year": 1991,
+   "citation": ""
+  },
+  {
+   "name": "Butler W. Lampson",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1984,
+   "citation": ""
+  },
+  {
+   "name": "Edward D. Lazowska",
+   "affiliation": "University of Washington",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Yann Andre LeCun",
+   "affiliation": "New York University",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "F. Thomson Leighton",
+   "affiliation": "Akamai Technologies, Inc.",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Charles E. Leiserson",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Michael Lesk",
+   "affiliation": "Rutgers University–New Brunswick",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Nancy G. Leveson",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Marc Stewart Levoy",
+   "affiliation": "Stanford University",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Henry M. Levy",
+   "affiliation": "University of Washington",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Fei-Fei Li",
+   "affiliation": "Stanford University",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Kai Li",
+   "affiliation": "Princeton University",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Bruce G. Lindsay",
+   "affiliation": "IBM Corporation",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Steven B. Lipner",
+   "affiliation": "SAFECode",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Richard J. Lipton",
+   "affiliation": "Georgia Institute of Technology",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "Barbara H. Liskov",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1988,
+   "citation": ""
+  },
+  {
+   "name": "David B. Lomet",
+   "affiliation": "Microsoft Corporation",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Tomas Lozano-Perez",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Nancy A. Lynch",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Yoelle Maarek",
+   "affiliation": "Technology Innovation Institute",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Jock Douglas Mackinlay",
+   "affiliation": "Salesforce",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Jitendra Malik",
+   "affiliation": "University of California, Berkeley",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Henrique S. Malvar",
+   "affiliation": "Microsoft Corporation",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "John L. Manferdelli",
+   "affiliation": "Datica Research",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Christopher David Manning",
+   "affiliation": "Stanford University",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Margaret R. Martonosi",
+   "affiliation": "Princeton University",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Maja Mataric",
+   "affiliation": "University of Southern California",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Max V. Mathews",
+   "affiliation": "Stanford University",
+   "year": 1979,
+   "citation": ""
+  },
+  {
+   "name": "John McCarthy",
+   "affiliation": "Stanford University",
+   "year": 1987,
+   "citation": ""
+  },
+  {
+   "name": "Brian McClendon",
+   "affiliation": "University of Kansas",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Edward J. McCluskey",
+   "affiliation": "Stanford University",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "M. Douglas McIlroy",
+   "affiliation": "Dartmouth College",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Nicholas William McKeown",
+   "affiliation": "Stanford University",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Kenneth L. McMillan",
+   "affiliation": "The University of Texas at Austin",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Gerard Guy Medioni",
+   "affiliation": "Amazon",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Kurt Mehlhorn",
+   "affiliation": "Max Planck Institute for Informatics",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Teresa H. Meng",
+   "affiliation": "Stanford University",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "David G. Messerschmitt",
+   "affiliation": "University of California, Berkeley",
+   "year": 1990,
+   "citation": ""
+  },
+  {
+   "name": "Robert M. Metcalfe",
+   "affiliation": "The University of Texas at Austin",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "Silvio Micali",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Stewart E. Miller",
+   "affiliation": "AT&T Bell Laboratories",
+   "year": 1973,
+   "citation": ""
+  },
+  {
+   "name": "William F. Miller",
+   "affiliation": "Stanford University",
+   "year": 1987,
+   "citation": ""
+  },
+  {
+   "name": "David L. Mills",
+   "affiliation": "University of Delaware",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Robin Milner",
+   "affiliation": "University of Cambridge",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Marvin L. Minsky",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "Jayadev Misra",
+   "affiliation": "The University of Texas at Austin",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Joan L. Mitchell",
+   "affiliation": "InfoPrint Solutions Company",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Tom M. Mitchell",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Arvind Mithal",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Paul V. Mockapetris",
+   "affiliation": "ThreatSTOP, Inc",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "C. Mohan",
+   "affiliation": "Tsinghua University",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Cleve B. Moler",
+   "affiliation": "MathWorks",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "J. Strother Moore",
+   "affiliation": "The University of Texas at Austin",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Robert T. Morris",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Joel Moses",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1986,
+   "citation": ""
+  },
+  {
+   "name": "James H. Mulligan Jr.",
+   "affiliation": "University of California, Irvine",
+   "year": 1974,
+   "citation": ""
+  },
+  {
+   "name": "N.R. Narayana Murthy",
+   "affiliation": "Catamaran Management Services Pvt. Ltd.",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Eugene W. Myers",
+   "affiliation": "Max Planck Institute for Molecular Cell Biology and Genetics",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Satya Nadella",
+   "affiliation": "Microsoft Corporation",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Shrikanth Sambasivan Narayanan",
+   "affiliation": "University of Southern California",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "P. Pandurang Nayak",
+   "affiliation": "Google",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Shree K. Nayar",
+   "affiliation": "Columbia University",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Arun N. Netravali",
+   "affiliation": "OmniCapital, LLC",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "Martin E. Newell",
+   "affiliation": "Adobe Systems Inc.",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "A. Richard Newton",
+   "affiliation": "University of California, Berkeley",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Nils John Nilsson",
+   "affiliation": "Stanford University",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Donald A. Norman",
+   "affiliation": "University of California, San Diego",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "William C. Norris",
+   "affiliation": "William C. Norris Institute",
+   "year": 1988,
+   "citation": ""
+  },
+  {
+   "name": "Bernard M. Oliver",
+   "affiliation": "Hewlett-Packard Company",
+   "year": 1966,
+   "citation": ""
+  },
+  {
+   "name": "Kenneth H. Olsen",
+   "affiliation": "Modular Services, LLC",
+   "year": 1977,
+   "citation": ""
+  },
+  {
+   "name": "Judith S. Olson",
+   "affiliation": "University of California, Irvine",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Oyekunle Olukotun",
+   "affiliation": "Stanford University",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Stanley Joel Osher",
+   "affiliation": "University of California, Los Angeles",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Mari Ostendorf",
+   "affiliation": "University of Washington",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "John K. Ousterhout",
+   "affiliation": "Stanford University",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Raymond E. Ozzie",
+   "affiliation": "Retired-Other",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Lawrence Edward Page",
+   "affiliation": "Google",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Ralph L. Palmer",
+   "affiliation": "International Business Machines Corporation",
+   "year": 1983,
+   "citation": ""
+  },
+  {
+   "name": "Sethuraman Panchanathan",
+   "affiliation": "National Science Foundation",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Christos Papadimitriou",
+   "affiliation": "Columbia University",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Yale N. Patt",
+   "affiliation": "The University of Texas at Austin",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "David A. Patterson",
+   "affiliation": "University of California, Berkeley",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "Judea Pearl",
+   "affiliation": "University of California, Los Angeles",
+   "year": 1995,
+   "citation": ""
+  },
+  {
+   "name": "Alex Pentland",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Fernando C. Pereira",
+   "affiliation": "Google",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Radia Joy Perlman",
+   "affiliation": "EMC Corporation",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Larry L. Peterson",
+   "affiliation": "Princeton University",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Linda R. Petzold",
+   "affiliation": "University of California, Santa Barbara",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Rosalind Picard",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "E. R. Piore",
+   "affiliation": "International Business Machines Corporation",
+   "year": 1966,
+   "citation": ""
+  },
+  {
+   "name": "Amir Pnueli",
+   "affiliation": "New York University",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "John William Poduska Sr.",
+   "affiliation": "Novell, Inc.",
+   "year": 1986,
+   "citation": ""
+  },
+  {
+   "name": "James H. Pomerene",
+   "affiliation": "IBM Thomas J. Watson Research Center",
+   "year": 1988,
+   "citation": ""
+  },
+  {
+   "name": "Lawrence R. Rabiner",
+   "affiliation": "Rutgers University–New Brunswick",
+   "year": 1983,
+   "citation": ""
+  },
+  {
+   "name": "Prabhakar Raghavan",
+   "affiliation": "Google",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Marc Raibert",
+   "affiliation": "Boston Dynamics",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Jan A. Rajchman",
+   "affiliation": "RCA Corporation",
+   "year": 1966,
+   "citation": ""
+  },
+  {
+   "name": "Richard F. Rashid",
+   "affiliation": "Microsoft Corporation",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Raj Reddy",
+   "affiliation": "Carnegie Mellon University",
+   "year": 1984,
+   "citation": ""
+  },
+  {
+   "name": "Irving S. Reed",
+   "affiliation": "University of Southern California",
+   "year": 1979,
+   "citation": ""
+  },
+  {
+   "name": "Aristides A. G. Requicha",
+   "affiliation": "University of Southern California",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Jennifer Rexford",
+   "affiliation": "Princeton University",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "John R. Rice",
+   "affiliation": "Purdue University",
+   "year": 1994,
+   "citation": ""
+  },
+  {
+   "name": "Dennis M. Ritchie",
+   "affiliation": "Bell Laboratories, Lucent Technologies",
+   "year": 1988,
+   "citation": ""
+  },
+  {
+   "name": "Ronald L. Rivest",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1990,
+   "citation": ""
+  },
+  {
+   "name": "Yvonne Rogers",
+   "affiliation": "University College London",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Vladimir Rokhlin",
+   "affiliation": "Yale University",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Jonathan Scott Rose",
+   "affiliation": "University of Toronto",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Mendel Rosenblum",
+   "affiliation": "Stanford University",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Jonathan J. Rubinstein",
+   "affiliation": "No Affiliation",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Daniela Rus",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Stuart J. Russell",
+   "affiliation": "University of California, Berkeley",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Jerome H. Saltzer",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "Jean E. Sammet",
+   "affiliation": "Independent Consultant",
+   "year": 1977,
+   "citation": ""
+  },
+  {
+   "name": "Alberto L. Sangiovanni-Vincentelli",
+   "affiliation": "University of California, Berkeley",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "Guillermo R. Sapiro",
+   "affiliation": "Princeton University",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "S. Shankar Sastry",
+   "affiliation": "University of California, Berkeley",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Mahadev Satyanarayanan",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Stefan Savage",
+   "affiliation": "University of California, San Diego",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Robert E. Schapire",
+   "affiliation": "Microsoft Research",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Eric E. Schmidt",
+   "affiliation": "Google",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Fred B. Schneider",
+   "affiliation": "Cornell University",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Jacob T. Schwartz",
+   "affiliation": "New York University",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Charles L. Seitz",
+   "affiliation": "No Affiliation",
+   "year": 1992,
+   "citation": ""
+  },
+  {
+   "name": "Patricia G. Selinger",
+   "affiliation": "International Business Machines Corporation",
+   "year": 1999,
+   "citation": ""
+  },
+  {
+   "name": "Abigail J. Sellen",
+   "affiliation": "Microsoft Research",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Margo Ilene Seltzer",
+   "affiliation": "University of British Columbia",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "James A. Sethian",
+   "affiliation": "University of California, Berkeley",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Debendra Das Sharma",
+   "affiliation": "Intel Corporation",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Amnon Shashua",
+   "affiliation": "Mobileye",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "David E. Shaw",
+   "affiliation": "D. E. Shaw Research",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Noam Shazeer",
+   "affiliation": "Google",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Scott J. Shenker",
+   "affiliation": "University of California, Berkeley",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Ben A. Shneiderman",
+   "affiliation": "University of Maryland, College Park",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Peter W. Shor",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Harry Shum",
+   "affiliation": "Microsoft Corporation",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Daniel P. Siewiorek",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Joseph Sifakis",
+   "affiliation": "Université Grenoble-Alpes",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Charles Simonyi",
+   "affiliation": "Microsoft Corporation",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "W. David Sincoskie",
+   "affiliation": "University of Delaware",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Pradeep S. Sindhu",
+   "affiliation": "Microsoft",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Amit Singhal",
+   "affiliation": "Sitare Foundatioin",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Richard L. Sites",
+   "affiliation": "Google",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Larry L. Smarr",
+   "affiliation": "University of California, San Diego",
+   "year": 1995,
+   "citation": ""
+  },
+  {
+   "name": "Alvy Ray Smith",
+   "affiliation": "ars longa",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Burton J. Smith",
+   "affiliation": "Microsoft Corporation",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Gurindar S. Sohi",
+   "affiliation": "University of Wisconsin-Madison",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alfred Z. Spector",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Robert J. Spinrad",
+   "affiliation": "Xerox Corporation",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "Robert F. Sproull",
+   "affiliation": "University of Massachusetts at Amherst",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "Richard M. Stallman",
+   "affiliation": "Free Software Foundation, Inc.",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Gary K. Starkweather",
+   "affiliation": "Microsoft Corporation",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Guy Lewis Steele Jr.",
+   "affiliation": "Oracle Labs",
+   "year": 2001,
+   "citation": ""
+  },
+  {
+   "name": "Matthias Steffen",
+   "affiliation": "International Business Machines Corporation",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "G.W. Stewart",
+   "affiliation": "University of Maryland, College Park",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "George R. Stibitz",
+   "affiliation": "Dartmouth College",
+   "year": 1981,
+   "citation": ""
+  },
+  {
+   "name": "Thomas G. Stockham Jr.",
+   "affiliation": "University of Utah",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "Ion Stoica",
+   "affiliation": "University of California, Berkeley",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Michael R. Stonebraker",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "William D. Strecker",
+   "affiliation": "In-Q-Tel, Inc.",
+   "year": 1987,
+   "citation": ""
+  },
+  {
+   "name": "Bjarne Stroustrup",
+   "affiliation": "Columbia University",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Edward H. Sussenguth",
+   "affiliation": "International Business Machines Corporation",
+   "year": 1992,
+   "citation": ""
+  },
+  {
+   "name": "Gerald J. Sussman",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2000,
+   "citation": ""
+  },
+  {
+   "name": "Ivan E. Sutherland",
+   "affiliation": "Portland State University",
+   "year": 1973,
+   "citation": ""
+  },
+  {
+   "name": "John A. Swanson",
+   "affiliation": "Swanson Analysis Services, Inc.",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Richard Szeliski",
+   "affiliation": "Google",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Richard A. Tapia",
+   "affiliation": "Rice University",
+   "year": 1992,
+   "citation": ""
+  },
+  {
+   "name": "Éva Tardos",
+   "affiliation": "Cornell University",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Robert E. Tarjan",
+   "affiliation": "Princeton University",
+   "year": 1988,
+   "citation": ""
+  },
+  {
+   "name": "Robert W. Taylor",
+   "affiliation": "Digital Equipment Corporation",
+   "year": 1991,
+   "citation": ""
+  },
+  {
+   "name": "Russell H. Taylor",
+   "affiliation": "Johns Hopkins University",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Charles P. Thacker",
+   "affiliation": "Microsoft Corporation",
+   "year": 1994,
+   "citation": ""
+  },
+  {
+   "name": "Kenneth Thompson",
+   "affiliation": "Google",
+   "year": 1980,
+   "citation": ""
+  },
+  {
+   "name": "J. George Thon",
+   "affiliation": "Independent Consultant",
+   "year": 1975,
+   "citation": ""
+  },
+  {
+   "name": "Sebastian Thrun",
+   "affiliation": "Stanford University",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Joseph Frederick Traub",
+   "affiliation": "Columbia University",
+   "year": 1985,
+   "citation": ""
+  },
+  {
+   "name": "Lloyd N. Trefethen",
+   "affiliation": "Harvard University",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Stephen M. Trimberger",
+   "affiliation": "The Trimberger Family Foundation",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Jonathan S. Turner",
+   "affiliation": "Washington University in St. Louis",
+   "year": 2007,
+   "citation": ""
+  },
+  {
+   "name": "Jeffrey D. Ullman",
+   "affiliation": "Stanford University",
+   "year": 1989,
+   "citation": ""
+  },
+  {
+   "name": "Keith W. Uncapher",
+   "affiliation": "Corporation for National Research Initiatives",
+   "year": 1998,
+   "citation": ""
+  },
+  {
+   "name": "Amin Vahdat",
+   "affiliation": "Google",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Andries van Dam",
+   "affiliation": "Brown University",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "Van Jacobson",
+   "affiliation": "Google",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Vladimir N. Vapnik",
+   "affiliation": "Columbia University",
+   "year": 2006,
+   "citation": ""
+  },
+  {
+   "name": "Moshe Y. Vardi",
+   "affiliation": "Rice University",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "George Varghese",
+   "affiliation": "University of California, Los Angeles",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Manuela Veloso",
+   "affiliation": "JPMorgan Chase",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Steven J. Wallach",
+   "affiliation": "Los Alamos National Laboratory",
+   "year": 1995,
+   "citation": ""
+  },
+  {
+   "name": "Willis H. Ware",
+   "affiliation": "The RAND Corporation",
+   "year": 1985,
+   "citation": ""
+  },
+  {
+   "name": "John E. Warnock",
+   "affiliation": "Adobe Systems Inc.",
+   "year": 1996,
+   "citation": ""
+  },
+  {
+   "name": "Tadashi Watanabe",
+   "affiliation": "RIKEN",
+   "year": 2008,
+   "citation": ""
+  },
+  {
+   "name": "Michael S. Waterman",
+   "affiliation": "University of Southern California",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Frederick D. Weber",
+   "affiliation": "Independent Consultant",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Mark N. Wegman",
+   "affiliation": "IBM Thomas J. Watson Research Center",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Elaine Weyuker",
+   "affiliation": "University of Central Florida",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Telle Whitney",
+   "affiliation": "Telle Whitney Consulting, LLC",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "William L. Whittaker",
+   "affiliation": "Carnegie Mellon University",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "J. Turner Whitted",
+   "affiliation": "TW Interactive Research",
+   "year": 2003,
+   "citation": ""
+  },
+  {
+   "name": "Jennifer Widom",
+   "affiliation": "Stanford University",
+   "year": 2005,
+   "citation": ""
+  },
+  {
+   "name": "Maurice V. Wilkes",
+   "affiliation": "University of Cambridge",
+   "year": 1977,
+   "citation": ""
+  },
+  {
+   "name": "Jeannette M. Wing",
+   "affiliation": "Columbia University",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Terry Allen Winograd",
+   "affiliation": "Stanford University",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Niklaus Wirth",
+   "affiliation": "ETH Zurich",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "Steve Wozniak",
+   "affiliation": "New Leaf Speakers, LLC",
+   "year": 2002,
+   "citation": ""
+  },
+  {
+   "name": "Margaret H. Wright",
+   "affiliation": "New York University",
+   "year": 1997,
+   "citation": ""
+  },
+  {
+   "name": "Wm. A. Wulf",
+   "affiliation": "University of Virginia",
+   "year": 1993,
+   "citation": ""
+  },
+  {
+   "name": "Mihalis Yannakakis",
+   "affiliation": "Columbia University",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Katherine Anne Yelick",
+   "affiliation": "University of California, Berkeley",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Eric S. Yuan",
+   "affiliation": "Zoom Communications",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Moti Yung",
+   "affiliation": "Google",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Lotfi A. Zadeh",
+   "affiliation": "University of California, Berkeley",
+   "year": 1973,
+   "citation": ""
+  },
+  {
+   "name": "HongJiang Zhang",
+   "affiliation": "Beijing Academy of Artificial Intelligence",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Lixia Zhang",
+   "affiliation": "University of California, Los Angeles",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Victor W. Zue",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2004,
+   "citation": ""
+  },
+  {
+   "name": "Konrad Zuse",
+   "affiliation": "University of Gottingen",
+   "year": 1981,
+   "citation": ""
+  }
+ ]
+}

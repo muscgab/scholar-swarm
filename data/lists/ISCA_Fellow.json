@@ -1,0 +1,763 @@
+{
+ "title": "ISCA Fellow",
+ "source": "https://www.isca-speech.org/ISCA-Fellow-Program",
+ "fetched": "2026-12-16",
+ "entries": [
+  {
+   "name": "Rolf Carlson",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "For his contributions to multilingual speech synthesis and research in spoken dialogue systems and for his contributions to ISCA as Board member and organizer of ISCA events"
+  },
+  {
+   "name": "Paul Dalsgaard",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his work in spoken dialogue systems and his service to ISCA as Board member and a chair of ISCA events"
+  },
+  {
+   "name": "Hiroya Fujisaki",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his pioneering research in speech analysis, perception, prosody and modelling and his leadership activities that helped defining and promoting the field of spoken language processing"
+  },
+  {
+   "name": "Sadaoki Furui",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his research in speech and speaker recognition and his contributions to ISCA as a Board member and President"
+  },
+  {
+   "name": "Björn Granström",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his contributions to multilingual speech synthesis and research in spoken dialogue systems and animated agents and his service as Board member of ESCA"
+  },
+  {
+   "name": "Julia Hirschberg",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of her contributions to speech synthesis and prosody research and her contributions to ISCA as Board member and President"
+  },
+  {
+   "name": "Frederick Jelinek",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his lifelong commitment to research in speech communication and his pioneering work on statistical modelling for speech recognition"
+  },
+  {
+   "name": "Roger Moore",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his applications of human speech perception and production models to speech technologies and his service to ISCA as President"
+  },
+  {
+   "name": "Mari Ostendorf",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of her contributions to research on prosody and rich transcription in spoken language processing"
+  },
+  {
+   "name": "Louis Pols",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his contributions to speech synthesis assessment, his pioneering research on the perception of the dynamic properties of speech, and his service as President of ESCA"
+  },
+  {
+   "name": "Steve Young",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his contributions to speech recognition and his creation of the HTK toolkit"
+  },
+  {
+   "name": "Victor Zue",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "In recognition of his pioneering work in spoken dialogue systems and in spectrogram analysis"
+  },
+  {
+   "name": "Anne Cutler",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "For her pioneering work on the lexical representations of spoken language"
+  },
+  {
+   "name": "Wolfgang Hess",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "In recognition of his contributions to pitch determination and speech synthesis, his service to ISCA as Board member, and his creation of the ISCA Archive"
+  },
+  {
+   "name": "Joseph Mariani",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "In recognition of his contributions to spoken language processing and resources, and his service as founder and President of ESCA"
+  },
+  {
+   "name": "Hermann Ney",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "For contributions to speech recognition and spoken language translation systems"
+  },
+  {
+   "name": "Roberto Pieraccini",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "For contributions in the area of statistical natural language understanding and spoken dialogue management and learning"
+  },
+  {
+   "name": "Elizabeth Shriberg",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "For contributions to research on disfluencies, modeling prosody in speech understanding, and higher level features in speaker recognition"
+  },
+  {
+   "name": "Alex Acero",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "For his contributions in research, development and education of spoken language technologies"
+  },
+  {
+   "name": "Janet Baker",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "For her contributions to speech recognition technologies, and for her service to the speech community"
+  },
+  {
+   "name": "John Hansen",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "For his contributions to research on speech signals under adverse conditions"
+  },
+  {
+   "name": "Lin-shan Lee",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "For his contributions to Chinese spoken language processing and speech information retrieval, and his service to the speech language community"
+  },
+  {
+   "name": "Nelson Morgan",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "For his contributions to robust feature extraction and novel acoustic models for automatic speech recognition"
+  },
+  {
+   "name": "Phil Woodland",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "For his contributions to large vocabulary speech recognition including techniques for speaker adaptation and discriminative training"
+  },
+  {
+   "name": "Abeer Alwan",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For her contributions to speech perception and production modeling and their application to speech synthesis and recognition"
+  },
+  {
+   "name": "Li Deng",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For his contributions to research and leadership in the fields of speech modeling and automatic speech recognition"
+  },
+  {
+   "name": "Adrian Fourcin",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For his contributions to research in the fields of voice display and analysis, speech resources and systems assessment"
+  },
+  {
+   "name": "Hynek Hermansky",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For his contributions in bio-inspired approaches to processing of speech"
+  },
+  {
+   "name": "Bruce Millar",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For his contributions to research on cochlear implants and leadership in establishing a speech research community in Australia"
+  },
+  {
+   "name": "Richard Stern",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "For his contributions to robust speech recognition and auditory perception"
+  },
+  {
+   "name": "Chin-Hui Lee",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For his contributions in adaptive learning, discriminative training and utterance verification"
+  },
+  {
+   "name": "John Ohala",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For his contributions to experimental phonology and phonetics, and ethological aspects of communication"
+  },
+  {
+   "name": "Yoshinori Sagisaka",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For his contributions to spoken language processing and speech prosody"
+  },
+  {
+   "name": "Stephanie Seneff",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "For her contributions to conversational human-computer systems and computer-assisted language learning"
+  },
+  {
+   "name": "Jerome Bellegarda",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For contributions to statistical modeling algorithms, and leadership in their application to human language processing"
+  },
+  {
+   "name": "Hervé Bourlard",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For contributions to research and leadership in the fields of statistical and neural network-based speech recognition"
+  },
+  {
+   "name": "Daniel Hirst",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For contributions to the understanding of intonation, paradoxically one of the most universal yet language-specific features of human language"
+  },
+  {
+   "name": "John Makhoul",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For pioneering and sustained contributions to speech modeling and spoken language processing technology"
+  },
+  {
+   "name": "Andreas Stolcke",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For contributions to research and leadership in speech and speaker recognition, understanding and statistical modelling of spoken languages"
+  },
+  {
+   "name": "Keiichi Tokuda",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "For contributions to research and leadership in speech synthesis and speech signal processing"
+  },
+  {
+   "name": "James Glass",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For contributions to speech processing and spoken language systems technologies"
+  },
+  {
+   "name": "Dilek Hakkani-Tür",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For contributions to advancing the state-of-the-art in spoken language processing, especially for human/human and human/machine conversational understanding"
+  },
+  {
+   "name": "Michael Picheny",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For contributions advancing the state-of-the-art in spoken language processing"
+  },
+  {
+   "name": "Isabel Trancoso",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For research in speech coding and significant and sustained contributions to speech science and technology for the Portuguese language"
+  },
+  {
+   "name": "Jacqueline Vaissière",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For pioneering works in clinical phonetics and your immense role at the interface between phonetics, phonology and speech engineering"
+  },
+  {
+   "name": "Bayya Yegnanarayana",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "For outstanding contributions to research and education in processing of speech"
+  },
+  {
+   "name": "Pascale Fung",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For fundamental contributions to the interdisciplinary area of spoken language human-machine interactions"
+  },
+  {
+   "name": "Reinhold Häeb-Umbach",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For contributions to improving the robustness of automatic speech recognition"
+  },
+  {
+   "name": "Lori Lamel",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For contributions to human-machine interaction via multilingual speech processing"
+  },
+  {
+   "name": "David Nahamoo",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For technical contributions and leadership in speech systems and products"
+  },
+  {
+   "name": "Marc Swerts",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "For contributions to the understanding of the linguistic and non-linguistic functions of audiovisual prosody"
+  },
+  {
+   "name": "Mary Harper",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "For leadership in the development of low-resource and robust speech processing technologies"
+  },
+  {
+   "name": "Helen Meng",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "For contributions to multilingual, multimodal human-computer interaction and language-learning technologies"
+  },
+  {
+   "name": "Shrikanth Narayanan",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "For contributions to speech communication science and technologies and their human-centered engineering applications"
+  },
+  {
+   "name": "Steve Renals",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "For contributions to speech recognition, speech synthesis, and natural language processing"
+  },
+  {
+   "name": "Tanja Schultz",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "For contributions to multilingual speech recognition and biosignal processing for human-machine interaction"
+  },
+  {
+   "name": "Chiu-yu Tseng",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "For contributions to prosody understanding through corpus based analysis and modeling, and service to speech and language communities"
+  },
+  {
+   "name": "Alan Black",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For leadership in the area of automatic speech synthesis"
+  },
+  {
+   "name": "Jean-Luc Gauvain",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For wide ranging contributions to the field of automatic speech recognition"
+  },
+  {
+   "name": "Bhuvana Ramabhadran",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For contributions to the fields of speech recognition research and applications"
+  },
+  {
+   "name": "Giuseppe Riccardi",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For contributions to language modeling, spoken language understanding and dialogue systems"
+  },
+  {
+   "name": "Michael Riley",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "For work in developing weighted finite-state transducers and applications to automatic speech recognition"
+  },
+  {
+   "name": "Denis Burnham",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For contributions to auditory-visual speech perception and to infant speech perception development"
+  },
+  {
+   "name": "Carol Espy-Wilson",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For contributions to speech acoustic modelling, speech signal processing, and applications to knowledge-driven speech recognition and speech enhancement"
+  },
+  {
+   "name": "Keikichi Hirose",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For contributions to research and leadership in the field of speech prosody"
+  },
+  {
+   "name": "Simon King",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For contributions to text-to-speech synthesis and the use of speech production knowledge in speech technology"
+  },
+  {
+   "name": "Haizhou Li",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For contributions to multilingual speech information processing"
+  },
+  {
+   "name": "Richard Schwartz",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "For contributions to a wide range of speech and language technologies, with emphasis on search strategies and probabilistic modelling"
+  },
+  {
+   "name": "Martine Adda Decker",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For contributions to multilingual speech processing and large-scale, corpus-based linguistics, and for bridging communities"
+  },
+  {
+   "name": "Jennifer Cole",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For theoretical and experimental descriptions of the sources of phonological and prosodic variability in spontaneous speech"
+  },
+  {
+   "name": "Mark Gales",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For wide ranging, fundamental contributions to research and leadership in the fields of speech recognition, synthesis and statistical modelling algorithms"
+  },
+  {
+   "name": "Valerie Hazan",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For contributions to speech perception and production"
+  },
+  {
+   "name": "Douglas O'Shaughnessy",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For contributions to automatic speech recognition and leadership in the speech community"
+  },
+  {
+   "name": "Yannis Stylianou",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For contributions to speech analysis, speech modification and speech communication"
+  },
+  {
+   "name": "Christian Wellekens",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "For pioneering contributions in the use of neural networks in automatic speech recognition and education activity in speech science"
+  },
+  {
+   "name": "Paavo Alku",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "For contributions in voice source analysis and its applications"
+  },
+  {
+   "name": "Catherine Best",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "For contributions to non-native speech perception, bilingualism, and language acquisition"
+  },
+  {
+   "name": "Martin Cooke",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "For contributions to speech perception modelling, robust speech recognition and objective intelligibility models"
+  },
+  {
+   "name": "Thomas Hain",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "For leadership in the field of automatic speech recognition"
+  },
+  {
+   "name": "Satoshi Nakamura",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "For contributions to research on multi-lingual and cross-lingual spoken language communication systems"
+  },
+  {
+   "name": "Björn Schuller",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "For contributions to computational paralinguistics, and research and leadership in the speech processing community"
+  },
+  {
+   "name": "Mary Beckman",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "For contributions to phonology, including the phonology of intonation and language acquisition"
+  },
+  {
+   "name": "Jean-François Bonastre",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "For leadership in the field of speaker recognition and sustained contributions to ISCA"
+  },
+  {
+   "name": "Maxine Eskenazi",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "For contributions to phonetics, language learning, spoken dialog systems,language resources and for pioneering service to the community"
+  },
+  {
+   "name": "Eric Fosler-Lussier",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "For fundamental contributions to research and leadership in the fields of speech recognition and spoken language processing"
+  },
+  {
+   "name": "Karen Livescu",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "For contributions to articulatory modeling, to speech representation learning, and to bridging the gaps between speech research, machine learning and natural language processing"
+  },
+  {
+   "name": "Yang Liu",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "For contributions to speech recognition and understanding, prosody modeling, summarization, sentiment analysis and social media research"
+  },
+  {
+   "name": "DeLiang Wang",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "For seminal work in the area of speech separation and speech segregation"
+  },
+  {
+   "name": "Dong Yu",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "For research and development in deep learning-based automatic speech recognition"
+  },
+  {
+   "name": "David House",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "For outstanding multidisciplinary work at the crossroads of speech science and technology"
+  },
+  {
+   "name": "Hideki Kawahara",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "For contributions to speech signal processing and speech science by introducing flexible speech analysis, modification and synthesis systems"
+  },
+  {
+   "name": "Hema Murthy",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "For contributions to signal processing for speech technology applications and for leadership in speech processing for Indian languages"
+  },
+  {
+   "name": "Tara Sainath",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "For contributions to deep learning for automatic speech recognition"
+  },
+  {
+   "name": "Alex Waibel",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "For pioneering contributions in multilingual and multimodal spoken language processing and translation"
+  },
+  {
+   "name": "Heiga Zen",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "For pioneering contributions to model-based speech synthesis"
+  },
+  {
+   "name": "Gerard Bailly",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For contributions to multimodal speech generation and bridging the gaps between speech research and social robotics"
+  },
+  {
+   "name": "Mark Hasegawa-Johnson",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For contributions to knowledge-constrained signal generation"
+  },
+  {
+   "name": "Kate Knill",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For technical contributions in multi-language/accent, low-resource speech processing and long-standing service to the speech community"
+  },
+  {
+   "name": "Hanseok Ko",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For sustained innovation in Korean and English spoken language technologies"
+  },
+  {
+   "name": "Kikuo Maekawa",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For contributions to the development of language resources for the study of Japanese as a spoken language"
+  },
+  {
+   "name": "Elmar Noeth",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For innovative and extensive contributions to the analysis of pathological speech signals"
+  },
+  {
+   "name": "Alex Potamianos",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For contributions to human-centered speech and multimodal signal analysis and conversational technologies"
+  },
+  {
+   "name": "Shinji Watanabe",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "For wide ranging, fundamental contributions to research and leadership in speech recognition technologies"
+  },
+  {
+   "name": "Takayuki Arai",
+   "affiliation": "",
+   "year": 2024,
+   "citation": "For contributions to developing models of speech production and applying them for speech science, technology, pathology and education"
+  },
+  {
+   "name": "Kay Berkling",
+   "affiliation": "",
+   "year": 2024,
+   "citation": "For contributions to education, improving childhood learning and boosting diversity through interactive technology"
+  },
+  {
+   "name": "Carlos Busso",
+   "affiliation": "",
+   "year": 2024,
+   "citation": "For contributions to speech and multimodal affective signal processing and their technology applications"
+  },
+  {
+   "name": "Sebastian Möller",
+   "affiliation": "",
+   "year": 2024,
+   "citation": "For sustained contributions to the evaluation of speech transmission, processing, and speech technology"
+  },
+  {
+   "name": "Bhiksha Raj",
+   "affiliation": "",
+   "year": 2024,
+   "citation": "For contributions to robust speech recognition and other areas in speech and audio processing"
+  },
+  {
+   "name": "Torbjørn Svendsen",
+   "affiliation": "",
+   "year": 2024,
+   "citation": "For contributions to speech processing research and long-standing contributions to the speech community"
+  },
+  {
+   "name": "Petra Wagner",
+   "affiliation": "",
+   "year": 2024,
+   "citation": "For contributions to multimodal prosody, conversational interaction, and speech synthesis"
+  },
+  {
+   "name": "Nancy Chen",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "For significant contributions and technical leadership in multilingual speech processing, multimodal human-machine communication, and AI technology deployment"
+  },
+  {
+   "name": "Alejandrina Cristia",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "For outstanding contributions to cross-cultural studies of language acquisition and transformative practices to support inclusive and open science"
+  },
+  {
+   "name": "Emmanuel Dupoux",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "For multidisciplinary contributions to the study of language acquisition by humans and machines"
+  },
+  {
+   "name": "Sanjeev Khudanpur",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "For contributions to neural-language-models and acoustic modeling for speech recognition, and for leadership in fostering a vibrant speech research community"
+  },
+  {
+   "name": "Hung-yi Lee",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "For pioneering contributions to speech self-supervised learning (SSL) and establishing community benchmarks for evaluating speech SSL technologies"
+  },
+  {
+   "name": "Thomas Quatieri",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "For contributions to speech signal processing, speech motor control and vocal biomarkers discovery and their applications in health"
+  },
+  {
+   "name": "Jan van Santen",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "For outstanding contribution and leadership in clinical speech technologies, especially innovative applications for neurodevelopmental and neurodegenerative conditions"
+  },
+  {
+   "name": "Kai Yu",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "For contributions to speech recognition, spoken dialogue systems and real-world deployment of spoken language technology"
+  },
+  {
+   "name": "Jan Cernocky",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "For sustained effective leadership and for contributions to neural net based speech processing"
+  },
+  {
+   "name": "Sharon Gannot",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "For contributions to multi-microphone speech processing using acoustic modelling and machine learning"
+  },
+  {
+   "name": "Tatsuya Kawahara",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "For contributions to human-to-human speech recognition and dialogue models"
+  },
+  {
+   "name": "Jinyu Li",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "For the contributions of deep-learning based speech technology innovation, adoption, and commercialization"
+  },
+  {
+   "name": "Daniel Povey",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "For contributions to speech recognition algorithms, data and software"
+  },
+  {
+   "name": "Odette Scharenborg",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "For sustained contributions to inclusive speech technology, and for lasting impact on diversity in speech communication and technology"
+  },
+  {
+   "name": "Mike Seltzer",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "For pioneering contributions to environmental robustness of speech recognition systems and sustained leadership of production speech solutions in industry"
+  },
+  {
+   "name": "Rita Singh",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "For pioneering advancements in human voice profiling and computational voice forensics"
+  }
+ ]
+}

@@ -1,0 +1,882 @@
+[
+ {
+  "eid": "E01",
+  "target": "META-GUI",
+  "label": "data_reuse",
+  "label_zh": "仅复用其数据/资源",
+  "title": "MobiBench: Multi-Branch, Modular Benchmark for Mobile GUI Agents",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Youngmin Im",
+   "Byeong-Wan Jo",
+   "Jaeyoung Wi",
+   "Seung Baek",
+   "T. Min",
+   "Joo Hyung Lee",
+   "Sangeun Oh",
+   "I. Shin",
+   "Sunjae Lee"
+  ],
+  "arxiv": "2512.12634",
+  "doi": "10.48550/arxiv.2512.12634",
+  "url": "https://export.arxiv.org/html/2512.12634",
+  "version": "arXiv:2512.12634（HTML）",
+  "section": "3. MobiBench › 3.1. Multi-Branch Static Dataset › 3.1.2. Dataset Construction.",
+  "para": 37,
+  "quote": "we sampled tasks and screenshots from existing single-path datasets—LlamaTouch, MobileGPT, Meta-GUI, and AndroidWorld—and adopted their original annotations as the default trajectory",
+  "paragraph": "Stage 1—Sampling Tasks and Default Trajectory. Rather than constructing the dataset from scratch, we sampled tasks and screenshots from existing single-path datasets—LlamaTouch, MobileGPT, Meta-GUI, and AndroidWorld—and adopted their original annotations as the default trajectory. This sidesteps the need for annotators to arbitrarily select a default action and provides a strong foundation for multi-branch augmentation (observation 1) .",
+  "rationale": "MobiBench 仅从 Meta-GUI 采样任务与截图并沿用其标注作为默认轨迹（o4/o5 给出统计），未采用其方法；正文其他处仅将其并列为离线单路径基准并作泛化批评。",
+  "audit": [
+   {
+    "round": 1,
+    "label": "data_reuse",
+    "quote": "we sampled tasks and screenshots from existing single-path datasets—LlamaTouch, MobileGPT, Meta-GUI, and AndroidWorld—and adopted their original annotations as the default trajectory",
+    "verdict": "pass",
+    "final_label": "data_reuse",
+    "reason": "原文明确仅采样 Meta-GUI 的任务与截图并沿用其原标注，属数据复用；无方法采用或褒义评价。",
+    "request": "",
+    "evidence_quote": "we sampled tasks and screenshots from existing single-path datasets—LlamaTouch, MobileGPT, Meta-GUI, and AndroidWorld—and adopted their original annotations as the default trajectory",
+    "evidence_para": 37,
+    "evidence_verified": true,
+    "deterministic": []
+   }
+  ],
+  "prestige": [],
+  "authors_detail": [
+   {
+    "name": "Youngmin Im",
+    "role": "第一作者",
+    "h": 3,
+    "cites": 50,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Byeong-Wan Jo",
+    "role": "第 2 作者",
+    "h": 1,
+    "cites": 5,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Jaeyoung Wi",
+    "role": "第 3 作者",
+    "h": 3,
+    "cites": 50,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Seung Baek",
+    "role": "第 4 作者",
+    "h": 4,
+    "cites": 33,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "T. Min",
+    "role": "第 5 作者",
+    "h": 2,
+    "cites": 7,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Joo Hyung Lee",
+    "role": "第 6 作者",
+    "h": 1,
+    "cites": 5,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Sangeun Oh",
+    "role": "第 7 作者",
+    "h": 11,
+    "cites": 860,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "I. Shin",
+    "role": "第 8 作者",
+    "h": 37,
+    "cites": 5046,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Sunjae Lee",
+    "role": "末位作者",
+    "h": 9,
+    "cites": 290,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   }
+  ],
+  "non_independent": null,
+  "pick_reason": "分诊优先级 45：仅复用其数据/资源（采样复用 Meta-GUI 任务与截图作为数据基础，未采用其方法）",
+  "analyst": "analyst-12",
+  "auditor_case": "auditor-12",
+  "n_occurrences": 6,
+  "occ_sections": [
+   "1. Introduction",
+   "2. Background and Motivation › 2.2. Benchmarking Mobile GUI Agent",
+   "3. MobiBench › 3.1. Multi-Branch Static Dataset › 3.1.2. Dataset Construction."
+  ],
+  "text_check": {
+   "status": "ok",
+   "first_hits": [],
+   "final_hits": []
+  },
+  "text_zh": "MobiBench 在 3.1.2 节的数据集构建中从现有单路径数据集中采样 META-GUI 的任务与截图，并沿用其原始标注作为默认轨迹。"
+ },
+ {
+  "eid": "E02",
+  "target": "META-GUI",
+  "label": "data_reuse",
+  "label_zh": "仅复用其数据/资源",
+  "title": "CoCo-Agent: A Comprehensive Cognitive MLLM Agent for Smartphone GUI Automation",
+  "year": 2024,
+  "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+  "authors": [
+   "Xinbei Ma",
+   "Zhuosheng Zhang",
+   "Hai Zhao"
+  ],
+  "arxiv": "2402.11941",
+  "doi": "10.18653/v1/2024.findings-acl.539",
+  "url": "https://export.arxiv.org/html/2402.11941",
+  "version": "arXiv:2402.11941（HTML）",
+  "section": "4 Experiments › 4.1 Dataset",
+  "para": 31,
+  "quote": "META-GUI Sun et al. (2022b) smartphone dataset is originally released for multimodal dialogue generation.",
+  "paragraph": "META-GUI Sun et al. (2022b) smartphone dataset is originally released for multimodal dialogue generation. Differently, the agent is enabled to communicate with the user to verify the present state or further operation, e.g., “ Is this good? ”. Eq. 1 is expanded with optional utterances,",
+  "rationale": "仅将 META-GUI 数据集与评测指标用于评测，其方法 m-BASH 只作对比基线，未采用其方法。",
+  "audit": [
+   {
+    "round": 1,
+    "label": "data_reuse",
+    "quote": "META-GUI Sun et al. (2022b) smartphone dataset is originally released for multimodal dialogue generation.",
+    "verdict": "pass",
+    "final_label": "data_reuse",
+    "reason": "短引逐字出自段落31，仅将META-GUI数据集用于评测，其方法m-BASH只作对比基线，未采用其方法。",
+    "request": "",
+    "evidence_quote": "META-GUI Sun et al. (2022b) smartphone dataset is originally released for multimodal dialogue generation.",
+    "evidence_para": 31,
+    "evidence_verified": true,
+    "deterministic": []
+   }
+  ],
+  "prestige": [],
+  "authors_detail": [
+   {
+    "name": "Xinbei Ma",
+    "role": "第一作者",
+    "h": 14,
+    "cites": 1880,
+    "affiliation": "National University of Singapore；Shanghai Jiao Tong University",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Zhuosheng Zhang",
+    "role": "第 2 作者",
+    "h": 16,
+    "cites": 997,
+    "affiliation": "Shanghai Jiao Tong University；Shenzhen University of Advanced Technology",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Hai Zhao",
+    "role": "末位作者",
+    "h": 33,
+    "cites": 5447,
+    "affiliation": "Shanghai Jiao Tong University；Southern University of Science and Technology",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   }
+  ],
+  "non_independent": null,
+  "pick_reason": "分诊优先级 40：仅复用其数据/资源（仅在META-GUI数据集上评测，并沿用其基线设置，未采用其方法）",
+  "analyst": "analyst-17",
+  "auditor_case": "auditor-17",
+  "n_occurrences": 11,
+  "occ_sections": [
+   "1 Introduction",
+   "4 Experiments › 4.1 Dataset",
+   "4 Experiments › 4.2 Implementation",
+   "Abstract",
+   "4 Experiments › 4.3 Baselines",
+   "4 Experiments › 4.4 Main Results",
+   "Future Work",
+   "Ethics Statement"
+  ],
+  "text_check": {
+   "status": "ok",
+   "first_hits": [],
+   "final_hits": []
+  },
+  "text_zh": "CoCo-Agent 在 4.1 节的数据集部分将 META-GUI 数据集及其评测指标用于评测，并把其方法 m-BASH 作为对比基线。"
+ },
+ {
+  "eid": "E03",
+  "target": "META-GUI",
+  "label": "data_reuse",
+  "label_zh": "仅复用其数据/资源",
+  "title": "Enhancing Mobile\"How-to\"Queries with Automated Search Results Verification and Reranking",
+  "year": 2024,
+  "venue": "",
+  "authors": [
+   "Lei Ding",
+   "Jeshwanth Bheemanpally",
+   "Yi Zhang"
+  ],
+  "arxiv": "2404.08860",
+  "doi": "10.48550/arxiv.2404.08860",
+  "url": "https://export.arxiv.org/html/2404.08860",
+  "version": "arXiv:2404.08860（HTML）",
+  "section": "4. Experiments › 4.3. System Configurations › 4.3.3. Pre-training Reranking Models › Synthetic dataset for pre-training",
+  "para": 71,
+  "quote": "was created based on META-GUI ( Sun et al., 2022 ) , a multimodal dataset for task-oriented conversational agents running on Android.",
+  "paragraph": "As the \"How-to\" WeWeb dataset is small, we decided to use it for testing; thus, the reranking is a zero-shot learning problem. We created another synthetic data to pre-train pairwise LTR models. The synthetic pre-training data - \"How-to\" META-GUI dataset was created based on META-GUI ( Sun et al., 2022 ) , a multimodal dataset for task-oriented conversational agents running on Android. The original data set includes 1125 conversations, 4684 dialogue turns, and 18337 Android execution trajectories. It covers six apps: weather, calendar, search, taxi, restaurant, and hotel mobile apps. This dataset has been used to generate a new \"How-to\" Meta-GUI dataset by the following process:",
+  "rationale": "正文实质使用META-GUI数据集（对话、轨迹）派生\"如何做\"合成数据预训练排序模型；方法只在相关工作与提示词处笼统致意，未采用其预测模型。",
+  "audit": [
+   {
+    "round": 1,
+    "label": "data_reuse",
+    "quote": "was created based on META-GUI ( Sun et al., 2022 ) , a multimodal dataset for task-oriented conversational agents running on Android.",
+    "verdict": "pass",
+    "final_label": "data_reuse",
+    "reason": "短引逐字来自第71段，明确仅以META-GUI数据集构建合成预训练数据，未采用其方法。",
+    "request": "",
+    "evidence_quote": "The synthetic pre-training data - \"How-to\" META-GUI dataset was created based on META-GUI ( Sun et al., 2022 ) , a multimodal dataset for task-oriented conversational agents running on Android.",
+    "evidence_para": 71,
+    "evidence_verified": true,
+    "deterministic": []
+   }
+  ],
+  "prestige": [],
+  "authors_detail": [
+   {
+    "name": "Lei Ding",
+    "role": "第一作者",
+    "h": 4,
+    "cites": 52,
+    "affiliation": "University of California, Santa Cruz",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Jeshwanth Bheemanpally",
+    "role": "第 2 作者",
+    "h": 2,
+    "cites": 20,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Yi Zhang",
+    "role": "末位作者",
+    "h": 11,
+    "cites": 379,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   }
+  ],
+  "non_independent": null,
+  "pick_reason": "分诊优先级 45：仅复用其数据/资源（基于META-GUI数据集构建合成预训练数据，未采用其方法）",
+  "analyst": "analyst-14",
+  "auditor_case": "auditor-14",
+  "n_occurrences": 6,
+  "occ_sections": [
+   "2. Related Work › 2.2. Acting Agent › Acting Agent on Android:",
+   "3. Methods › 3.2. On-Device Execution",
+   "3. Methods › 3.2. On-Device Execution › 3.2.2. Multimodal Action Prediction Model",
+   "4. Experiments › 4.3. System Configurations › 4.3.3. Pre-training Reranking Models › Synthetic dataset for pre-training"
+  ],
+  "text_check": {
+   "status": "ok",
+   "first_hits": [],
+   "final_hits": []
+  },
+  "text_zh": "该文在 4.3.3 节的预训练排序模型合成数据部分，使用 META-GUI 的对话与轨迹数据派生“如何做”合成数据来预训练排序模型，未采用其预测模型。"
+ },
+ {
+  "eid": "E04",
+  "target": "META-GUI",
+  "label": "data_reuse",
+  "label_zh": "仅复用其数据/资源",
+  "title": "VisionTasker: Mobile Task Automation Using Vision Based UI Understanding and LLM Task Planning",
+  "year": 2023,
+  "venue": "ACM Symposium on User Interface Software and Technology",
+  "authors": [
+   "Yun-Peng Song",
+   "Yi-Heng Bian",
+   "Yong-Tao Tang",
+   "Gui-Yu Ma",
+   "Zhong-Min Cai"
+  ],
+  "arxiv": "2312.11190",
+  "doi": "10.1145/3654777.3676386",
+  "url": "https://export.arxiv.org/html/2312.11190",
+  "version": "arXiv:2312.11190（HTML）",
+  "section": "7. Evaluation › 7.2. Performance on One-step Prediction across Public Datasets › 7.2.1. Datasets",
+  "para": 65,
+  "quote": "setting our method against two recent methods across four expansive UI control benchmark datasets: MoTIF ( Burns et al., 2021 ) , META ( Sun et al., 2022 ) , UGIF ( Venkatesh et al., 2022 ) , and AITW ( Rawles et al., 2023 )",
+  "paragraph": "To explore this, we carried out a comparative analysis, setting our method against two recent methods across four expansive UI control benchmark datasets: MoTIF ( Burns et al., 2021 ) , META ( Sun et al., 2022 ) , UGIF ( Venkatesh et al., 2022 ) , and AITW ( Rawles et al., 2023 ) . These datasets document human-device interactions across different tasks, including a series of screenshots, view hierarchies, user actions for each task. Due to the lack of real-time feedback following action execution in the datasets, in this section, we focus on just predicting the immediate next step based on the current task and interface. Following the experiment settings in ( Rawles et al., 2023 ) , we randomly selected 470 distinct tasks from these datasets. From the action sequences to complete each task, we sampled a snapshot to represent the current state for predicting the subsequent action to accomplish the task. The testing samples included 98 tasks from MoTIF, 95 from META, 93 from UGIF, and 184 from AITW.",
+  "rationale": "实验中将 META 数据集作为四个评测基准之一（抽取 95 个任务做一步预测），未采用其方法/模型；o1、o2 仅为相关工作并列提及。",
+  "audit": [
+   {
+    "round": 1,
+    "label": "data_reuse",
+    "quote": "setting our method against two recent methods across four expansive UI control benchmark datasets: MoTIF ( Burns et al., 2021 ) , META ( Sun et al., 2022 ) , UGIF ( Venkatesh et al., 2022 ) , and AITW ( Rawles et al., 2023 )",
+    "verdict": "pass",
+    "final_label": "data_reuse",
+    "reason": "META 仅作为四个评测数据集之一（抽取95个测试任务），基线是 VH+LLM 与 GPT-4V，未见采用其方法，data_reuse 成立。",
+    "request": "",
+    "evidence_quote": "The testing samples included 98 tasks from MoTIF, 95 from META, 93 from UGIF, and 184 from AITW.",
+    "evidence_para": 65,
+    "evidence_verified": true,
+    "deterministic": []
+   }
+  ],
+  "prestige": [],
+  "authors_detail": [
+   {
+    "name": "Yun-Peng Song",
+    "role": "第一作者",
+    "h": 7,
+    "cites": 142,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Yi-Heng Bian",
+    "role": "第 2 作者",
+    "h": 4,
+    "cites": 94,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Yong-Tao Tang",
+    "role": "第 3 作者",
+    "h": 3,
+    "cites": 84,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Gui-Yu Ma",
+    "role": "第 4 作者",
+    "h": 3,
+    "cites": 71,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Zhong-Min Cai",
+    "role": "末位作者",
+    "h": 9,
+    "cites": 258,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   }
+  ],
+  "non_independent": null,
+  "pick_reason": "分诊优先级 45：仅复用其数据/资源（作为UI控制评测数据集用于对比实验，未采用其方法）",
+  "analyst": "analyst-15",
+  "auditor_case": "auditor-15",
+  "n_occurrences": 3,
+  "occ_sections": [
+   "1. Introduction",
+   "2. Related Work › 2.2. Understanding the Interfaces",
+   "7. Evaluation › 7.2. Performance on One-step Prediction across Public Datasets › 7.2.1. Datasets"
+  ],
+  "text_check": {
+   "status": "ok",
+   "first_hits": [],
+   "final_hits": []
+  },
+  "text_zh": "VisionTasker 在 7.2.1 节的数据集部分将 META 数据集作为四个评测基准之一，抽取 95 个任务做一步预测，未采用其方法或模型。"
+ },
+ {
+  "eid": "E05",
+  "target": "META-GUI",
+  "label": "data_reuse",
+  "label_zh": "仅复用其数据/资源",
+  "title": "OS-Kairos: Adaptive Interaction for MLLM-Powered GUI Agents",
+  "year": 2025,
+  "venue": "Annual Meeting of the Association for Computational Linguistics",
+  "authors": [
+   "Peng-Zhou Cheng",
+   "Zheng Wu",
+   "Zong-Ru Wu",
+   "Tian-Jie Ju",
+   "Aston Zhang",
+   "Zhuo-Sheng Zhang",
+   "Gong-Shen Liu"
+  ],
+  "arxiv": "2503.16465",
+  "doi": "10.48550/arXiv.2503.16465",
+  "url": "https://export.arxiv.org/html/2503.16465",
+  "version": "arXiv:2503.16465（HTML）",
+  "section": "1 Introduction",
+  "para": 5,
+  "quote": "Also, we confirm OS-Kairos’s effectiveness on two well-established GUI benchmarks: Meta-GUI Sun et al. (2022) and AITZ Zhang et al. (2024b) .",
+  "paragraph": "Experimental results in complex scenarios show that OS-Kairos achieves state-of-the-art performance with action type success rate of 99.88%, action success rate of 95.90%, and task success rate of 88.20%. Also, we confirm OS-Kairos’s effectiveness on two well-established GUI benchmarks: Meta-GUI Sun et al. (2022) and AITZ Zhang et al. (2024b) . Comprehensive analysis reveals that OS-Kairos prioritizes effectiveness, generality, scalability, and efficiency, making it a competitive agent for real-world GUI interactions. Our work makes the following key contributions:",
+  "rationale": "仅把 Meta-GUI 作为评测/微调基准数据集使用；其对话引导方法未被采用，相关工作还指出其可扩展性受限。",
+  "audit": [
+   {
+    "round": 1,
+    "label": "data_reuse",
+    "quote": "Also, we confirm OS-Kairos’s effectiveness on two well-established GUI benchmarks: Meta-GUI Sun et al. (2022) and AITZ Zhang et al. (2024b) .",
+    "verdict": "pass",
+    "final_label": "data_reuse",
+    "reason": "实验设置确认 Meta-GUI 仅作为评测/微调数据集使用，未沿用其方法，data_reuse 定性准确。",
+    "request": "",
+    "evidence_quote": "Moreover, we evaluate it on established benchmarks such as AITZ and Meta-GUI.",
+    "evidence_para": 37,
+    "evidence_verified": true,
+    "deterministic": []
+   }
+  ],
+  "prestige": [],
+  "authors_detail": [
+   {
+    "name": "Peng-Zhou Cheng",
+    "role": "第一作者",
+    "h": 14,
+    "cites": 795,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Zheng Wu",
+    "role": "第 2 作者",
+    "h": 8,
+    "cites": 151,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Zong-Ru Wu",
+    "role": "第 3 作者",
+    "h": 10,
+    "cites": 367,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Tian-Jie Ju",
+    "role": "第 4 作者",
+    "h": 5,
+    "cites": 92,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Aston Zhang",
+    "role": "第 5 作者",
+    "h": 38,
+    "cites": 30657,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": true,
+    "summary": "名单未命中；h=38，被引=30657，疑似高声望，但无头衔来源，不能作为头衔证据；多轮网页核验（搜 2 次、抓 2 页）未找到可核实头衔"
+   },
+   {
+    "name": "Zhuo-Sheng Zhang",
+    "role": "第 6 作者",
+    "h": 13,
+    "cites": 611,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Gong-Shen Liu",
+    "role": "末位作者",
+    "h": 13,
+    "cites": 1233,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   }
+  ],
+  "non_independent": null,
+  "pick_reason": "大牛保底：作者含高被引学者 Aston Zhang；分诊=仅复用其数据/资源，优先级 40",
+  "analyst": "analyst-07",
+  "auditor_case": "auditor-07",
+  "n_occurrences": 9,
+  "occ_sections": [
+   "1 Introduction",
+   "2 Related Works › 2.1 MLLM-powered GUI Agents",
+   "2 Related Works › 2.2 Capability Probing for GUI Agent",
+   "Ethics Statement",
+   "5 Experiments › 5.1 Experiment Setup",
+   "Abstract",
+   "5 Experiments › 5.2 Main Results",
+   "Limitations"
+  ],
+  "text_check": {
+   "status": "ok",
+   "first_hits": [],
+   "final_hits": []
+  },
+  "text_zh": "OS-Kairos 在引言中将 Meta-GUI 列为两个评测基准之一，用于评测或微调，未采用其对话引导方法。"
+ },
+ {
+  "eid": "E06",
+  "target": "ACT-SQL",
+  "label": "positive_eval",
+  "label_zh": "明确正面评价",
+  "title": "Extractive Schema Linking for Text-to-SQL",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Michael Glass",
+   "Mustafa Eyceoz",
+   "Dharmashankar Subramanian",
+   "Gaetano Rossiello",
+   "Long Vu",
+   "Alfio Gliozzo"
+  ],
+  "arxiv": "2501.17174",
+  "doi": "10.48550/arxiv.2501.17174",
+  "url": "https://export.arxiv.org/html/2501.17174",
+  "version": "arXiv:2501.17174（HTML）",
+  "section": "3 Approach › 3.4 Focused Schema",
+  "para": 33,
+  "quote": "ACT-SQL Zhang et al. (2023) finds this to be an effective way to elaborate on the schema description.",
+  "paragraph": "The schema representation can be improved by providing sample data for each of the relevant tables, considering only the relevant columns. ACT-SQL Zhang et al. (2023) finds this to be an effective way to elaborate on the schema description. Without schema linking this enrichment is impractical for large schemas and empirically counterproductive even for the modest schema sizes in Spider.",
+  "rationale": "仅在3.4节引作“为相关表提供样本数据”这一做法的正面佐证，称其为有效方式；未采用ACT-SQL的思维链提示方法。",
+  "audit": [
+   {
+    "round": 1,
+    "label": "positive_eval",
+    "quote": "ACT-SQL Zhang et al. (2023) finds this to be an effective way to elaborate on the schema description.",
+    "verdict": "pass",
+    "final_label": "positive_eval",
+    "reason": "短引逐字可取，Sentence以ACT-SQL为据肯定示例数据扩充“有效”，属明确褒义评价，但仅此一处，程度轻微。",
+    "request": "",
+    "evidence_quote": "ACT-SQL Zhang et al. (2023) finds this to be an effective way to elaborate on the schema description.",
+    "evidence_para": 33,
+    "evidence_verified": true,
+    "deterministic": []
+   }
+  ],
+  "prestige": [],
+  "authors_detail": [
+   {
+    "name": "Michael Glass",
+    "role": "第一作者",
+    "h": 2,
+    "cites": 40,
+    "affiliation": "IBM (United States)；IBM Research - Thomas J. Watson Research Center",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Mustafa Eyceoz",
+    "role": "第 2 作者",
+    "h": 2,
+    "cites": 63,
+    "affiliation": "Red Hat (United States)",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Dharmashankar Subramanian",
+    "role": "第 3 作者",
+    "h": 19,
+    "cites": 1687,
+    "affiliation": "Northwestern University；IBM (United States)",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Gaetano Rossiello",
+    "role": "第 4 作者",
+    "h": 18,
+    "cites": 1614,
+    "affiliation": "IBM (United States)；IBM Research - Thomas J. Watson Research Center",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Long Vu",
+    "role": "第 5 作者",
+    "h": 10,
+    "cites": 340,
+    "affiliation": "IBM (United States)",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Alfio Gliozzo",
+    "role": "末位作者",
+    "h": 32,
+    "cites": 3111,
+    "affiliation": "IBM (United States)；IBM Research - Thomas J. Watson Research Center",
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   }
+  ],
+  "non_independent": null,
+  "pick_reason": "分诊优先级 55：明确正面评价（称其方法在增强模式描述上有效，属正面评价）",
+  "analyst": "analyst-60",
+  "auditor_case": "auditor-60",
+  "n_occurrences": 1,
+  "occ_sections": [
+   "3 Approach › 3.4 Focused Schema"
+  ],
+  "text_check": {
+   "status": "ok",
+   "first_hits": [],
+   "final_hits": []
+  },
+  "text_zh": "该文在 3.4 节将 ACT-SQL 引作“为相关表提供样本数据”这一做法的正面佐证，称其为有效方式，未采用其思维链提示方法。"
+ },
+ {
+  "eid": "E07",
+  "target": "META-GUI",
+  "label": "data_reuse",
+  "label_zh": "仅复用其数据/资源",
+  "title": "Mobile-Aptus: Confidence-Driven Proactive and Robust Interaction in MLLM-Based Mobile-Using Agents",
+  "year": 2026,
+  "venue": "IEEE Transactions on Audio, Speech, and Language Processing",
+  "authors": [
+   "Zheng Wu",
+   "Peng-Zhou Cheng",
+   "Zong-Ru Wu",
+   "Yuan Guo",
+   "Tianjie Ju",
+   "Aston Zhang",
+   "Gong-Shen Liu",
+   "Zhuo-Sheng Zhang"
+  ],
+  "arxiv": "2605.28629",
+  "doi": "10.1109/TASLPRO.2026.3698245",
+  "url": "https://export.arxiv.org/html/2605.28629",
+  "version": "arXiv:2605.28629（HTML）",
+  "section": "V EXPERIMENTS › V-A Experiment Setup",
+  "para": 54,
+  "quote": "We conducted experiments on multiple benchmarks, including OS-Kairos [ 31 ] , AITZ [ 23 ] , Meta-GUI [ 45 ], and the AndroidControl [ 46 ] benchmarks.",
+  "paragraph": "Datasets. We conducted experiments on multiple benchmarks, including OS-Kairos [ 31 ] , AITZ [ 23 ] , Meta-GUI [ 45 ] , and the AndroidControl [ 46 ] benchmarks. The introduction of the three benchmarks is as follows:",
+  "rationale": "Meta-GUI 仅作为四个评测基准之一，用于数据集统计、训练/测试划分与结果表格比较，未采用其对话方法。",
+  "audit": [
+   {
+    "round": 1,
+    "label": "data_reuse",
+    "quote": "We conducted experiments on multiple benchmarks, including OS-Kairos [ 31 ] , AITZ [ 23 ] , Meta-GUI [ 45 ], and the AndroidControl [ 46 ] benchmarks.",
+    "verdict": "pass",
+    "final_label": "data_reuse",
+    "reason": "Meta-GUI 仅作为评测基准数据出现，未采用其方法，也非基线模型，data_reuse 判定准确。",
+    "request": "",
+    "evidence_quote": "We conducted experiments on multiple benchmarks, including OS-Kairos [ 31 ] , AITZ [ 23 ] , Meta-GUI [ 45 ], and the AndroidControl [ 46 ] benchmarks.",
+    "evidence_para": 54,
+    "evidence_verified": true,
+    "deterministic": []
+   }
+  ],
+  "prestige": [],
+  "authors_detail": [
+   {
+    "name": "Zheng Wu",
+    "role": "第一作者",
+    "h": 8,
+    "cites": 151,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Peng-Zhou Cheng",
+    "role": "第 2 作者",
+    "h": 14,
+    "cites": 795,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Zong-Ru Wu",
+    "role": "第 3 作者",
+    "h": 10,
+    "cites": 367,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Yuan Guo",
+    "role": "第 4 作者",
+    "h": 4,
+    "cites": 92,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Tianjie Ju",
+    "role": "第 5 作者",
+    "h": 11,
+    "cites": 528,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Aston Zhang",
+    "role": "第 6 作者",
+    "h": 38,
+    "cites": 30657,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": true,
+    "summary": "名单未命中；h=38，被引=30657，疑似高声望，但无头衔来源，不能作为头衔证据；多轮网页核验（搜 2 次、抓 2 页）未找到可核实头衔"
+   },
+   {
+    "name": "Gong-Shen Liu",
+    "role": "第 7 作者",
+    "h": 13,
+    "cites": 1233,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   },
+   {
+    "name": "Zhuo-Sheng Zhang",
+    "role": "末位作者",
+    "h": 13,
+    "cites": 611,
+    "affiliation": null,
+    "titles": [],
+    "verdict": null,
+    "checked": false,
+    "summary": null
+   }
+  ],
+  "non_independent": null,
+  "pick_reason": "大牛保底：作者含高被引学者 Aston Zhang；分诊=仅复用其数据/资源，优先级 48",
+  "analyst": "analyst-06",
+  "auditor_case": "auditor-06",
+  "n_occurrences": 7,
+  "occ_sections": [
+   "V EXPERIMENTS › V-A Experiment Setup",
+   "IV Methodology › IV-B Confidence Bias Correction Stage › IV-B 2 DPO stage",
+   "V EXPERIMENTS › V-B Main Results",
+   "Abstract"
+  ],
+  "text_check": {
+   "status": "ok",
+   "first_hits": [],
+   "final_hits": []
+  },
+  "text_zh": "Mobile-Aptus 在实验部分将 Meta-GUI 作为四个评测基准之一，用于数据集统计、训练与测试划分及结果表格比较，未采用其对话方法。"
+ }
+]
