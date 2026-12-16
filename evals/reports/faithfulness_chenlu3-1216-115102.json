@@ -1,0 +1,137 @@
+{
+  "run_id": "chenlu3-1216-115102",
+  "deep": false,
+  "总证据数": 7,
+  "短引可回查率": 1.0,
+  "位置完整率（章节×段落序号）": 1.0,
+  "来源链接覆盖率": 1.0,
+  "综合忠实度（短引+章节+链接）": 1.0,
+  "逐条": [
+    {
+      "eid": "E01",
+      "target": "META-GUI",
+      "label_zh": "仅复用其数据/资源",
+      "title": "MobiBench: Multi-Branch, Modular Benchmark for Mobile GUI Agents",
+      "quote_len": 182,
+      "core_pass": true,
+      "checks": {
+        "短引非空": true,
+        "短引在所报段落逐字可回查": true,
+        "段落非短引复制（独立上下文）": true,
+        "章节位置已给出": true,
+        "段落序号已给出": true,
+        "来源链接已给出且为 http(s)": true,
+        "arXiv 编号已给出": true,
+        "短引长度在 30–300 字内": true
+      }
+    },
+    {
+      "eid": "E02",
+      "target": "META-GUI",
+      "label_zh": "仅复用其数据/资源",
+      "title": "CoCo-Agent: A Comprehensive Cognitive MLLM Agent for Smartphone GUI Automation",
+      "quote_len": 105,
+      "core_pass": true,
+      "checks": {
+        "短引非空": true,
+        "短引在所报段落逐字可回查": true,
+        "段落非短引复制（独立上下文）": true,
+        "章节位置已给出": true,
+        "段落序号已给出": true,
+        "来源链接已给出且为 http(s)": true,
+        "arXiv 编号已给出": true,
+        "短引长度在 30–300 字内": true
+      }
+    },
+    {
+      "eid": "E03",
+      "target": "META-GUI",
+      "label_zh": "仅复用其数据/资源",
+      "title": "Enhancing Mobile\"How-to\"Queries with Automated Search Results Verification and Reranking",
+      "quote_len": 133,
+      "core_pass": true,
+      "checks": {
+        "短引非空": true,
+        "短引在所报段落逐字可回查": true,
+        "段落非短引复制（独立上下文）": true,
+        "章节位置已给出": true,
+        "段落序号已给出": true,
+        "来源链接已给出且为 http(s)": true,
+        "arXiv 编号已给出": true,
+        "短引长度在 30–300 字内": true
+      }
+    },
+    {
+      "eid": "E04",
+      "target": "META-GUI",
+      "label_zh": "仅复用其数据/资源",
+      "title": "VisionTasker: Mobile Task Automation Using Vision Based UI Understanding and LLM Task Planning",
+      "quote_len": 224,
+      "core_pass": true,
+      "checks": {
+        "短引非空": true,
+        "短引在所报段落逐字可回查": true,
+        "段落非短引复制（独立上下文）": true,
+        "章节位置已给出": true,
+        "段落序号已给出": true,
+        "来源链接已给出且为 http(s)": true,
+        "arXiv 编号已给出": true,
+        "短引长度在 30–300 字内": true
+      }
+    },
+    {
+      "eid": "E05",
+      "target": "META-GUI",
+      "label_zh": "仅复用其数据/资源",
+      "title": "OS-Kairos: Adaptive Interaction for MLLM-Powered GUI Agents",
+      "quote_len": 141,
+      "core_pass": true,
+      "checks": {
+        "短引非空": true,
+        "短引在所报段落逐字可回查": true,
+        "段落非短引复制（独立上下文）": true,
+        "章节位置已给出": true,
+        "段落序号已给出": true,
+        "来源链接已给出且为 http(s)": true,
+        "arXiv 编号已给出": true,
+        "短引长度在 30–300 字内": true
+      }
+    },
+    {
+      "eid": "E06",
+      "target": "ACT-SQL",
+      "label_zh": "明确正面评价",
+      "title": "Extractive Schema Linking for Text-to-SQL",
+      "quote_len": 101,
+      "core_pass": true,
+      "checks": {
+        "短引非空": true,
+        "短引在所报段落逐字可回查": true,
+        "段落非短引复制（独立上下文）": true,
+        "章节位置已给出": true,
+        "段落序号已给出": true,
+        "来源链接已给出且为 http(s)": true,
+        "arXiv 编号已给出": true,
+        "短引长度在 30–300 字内": true
+      }
+    },
+    {
+      "eid": "E07",
+      "target": "META-GUI",
+      "label_zh": "仅复用其数据/资源",
+      "title": "Mobile-Aptus: Confidence-Driven Proactive and Robust Interaction in MLLM-Based Mobile-Using Agents",
+      "quote_len": 150,
+      "core_pass": true,
+      "checks": {
+        "短引非空": true,
+        "短引在所报段落逐字可回查": true,
+        "段落非短引复制（独立上下文）": true,
+        "章节位置已给出": true,
+        "段落序号已给出": true,
+        "来源链接已给出且为 http(s)": true,
+        "arXiv 编号已给出": true,
+        "短引长度在 30–300 字内": true
+      }
+    }
+  ]
+}
