@@ -19,7 +19,7 @@ LABELS = {
     "extension": "在其基础上扩展改进",
     "positive_eval": "明确正面评价",
     "data_reuse": "仅复用其数据/资源",
-    "baseline": "作为对比基线",
+    "baseline": "作为对比基准",
     "background": "背景性或并列提及",
     "negative": "负面评价或指出局限",
     "unclear": "证据不足、无法判断",
@@ -31,16 +31,16 @@ STRENGTH = {"extension": 4, "adoption": 3, "positive_eval": 3, "data_reuse": 2, 
 
 def weaker(a: str, b: str) -> str:
     return a if STRENGTH.get(a, 0) <= STRENGTH.get(b, 0) else b
-ISSUABLE = POSITIVE | {"data_reuse"}
+ISSUABLE = POSITIVE | {"data_reuse", "baseline"}
 
 RULES = """判定口径（必须遵守）：
 - adoption：引用论文在自己的方法或系统里直接使用了目标论文的方法/模型/代码。
 - extension：在目标论文方法上做修改、扩展或迁移，并在正文说明继承关系。
 - positive_eval：正文对目标论文有明确褒义评价（如 effective、state-of-the-art、significantly improves），仅客观描述不算。
 - data_reuse：只用了目标论文的数据集、评测或资源，没有采用方法。不得写成采用方法。
-- baseline：只把目标论文作为实验对比基线。
+- baseline：在实验中把目标论文作为对比基线（计入 credit，报告中单独归类为“作为对比基准”，不混作正面评价）。如果引用的主旨是明确指出目标论文的缺陷或局限，而不只是报告其实验指标更低，应判为 negative 并过滤。
 - background：在相关工作或引言中与其他工作并列、泛泛提及。
-- negative：批评或指出其局限。
+- negative：批评或明确指出其缺陷/局限。
 - unclear：材料不足以判断。
 表述克制：不得拔高；只能依据给出的原文；短引必须逐字摘自原文（英文原句片段）。"""
 
@@ -111,7 +111,7 @@ def quote_in_text(quote: str, text: str) -> bool:
 TRIAGE_SYS = f"""你是引用分诊员。根据施引论文的标题和引用证据，粗判它如何引用目标论文，并给出深读优先级。
 引用证据有三种来源：Semantic Scholar 引用原句；在全文中定位到的引用所在句与段落（附章节名，「」内为引用所在句）；两者都没有时只有标题。
 {RULES}
-只输出 JSON：{{"guess": 上述英文标签之一, "priority": 0-100 的整数（越可能是采用/扩展/正面评价越高；只有标题时按标题相关度给中低分）, "reason": "不超过 30 字的中文理由"}}"""
+只输出 JSON：{{"guess": 上述英文标签之一, "priority": 0-100 的整数（越可能是采用/扩展/正面评价/复用数据/对比基线越高；只有标题时按标题相关度给中低分）, "reason": "不超过 30 字的中文理由"}}"""
 
 TRIAGE_BUDGET = 1500       # 每篇分诊证据的 token 上限（估计值）
 LOC_MAX_TOK = 150          # 全文定位：每处所在句 + 段落窗口的上限
@@ -187,7 +187,8 @@ def located_snippets(info: dict, pdf: bool = False) -> list[str]:
         else:
             body = para_window(o.get("paragraph", ""), o.get("sentence", ""))
         sec = o.get('section') or '未识别章节'
-        out.append(f"[{sec}{'（PDF 推断，可能不准）' if pdf else ''}] {body}")
+        via = f"；{o['via']}" if o.get("via") and o["via"] != "参考文献编号" else ""
+        out.append(f"[{sec}{'（PDF 推断，可能不准）' if pdf else ''}{via}] {body}")
     return out
 
 
@@ -1322,7 +1323,7 @@ CMD_SYS = """你是总控 Commander，只做全局决策，不判断单篇证据
 
 
 async def commander_quota(llm, summary: dict, bounds: list[int], board=None) -> dict:
-    user = (f"分诊汇总：{json.dumps(summary, ensure_ascii=False)}\n请决定本篇代表作按优先级深读的名额（{bounds[0]}–{bounds[1]} 之间的整数；大牛保底的论文另算，不占名额），"
+    user = (f"分诊汇总：{json.dumps(summary, ensure_ascii=False)}\n请决定本篇代表作按优先级深读的名额（{bounds[0]}–{bounds[1]} 之间的整数；初判正向必读与大牛保底的论文另算，不占名额），"
             "不设花费上限，不要以省钱为由压低名额；并说明理由。输出 {\"quota\": 整数, \"rationale\": \"不超过 80 字中文\"}")
     try:
         j = await llm.json_call(CMD_SYS, user, agent="commander", role="commander", thinking=True, max_tokens=2500)
@@ -1330,7 +1331,7 @@ async def commander_quota(llm, summary: dict, bounds: list[int], board=None) -> 
         if board is not None:
             llm_failed(board, "commander", e, scope="paper")
         hi = summary.get("优先级>=60")
-        readable = summary.get("可取得全文")
+        readable = summary.get("取到全文、可分析", summary.get("可取得全文"))
         base = hi if isinstance(hi, int) and hi > 0 else (readable if isinstance(readable, int) and readable > 0 else bounds[0])
         q = max(bounds[0], min(bounds[1], base))
         return {"quota": q, "fallback": True,

@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPORT_DIR = Path(__file__).resolve().parent / "reports"
 DEFAULT_RUN = ROOT / "runs" / "chenlu3-1216-115102"
 
-ISSUABLE = {"adoption", "extension", "positive_eval", "data_reuse"}
+ISSUABLE = {"adoption", "extension", "positive_eval", "data_reuse", "baseline"}
 STRENGTH = {"extension": 4, "adoption": 3, "positive_eval": 3, "data_reuse": 2, "baseline": 1,
             "background": 0, "negative": 0, "unclear": 0}
 LABEL_ZH = {"adoption": "直接采用", "extension": "扩展改进", "positive_eval": "正面评价", "data_reuse": "复用数据/资源",

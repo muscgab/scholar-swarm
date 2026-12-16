@@ -10,7 +10,7 @@
  "insurance_min_priority": 35,
  "insurance_flagged": true,
  "random_check_ratio": 0.1,
- "concurrency": 10,
+ "concurrency": 20,
  "budget_usd": null,
  "prestige_thresholds": {
   "h_index": 50,

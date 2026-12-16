@@ -41,6 +41,7 @@ def export_html_url(ax: str) -> str:
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = json.loads((ROOT / "configs" / "defaults.json").read_text(encoding="utf-8"))
+POS_GUESS = {"adoption", "extension", "positive_eval", "data_reuse", "baseline"}  # 分诊初判为这几类的一律深读，不占名额（含对比基线，用户决定 2026-12-17）
 
 
 def _index_update(entry: dict):
@@ -255,7 +256,32 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
             it["_self"] = "非独立：作者中有与目标学者同名者（未能确认是否本人）"
             nonind_n += 1
         pool.append(it)
+    # 只有 OpenAlex 记录的论文常常缺 arXiv 编号，但开放链接指向 arxiv.org：从链接里取出编号，改走 GCS / export，不去 arxiv.org 主站
+    n_ax_from_url = 0
+    for it in pool:
+        cp = it["citingPaper"]
+        if (cp.get("externalIds") or {}).get("ArXiv"):
+            continue
+        u = (cp.get("openAccessPdf") or {}).get("url") or ""
+        if is_arxiv_host(urlsplit(u).hostname):
+            m = re.search(r"/(?:abs|pdf|html)/(\d{4}\.\d{4,5})(?:v\d+)?", u)
+            if m:
+                cp["externalIds"] = dict(cp.get("externalIds") or {}, ArXiv=m.group(1))
+                n_ax_from_url += 1
+    if n_ax_from_url:
+        b.status(lead, "working", f"从开放链接补出 arXiv 编号 {n_ax_from_url} 篇")
+    has_ft = lambda it: bool((it["citingPaper"].get("externalIds") or {}).get("ArXiv") or (it["citingPaper"].get("openAccessPdf") or {}).get("url"))
+    # 用户决定（2026-12-17）：拿不到全文的施引论文从一开始就不要。补完 arXiv 编号后，没有任何全文来源（没有 arXiv 编号、
+    # 也没有开放 PDF）的直接排除，后面查作者、分诊、深读都不碰它们，只计数；下载失败的要试过才知道，在分诊前排除。
+    n_pool_all = len(pool)
+    no_source = [it for it in pool if not has_ft(it)]
+    for it in no_source:
+        it["_no_ft"] = "没有全文来源"
+    pool = [it for it in pool if has_ft(it)]
+    b.say(lead, f"排除自引后 {n_pool_all} 篇；其中 {len(no_source)} 篇没有任何全文来源（没有 arXiv 编号、也没有开放 PDF），"
+                "直接排除，不查作者、不分诊、不深读，只计数。")
     cap = cfg.get("triage_cap")
+    sampled_from = len(pool) if cap and len(pool) > cap else None
     if cap and len(pool) > cap:
         pool = random.Random(cfg.get("seed", 7)).sample(pool, cap)
         b.say(lead, f"施引论文超过 {cap} 篇，随机抽 {cap} 篇进入分诊（规则写入报告）。")
@@ -359,70 +385,87 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
             deep_docs[key] = asyncio.ensure_future(_get_deep(p))
         return await deep_docs[key]
     pc.get_doc = get_deep
-    pc.locate = lambda d: locate(d, tpaper["match_patterns"], t_first, target["year"], tpaper["short"])
+    pc.locate = lambda d: locate(d, tpaper["match_patterns"], t_first, target["year"], tpaper["short"], target["authors"])
 
     tri = f"triage-{k}"
     b.spawn(tri, "triage", f"Triage · {tpaper['short']}", parent=lead,
             info={"desc": "无状态模型筛选器（non-thinking）：对每篇施引论文独立快速初筛，不带工具"})
     b.msg(lead, tri, "dispatch", f"分诊 {len(pool)} 篇")
-    # 只有 OpenAlex 记录的论文常常缺 arXiv 编号，但开放链接指向 arxiv.org：从链接里取出编号，改走 GCS / export，不去 arxiv.org 主站
-    n_ax_from_url = 0
-    for it in pool:
-        cp = it["citingPaper"]
-        if (cp.get("externalIds") or {}).get("ArXiv"):
-            continue
-        u = (cp.get("openAccessPdf") or {}).get("url") or ""
-        if is_arxiv_host(urlsplit(u).hostname):
-            m = re.search(r"/(?:abs|pdf|html)/(\d{4}\.\d{4,5})(?:v\d+)?", u)
-            if m:
-                cp["externalIds"] = dict(cp.get("externalIds") or {}, ArXiv=m.group(1))
-                n_ax_from_url += 1
-    if n_ax_from_url:
-        b.status(lead, "working", f"从开放链接补出 arXiv 编号 {n_ax_from_url} 篇")
-    has_ft = lambda it: bool((it["citingPaper"].get("externalIds") or {}).get("ArXiv") or (it["citingPaper"].get("openAccessPdf") or {}).get("url"))
     ins_min_prio = int(cfg.get("insurance_min_priority") or 0)
     is_ins_cand = lambda it: bool(it.get("_list_hits") or (cfg.get("insurance_flagged", True) and it.get("_flags")))
     need = [it for it in pool if has_ft(it)]
     pf_min = cfg.get("html_prefetch_min_priority", 50)
     prefetched: dict[str, dict] = {}  # arXiv 号 -> item
     cnt = {"loc": 0, "tri": 0}
-    if need:
-        b.say(tri, f"{len(need)} 篇有全文：逐篇下载并定位引用处（有 S2 原句的与原句合并），定位完立即分诊；其余 {len(pool) - len(need)} 篇直接分诊。")
+    if pool:
+        b.say(tri, f"{len(need)} 篇有全文来源：逐篇下载并定位引用处（有 S2 原句的与原句合并），定位完立即分诊；"
+                   "下载失败或全文中定位不到引用（且无 S2 原句）的不在分析范围，不分诊（只计数）。")
 
     async def one(it):
         if is_fused():
             return
+        if not has_ft(it):  # 用户决定（2026-12-17）：拿不到全文的施引论文不在分析范围，不分诊、不深读，只计数
+            it["_no_ft"] = "没有全文来源"
+            return
         if has_ft(it):
+            d = None
             try:
                 d, note = await get_pdf(it["citingPaper"])
                 if d is None:
                     it["_locate_note"] = note
+                    it["_no_ft"] = "下载失败"
+                    cnt["loc"] += 1
+                    return
                 else:
                     info = pc.locate(d)
                     it["_located"] = A.located_snippets(info, pdf=(d.kind == "pdf"))
-                    it["_locate_note"] = f"{note}：定位到 {len(it['_located'])} 处" if it["_located"] else f"{note}：全文中未定位到引用"
+                    if not it["_located"]:
+                        # 用户决定（2026-12-17 D4）：定位修完仍定位不到的丢弃（不分诊不深读，只计数）；有 S2 原句的保留
+                        s2_kept, _ = A.clean_contexts(it.get("contexts") or [])
+                        if not s2_kept:
+                            it["_locate_note"] = f"{note}：全文中未定位到引用（不在分析范围）"
+                            it["_no_ft"] = "全文中定位不到引用"
+                            cnt["loc"] += 1
+                            return
+                        it["_locate_note"] = f"{note}：全文中未定位到引用（保留 S2 原句）"
+                    else:
+                        it["_locate_note"] = f"{note}：定位到 {len(it['_located'])} 处"
             except asyncio.CancelledError:
                 raise
             except Exception as e:  # noqa
                 it["_locate_note"] = f"定位出错：{e!r}"[:120]
+                if d is None:  # 下载本身出错：同样算拿不到全文
+                    it["_no_ft"] = "下载失败"
+                    cnt["loc"] += 1
+                    return
+                s2_kept, _ = A.clean_contexts(it.get("contexts") or [])
+                if not s2_kept:
+                    it["_no_ft"] = "全文中定位不到引用"
+                    cnt["loc"] += 1
+                    return
             cnt["loc"] += 1
         if is_fused():
             return
         it["_tri"] = await A.triage(llm, b, target, it, tri)
         cnt["tri"] += 1
         if cnt["tri"] % 10 == 0 or cnt["tri"] == len(pool):
-            b.status(tri, "working", f"定位 {cnt['loc']}/{len(need)}，分诊 {cnt['tri']}/{len(pool)}")
+            b.status(tri, "working", f"定位 {cnt['loc']}/{len(need)}，分诊 {cnt['tri']}")
         ax = (it["citingPaper"].get("externalIds") or {}).get("ArXiv")
-        ins_ok = is_ins_cand(it) and it["_tri"]["priority"] >= ins_min_prio
-        if S.html and ax and not is_fused() and (it["_tri"]["priority"] >= pf_min or ins_ok):  # 边分诊边预取深读 HTML
+        is_pos_guess = it["_tri"]["guess"] in POS_GUESS
+        ins_ok = (is_ins_cand(it) and it["_tri"]["priority"] >= ins_min_prio) or is_pos_guess
+        if S.html and ax and not is_fused() and (it["_tri"]["priority"] >= pf_min or ins_ok):  # 边分诊边预取深读 HTML（初判正向必读同样预取）
             prefetched[ax] = it
-            S.html.request(export_html_url(ax), prio=it["_tri"]["priority"] + (100 if ins_ok else 0))
+            S.html.request(export_html_url(ax), prio=it["_tri"]["priority"] + (120 if is_pos_guess else (100 if ins_ok else 0)))
     b.status(tri, "working", f"分诊 0/{len(pool)}")
     await _run_tasks_with_deadline([one(it) for it in pool], eff_deadline(), S.fuse_grace_s, trigger_fuse)
     triaged_pool = [it for it in pool if "_tri" in it]
-    if S.html and prefetched:  # 预取上限：深读名额上限的 1.5 倍（大牛保底优先），其余未发出的取消
+    dl_failed = [it for it in pool if it.get("_no_ft") == "下载失败"]
+    not_located = [it for it in pool if it.get("_no_ft") == "全文中定位不到引用"]
+    out_scope = no_source + dl_failed + not_located
+    oos = {"no_source": len(no_source), "download_failed": len(dl_failed), "not_located": len(not_located)}
+    if S.html and prefetched:  # 预取上限：深读名额上限的 1.5 倍（初判正向必读与大牛保底优先），其余未发出的取消
         cap = math.ceil(cfg.get("html_prefetch_ratio", 1.5) * cfg["quota_bounds"][1])
-        order = sorted(prefetched.items(), key=lambda kv: (not is_ins_cand(kv[1]), -kv[1]["_tri"]["priority"]))
+        order = sorted(prefetched.items(), key=lambda kv: (kv[1]["_tri"]["guess"] not in POS_GUESS, not is_ins_cand(kv[1]), -kv[1]["_tri"]["priority"]))
         for ax, _ in order[cap:]:
             S.html.cancel(export_html_url(ax))
     dist = {}
@@ -440,8 +483,12 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
              "s2_sentences_raw": sum(e["s2_raw"] for e in evs), "s2_sentences_kept": sum(e["s2_kept"] for e in evs),
              "s2_sentences_used": sum(e["s2_used"] for e in evs), "s2_dropped_fragments_dups": sum(e["s2_dropped"] for e in evs),
              "budget_cut_papers": sum(bool(e["budget_cut"]) for e in evs), "with_fulltext": len(need),
+             "fulltext_downloaded": len(triaged_pool) + len(not_located),
              "located_paragraphs": sum(e["located"] for e in evs),
              "locate_failed": sum(1 for it in need if not it.get("_located")),
+             "out_of_scope_no_fulltext": len(out_scope), "out_of_scope_no_source": oos["no_source"],
+             "out_of_scope_download_failed": oos["download_failed"], "out_of_scope_not_located": oos["not_located"],
+             "fulltext_ok": len(triaged_pool),
              "tokens_est_total": sum(toks), "tokens_est_mean": round(sum(toks) / max(1, len(toks)), 1), "tokens_est_max": max(toks or [0]),
              "budget": A.TRIAGE_BUDGET, "loc_max_tokens": A.LOC_MAX_TOK}
     b.notes.setdefault("triage_evidence", {})[tpaper["short"]] = tstat
@@ -452,13 +499,16 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                                  "guess": it["_tri"]["guess"], "priority": it["_tri"]["priority"], "reason": it["_tri"].get("reason"),
                                  "evidence": it["_tri"]["evidence"], "evidence_text": it["_tri"].pop("_text", "")}, ensure_ascii=False) + "\n")
     b.write(tri, "triage_evidence", f"{tpaper['short']} 分诊证据：S2 原句 {tstat['source_s2']} 篇、全文定位 {tstat['source_located']} 篇、"
-            f"仅标题 {tstat['title_only']} 篇；证据约 {tstat['tokens_est_total']:,} tokens")
-    readable = [it for it in triaged_pool if has_ft(it)]
-    b.status(tri, "done", "分诊完成" if len(triaged_pool) == len(pool) else f"分诊 {len(triaged_pool)}/{len(pool)}（保险触发）")
+            f"原句+定位 {tstat['source_both']} 篇、仅标题 {tstat['title_only']} 篇；定位不到排除 {oos['not_located']} 篇；证据约 {tstat['tokens_est_total']:,} tokens")
+    readable = triaged_pool  # 进入分诊的均已取到全文且定位到引用（或有 S2 原句）；其余在 out_scope 里，不在分析范围
+    b.status(tri, "done", "分诊完成" if len(triaged_pool) + len(dl_failed) + len(not_located) == len(pool)
+             else f"分诊 {len(triaged_pool)}/{len(pool) - len(dl_failed) - len(not_located)}（保险触发）")
     b.msg(tri, "commander", "report", f"{tpaper['short']} 分诊：" + "，".join(f"{A.LABELS[x]} {v}" for x, v in sorted(dist.items(), key=lambda z: -z[1])[:4]))
 
     hi = sum(1 for it in triaged_pool if it["_tri"]["priority"] >= 60)
-    summary = {"代表作": tpaper["short"], "可分析施引论文": len(triaged_pool), "可取得全文": len(readable), "分诊分布": dist, "优先级>=60": hi,
+    summary = {"代表作": tpaper["short"], "施引论文（合并去重、排除自引后）": n_pool_all, "取到全文、可分析": len(triaged_pool),
+               "不在分析范围（无来源/下载失败/定位不到）": f"{len(out_scope)}（无来源 {oos['no_source']}、下载失败 {oos['download_failed']}、定位不到 {oos['not_located']}）",
+               "分诊分布": dist, "优先级>=60": hi,
                "含名单同名作者的论文": hit_papers, "已花费（标价，不设上限）": f"${S.ledger.total['list_cost']:.3f}"}
     if is_fused():
         trigger_fuse()
@@ -483,8 +533,12 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
             return True
         return False
 
-    n_ins = n_main = n_rand_actual = 0
+    n_pos = n_ins = n_main = n_rand_actual = 0
     if not is_fused() and quota > 0:
+        # 用户决定（2026-12-17）：分诊初判为正向或对比基准的一律深读，不论优先级，不占名额。
+        for it in sorted(readable, key=lambda x: -x["_tri"]["priority"]):
+            if it["_tri"]["guess"] in POS_GUESS and pick(it, f"分诊初判为正向（必读）：{A.LABELS[it['_tri']['guess']]}，优先级 {it['_tri']['priority']}"):
+                n_pos += 1
         ins_cap = cfg.get("insurance_cap")  # None：不设上限；0：关闭保底
         ins = [it for it in readable if is_ins_cand(it) and it["_tri"]["priority"] >= ins_min_prio]
         ins.sort(key=lambda x: (not x["_list_hits"], -x["_tri"]["priority"]))
@@ -514,7 +568,8 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
         for ax in set(prefetched) - chosen_ax:
             S.html.cancel(export_html_url(ax))
     unread_hi = [it for it in triaged_pool if it not in readable and it["_tri"]["priority"] >= 60]
-    b.say(lead, f"派发 {len(chosen)} 篇深读：大牛保底 {n_ins}（另算不占名额），按优先级 {n_main}，随机抽查 {n_rand_actual}；{len(unread_hi)} 篇高优先级无开放全文。")
+    b.say(lead, f"派发 {len(chosen)} 篇深读：初判正向必读 {n_pos}、大牛保底 {n_ins}（都另算不占名额），按优先级 {n_main}，"
+                f"随机抽查 {n_rand_actual}；{len(out_scope)} 篇不在分析范围（无来源 {oos['no_source']}、下载失败 {oos['download_failed']}、定位不到 {oos['not_located']}）。")
 
     auditor = A.Auditor(pc)
     drafts = []
@@ -701,7 +756,11 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
     pinfo = {"short": tpaper["short"], "title": target["title"], "year": target["year"], "id": tpaper["id"],
              "selection_note": tpaper.get("selection_note"), "raw": len(raw), "merged": len(merged), "dedup_removed": dup, "sources": src,
              "self_excluded": self_n, "non_independent": nonind_n, "triaged": len(triaged_pool), "readable": len(readable),
-             "quota": quota, "quota_why": q["rationale"], "deep_read": len(drafts), "insurance": n_ins, "random": n_rand_actual,
+             "pool": n_pool_all, "out_of_scope_no_fulltext": len(out_scope), "out_of_scope_no_source": oos["no_source"],
+             "out_of_scope_download_failed": oos["download_failed"], "out_of_scope_not_located": oos["not_located"],
+             "triage_sampled_from": sampled_from,
+             "quota": quota, "quota_why": q["rationale"], "deep_read": len(drafts), "positive_guess_must_read": n_pos,
+             "insurance": n_ins, "random": n_rand_actual, "baseline_as_credit": True,
              "no_fulltext": sum(1 for d in drafts if d["finding"].get("no_fulltext")), "high_priority_unreadable": len(unread_hi),
              "deep_dist": by, "issued": sum(1 for e in S.issued if e["target"] == tpaper["short"]),
              "authors_unique": uniq, "list_hit_papers": hit_papers, "flag_papers": flag_n, "ecosystem": eco_data}
@@ -863,7 +922,7 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
         coverage = {"代表作": [p["short"] for p in S.papers], "签发证据": len(S.issued), "存疑": len(S.uncertain),
                     "深读合计": sum(p.get("deep_read", 0) for p in S.papers), "过滤合计": len(S.filtered),
                     "已花费（标价，不设上限）": f"${S.ledger.total['list_cost']:.3f}", "模型调用": S.ledger.total["calls"],
-                    "各代表作": {p["short"]: {k2: p.get(k2) for k2 in ("merged", "self_excluded", "triaged", "readable", "deep_read", "issued", "high_priority_unreadable")} for p in S.papers}}
+                    "各代表作": {p["short"]: {k2: p.get(k2) for k2 in ("merged", "self_excluded", "pool", "out_of_scope_no_fulltext", "out_of_scope_not_located", "triaged", "readable", "positive_guess_must_read", "deep_read", "issued")} for p in S.papers}}
         rounds, fuse = 0, int(cfg.get("extra_round_fuse") or 3)
         while True:
             if not S.papers:  # 没有可调研的代表作：不必让模型判断，直接停止
@@ -872,7 +931,7 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
             coverage = {"代表作": [p["short"] for p in S.papers], "签发证据": len(S.issued), "存疑": len(S.uncertain),
                         "深读合计": sum(p.get("deep_read", 0) for p in S.papers), "过滤合计": len(S.filtered),
                         "已花费（标价，不设上限）": f"${S.ledger.total['list_cost']:.3f}", "模型调用": S.ledger.total["calls"],
-                        "各代表作": {p["short"]: {**{k2: p.get(k2) for k2 in ("merged", "self_excluded", "triaged", "readable", "deep_read", "issued", "high_priority_unreadable", "deep_dist")},
+                        "各代表作": {p["short"]: {**{k2: p.get(k2) for k2 in ("merged", "self_excluded", "pool", "out_of_scope_no_fulltext", "out_of_scope_not_located", "triaged", "readable", "positive_guess_must_read", "deep_read", "issued", "deep_dist")},
                                               **(S.remaining[p["short"]]() if p["short"] in S.remaining else {})} for p in S.papers},
                         "已追加深读轮数": rounds}
             if S.is_run_fused():

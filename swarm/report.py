@@ -20,14 +20,15 @@ except Exception:  # noqa
     style_hits = bad_numbers = None
 
 LABELS = {"adoption": "直接采用", "extension": "扩展改进", "positive_eval": "正面评价", "data_reuse": "复用数据或资源",
-          "baseline": "对比基线", "background": "背景提及", "negative": "指出局限", "unclear": "无法判断", "uncertain": "存疑"}
+          "baseline": "作为对比基准", "background": "背景提及", "negative": "指出局限", "unclear": "无法判断", "uncertain": "存疑"}
 ZH2KEY = {"直接采用其方法": "adoption", "在其基础上扩展改进": "extension", "明确正面评价": "positive_eval", "仅复用其数据/资源": "data_reuse",
-          "作为对比基线": "baseline", "背景性或并列提及": "background", "负面评价或指出局限": "negative", "证据不足、无法判断": "unclear"}
+          "作为对比基线": "baseline", "作为对比基准": "baseline", "背景性或并列提及": "background", "负面评价或指出局限": "negative", "证据不足、无法判断": "unclear"}
 ORDER = ["adoption", "extension", "positive_eval", "data_reuse", "baseline", "background", "negative", "unclear", "uncertain"]
 POSITIVE = {"adoption", "extension", "positive_eval", "data_reuse"}
+CREDIT_KEYS = POSITIVE | {"baseline"}
 OK_VERDICTS = {"confirmed", "likely", "web"}
 COLORS = {"adoption": "#0066cc", "extension": "#4a90d9", "positive_eval": "#7fb2e5", "data_reuse": "#8e7cc3",
-          "baseline": "#a1a1a6", "background": "#c7c7cc", "negative": "#d98a6a", "unclear": "#e5e5ea", "uncertain": "#e3b341"}
+          "baseline": "#2a9d8f", "background": "#c7c7cc", "negative": "#d98a6a", "unclear": "#e5e5ea", "uncertain": "#e3b341"}
 AUDIT_ZH = {"pass": "通过", "downgrade": "降级", "reject": "驳回", "need_more": "要求补证"}
 FUSE_KIND = {"steps": "步数上限", "wallclock": "运行时间上限", "repeat": "重复调用保险", "cap": "次数上限", "timeout": "超时"}
 
@@ -104,6 +105,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .pill{display:inline-block;font-size:12px;line-height:20px;padding:0 9px;border-radius:999px;border:1px solid var(--line2);color:var(--fg2);white-space:nowrap}
 .pill.k-adoption,.pill.k-extension,.pill.k-positive_eval{border-color:#b7d3f2;color:var(--blue);background:#f2f7fd}
 .pill.k-data_reuse{border-color:#d8d0ee;color:#5a4a9c;background:#f7f5fc}
+.pill.k-baseline{border-color:#b2dfd9;color:#1f7a6f;background:#f0faf8}
 .pill.star{border-color:var(--goldline);color:var(--gold);background:var(--goldbg)}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -320,26 +322,69 @@ def _version_txt(v: str | None) -> str:
 
 # ------------------------------------------------------------------ 各部分
 
+def _scope_new(p) -> bool:
+    """2026-12-17 起的运行：拿不到全文（及后续定位不到引用）的施引论文不在分析范围（只计数）。旧运行没有这个字段，沿用旧写法。"""
+    return p.get("out_of_scope_no_fulltext") is not None
+
+
+def _has_baseline_credit(D) -> bool:
+    """2026-12-17 D3 起的运行：对比基线计入 credit 且单独归类为“作为对比基准”。"""
+    return any(p.get("baseline_as_credit") for p in D["papers"]) or any(_key(e.get("label")) == "baseline" for e in D["ev"])
+
+
+def _issuable_keys(D) -> set[str]:
+    return CREDIT_KEYS if _has_baseline_credit(D) else POSITIVE
+
+
+def _scope_line(p) -> str:
+    pool, ft, oos = p.get("pool") or 0, p.get("readable") or 0, p.get("out_of_scope_no_fulltext") or 0
+    ns = p.get("out_of_scope_no_source") or 0
+    df = p.get("out_of_scope_download_failed") or 0
+    if p.get("out_of_scope_not_located") is not None:
+        nl = p.get("out_of_scope_not_located") or 0
+        return (f"排除自引后的 {_num(pool)} 篇施引论文里，进入分诊 {_num(ft)} 篇（{_pct(ft, pool)}）；"
+                f"不在分析范围共 {_num(oos)} 篇（没有全文来源 {_num(ns)} 篇、下载失败 {_num(df)} 篇、"
+                f"取到全文但全文中定位不到引用 {_num(nl)} 篇），没有分诊和深读。")
+    return (f"排除自引后的 {_num(pool)} 篇施引论文里，取到全文 {_num(ft)} 篇（{_pct(ft, pool)}）；"
+            f"拿不到全文的 {_num(oos)} 篇（没有全文来源 {_num(ns)} 篇、下载失败 "
+            f"{_num(df)} 篇）不在分析范围，没有分诊和深读。")
+
+
 def _findings(D) -> str:
     """开头的“主要发现”：逐篇代表作一句，再一句知名学者，全部由代码按数据生成。"""
     items = []
     single = len(D["papers"]) == 1
+    base_credit = _has_baseline_credit(D)
+    iss_keys = _issuable_keys(D)
     for p in D["papers"]:
         if p.get("error"):
             items.append(f"<li><b>{esc(p.get('short'))}</b>　没有完成：{esc(p['error'])}</li>")
             continue
         evs = [e for e in D["ev"] if e.get("target") == p["short"]]
+        pos_evs = [e for e in evs if _key(e.get("label")) in POSITIVE]
+        base_evs = [e for e in evs if _key(e.get("label")) == "baseline"]
         groups: dict[str, list] = {}
-        for e in evs:
+        for e in pos_evs:
             groups.setdefault(_key(e.get("label")), []).append(e)
         parts = [f"{LABELS.get(k, k)} {len(groups[k])} 条（" + "、".join(f'<a href="#{esc(e["eid"])}">{esc(_short_title(e.get("title")))}</a>' for e in groups[k]) + "）"
                  for k in ORDER if k in groups]
+        base_part = (f"作为对比基准 {len(base_evs)} 条（" + "、".join(f'<a href="#{esc(e["eid"])}">{esc(_short_title(e.get("title")))}</a>' for e in base_evs) + "）"
+                     if base_evs else "")
         fd = _final_dist(D, p["short"], single)
+        head = (f"取到全文可分析的 {_num(p.get('readable'))} 篇施引论文（共 {_num(p.get('pool'))} 篇）中，" if _scope_new(p) else "")
         if evs:
-            line = f"深读 {_num(p.get('deep_read'))} 篇，签发 {len(evs)} 条正向证据：" + "，".join(parts) + "。"
+            rate = (f"（占可分析的 {_pct(len(evs), p.get('readable') or 0)}，占全部施引的 {_pct(len(evs), p.get('pool') or 0)}）"
+                    if _scope_new(p) else "")
+            if base_evs and pos_evs:
+                line = (head + f"深读 {_num(p.get('deep_read'))} 篇，签发 {len(evs)} 条证据{rate}："
+                        + f"实质性正向引用 {len(pos_evs)} 条（" + "，".join(parts) + f"）；另{base_part}。")
+            elif base_evs:
+                line = head + f"深读 {_num(p.get('deep_read'))} 篇，无实质性正向引用，另签发{base_part}{rate}。"
+            else:
+                line = head + f"深读 {_num(p.get('deep_read'))} 篇，签发 {len(evs)} 条正向证据{rate}：" + "，".join(parts) + "。"
         else:
-            line = f"深读 {_num(p.get('deep_read'))} 篇，没有签发正向证据。"
-            other = max(((k, v) for k, v in fd.items() if k not in POSITIVE), key=lambda x: x[1], default=None)
+            line = head + f"深读 {_num(p.get('deep_read'))} 篇，没有签发{'证据' if base_credit else '正向证据'}。"
+            other = max(((k, v) for k, v in fd.items() if k not in iss_keys), key=lambda x: x[1], default=None)
             if other:
                 line += f"深读结论最多的是{LABELS.get(other[0], other[0])}（{other[1]} 篇）。"
         star = [e for e in evs if any(a.get("titles") for a in e.get("authors_detail") or [])]
@@ -411,7 +456,9 @@ def _people(D) -> str:
     else:
         out.append("<p>签发证据的施引论文作者里没有核实头衔的学者。</p>")
     if s_ft:
-        out.append("<h4>深读过、未签发的论文里的头衔学者</h4><p class=\"small\">这些论文深读后判为基线、背景、指出局限或无法判断，不计入正向证据。</p>"
+        ft_desc = ("这些论文深读后判为背景提及、指出局限或无法判断，未签发。"
+                   if _has_baseline_credit(D) else "这些论文深读后判为基线、背景、指出局限或无法判断，不计入正向证据。")
+        out.append(f"<h4>深读过、未签发的论文里的头衔学者</h4><p class=\"small\">{ft_desc}</p>"
                    + "".join(_sch_card(p, False) for p in s_ft))
     if hi:
         rows = []
@@ -503,18 +550,29 @@ def _paper(D, p) -> str:
     extra = p.get("extra_rounds") or []
     n_extra = sum(x.get("n") or 0 for x in extra)
     deep, ins, rnd = p.get("deep_read") or 0, p.get("insurance") or 0, p.get("random") or 0
-    prio = max(deep - ins - rnd - n_extra, 0)
-    comp = [f"按分诊优先级 {prio} 篇", f"大牛保底 {ins} 篇", f"随机抽查 {rnd} 篇"]
+    pos_mr = p.get("positive_guess_must_read") or 0
+    prio = max(deep - pos_mr - ins - rnd - n_extra, 0)
+    comp = []
+    if p.get("positive_guess_must_read") is not None:
+        comp.append(f"初判正向必读 {pos_mr} 篇")
+    comp += [f"按分诊优先级 {prio} 篇", f"大牛保底 {ins} 篇", f"随机抽查 {rnd} 篇"]
     if extra:
         comp.append("Commander 追加 " + "、".join(f"第 {esc(x.get('round'))} 轮 {esc(x.get('n'))} 篇" for x in extra))
     quota_label = "Commander 初定名额" if extra else "Commander 定的名额"
     tcap = D["cfg"].get("triage_cap")
     non_self = max((p.get("merged") or 0) - (p.get("self_excluded") or 0), 0)
-    tcap_txt = (f"超出分诊上限 {_num(tcap)} 篇，随机抽样 {_num(p.get('triaged'))} 篇进入分诊。"
-                if tcap and p.get("triaged") is not None and non_self > p.get("triaged") else "")
-    pos_before = sum(v for k, v in dd.items() if k in POSITIVE)
-    pos_after = sum(v for k, v in fd.items() if k in POSITIVE)
-    audit_line = (f"分析员初判为正向的 {pos_before} 篇，经红队审计后签发 {pos_after} 条。" if dd else "")
+    if _scope_new(p):
+        tcap_txt = (f"有全文来源的 {_num(p.get('triage_sampled_from'))} 篇超出分诊上限 {_num(tcap)} 篇，随机抽样 {_num(tcap)} 篇。"
+                    if p.get("triage_sampled_from") else "")
+    else:
+        tcap_txt = (f"超出分诊上限 {_num(tcap)} 篇，随机抽样 {_num(p.get('triaged'))} 篇进入分诊。"
+                    if tcap and p.get("triaged") is not None and non_self > p.get("triaged") else "")
+    base_credit = _has_baseline_credit(D)
+    iss_keys = _issuable_keys(D)
+    pos_before = sum(v for k, v in dd.items() if k in iss_keys)
+    pos_after = sum(v for k, v in fd.items() if k in iss_keys)
+    audit_line = ((f"分析员初判可签发（含对比基准）的 {pos_before} 篇，经红队审计后签发 {pos_after} 条。" if base_credit
+                   else f"分析员初判为正向的 {pos_before} 篇，经红队审计后签发 {pos_after} 条。") if dd else "")
     bars = ""
     if dd or fd:
         bars = '<div class="bars">' + (f"<span>分析员初判</span>{_dist_bar(dd)}" if dd else "") + (f"<span>审计后</span>{_dist_bar(fd)}" if fd else "") + "</div>"
@@ -565,18 +623,29 @@ def _paper(D, p) -> str:
 <table><tr><th>仓库</th><th class="num">星标</th><th class="num">Fork</th><th>说明</th></tr>{eco_rows}</table>
 <p class="small">获取时间 {esc(eco.get("fetched") or "未记录")}。仓库与代表作的对应关系没有逐一核实。</p></div></details>""")
     if evs:
-        body = "".join(_ev_card(e) for e in evs)
+        pos_evs = [e for e in evs if _key(e.get("label")) != "baseline"]
+        base_evs = [e for e in evs if _key(e.get("label")) == "baseline"]
+        if base_evs:
+            sec_parts = []
+            if pos_evs:
+                sec_parts.append(f"<h4>实质性正向引用（{len(pos_evs)} 条）</h4>" + "".join(_ev_card(e) for e in pos_evs))
+            sec_parts.append(f"<h4>作为对比基准（{len(base_evs)} 条）</h4>"
+                             '<p class="small">以下论文在实验中将代表作作为对比基线，计入影响力 credit，单独归类，不混作正面评价。</p>'
+                             + "".join(_ev_card(e) for e in base_evs))
+            body = "".join(sec_parts)
+        else:
+            body = "".join(_ev_card(e) for e in evs)
     else:
-        other = max(((k, v) for k, v in fd.items() if k not in POSITIVE), key=lambda x: x[1], default=None)
-        body = "<p>这篇代表作在本次深读范围内没有签发正向证据。" + (
+        other = max(((k, v) for k, v in fd.items() if k not in iss_keys), key=lambda x: x[1], default=None)
+        body = f"<p>这篇代表作在本次深读范围内没有签发{'证据' if base_credit else '正向证据'}。" + (
             f"深读结论最多的是{LABELS.get(other[0], other[0])}（{other[1]} 篇），见<a href=\"#filtered\">未签发的深读结果</a>。" if other else "") + "</p>"
     yr = f"（{esc(p.get('year'))}）" if p.get("year") else ""
     return f"""<h3 id="p-{esc(_slug(p.get('short')))}">{esc(p['short'])}</h3>
 <p class="small">{esc(p.get('title'))}{yr}{('　选择理由：' + esc(p.get('selection_note'))) if p.get('selection_note') else ''}</p>
 <div class="stats"><div><b>{_num(p.get('merged'))}</b><span>施引论文</span></div><div><b>{_num(p.get('triaged'))}</b><span>分诊</span></div>
-<div><b>{_num(p.get('readable'))}</b><span>有全文</span></div><div><b>{_num(p.get('deep_read'))}</b><span>深读</span></div><div><b>{_num(len(evs))}</b><span>签发证据</span></div></div>
+<div><b>{_num(p.get('readable'))}</b><span>{'取到全文' if _scope_new(p) else '有全文'}</span></div><div><b>{_num(p.get('deep_read'))}</b><span>深读</span></div><div><b>{_num(len(evs))}</b><span>签发证据</span></div></div>
 <p class="small">施引论文来源：{src}。排除自引 {_num(p.get('self_excluded'))} 篇；与代表作作者重合的 {_num(p.get('non_independent'))} 篇保留，标为非独立。{tcap_txt}
-深读 {_num(deep)} 篇：{"、".join(comp)}（{quota_label} {_num(p.get('quota'))} 篇）。分诊优先级 ≥ 60 但拿不到全文的 {_num(p.get('high_priority_unreadable'))} 篇没有深读。</p>
+深读 {_num(deep)} 篇：{"、".join(comp)}（{quota_label} {_num(p.get('quota'))} 篇）。{_scope_line(p) if _scope_new(p) else f"分诊优先级 ≥ 60 但拿不到全文的 {_num(p.get('high_priority_unreadable'))} 篇没有深读。"}</p>
 {bars}
 {body}
 {eco_block}"""
@@ -688,13 +757,16 @@ def _method(D) -> str:
     else:
         web = "本次没有做网页搜索。"
     cases = sorted({e.get("auditor_case") for e in D["ev"] if e.get("auditor_case")})
-    n_pos = sum(v for p in D["papers"] for k, v in ((_key(a), b) for a, b in (p.get("deep_dist") or {}).items()) if k in POSITIVE)
+    base_credit = _has_baseline_credit(D)
+    iss_keys = _issuable_keys(D)
+    n_pos = sum(v for p in D["papers"] for k, v in ((_key(a), b) for a, b in (p.get("deep_dist") or {}).items()) if k in iss_keys)
     if D["n_auditors"]:
-        red = f"本次论文红队派出 {D['n_auditors']} 个审计员（分析员初判为正向的共 {n_pos} 篇），签发的 {len(D['ev'])} 条证据分别由 {len(cases)} 个审计员审过。"
+        red = (f"本次论文红队派出 {D['n_auditors']} 个审计员（分析员初判可签发的共 {n_pos} 篇），签发的 {len(D['ev'])} 条证据分别由 {len(cases)} 个审计员审过。"
+               if base_credit else f"本次论文红队派出 {D['n_auditors']} 个审计员（分析员初判为正向的共 {n_pos} 篇），签发的 {len(D['ev'])} 条证据分别由 {len(cases)} 个审计员审过。")
     elif cases:
         red = f"签发的 {len(D['ev'])} 条证据分别由 {len(cases)} 个审计员审过。"
     else:
-        red = "本次没有需要审计的正向初判。" if not D["ev"] else ""
+        red = "本次没有需要审计的候选初判。" if (not D["ev"] and base_credit) else ("本次没有需要审计的正向初判。" if not D["ev"] else "")
     eco_red = f"生态红队（Eco Red Team）另派出 {D['n_eco_auditors']} 个独立生态审计员复核开源项目归属。" if D.get("n_eco_auditors") else ""
     ins_cap = cfg.get("insurance_cap")
     ins_min = cfg.get("insurance_min_priority")
@@ -712,12 +784,24 @@ def _method(D) -> str:
     role_rows = "".join(f"<tr><td>{esc(r)}</td><td class='num'>{_num(v.get('calls'))}</td><td class='num'>{_num(v.get('input'))}</td><td class='num'>{_num(v.get('output'))}</td><td class='num'>${(v.get('list_cost') or 0):.4f}</td></tr>"
                         for r, v in sorted(by_role.items(), key=lambda kv: -(kv[1].get("list_cost") or 0)))
     style_ref = "（见附录）" if _has_style_section(D) else ""
+    has_not_loc = any(p.get("out_of_scope_not_located") is not None for p in D["papers"])
+    has_must_read = any(p.get("positive_guess_must_read") is not None for p in D["papers"])
+    triage_scope_txt = (
+        "只对取到全文且定位到引用（或有 S2 引用原句）的施引论文分诊；没有全文来源、下载失败或取到全文但全文中定位不到引用（且无 S2 原句）的不在分析范围，只计数；每篇"
+        if has_not_loc else
+        ("只对取到全文的施引论文分诊（拿不到全文的不在分析范围，只计数）；每篇" if any(_scope_new(p) for p in D["papers"]) else "每篇施引论文")
+    )
+    deep_must_txt = ("分诊初判为采用、扩展、正面评价、复用数据或对比基准的一律深读且不占名额；其余" if has_must_read else "")
+    base_method_li = (
+        "\n<li><b>对比基准口径</b>：在实验中把目标论文作为对比基线计入 credit，在报告中单独归类为「作为对比基准」，不混作正面评价；若引用的主旨是明确指出目标论文的缺陷或局限（而不只是报告实验指标更低），判为负向并过滤。</li>"
+        if base_credit else ""
+    )
     return f"""<ul class="plain">
 <li><b>时间范围</b>：{esc(cfg.get('time_window', '代表作发表至今'))}。</li>
 <li><b>施引论文来源</b>：Semantic Scholar 引用接口与 OpenAlex（只用元数据），按规范化标题合并。</li>
 <li><b>自引</b>：目标学者署名的施引论文不计入；与代表作作者重合的保留，标为非独立。</li>
-<li><b>分诊</b>：每篇施引论文做一次{tri_mode}，依据 S2 给出的引用原句和全文里定位到的引用段落；两者都没有的只凭标题。</li>
-<li><b>深读</b>：每篇一个分析员智能体，可以读原文、全文搜索、请求身份核验。名单按分诊优先级取 Commander 定的名额，另加大牛保底{ins_txt}和随机抽查。Commander 看完结果可以追加深读{turns_txt}。</li>
+<li><b>分诊</b>：{triage_scope_txt}做一次{tri_mode}，依据 S2 给出的引用原句和全文里定位到的引用段落（定位时排除混入正文的参考文献条目）；两者都没有的{'已按规则丢弃' if has_not_loc else '只凭标题'}。</li>
+<li><b>深读</b>：每篇一个分析员智能体，可以读原文、全文搜索、请求身份核验。{deep_must_txt}按分诊优先级取 Commander 定的名额，另加大牛保底{ins_txt}和随机抽查。Commander 看完结果可以追加深读{turns_txt}。</li>{base_method_li}
 <li><b>红队</b>：每条正向初判由 Red Team 派一个独立审计员复核。审计员看不到分析员的推理，可以自己读原文，只能维持或降级；与分析员意见不一致时，由 Commander 取较弱的结论或标为存疑。{red}{eco_red}</li>
 <li><b>头衔</b>：与 ACL / AAAI / ACM / ISCA Fellow、图灵奖、CCF 会士、两院信息学部院士、美国 NAE/NAS（CS）、IJCAI 卓越研究奖、SIGIR Academy 等官方/公开名单比对，同名者由模型对照单位和研究方向判断是否同一人。{web}</li>
 <li><b>全文</b>：arXiv 论文取 GCS 公开桶的 PDF 或 export.arxiv.org 的 HTML，其余取开放 PDF。PDF 推断的章节名可能不准。</li>
@@ -766,11 +850,20 @@ def _limits(D) -> str:
         if p.get("error"):
             continue
         non_self = max((p.get("merged") or 0) - (p.get("self_excluded") or 0), 0)
-        cap_part = (f"排除自引后剩余 {_num(non_self)} 篇，受分诊上限（{_num(tcap)} 篇）限制随机抽样 {_num(p.get('triaged'))} 篇进入分诊；"
-                    if tcap and p.get("triaged") is not None and non_self > p.get("triaged") else "")
-        li.append(f"{esc(p['short'])}：{cap_part}有全文的 {_num(p.get('readable'))} 篇里深读了 {_num(p.get('deep_read'))} 篇"
-                  f"（{_pct(p.get('deep_read') or 0, p.get('readable') or 0)}）；分诊优先级 ≥ 60 但拿不到全文的 {_num(p.get('high_priority_unreadable'))} 篇没有读。"
-                  "没有深读的论文不代表没有正向引用。")
+        if _scope_new(p):
+            cap_part = (f"有全文来源的 {_num(p.get('triage_sampled_from'))} 篇受分诊上限（{_num(tcap)} 篇）限制随机抽样；"
+                        if p.get("triage_sampled_from") else "")
+        else:
+            cap_part = (f"排除自引后剩余 {_num(non_self)} 篇，受分诊上限（{_num(tcap)} 篇）限制随机抽样 {_num(p.get('triaged'))} 篇进入分诊；"
+                        if tcap and p.get("triaged") is not None and non_self > p.get("triaged") else "")
+        if _scope_new(p):
+            li.append(f"{esc(p['short'])}：{cap_part}{_scope_line(p)}取到全文的 {_num(p.get('readable'))} 篇里深读了 {_num(p.get('deep_read'))} 篇"
+                      f"（{_pct(p.get('deep_read') or 0, p.get('readable') or 0)}）。没有深读的论文不代表没有正向引用；"
+                      "拿不到全文的论文是否有正向引用，本报告不作判断。")
+        else:
+            li.append(f"{esc(p['short'])}：{cap_part}有全文的 {_num(p.get('readable'))} 篇里深读了 {_num(p.get('deep_read'))} 篇"
+                      f"（{_pct(p.get('deep_read') or 0, p.get('readable') or 0)}）；分诊优先级 ≥ 60 但拿不到全文的 {_num(p.get('high_priority_unreadable'))} 篇没有读。"
+                      "没有深读的论文不代表没有正向引用。")
     for line in _fuse_lines(D):
         li.append(esc(line) + ' 明细见<a href="#fuses">附录</a>。')
     W = _web_counts(D)
@@ -932,6 +1025,12 @@ def render(run_dir, out_name: str = "report.html") -> Path:
     when = (D["started"] or "").replace("T", " ")[:16]
     meta = "　·　".join(x for x in (f"运行时间 {esc(when)}" if when else "", f"时间范围 {esc(D['cfg'].get('time_window'))}" if D["cfg"].get("time_window") else "",
                                    f"运行编号 {esc(D['run_id'])}") if x)
+    base_credit = _has_baseline_credit(D)
+    ev_stat_label = "签发证据" if base_credit else "正向证据"
+    find_note = ("签发证据包含实质性正向引用（直接采用、扩展改进、明确正面评价、复用数据或资源），以及单独归类的「作为对比基准」（不混作正面评价），均经红队审计通过。只统计深读过的论文。"
+                 if base_credit else "正向证据指施引论文直接采用、扩展改进、明确正面评价或复用了代表作，并经红队审计通过。只统计深读过的论文。")
+    filt_note = ("深读后判为背景提及、指出局限或无法判断的论文，按结论分组。理由是分析员原文。"
+                 if base_credit else "深读后判为基线、背景、指出局限或无法判断的论文，按结论分组。理由是分析员原文。")
     page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(t.get('name'))} · 代表作引用调研</title><style>{CSS}</style></head><body>
 <nav><div><a href="#find">主要发现</a><a href="#people">知名学者的引用</a><a href="#papers">证据</a><a href="#filtered">未签发的深读结果</a><a href="#method">方法与范围</a><a href="#limits">局限与未知</a><a href="#appendix">附录</a></div></nav>
@@ -940,17 +1039,17 @@ def render(run_dir, out_name: str = "report.html") -> Path:
 <h1>{esc(t.get('name'))}</h1>
 <p class="lede">{esc(t.get('label') or t.get('affiliation') or '')}{('　指令：' + esc(D['instruction'])) if D['instruction'] else ''}</p>
 <p class="meta">{meta}</p>
-<div class="stats"><div><b>{len(papers)}</b><span>代表作</span></div><div><b>{_num(sum(p.get('merged') or 0 for p in papers))}</b><span>施引论文</span></div>
-<div><b>{deep}</b><span>深读</span></div><div><b>{len(ev)}</b><span>正向证据</span></div><div><b>{len(sch)}</b><span>深读论文中的头衔学者</span></div></div>
+<div class="stats"><div><b>{len(papers)}</b><span>代表作</span></div><div><b>{_num(sum(p.get('merged') or 0 for p in papers))}</b><span>施引论文</span></div>{f"<div><b>{_num(sum(p.get('readable') or 0 for p in papers))}</b><span>{'可分析' if any(p.get('out_of_scope_not_located') is not None for p in papers) else '取到全文'}</span></div>" if any(_scope_new(p) for p in papers) else ""}
+<div><b>{deep}</b><span>深读</span></div><div><b>{len(ev)}</b><span>{ev_stat_label}</span></div><div><b>{len(sch)}</b><span>深读论文中的头衔学者</span></div></div>
 <h2 id="find">主要发现</h2>
 {_findings(D)}
-<p class="small">正向证据指施引论文直接采用、扩展改进、明确正面评价或复用了代表作，并经红队审计通过。只统计深读过的论文。</p>
+<p class="small">{find_note}</p>
 <h2 id="people">知名学者的引用</h2>
 {_people(D)}
 <h2 id="papers">证据</h2>
 {''.join(_paper(D, p) for p in papers) or '<p>没有代表作数据。</p>'}
 <h2 id="filtered">未签发的深读结果</h2>
-<p class="small">深读后判为基线、背景、指出局限或无法判断的论文，按结论分组。理由是分析员原文。</p>
+<p class="small">{filt_note}</p>
 {_filtered(D)}
 <h2 id="method">方法与范围</h2>
 {_method(D)}
