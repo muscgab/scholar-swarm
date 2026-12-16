@@ -32,18 +32,32 @@ LABEL_ZH = {"adoption": "直接采用", "extension": "扩展改进", "positive_e
             "baseline": "对比基线", "background": "背景提及", "negative": "指出局限", "unclear": "无法判断"}
 
 
+def _make_key(eid=None, title=None, year=None, venue=None) -> str:
+    """为每条论文生成稳定唯一键：优先 eid，其次 title+year+venue 组合。
+    用于 prepare 输出和 score 比对，避免仅按 title 建索引导致的同题名错配。"""
+    if eid:
+        return f"eid:{eid}"
+    parts = [t for t in ((title or "").strip(), str(year) if year is not None else "", (venue or "").strip()) if t]
+    return "|".join(parts) if parts else ""
+
+
 def _collect(run_dir: Path) -> list[dict]:
     evs = json.loads((run_dir / "evidence.json").read_text(encoding="utf-8"))
     cov = json.loads((run_dir / "coverage.json").read_text(encoding="utf-8"))
     rows = []
     for e in evs:
-        rows.append({"src": "issued", "eid": e["eid"], "title": e["title"], "year": e.get("year"),
-                     "venue": e.get("venue"), "arxiv": e.get("arxiv"), "url": e.get("url"),
+        eid = e["eid"]
+        title, year, venue = e["title"], e.get("year"), e.get("venue")
+        rows.append({"src": "issued", "key": _make_key(eid, title, year, venue),
+                     "eid": eid, "title": title, "year": year, "venue": venue,
+                     "arxiv": e.get("arxiv"), "url": e.get("url"),
                      "system_label": e["label"], "system_label_zh": e.get("label_zh"),
                      "quote": e.get("quote"), "section": e.get("section"), "rationale": e.get("rationale")})
     for d in (cov.get("filtered") or []):
-        rows.append({"src": "filtered", "eid": None, "title": d.get("title"), "year": d.get("year"),
-                     "venue": d.get("venue"), "arxiv": None, "url": None,
+        title, year, venue = d.get("title"), d.get("year"), d.get("venue")
+        rows.append({"src": "filtered", "key": _make_key(None, title, year, venue),
+                     "eid": None, "title": title, "year": year, "venue": venue,
+                     "arxiv": None, "url": None,
                      "system_label": d.get("label"), "system_label_zh": LABEL_ZH.get(d.get("label")),
                      "quote": d.get("quote"), "section": d.get("section"), "rationale": d.get("rationale")})
     return rows
@@ -75,9 +89,28 @@ def score(gold_path: Path) -> dict:
     items = [it for it in g["items"] if it.get("gold_label") in LABELS]
     if not items:
         sys.exit("gold 文件里没有可用的 gold_label（应为 labels 之一）")
-    sys_label = {it["title"]: it["system_label"] for it in g["items"]}
-    y_true = [it["gold_label"] for it in items]
-    y_pred = [sys_label[it["title"]] for it in items]
+
+    # 1) 兼容检查：所有条目是否都有稳定 key？如果有任何条目缺失 key，回退到 title 索引但要做重复检测
+    use_key = all(it.get("key") for it in g["items"])
+    if not use_key:
+        print(f"⚠ gold 文件 {gold_path.name} 含旧格式条目（无 key 字段），将回退到 title 索引。", file=sys.stderr)
+
+    if use_key:
+        sys_label = {it["key"]: it["system_label"] for it in g["items"]}
+        y_true = [it["gold_label"] for it in items]
+        y_pred = [sys_label[it["key"]] for it in items]
+    else:
+        # 旧格式：用 title 建索引，但必须先做重复检测——若存在同题名不同论文会导致覆盖错配
+        title_counts: Counter = Counter((it.get("title") or "").strip() for it in g["items"])
+        dup_titles = [t for t, c in title_counts.items() if c > 1 and t]
+        if dup_titles:
+            msg = (f"❌ gold 文件里存在 {len(dup_titles)} 组重题名（例如：{dup_titles[0][:80]}），"
+                   f"仅按 title 索引会导致系统标签错配。建议重新运行 prepare 生成带 key 字段的新模板。")
+            print(msg, file=sys.stderr)
+            sys.exit(msg)
+        sys_label = {it["title"]: it["system_label"] for it in g["items"]}
+        y_true = [it["gold_label"] for it in items]
+        y_pred = [sys_label[it["title"]] for it in items]
 
     # 混淆矩阵
     cm = {a: Counter() for a in LABELS}
