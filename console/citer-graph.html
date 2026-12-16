@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引用影响力关系图谱 · Scholar Swarm</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font:14px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:#0f1419;color:#d7dee6;display:flex;flex-direction:column;overflow:hidden}
+  header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid #262d36;background:#141b22;flex-wrap:wrap}
+  header h1{font-size:15px;margin:0;font-weight:600}
+  header .sub{color:#8b98a5;font-size:12px}
+  select,button{background:#1d262f;color:#d7dee6;border:1px solid #34404c;border-radius:6px;padding:5px 10px;font:inherit}
+  button{cursor:pointer}
+  button.active{border-color:#5e8bff;color:#a9c4ff}
+  .spacer{flex:1}
+  #legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:#9aa7b3}
+  #legend .item{display:flex;align-items:center;gap:4px}
+  #legend .sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+  #legend .sw.dia{width:0;height:0;border-radius:0;border:5px solid transparent;border-bottom:0;border-top:9px solid #f9a825}
+  #main{flex:1;display:flex;min-height:0}
+  #graph{flex:1;min-width:0}
+  #panel{width:340px;border-left:1px solid #262d36;background:#141b22;overflow-y:auto;padding:14px;display:none}
+  #panel h2{margin:0 0 8px;font-size:15px;word-break:break-word}
+  #panel .k{color:#8b98a5;font-size:12px;margin:8px 0 2px}
+  #panel .quote{background:#1a222b;border-left:3px solid #5e8bff;padding:6px 8px;font-size:12.5px;color:#c8d2dc;white-space:pre-wrap;word-break:break-word}
+  #panel a{color:#7fa3ff;word-break:break-all}
+  #panel .badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;margin-right:4px}
+  #hint{position:absolute;left:14px;bottom:14px;color:#7b8794;font-size:12px;pointer-events:none}
+  .node text{fill:#c3cdd6;font-size:11px;pointer-events:none}
+  .edge{stroke:#3a4652;stroke-opacity:.55}
+  .edge.hl{stroke:#5e8bff;stroke-opacity:1;stroke-width:2}
+  .node .outline{stroke:#0b0f13;stroke-width:1}
+  .node:hover{cursor:pointer}
+  .tooltip{position:absolute;pointer-events:none;background:#1d262f;border:1px solid #34404c;border-radius:6px;padding:6px 9px;font-size:12px;max-width:280px;display:none;box-shadow:0 4px 12px rgba(0,0,0,.4);z-index:10}
+</style>
+</head>
+<body>
+<header>
+  <h1>引用影响力关系图谱</h1>
+  <span class="sub">代表作 → 施引论文（按引用性质着色） → 高影响力引用者</span>
+  <span class="spacer"></span>
+  <label class="sub" for="runSel">运行</label>
+  <select id="runSel"></select>
+  <button id="toggleFilt">显示被过滤论文</button>
+  <div id="legend">
+    <span class="item"><span class="sw" style="background:#5e35b1"></span>代表作</span>
+    <span class="item"><span class="sw" style="background:#2e7d32"></span>直接采用</span>
+    <span class="item"><span class="sw" style="background:#00838f"></span>扩展改进</span>
+    <span class="item"><span class="sw" style="background:#1565c0"></span>正面评价</span>
+    <span class="item"><span class="sw" style="background:#ef6c00"></span>复用数据</span>
+    <span class="item"><span class="sw" style="background:#8a96a1"></span>基线/背景/局限</span>
+    <span class="item"><span class="sw dia"></span>高影响力引用者</span>
+  </div>
+</header>
+<div id="main">
+  <svg id="graph"></svg>
+  <div id="panel"></div>
+</div>
+<div id="hint">拖动节点 · 滚轮缩放 · 点击节点查看细节</div>
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const LABEL_ZH={adoption:"直接采用",extension:"扩展改进",positive_eval:"正面评价",data_reuse:"复用数据/资源",
+  baseline:"对比基线",background:"背景提及",negative:"指出局限",unclear:"无法判断"};
+const COLOR={adoption:"#2e7d32",extension:"#00838f",positive_eval:"#1565c0",data_reuse:"#ef6c00",
+  baseline:"#9e9e9e",background:"#8a96a1",negative:"#c62828",unclear:"#f9a825"};
+const HI_H=50, HI_C=10000; // 与系统 prestige_thresholds 一致
+
+let showFilt=false;
+let allNodes=[],allEdges=[];
+const svg=d3.select("#graph");
+const g=svg.append("g");
+const tip=d3.select("#tooltip");
+const panel=d3.select("#panel");
+
+async function init(){
+  try{
+    const idx=await (await fetch("/runs/index.json")).json();
+    const sel=d3.select("#runSel");
+    const list=idx.length?idx:[];
+    sel.selectAll("option").data(list).enter().append("option")
+      .attr("value",d=>d.run_id).text(d=>`${d.run_id}${d.instruction?(" · "+d.instruction):""}`);
+    const preferred=list.find(r=>r.run_id.includes("chenlu3"))||list[0];
+    if(preferred){sel.property("value",preferred.run_id);loadRun(preferred.run_id);}
+    sel.on("change",()=>loadRun(sel.property("value")));
+  }catch(e){tip.html("无法载入运行列表："+e).style("display","block");}
+}
+
+async function loadRun(runId){
+  let ev=[],cov={};
+  try{ev=await (await fetch(`/runs/${runId}/evidence.json`)).json();}catch(e){ev=[];}
+  try{cov=await (await fetch(`/runs/${runId}/coverage.json`)).json();}catch(e){cov={};}
+  const papers=cov.papers||[];
+  const filtered=cov.filtered||[];
+
+  const nodes=[],edges=[];
+  const nid=new Map();
+  const ensure=(id,make)=>{ if(!nid.has(id)){const n=make();nodes.push(n);nid.set(id,n);} return nid.get(id); };
+
+  for(const p of papers){
+    if(p.error)continue;
+    ensure("target:"+p.short,()=>({id:"target:"+p.short,type:"target",short:p.short,title:p.title,
+      deep_read:p.deep_read||0,issued:p.issued||0,raw:p.merged||0}));
+  }
+
+  for(const e of ev){
+    const cid="citing:"+(e.eid||e.title);
+    ensure(cid,()=>({id:cid,type:"citing",kind:"issued",title:e.title,year:e.year,venue:e.venue,
+      label:e.label,label_zh:e.label_zh,quote:e.quote,section:e.section,para:e.para,url:e.url,
+      rationale:e.rationale,authors:e.authors_detail||[]}));
+    const t=nid.get("target:"+e.target);
+    if(t)edges.push({source:t.id,target:cid,kind:"cite",label:e.label_zh});
+    for(const a of (e.authors_detail||[])){
+      const hi=(a.titles&&a.titles.length>0)||(a.h!=null&&a.h>=HI_H)||(a.cites!=null&&a.cites>=HI_C);
+      if(!hi)continue;
+      const aid="author:"+(a.name||"");
+      ensure(aid,()=>({id:aid,type:"author",name:a.name,role:a.role,h:a.h,cites:a.cites,
+        affiliation:a.affiliation,titles:a.titles||[]}));
+      edges.push({source:cid,target:aid,kind:"author"});
+    }
+  }
+
+  for(const d of filtered){
+    const cid="citingF:"+(d.title||("x"+Math.random().toString(36).slice(2)));
+    ensure(cid,()=>({id:cid,type:"citing",kind:"filtered",title:d.title,year:d.year,venue:d.venue,
+      label:d.label,label_zh:LABEL_ZH[d.label]||d.label,rationale:d.rationale}));
+    const t=nid.get("target:"+d.target);
+    if(t)edges.push({source:t.id,target:cid,kind:"cite",label:LABEL_ZH[d.label]||d.label});
+  }
+
+  allNodes=nodes;allEdges=edges;
+  d3.select("#toggleFilt").text(`显示被过滤论文（${filtered.length}）`).classed("active",false);
+  showFilt=false;
+  render();
+}
+
+function visibleNodes(){
+  return allNodes.filter(n=>n.type!=="citing"||n.kind!=="filtered"||showFilt);
+}
+function visibleEdges(){
+  const ids=new Set(visibleNodes().map(n=>n.id));
+  return allEdges.filter(e=>ids.has(e.source)&&ids.has(e.target));
+}
+function edgeKey(e){const s=(e.source&&e.source.id)||e.source, t=(e.target&&e.target.id)||e.target;return s+"|"+t;}
+
+function render(){
+  g.selectAll("*").remove();
+  const nodes=visibleNodes();
+  const edges=visibleEdges().map(e=>({source:e.source,target:e.target,kind:e.kind,label:e.label}));
+  const W=svg.node().clientWidth,H=svg.node().clientHeight;
+
+  const link=g.append("g").selectAll("line").data(edges).enter().append("line")
+    .attr("class",e=>"edge "+(e.kind==="author"?"author":"cite"))
+    .attr("stroke-dasharray",e=>e.kind==="author"?"3,3":null);
+
+  const node=g.append("g").selectAll("g").data(nodes).enter().append("g")
+    .attr("class","node")
+    .on("click",(ev,n)=>{ev.stopPropagation();detail(n);highlight(n.id);})
+    .on("mouseenter",(ev,n)=>{showTip(tipText(n),ev);})
+    .on("mousemove",(ev)=>moveTip(ev))
+    .on("mouseleave",()=>tip.style("display","none"))
+    .call(d3.drag()
+      .on("start",(ev,n)=>{if(!ev.active)sim.alphaTarget(.3).restart();n.fx=n.x;n.fy=n.y;})
+      .on("drag",(ev,n)=>{n.fx=ev.x;n.fy=ev.y;})
+      .on("end",(ev,n)=>{if(!ev.active)sim.alphaTarget(0);n.fx=null;n.fy=null;}));
+
+  node.each(function(n){
+    const s=d3.select(this);
+    if(n.type==="target"){
+      s.append("circle").attr("r",16).attr("fill","#5e35b1").attr("class","outline");
+      s.append("text").attr("dy",28).attr("text-anchor","middle").text(n.short);
+    }else if(n.type==="author"){
+      s.append("path").attr("d","M0,-11 L9,7 L0,4 L-9,7 Z").attr("fill","#f9a825").attr("class","outline");
+      s.append("text").attr("dy",22).attr("text-anchor","middle").text(n.name);
+    }else{
+      const r=n.kind==="issued"?8:5;
+      s.append("circle").attr("r",r).attr("fill",COLOR[n.label]||"#8a96a1").attr("class","outline")
+        .attr("stroke",n.kind==="issued"?"#e8f5e9":"#2a323b");
+    }
+  });
+
+  const sim=d3.forceSimulation(nodes)
+    .force("link",d3.forceLink(edges).id(d=>d.id).distance(e=>e.kind==="author"?42:90).strength(.5))
+    .force("charge",d3.forceManyBody().strength(n=>n.type==="target"?-420:-180).distanceMax(420))
+    .force("collide",d3.forceCollide(n=>n.type==="target"?30:(n.type==="author"?18:14)).iterations(2))
+    .force("center",d3.forceCenter(W/2,H/2))
+    .force("x",d3.forceX(W/2).strength(.04)).force("y",d3.forceY(H/2).strength(.04));
+
+  sim.on("tick",()=>{
+    link.attr("x1",e=>e.source.x).attr("y1",e=>e.source.y)
+        .attr("x2",e=>e.target.x).attr("y2",e=>e.target.y);
+    node.attr("transform",n=>`translate(${n.x},${n.y})`);
+  });
+
+  svg.on("click",()=>{panel.style("display","none");clearHighlight();});
+  svg.call(d3.zoom().scaleExtent([.3,4]).on("zoom",ev=>g.attr("transform",ev.transform)))
+     .on("dblclick.zoom",null);
+}
+
+function highlight(id){
+  const nset=new Set([id]),eset=new Set();
+  visibleEdges().forEach(e=>{
+    const s=(e.source&&e.source.id)||e.source, t=(e.target&&e.target.id)||e.target;
+    if(s===id||t===id){nset.add(s);nset.add(t);eset.add(s+"|"+t);}
+  });
+  g.selectAll(".edge").classed("hl",e=>eset.has(edgeKey(e)));
+  g.selectAll(".node").attr("opacity",n=>nset.has(n.id)?1:.25);
+}
+function clearHighlight(){
+  g.selectAll(".edge").classed("hl",false);
+  g.selectAll(".node").attr("opacity",1);
+}
+
+function tipText(n){
+  if(n.type==="target")return `${n.short} · 深读 ${n.deep_read} 篇 · 签发 ${n.issued} 条`;
+  if(n.type==="author")return `${n.name}${n.titles.length?" · "+n.titles.map(t=>t.title).join("、"):""} · h=${n.h??"—"} · 被引=${n.cites??"—"}`;
+  return `${n.label_zh||""} · ${(n.title||"").slice(0,60)}`;
+}
+function showTip(html,ev){tip.html(html).style("display","block");moveTip(ev);}
+function moveTip(ev){const x=ev.pageX+12,y=ev.pageY-8;tip.style("left",x+"px").style("top",y+"px");}
+
+function detail(n){
+  panel.style("display","block");
+  if(n.type==="target"){
+    panel.html(`<h2>${n.short}</h2><div class="k">代表作</div><div>${n.title||""}</div>
+      <div class="k">覆盖统计</div><div>合并施引 ${n.raw||"—"} 篇 · 深读 ${n.deep_read} 篇 · 签发证据 ${n.issued} 条</div>`);
+  }else if(n.type==="author"){
+    panel.html(`<h2>${n.name}</h2><div class="k">高影响力引用者</div>
+      <div>作者序位：${n.role||"—"}；h=${n.h??"—"}；被引=${n.cites??"—"}</div>
+      <div class="k">头衔</div><div>${n.titles.length?n.titles.map(t=>`${t.title} ${t.year||""}`).join("、"):"（本次未确认头衔，达 h/被引门槛）"}</div>
+      <div class="k">单位</div><div>${n.affiliation||"—"}</div>`);
+  }else{
+    const isIssued=n.kind==="issued";
+    const badge=`<span class="badge" style="background:${COLOR[n.label]||'#555'}">${n.label_zh||LABEL_ZH[n.label]||""}</span>`;
+    panel.html(`<h2>${n.title||""}</h2><div>${badge}${n.year||""}${n.venue?" · "+n.venue:""}</div>
+      ${isIssued?`<div class="k">原文短引</div><div class="quote">${n.quote||""}</div>
+        <div class="k">位置</div><div>${n.section||"—"}${n.para!=null?"（段落 #"+n.para+"）":""}</div>
+        <div class="k">分析员理由</div><div>${n.rationale||""}</div>
+        ${n.url?`<div class="k">来源</div><a href="${n.url}" target="_blank">${n.url}</a>`:""}`:
+        `<div class="k">过滤原因</div><div>${n.rationale||LABEL_ZH[n.label]||""}</div>`}`);
+  }
+}
+
+d3.select("#toggleFilt").on("click",function(){
+  showFilt=!showFilt;
+  d3.select(this).classed("active",showFilt);
+  render();
+});
+
+window.addEventListener("resize",()=>render());
+init();
+</script>
+</body>
+</html>

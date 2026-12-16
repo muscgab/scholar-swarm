@@ -1,0 +1,82 @@
+{
+  "run_id": "chenlu3-1216-115102",
+  "总证据数": 7,
+  "成功下载并完成回查": 7,
+  "短引在真实全文逐字命中": 7,
+  "短引在真实全文中找不到（真实性失败）": 0,
+  "下载失败（技术限制，如实说明）": 0,
+  "无 arXiv 编号": 0,
+  "深度可回查率（命中 / 成功下载）": 1.0,
+  "逐条": [
+    {
+      "eid": "E01",
+      "title": "MobiBench: Multi-Branch, Modular Benchmark for Mobile GUI Agents",
+      "arxiv": "2512.12634",
+      "url": "https://export.arxiv.org/html/2512.12634",
+      "status": "found",
+      "quote": "we sampled tasks and screenshots from existing single-path datasets—LlamaTouch, MobileGPT, Meta-GUI, and AndroidWorld—and adopted their original annotations as the default trajectory",
+      "section_claimed": "3. MobiBench › 3.1. Multi-Branch Static Dataset › 3.1.2. Dataset Construction.",
+      "note": ""
+    },
+    {
+      "eid": "E02",
+      "title": "CoCo-Agent: A Comprehensive Cognitive MLLM Agent for Smartphone GUI Automation",
+      "arxiv": "2402.11941",
+      "url": "https://export.arxiv.org/html/2402.11941",
+      "status": "found",
+      "quote": "META-GUI Sun et al. (2022b) smartphone dataset is originally released for multimodal dialogue generation.",
+      "section_claimed": "4 Experiments › 4.1 Dataset",
+      "note": ""
+    },
+    {
+      "eid": "E03",
+      "title": "Enhancing Mobile\"How-to\"Queries with Automated Search Results Verification and Reranking",
+      "arxiv": "2404.08860",
+      "url": "https://export.arxiv.org/html/2404.08860",
+      "status": "found",
+      "quote": "was created based on META-GUI ( Sun et al., 2022 ) , a multimodal dataset for task-oriented conversational agents running on Android.",
+      "section_claimed": "4. Experiments › 4.3. System Configurations › 4.3.3. Pre-training Reranking Models › Synthetic dataset for pre-training",
+      "note": ""
+    },
+    {
+      "eid": "E04",
+      "title": "VisionTasker: Mobile Task Automation Using Vision Based UI Understanding and LLM Task Planning",
+      "arxiv": "2312.11190",
+      "url": "https://export.arxiv.org/html/2312.11190",
+      "status": "found",
+      "quote": "setting our method against two recent methods across four expansive UI control benchmark datasets: MoTIF ( Burns et al., 2021 ) , META ( Sun et al., 2022 ) , UGIF ( Venkatesh et al., 2022 ) , and AITW ( Rawles et al., 2023 )",
+      "section_claimed": "7. Evaluation › 7.2. Performance on One-step Prediction across Public Datasets › 7.2.1. Datasets",
+      "note": ""
+    },
+    {
+      "eid": "E05",
+      "title": "OS-Kairos: Adaptive Interaction for MLLM-Powered GUI Agents",
+      "arxiv": "2503.16465",
+      "url": "https://export.arxiv.org/html/2503.16465",
+      "status": "found",
+      "quote": "Also, we confirm OS-Kairos’s effectiveness on two well-established GUI benchmarks: Meta-GUI Sun et al. (2022) and AITZ Zhang et al. (2024b) .",
+      "section_claimed": "1 Introduction",
+      "note": ""
+    },
+    {
+      "eid": "E06",
+      "title": "Extractive Schema Linking for Text-to-SQL",
+      "arxiv": "2501.17174",
+      "url": "https://export.arxiv.org/html/2501.17174",
+      "status": "found",
+      "quote": "ACT-SQL Zhang et al. (2023) finds this to be an effective way to elaborate on the schema description.",
+      "section_claimed": "3 Approach › 3.4 Focused Schema",
+      "note": ""
+    },
+    {
+      "eid": "E07",
+      "title": "Mobile-Aptus: Confidence-Driven Proactive and Robust Interaction in MLLM-Based Mobile-Using Agents",
+      "arxiv": "2605.28629",
+      "url": "https://export.arxiv.org/html/2605.28629",
+      "status": "found",
+      "quote": "We conducted experiments on multiple benchmarks, including OS-Kairos [ 31 ] , AITZ [ 23 ] , Meta-GUI [ 45 ], and the AndroidControl [ 46 ] benchmarks.",
+      "section_claimed": "V EXPERIMENTS › V-A Experiment Setup",
+      "note": ""
+    }
+  ]
+}
