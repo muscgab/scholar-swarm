@@ -46,6 +46,7 @@
   <label class="sub" for="runSel">运行</label>
   <select id="runSel"></select>
   <button id="toggleFilt">显示被过滤论文</button>
+  <button id="backConsole" style="display:none" title="返回 Console 的 Agent 拓扑视图">← 返回 Console</button>
   <div id="legend">
     <span class="item"><span class="sw" style="background:#5e35b1"></span>代表作</span>
     <span class="item"><span class="sw" style="background:#2e7d32"></span>直接采用</span>
@@ -253,6 +254,27 @@ d3.select("#toggleFilt").on("click",function(){
 
 window.addEventListener("resize",()=>render());
 init();
+
+/* ---------------- 作为 Console 内嵌 iframe 时的联动 ---------------- */
+// 检测是否被 iframe 嵌入：嵌入时隐藏 run picker（父页面的 run picker 已经同步），显示"返回 Console"按钮
+const IN_IFRAME = (self !== top);
+if(IN_IFRAME){
+  d3.select("#runSel").style("display","none");
+  d3.select('label[for="runSel"]').style("display","none");
+  d3.select("#backConsole").style("display","inline-block").on("click",()=>{
+    if(parent && parent.postMessage) parent.postMessage({type:"scholar-swarm:close-citer"},"*");
+  });
+}
+// 监听父页面发来的 runId 切换指令
+window.addEventListener("message",ev=>{
+  if(!ev.data || ev.data.type !== "scholar-swarm:run") return;
+  const id = String(ev.data.runId || "").trim();
+  if(!id) return;
+  const sel = document.getElementById("runSel");
+  // 如果 runSel 里没有这个 runId（比如 iframe 先加载了旧默认 run），选它
+  if([...sel.options].some(o => o.value === id)){ sel.value = id; loadRun(id); }
+  else { loadRun(id); }
+});
 </script>
 </body>
 </html>
