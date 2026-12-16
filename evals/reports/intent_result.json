@@ -1,0 +1,59 @@
+{
+  "gold_file": "intent_gold_chenlu3-1216-115102.json",
+  "标注样本数": 40,
+  "准确率": 1.0,
+  "macro-F1": 1.0,
+  "micro-F1": 1.0,
+  "各类": {
+    "positive_eval": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    },
+    "data_reuse": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6
+    },
+    "baseline": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 9
+    },
+    "background": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 16
+    },
+    "unclear": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+    }
+  },
+  "混淆矩阵": {
+    "adoption": {},
+    "extension": {},
+    "positive_eval": {
+      "positive_eval": 1
+    },
+    "data_reuse": {
+      "data_reuse": 6
+    },
+    "baseline": {
+      "baseline": 9
+    },
+    "background": {
+      "background": 16
+    },
+    "negative": {},
+    "unclear": {
+      "unclear": 8
+    }
+  }
+}
