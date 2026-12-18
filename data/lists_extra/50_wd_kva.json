@@ -1,0 +1,9403 @@
+{
+ "title": "瑞典皇家科学院院士",
+ "source": "https://www.wikidata.org/wiki/Q191583",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q191583；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Carl Djerassi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q78608",
+   "wikidata": "Q78608",
+   "aliases": [
+    "卡尔·杰拉西",
+    "erjielaxi ka",
+    "er jie la xi ka",
+    "ka erjielaxi",
+    "C Djerassi",
+    "C. Djerassi",
+    "Djerassi C",
+    "Djerassi C."
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Karl Heinz Rechinger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q78738",
+   "wikidata": "Q78738",
+   "aliases": [
+    "K.H. Rechinger",
+    "K. H. Rechinger",
+    "Karl H. Rechinger"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Paul Greengard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q309979",
+   "wikidata": "Q309979",
+   "aliases": [
+    "Greengard P",
+    "Greengard P.",
+    "P Greengard",
+    "P. Greengard"
+   ],
+   "orcid": "0000-0002-4437-0893",
+   "dblp": "116/2454",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Carl Woese",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q310067",
+   "wikidata": "Q310067",
+   "aliases": [
+    "卡尔·乌斯",
+    "erwusi ka",
+    "er wu si ka",
+    "ka erwusi",
+    "C. R. Woese",
+    "C. Woese",
+    "Carl R. Woese"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Klaus J. Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q124508",
+   "wikidata": "Q124508",
+   "aliases": [
+    "Klaus Jürgen Müller"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Walter Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q125239",
+   "wikidata": "Q125239",
+   "aliases": [
+    "Walter Mueller"
+   ],
+   "orcid": "0000-0002-4621-3971"
+  },
+  {
+   "name": "Subrahmanyan Chandrasekhar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q148109",
+   "wikidata": "Q148109",
+   "aliases": [
+    "Chandrasekhar Subrahmanyan",
+    "Subrahmanya Chandrasekhar",
+    "Subramanyan Chandrasekhar"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Paul J. Crutzen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q135139",
+   "wikidata": "Q135139",
+   "aliases": [
+    "Paul Crutzen",
+    "Paul Josef Crutzen",
+    "Paul Jozef Crutzen"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Alan Lloyd Hodgkin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q193650",
+   "wikidata": "Q193650",
+   "aliases": [
+    "A. L. Hodgkin",
+    "Alan Hodgkin",
+    "Sir Alan Lloyd Hodgkin"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Andrei Okounkov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q315425",
+   "wikidata": "Q315425",
+   "aliases": [
+    "Andrei Yuryevich Okounkov"
+   ],
+   "orcid": "0000-0001-8956-1792"
+  },
+  {
+   "name": "Bertram Brockhouse",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q192689",
+   "wikidata": "Q192689",
+   "aliases": [
+    "Bertram Neville Brockhouse"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Kai Siegbahn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q192712",
+   "wikidata": "Q192712",
+   "aliases": [
+    "凯·西格巴恩",
+    "xigebaen kai",
+    "xi ge ba en kai",
+    "kai xigebaen",
+    "Manne Kai Siegbahn"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Michael Atiyah",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q208356",
+   "wikidata": "Q208356",
+   "aliases": [
+    "Michael F. Atiyah",
+    "Michael Francis Atiyah",
+    "Sir Michael Francis Atiyah"
+   ],
+   "dblp": "92/9504",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Johan Håstad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92756",
+   "wikidata": "Q92756",
+   "aliases": [
+    "Johan Torkel Håstad"
+   ],
+   "orcid": "0000-0002-5379-345X",
+   "dblp": "47/3155"
+  },
+  {
+   "name": "Aage Bohr",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q103854",
+   "wikidata": "Q103854",
+   "aliases": [
+    "奥格·玻尔",
+    "geboer ao",
+    "ge bo er ao",
+    "ao geboer",
+    "Aage Niels Bohr"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Lars Ahlfors",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q211642",
+   "wikidata": "Q211642",
+   "aliases": [
+    "L. V. Ahlfors",
+    "Lars V. Ahlfors",
+    "Lars Valerian Ahlfors"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Günther Sterba",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q103326",
+   "wikidata": "Q103326",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Israel Gelfand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q315414",
+   "wikidata": "Q315414",
+   "aliases": [
+    "Gel'fand Izrail Moiseevich",
+    "Gelfand, Izrail M.",
+    "I. M. Gel'fand",
+    "Israel M. Gelfand",
+    "Israel Moiseevich Gelfand",
+    "Israil Moiseivich Gelfand",
+    "Izrail Moiseevich Gel'fand",
+    "Izrail Mojsejevič Geljfand"
+   ],
+   "dblp": "61/6697",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Daniel I. Arnon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q323030",
+   "wikidata": "Q323030",
+   "aliases": [
+    "Daniel Arnon",
+    "Daniel Israel Arnon"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Karl Gustav Jöreskog",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q324077",
+   "wikidata": "Q324077",
+   "aliases": [
+    "Karl G. Jöreskog",
+    "Karl Jöreskog"
+   ]
+  },
+  {
+   "name": "Bengt Edlén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q209283",
+   "wikidata": "Q209283",
+   "aliases": [
+    "約翰·埃德倫",
+    "hanaidelun yue",
+    "han ai de lun yue",
+    "yue hanaidelun",
+    "Bengt Edlen"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Bernard Lovell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q319234",
+   "wikidata": "Q319234",
+   "aliases": [
+    "Sir Bernard Lovell",
+    "Alfred Charles Bernard Lovell",
+    "Sir Alfred Charles Bernard Lovell"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "David Buckingham",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q74948",
+   "wikidata": "Q74948",
+   "aliases": [
+    "A. David Buckingham",
+    "Amyand \"David\" Buckingham",
+    "Amyand David Buckingham"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Paul Baltes",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q75594",
+   "wikidata": "Q75594",
+   "aliases": [
+    "P. B. Baltes",
+    "Paul B. Baltes"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Gerhard Herzberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q76602",
+   "wikidata": "Q76602",
+   "aliases": [
+    "Gerhard Heinrich Friedrich Otto Julius Herzberg"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Jean-Pierre Serre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q212063",
+   "wikidata": "Q212063",
+   "aliases": [
+    "Jean-Pierre Albert Achille Serre"
+   ],
+   "dblp": "73/9527"
+  },
+  {
+   "name": "Ragnar Granit",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q217722",
+   "wikidata": "Q217722",
+   "aliases": [
+    "Ragnar Arthur Granit"
+   ],
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Nils Dencker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q217933",
+   "wikidata": "Q217933",
+   "aliases": [
+    "Nils Jonas Dencker"
+   ]
+  },
+  {
+   "name": "Lodewijk Woltjer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q329211",
+   "wikidata": "Q329211",
+   "aliases": [
+    "L. Woltjer"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Martin Rees",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q335213",
+   "wikidata": "Q335213",
+   "aliases": [
+    "马丁·里斯",
+    "dinglisi ma",
+    "ding li si ma",
+    "ma dinglisi",
+    "Baron Rees of Ludlow",
+    "Lord Martin Rees",
+    "Martin John Rees, Baron Rees of Ludlow, OM, FRS, FREng, FMedSci",
+    "Professor Martin John Rees, Baron Rees of Ludlow"
+   ]
+  },
+  {
+   "name": "Torsten Hägerstrand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q335879",
+   "wikidata": "Q335879",
+   "aliases": [
+    "Stig Torsten Erik Hägerstrand"
+   ],
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Bengt Holmström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q354897",
+   "wikidata": "Q354897",
+   "aliases": [
+    "Bengt Holmstrom",
+    "Bengt R. Holmstrom",
+    "Bengt R. Holmström"
+   ]
+  },
+  {
+   "name": "Randolph Quirk",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q337043",
+   "wikidata": "Q337043",
+   "aliases": [
+    "伦道夫·夸克",
+    "daofukuake lun",
+    "dao fu kua ke lun",
+    "lun daofukuake",
+    "Professor Charles Randolph Quirk, Baron Quirk"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Lennart Carleson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q343420",
+   "wikidata": "Q343420",
+   "aliases": [
+    "L. Carleson"
+   ]
+  },
+  {
+   "name": "Francis O. Schmitt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q344882",
+   "wikidata": "Q344882",
+   "aliases": [
+    "Francis Otto Schmitt"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Walter J. Gehring",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q118909",
+   "wikidata": "Q118909",
+   "aliases": [
+    "Walter Gehring",
+    "Walter Jakob Gehring"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Lene Hau",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q268421",
+   "wikidata": "Q268421",
+   "aliases": [
+    "莱娜·豪",
+    "nahao lai",
+    "na hao lai",
+    "lai nahao",
+    "Hau L",
+    "Hau L.",
+    "Hau L. V.",
+    "Hau LV"
+   ]
+  },
+  {
+   "name": "Torsten Nils Wiesel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q271421",
+   "wikidata": "Q271421",
+   "aliases": [
+    "T. N. Wiesel",
+    "Torsten N. Wiesel",
+    "Torsten Wiesel"
+   ]
+  },
+  {
+   "name": "Stanislav Smirnov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q333948",
+   "wikidata": "Q333948",
+   "aliases": [
+    "Stanislav Konstantinovich Smirnov"
+   ]
+  },
+  {
+   "name": "Simon Donaldson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q334039",
+   "wikidata": "Q334039",
+   "aliases": [
+    "西蒙·唐纳森",
+    "mengtangnasen xi",
+    "meng tang na sen xi",
+    "xi mengtangnasen",
+    "Simon K. Donaldson",
+    "Sir Simon Kirwan Donaldson"
+   ]
+  },
+  {
+   "name": "Pierre Deligne",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q334045",
+   "wikidata": "Q334045",
+   "aliases": [
+    "Pierre Rene Deligne"
+   ]
+  },
+  {
+   "name": "Eva Klein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q249978",
+   "wikidata": "Q249978",
+   "aliases": [
+    "Eva Fisher"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "James Massey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q251262",
+   "wikidata": "Q251262",
+   "aliases": [
+    "詹姆斯·马西",
+    "musimaxi zhan",
+    "mu si ma xi zhan",
+    "zhan musimaxi",
+    "James Lee Massey",
+    "James L. Massey"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Dale W. Jorgenson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q256745",
+   "wikidata": "Q256745",
+   "aliases": [
+    "Dale Jorgenson",
+    "Dale Weldeau",
+    "Dale Weldeau Jorgenson"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Georg Henrik von Wright",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q350183",
+   "wikidata": "Q350183",
+   "aliases": [
+    "G. H. von Wright",
+    "Georg H. von Wright"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Hans G. Boman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5581373",
+   "wikidata": "Q5581373",
+   "aliases": [
+    "Hans Gustaf Boman"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Georg Borgström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5582618",
+   "wikidata": "Q5582618",
+   "aliases": [
+    "Georg Arne Borgström"
+   ],
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Roland von Bothmer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5583361",
+   "wikidata": "Q5583361"
+  },
+  {
+   "name": "Bertram Broberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5586825",
+   "wikidata": "Q5586825",
+   "aliases": [
+    "K. B. Broberg",
+    "K. Bertram Broberg",
+    "Knut Bertram Broberg"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Sven Brohult",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5587163",
+   "wikidata": "Q5587163",
+   "aliases": [
+    "Sven Fritiof Abraham Brohult"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Lars Brundin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5588246",
+   "wikidata": "Q5588246",
+   "aliases": [
+    "Lars Zakarias Brundin"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Jan-Erling Bäckvall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5591769",
+   "wikidata": "Q5591769",
+   "aliases": [
+    "Jan-E Bäckvall"
+   ],
+   "orcid": "0000-0001-8462-4176"
+  },
+  {
+   "name": "Graham Goodwin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5592725",
+   "wikidata": "Q5592725",
+   "aliases": [
+    "Graham C Goodwin",
+    "Graham C. Goodwin",
+    "Graham Clifford Goodwin"
+   ],
+   "orcid": "0000-0003-2408-212X",
+   "dblp": "55/2405"
+  },
+  {
+   "name": "James A. Van Allen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q271963",
+   "wikidata": "Q271963",
+   "aliases": [
+    "James Alfred Van Allen",
+    "James Van Allen",
+    "J. A. Van Allen"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Roald Hoffmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q273279",
+   "wikidata": "Q273279",
+   "aliases": [
+    "罗德·霍夫曼",
+    "dehuofuman luo",
+    "de huo fu man luo",
+    "luo dehuofuman",
+    "Roald Safran"
+   ],
+   "orcid": "0000-0001-5369-6046",
+   "dblp": "30/5599"
+  },
+  {
+   "name": "Sune Bergström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q295696",
+   "wikidata": "Q295696",
+   "aliases": [
+    "Sune Karl Bergström"
+   ],
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Bengt I. Samuelsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q295768",
+   "wikidata": "Q295768",
+   "aliases": [
+    "Bengt Samuelsson",
+    "Bengt Ingemar Samuelsson"
+   ],
+   "orcid": "0000-0003-2218-881X",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Anders Bárány",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5565531",
+   "wikidata": "Q5565531",
+   "aliases": [
+    "Anders Barany"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Ernst Bárány",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5565534",
+   "wikidata": "Q5565534",
+   "aliases": [
+    "Ernst Barany"
+   ],
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Ingmar Bergström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5573414",
+   "wikidata": "Q5573414",
+   "aliases": [
+    "Lars Ingmar Valeson Bergström"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Sune Berndt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5573894",
+   "wikidata": "Q5573894",
+   "aliases": [
+    "Sune B. Berndt"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Anders Björklund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5577627",
+   "wikidata": "Q5577627",
+   "aliases": [
+    "A Björklund",
+    "Björklund A"
+   ],
+   "orcid": "0000-0002-5676-6203"
+  },
+  {
+   "name": "Olle Björkman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5577936",
+   "wikidata": "Q5577936",
+   "aliases": [
+    "Olle Bjorkman"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "James Bjorken",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q331423",
+   "wikidata": "Q331423",
+   "aliases": [
+    "James Daniel Bjorken"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Gottfried Schatz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q123666",
+   "wikidata": "Q123666",
+   "aliases": [
+    "Jeff Schatz"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Juri Lotman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q360084",
+   "wikidata": "Q360084",
+   "aliases": [
+    "尤里·洛特曼",
+    "liluoteman you",
+    "li luo te man you",
+    "you liluoteman",
+    "Iurii Mikhailovich Lotman",
+    "Juriy Lotman",
+    "Yuri Lotman",
+    "Yuri Mikhailovich Lotman"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Prince Bertil, Duke of Halland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q361261",
+   "wikidata": "Q361261",
+   "aliases": [
+    "贝蒂尔亲王",
+    "dierqinwang bei",
+    "di er qin wang bei",
+    "bei dierqinwang",
+    "Bertil Bernadotte",
+    "Bertil Gustaf Oscar Carl Eugen Bernadotte, Prince of Sweden",
+    "Bertil Oskar Carl Gustaf Eugén",
+    "Bertil Oskar Carl Gustaf Eugen of Sweden"
+   ],
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Mary Leakey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q231111",
+   "wikidata": "Q231111",
+   "aliases": [
+    "玛丽·李奇",
+    "liliqi ma",
+    "li li qi ma",
+    "ma liliqi",
+    "Mary Nicol",
+    "M. D. Leakey",
+    "Mary D. Leakey",
+    "Mary Douglas Leakey"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Tord Claeson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5609122",
+   "wikidata": "Q5609122",
+   "aliases": [
+    "T. Claeson"
+   ]
+  },
+  {
+   "name": "Erik Dahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5614965",
+   "wikidata": "Q5614965",
+   "aliases": [
+    "Axel Erik Dahl",
+    "Erick Dahl"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Erik Dahmén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5615864",
+   "wikidata": "Q5615864",
+   "aliases": [
+    "Erik Dahmen",
+    "Erik Verner Harald Dahmen",
+    "Erik Verner Harald Dahmén"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Ulf Danielsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5616905",
+   "wikidata": "Q5616905",
+   "aliases": [
+    "Ulf Hans Danielsson"
+   ]
+  },
+  {
+   "name": "Albert de la Chapelle",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5618748",
+   "wikidata": "Q5618748",
+   "aliases": [
+    "Albert Fredrik de la Chapelle",
+    "de la Chapelle, Albert",
+    "de la Chapelle, Albert Fredrik"
+   ],
+   "orcid": "0000-0001-9345-9248",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Gunnar Harling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5619025",
+   "wikidata": "Q5619025",
+   "aliases": [
+    "Gunnar Wilhelm Harling"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Gunnar von Heijne",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5619162",
+   "wikidata": "Q5619162",
+   "aliases": [
+    "G. von Heijne"
+   ],
+   "orcid": "0000-0002-4490-8569"
+  },
+  {
+   "name": "George H. Denton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5620486",
+   "wikidata": "Q5620486",
+   "aliases": [
+    "George Henry Denton"
+   ]
+  },
+  {
+   "name": "Carl Hellmuth Hertz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77580",
+   "wikidata": "Q77580",
+   "aliases": [
+    "卡爾·赫茲",
+    "erhezi ka",
+    "er he zi ka",
+    "ka erhezi",
+    "Carl Helmut Hertz",
+    "Hellmuth Hertz"
+   ],
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "László Lovász",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q357918",
+   "wikidata": "Q357918",
+   "aliases": [
+    "L. Lovász",
+    "Laszlo Lovasz"
+   ],
+   "orcid": "0000-0001-6596-0465",
+   "dblp": "l/LaszloLovasz"
+  },
+  {
+   "name": "Ahmed Zewail",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q106624",
+   "wikidata": "Q106624",
+   "aliases": [
+    "Ahmed H. Zewail",
+    "Ahmed Hassan Zewail"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Jérôme Lejeune",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q435686",
+   "wikidata": "Q435686",
+   "aliases": [
+    "Jérôme Jean Louis Marie Lejeune",
+    "Jerome Lejeune",
+    "Jerome Jean Louis Marie Lejeune"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Lars Engwall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5713314",
+   "wikidata": "Q5713314",
+   "aliases": [
+    "Lars Otto Victor Engwall"
+   ]
+  },
+  {
+   "name": "Torleif Ericson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5714953",
+   "wikidata": "Q5714953",
+   "aliases": [
+    "Torleif Erik Oskar Ericson"
+   ]
+  },
+  {
+   "name": "Tage Eriksson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5717381",
+   "wikidata": "Q5717381",
+   "aliases": [
+    "Tage Rickard Eriksson"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Folke Fagerlind",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5722737",
+   "wikidata": "Q5722737",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Dainis Dravins",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5624467",
+   "wikidata": "Q5624467",
+   "aliases": [
+    "D. Dravins"
+   ],
+   "orcid": "0000-0001-9024-0400"
+  },
+  {
+   "name": "Anders Ehrenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5628073",
+   "wikidata": "Q5628073",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Gösta Ekspong",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5707359",
+   "wikidata": "Q5707359",
+   "aliases": [
+    "Anders Gösta Carlson",
+    "Anders Gösta Ekspong"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Kenneth O. Emery",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5710741",
+   "wikidata": "Q5710741",
+   "aliases": [
+    "K. O. Emery",
+    "Kenneth Emery",
+    "Kenneth Orris Emery"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Sture Forsén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5737095",
+   "wikidata": "Q5737095",
+   "aliases": [
+    "Sture Forsen"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Robert Fraser",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5741136",
+   "wikidata": "Q5741136",
+   "aliases": [
+    "J. Robert E. Fraser",
+    "Joseph Robert Emmott Fraser"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Nils Thorsten Elias Fries",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5744303",
+   "wikidata": "Q5744303",
+   "aliases": [
+    "Nils Fries"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Jonas Frisén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5744982",
+   "wikidata": "Q5744982",
+   "aliases": [
+    "Jonas Frisen"
+   ],
+   "orcid": "0000-0001-5819-458X"
+  },
+  {
+   "name": "Kjell Fuxe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5747854",
+   "wikidata": "Q5747854",
+   "aliases": [
+    "Fuxe K",
+    "K Fuxe"
+   ],
+   "orcid": "0000-0001-8491-4288"
+  },
+  {
+   "name": "Jan Hendrik Oort",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q309861",
+   "wikidata": "Q309861",
+   "aliases": [
+    "Jan Oort",
+    "J. Oort",
+    "J.H. Oort"
+   ],
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "John H. Black",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5597747",
+   "wikidata": "Q5597747",
+   "aliases": [
+    "John Black",
+    "John Harry Black"
+   ],
+   "orcid": "0000-0001-7221-7207"
+  },
+  {
+   "name": "Per Brinck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5599143",
+   "wikidata": "Q5599143",
+   "aliases": [
+    "Per Simon Valdemar Brinck"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Jan Holmgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5811529",
+   "wikidata": "Q5811529",
+   "aliases": [
+    "Holmgren J",
+    "Holmgren J.",
+    "J Holmgren",
+    "J. Holmgren",
+    "Jan Roland Holmgren"
+   ],
+   "orcid": "0000-0003-1784-5918"
+  },
+  {
+   "name": "Bo Holmstedt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5812026",
+   "wikidata": "Q5812026",
+   "aliases": [
+    "Bo Roland Holmstedt"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Gunnar Hoppe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5813417",
+   "wikidata": "Q5813417",
+   "aliases": [
+    "Ernst Gunnar Hoppe"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Lamek Hulthén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5816633",
+   "wikidata": "Q5816633",
+   "aliases": [
+    "Lamek Hulthen"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Bengt Hultqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5816846",
+   "wikidata": "Q5816846",
+   "aliases": [
+    "Hultqvist Bengt"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Torsten Husén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5817839",
+   "wikidata": "Q5817839",
+   "aliases": [
+    "Torsten Husen"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Hans Hertz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5803523",
+   "wikidata": "Q5803523",
+   "aliases": [
+    "Hans Martin Hertz"
+   ]
+  },
+  {
+   "name": "Peter Crane",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q384238",
+   "wikidata": "Q384238",
+   "aliases": [
+    "彼得·克莱恩",
+    "dekelaien bi",
+    "de ke lai en bi",
+    "bi dekelaien",
+    "Peter Robert Crane",
+    "Sir Peter Crane"
+   ],
+   "orcid": "0000-0003-4331-6948"
+  },
+  {
+   "name": "Steven Girvin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q386803",
+   "wikidata": "Q386803",
+   "aliases": [
+    "Steve Girvin",
+    "Steven M. Girvin",
+    "Steven Mark Girvin"
+   ],
+   "orcid": "0000-0002-6470-5494"
+  },
+  {
+   "name": "Alfred Otto Carl Nier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q429114",
+   "wikidata": "Q429114",
+   "aliases": [
+    "A O Nier",
+    "A. O. Nier",
+    "A.O. Nier",
+    "Alfred Nier",
+    "Alfred O. Nier",
+    "Nier, A. O."
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Terence Tao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q295981",
+   "wikidata": "Q295981",
+   "aliases": [
+    "陶哲轩",
+    "zhexuan tao",
+    "zhe xuan tao",
+    "tao zhexuan",
+    "T. Tao",
+    "Tao Zhexuan",
+    "Terence \"Terry\" Chi-Shen Tao",
+    "Terence C. Tao"
+   ],
+   "orcid": "0000-0002-0140-7641",
+   "dblp": "t/TerenceTao"
+  },
+  {
+   "name": "Örjan Ouchterlony",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q297899",
+   "wikidata": "Q297899",
+   "aliases": [
+    "Orjan Ouchterlony"
+   ],
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Christer Kiselman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5911266",
+   "wikidata": "Q5911266",
+   "aliases": [
+    "C. O. Kiselman",
+    "Christer O. Kiselman",
+    "Christer Oscar Kiselman"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Per Krusell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5924698",
+   "wikidata": "Q5924698",
+   "aliases": [
+    "Per Lennart Krusell"
+   ]
+  },
+  {
+   "name": "Sven Kullander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5925829",
+   "wikidata": "Q5925829",
+   "aliases": [
+    "Sven Gunnar Kullander"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Ulf Lagerkvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5931357",
+   "wikidata": "Q5931357",
+   "aliases": [
+    "Ulf Gudmund Lagerkvist"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Karl Olov Hedberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5795297",
+   "wikidata": "Q5795297",
+   "aliases": [
+    "Olav Hedberg",
+    "Hedberg, K.O.",
+    "K. Olov Hedberg",
+    "K.O. Hedberg",
+    "O. Hedberg",
+    "Olov Hedberg"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Jan Arvid Högbom",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5820605",
+   "wikidata": "Q5820605",
+   "aliases": [
+    "Jan Högbom"
+   ]
+  },
+  {
+   "name": "Carl G. Gahmberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5863355",
+   "wikidata": "Q5863355",
+   "aliases": [
+    "Carl Gahmberg"
+   ],
+   "orcid": "0000-0001-9892-9296"
+  },
+  {
+   "name": "Roland S. Johansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5887583",
+   "wikidata": "Q5887583",
+   "aliases": [
+    "Roland Johansson"
+   ],
+   "orcid": "0000-0003-3288-8326"
+  },
+  {
+   "name": "Bengt Edvard Jonsell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5891179",
+   "wikidata": "Q5891179",
+   "aliases": [
+    "Bengt Jonsell"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Vibjörn Karlén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5900833",
+   "wikidata": "Q5900833",
+   "aliases": [
+    "Wibjörn Karlén"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Tor G. Karling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5900939",
+   "wikidata": "Q5900939",
+   "aliases": [
+    "Tor Gustav Karling",
+    "Tor Karling"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Gennadi Rozhdestvensky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q437262",
+   "wikidata": "Q437262",
+   "aliases": [
+    "G. Rozhdestvensky",
+    "Gennady Nikolayevich Rozhdestvensky"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Else Marie Friis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q439048",
+   "wikidata": "Q439048",
+   "aliases": [
+    "傅睿思",
+    "ruisi fu",
+    "rui si fu",
+    "fu ruisi",
+    "Else Friis"
+   ],
+   "orcid": "0000-0001-7587-9687"
+  },
+  {
+   "name": "Torbjörn Caspersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q457472",
+   "wikidata": "Q457472",
+   "aliases": [
+    "Torbjörn Oskar Caspersson"
+   ],
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Tord Ganelius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5751077",
+   "wikidata": "Q5751077",
+   "aliases": [
+    "Tord Hjalmar Ganelius"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Per Garegg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5752092",
+   "wikidata": "Q5752092",
+   "aliases": [
+    "Per J. Garegg"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "David G. Gee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5754152",
+   "wikidata": "Q5754152",
+   "aliases": [
+    "Gee, David G."
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Ariel Goobar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5764350",
+   "wikidata": "Q5764350",
+   "aliases": [
+    "A Goobar",
+    "A M Goobar",
+    "A. Goobar",
+    "A. M. Goobar",
+    "Ariel M. Goobar",
+    "Goobar A",
+    "Goobar A M",
+    "Goobar A."
+   ],
+   "orcid": "0000-0002-4163-4996"
+  },
+  {
+   "name": "Nils Gralén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5767545",
+   "wikidata": "Q5767545",
+   "aliases": [
+    "Nils Gralen"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Torgny Greitz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5770888",
+   "wikidata": "Q5770888",
+   "aliases": [
+    "Torgny Valdemar Bernhard Greitz"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Claes M. Gustafsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5777626",
+   "wikidata": "Q5777626",
+   "aliases": [
+    "Claes Gustafsson",
+    "C M Gustafsson",
+    "C. M. Gustafsson",
+    "C.M. Gustafsson",
+    "Claes M Gustafsson"
+   ],
+   "orcid": "0000-0003-3531-8468"
+  },
+  {
+   "name": "Jan-Åke Gustafsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5777769",
+   "wikidata": "Q5777769",
+   "aliases": [
+    "Jan-Ake Gustafsson"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "János Kornai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q179735",
+   "wikidata": "Q179735",
+   "aliases": [
+    "Janos Kornai",
+    "Janos Kornhauser",
+    "János Kornhauser"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Magnus Johannesson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18274567",
+   "wikidata": "Q18274567",
+   "aliases": [
+    "Gunnar Magnus Johannesson",
+    "Johannesson M",
+    "M Johannesson"
+   ],
+   "orcid": "0000-0001-8759-6393",
+   "dblp": "03/11282"
+  },
+  {
+   "name": "Boo Johansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19766339",
+   "wikidata": "Q19766339",
+   "aliases": [
+    "B Johansson"
+   ],
+   "orcid": "0000-0002-1996-3435"
+  },
+  {
+   "name": "Diter von Wettstein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21197351",
+   "wikidata": "Q21197351",
+   "aliases": [
+    "Diter H. von Wettstein"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Raimond Castaing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q522090",
+   "wikidata": "Q522090",
+   "aliases": [
+    "Raymond Bernard Castaing",
+    "Raymond Castaing"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Torgny T:son Segerstedt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q525099",
+   "wikidata": "Q525099",
+   "aliases": [
+    "Torgny Torgnysson Segerstedt"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Brunó Ferenc Straub",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q527867",
+   "wikidata": "Q527867",
+   "aliases": [
+    "Bruno Ferenc Straub",
+    "F Bruno Straub",
+    "Ferenc Brunó Straub"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Karl-Göran Mäler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5999981",
+   "wikidata": "Q5999981",
+   "aliases": [
+    "Karl-Göran Markus Mäler"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Saburō Nagakura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6002075",
+   "wikidata": "Q6002075",
+   "aliases": [
+    "長倉三郎",
+    "cangsanlang zhang",
+    "cang san lang zhang",
+    "zhang cangsanlang",
+    "Saburo Nagakura"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Frithiof Niordson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6012435",
+   "wikidata": "Q6012435",
+   "aliases": [
+    "Frithiof Igor Niord Niordson"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Åke Nordlund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6015740",
+   "wikidata": "Q6015740",
+   "aliases": [
+    "A. Nordlund",
+    "Aake Nordlund"
+   ],
+   "orcid": "0000-0002-2219-0541"
+  },
+  {
+   "name": "B. G. Malmström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5974216",
+   "wikidata": "Q5974216",
+   "aliases": [
+    "Bo G."
+   ],
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Stig Strömholm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q446338",
+   "wikidata": "Q446338",
+   "aliases": [
+    "Stig Fredrik Strömholm"
+   ]
+  },
+  {
+   "name": "Karl Johan Åström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q462685",
+   "wikidata": "Q462685",
+   "aliases": [
+    "Karl-Johan Åström"
+   ],
+   "dblp": "93/8098",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Jeffrey M. Friedman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q505055",
+   "wikidata": "Q505055",
+   "aliases": [
+    "Jeffrey Friedman"
+   ],
+   "orcid": "0000-0003-2152-0868"
+  },
+  {
+   "name": "Richard Lerner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q509844",
+   "wikidata": "Q509844",
+   "aliases": [
+    "理查德·勒纳",
+    "chadeleina li",
+    "cha de lei na li",
+    "li chadeleina",
+    "Richard A. Lerner",
+    "Richard Alan Lerner"
+   ],
+   "orcid": "0000-0003-4399-874X",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "James E. Darnell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q509957",
+   "wikidata": "Q509957",
+   "aliases": [
+    "James Darnell Jr",
+    "James Edwin Darnell Jr"
+   ]
+  },
+  {
+   "name": "O.  Lundgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5966712",
+   "wikidata": "Q5966712",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Arne Lundqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5967478",
+   "wikidata": "Q5967478",
+   "aliases": [
+    "Arne John Axel Lundqvist"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Arne Magnéli",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5971682",
+   "wikidata": "Q5971682",
+   "aliases": [
+    "Arne Magneli"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "David Magnusson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5971957",
+   "wikidata": "Q5971957",
+   "aliases": [
+    "David Natanael Magnusson"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Nils Malmer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5973851",
+   "wikidata": "Q5973851",
+   "aliases": [
+    "Per Nils Johan Alfred Malmer"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Richard Arthur Reyment",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6069399",
+   "wikidata": "Q6069399",
+   "aliases": [
+    "Richard A. Reyment"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Nils Ringertz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6073030",
+   "wikidata": "Q6073030",
+   "aliases": [
+    "Nils Robert Ringertz"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Jean Roche",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6075375",
+   "wikidata": "Q6075375",
+   "aliases": [
+    "Jean Casimir Henri Hilaire Roche"
+   ],
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Johan Rockström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6075610",
+   "wikidata": "Q6075610",
+   "aliases": [
+    "J Rockstrom",
+    "J Rockström",
+    "J. Rockstrom",
+    "J. Rockström",
+    "Johan Rockstrom",
+    "Rockstrom J",
+    "Rockström J",
+    "Rockstrom J."
+   ],
+   "orcid": "0000-0001-8988-2983"
+  },
+  {
+   "name": "Wilhelm Rodhe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6075900",
+   "wikidata": "Q6075900",
+   "aliases": [
+    "Carl Olof Wilhelm Rodhe",
+    "W. Rodhe"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Fredrik Ronquist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6078147",
+   "wikidata": "Q6078147",
+   "orcid": "0000-0002-3929-251X"
+  },
+  {
+   "name": "Björn Roos",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6078284",
+   "wikidata": "Q6078284",
+   "aliases": [
+    "Björn O. Roos",
+    "Björn Olof Roos"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Jan-Erik Roos",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6078348",
+   "wikidata": "Q6078348",
+   "aliases": [
+    "Jan-Erik Ingvar Roos"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Nils Runeby",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6083620",
+   "wikidata": "Q6083620",
+   "aliases": [
+    "Nils Olof Richard Runeby"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Anders Björner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q490790",
+   "wikidata": "Q490790",
+   "aliases": [
+    "A. Björner"
+   ],
+   "orcid": "0000-0002-7497-2764",
+   "dblp": "00/2707"
+  },
+  {
+   "name": "John Meurig Thomas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q514935",
+   "wikidata": "Q514935",
+   "aliases": [
+    "J Thomas",
+    "J. Thomas",
+    "John M. Thomas",
+    "J M Thomas",
+    "J. M. Thomas",
+    "J.M. Thomas",
+    "JM Thomas",
+    "John M Thomas"
+   ],
+   "orcid": "0000-0003-1147-8838",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Bengt Westerlund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q517894",
+   "wikidata": "Q517894",
+   "aliases": [
+    "Westerlund B. E."
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Anne L'Huillier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q565544",
+   "wikidata": "Q565544",
+   "aliases": [
+    "安妮·吕利耶",
+    "nilvliye an",
+    "ni lv li ye an",
+    "an nilvliye",
+    "niluliye an",
+    "ni lu li ye an",
+    "A L'Huillier",
+    "A. L'Huillier"
+   ],
+   "orcid": "0000-0002-1335-4022"
+  },
+  {
+   "name": "Sara K. Strandberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q65683118",
+   "wikidata": "Q65683118",
+   "aliases": [
+    "S. Lager",
+    "Sara Lager",
+    "S Lager",
+    "S Strandberg"
+   ],
+   "orcid": "0000-0001-7253-7497"
+  },
+  {
+   "name": "Andrew G Ewing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q87612087",
+   "wikidata": "Q87612087",
+   "aliases": [
+    "Andrew Ewing",
+    "Andrew Graham Ewing"
+   ],
+   "orcid": "0000-0002-2084-0133"
+  },
+  {
+   "name": "Igor A. Abrikosov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q117253984",
+   "wikidata": "Q117253984",
+   "aliases": [
+    "Igor Abrikosov"
+   ],
+   "orcid": "0000-0001-7551-4717"
+  },
+  {
+   "name": "Leif Groop",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27214742",
+   "wikidata": "Q27214742",
+   "aliases": [
+    "Leif Christer Groop"
+   ],
+   "orcid": "0000-0002-0187-3263"
+  },
+  {
+   "name": "Homer L. Thomas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27996927",
+   "wikidata": "Q27996927",
+   "aliases": [
+    "Homer Leonard Thomas"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Taija Mäkinen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28468912",
+   "wikidata": "Q28468912",
+   "aliases": [
+    "Taija Makinen"
+   ],
+   "orcid": "0000-0002-9338-1257"
+  },
+  {
+   "name": "Pernilla Wittung-Stafshede",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28792589",
+   "wikidata": "Q28792589",
+   "aliases": [
+    "Pernilla Wittung"
+   ],
+   "orcid": "0000-0003-1058-1964"
+  },
+  {
+   "name": "Sven Widmalm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30339999",
+   "wikidata": "Q30339999",
+   "aliases": [
+    "Sven Emil Widmalm"
+   ],
+   "orcid": "0000-0002-6793-3011"
+  },
+  {
+   "name": "Hanna Johannesson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q33677910",
+   "wikidata": "Q33677910",
+   "orcid": "0000-0001-6359-9856"
+  },
+  {
+   "name": "Sten Linnarsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q42806526",
+   "wikidata": "Q42806526",
+   "aliases": [
+    "Linnarsson S",
+    "S Linnarsson"
+   ],
+   "orcid": "0000-0002-3491-3444"
+  },
+  {
+   "name": "David Drew",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56427827",
+   "wikidata": "Q56427827",
+   "aliases": [
+    "D. Drew"
+   ],
+   "orcid": "0000-0001-8866-6349"
+  },
+  {
+   "name": "Daniel J. Conley",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56577214",
+   "wikidata": "Q56577214",
+   "aliases": [
+    "Daniel Joseph Conley",
+    "Daniel Conley",
+    "D. J. Conley"
+   ],
+   "orcid": "0000-0001-9668-9284"
+  },
+  {
+   "name": "Mathias Uhlén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q57298292",
+   "wikidata": "Q57298292",
+   "aliases": [
+    "Mathias Uhlen"
+   ],
+   "orcid": "0000-0002-4858-8056",
+   "dblp": "43/7980"
+  },
+  {
+   "name": "Dieter Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q58220794",
+   "wikidata": "Q58220794",
+   "aliases": [
+    "Dieter K. Müller"
+   ],
+   "orcid": "0000-0003-2822-5503",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Abdeljabbar El Manira",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62559770",
+   "wikidata": "Q62559770",
+   "aliases": [
+    "Abdel El Manira"
+   ],
+   "dblp": "16/823"
+  },
+  {
+   "name": "Hugo Sjörs",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6178955",
+   "wikidata": "Q6178955",
+   "aliases": [
+    "Hugo Mattias Sjörs"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Edward Charles Slater",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6180852",
+   "wikidata": "Q6180852",
+   "aliases": [
+    "E.C. Slater"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Jan Olof Stenflo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6189045",
+   "wikidata": "Q6189045",
+   "aliases": [
+    "Jan O. Stenflo"
+   ]
+  },
+  {
+   "name": "Denny Vågerö",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6227764",
+   "wikidata": "Q6227764",
+   "aliases": [
+    "Denny H Vågerö"
+   ],
+   "orcid": "0000-0002-1854-2292"
+  },
+  {
+   "name": "Hans Wallin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6231130",
+   "wikidata": "Q6231130",
+   "aliases": [
+    "Hans Einar Wallin"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Torkel Wallmark",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6231439",
+   "wikidata": "Q6231439",
+   "aliases": [
+    "John Torkel Wallmark"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Alan Walsh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6231627",
+   "wikidata": "Q6231627",
+   "aliases": [
+    "Sir Alan Walsh"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Abdus Salam",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28189",
+   "wikidata": "Q28189",
+   "aliases": [
+    "Muhammad Abdus Salam",
+    "Mohammad Abdus Salam"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Erling Norrby",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6017341",
+   "wikidata": "Q6017341",
+   "aliases": [
+    "E C J Norrby",
+    "E Norrby",
+    "E. C. J. Norrby",
+    "E. Norrby",
+    "ECJ Norrby",
+    "Erling C J Norrby",
+    "Erling C. J. Norrby",
+    "Norrby E"
+   ]
+  },
+  {
+   "name": "John O. Norrman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6017621",
+   "wikidata": "Q6017621",
+   "aliases": [
+    "John Olof Norrman"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Nozoe Tetsuo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6018611",
+   "wikidata": "Q6018611",
+   "aliases": [
+    "野副鐵男",
+    "futienan ye",
+    "fu tie nan ye",
+    "ye futienan",
+    "Tetsuo Nozoe"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Alf Nyberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6019056",
+   "wikidata": "Q6019056",
+   "aliases": [
+    "Alf E. G. E. Nyberg",
+    "Alf Erik Gunnar Emanuel Nyberg"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Thomas Perlmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6041808",
+   "wikidata": "Q6041808",
+   "aliases": [
+    "Rolf Thomas Perlmann"
+   ],
+   "orcid": "0000-0003-4821-8036"
+  },
+  {
+   "name": "Lennart Philipson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6048280",
+   "wikidata": "Q6048280",
+   "aliases": [
+    "Carl Lennart Philipson"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Jan Pontén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6053343",
+   "wikidata": "Q6053343",
+   "aliases": [
+    "Jan Ponten"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Walter W. Powell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6055336",
+   "wikidata": "Q6055336",
+   "aliases": [
+    "Woody Powell"
+   ],
+   "orcid": "0009-0007-2319-5815"
+  },
+  {
+   "name": "Gerhard Regnéll",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6066326",
+   "wikidata": "Q6066326",
+   "aliases": [
+    "Gerhard Regnell"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Peter Reichard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6066700",
+   "wikidata": "Q6066700",
+   "aliases": [
+    "Peter A. Reichard"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Per Stenius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6189179",
+   "wikidata": "Q6189179",
+   "aliases": [
+    "Stenius, P.",
+    "Stenius, Per",
+    "Stenius, Per Johan"
+   ]
+  },
+  {
+   "name": "Bengt E. Söderström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6202267",
+   "wikidata": "Q6202267",
+   "aliases": [
+    "Bengt Söderström",
+    "B. E. Söderström"
+   ]
+  },
+  {
+   "name": "Torsten Teorell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6206051",
+   "wikidata": "Q6206051",
+   "aliases": [
+    "Is the father of the pharmacokinetics"
+   ],
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Michael Thorndyke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6209308",
+   "wikidata": "Q6209308",
+   "aliases": [
+    "M. C. Thorndyke",
+    "Michael C. Thorndyke",
+    "Michael Charles Thorndyke",
+    "Mike C. Thorndyke",
+    "Mike Thorndyke"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Lars J. Tranvik",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6214799",
+   "wikidata": "Q6214799",
+   "aliases": [
+    "Lars J Tranvik",
+    "Lars Tranvik"
+   ],
+   "orcid": "0000-0003-3509-8266"
+  },
+  {
+   "name": "O. E. H. Rydbeck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6085095",
+   "wikidata": "Q6085095",
+   "aliases": [
+    "Olof Erik Hans"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Rolf Santesson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6093998",
+   "wikidata": "Q6093998",
+   "aliases": [
+    "R. Santesson"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "János Szentágothai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q662084",
+   "wikidata": "Q662084",
+   "aliases": [
+    "J. Szentágothai",
+    "Janos Szentagothai",
+    "John Szentágothai"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Glenn Theodore Seaborg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q48973",
+   "wikidata": "Q48973",
+   "aliases": [
+    "Glenn T. Seaborg",
+    "Glenn Seaborg",
+    "G T Seaborg",
+    "G. T. Seaborg",
+    "G.T. Seaborg"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Hannes Alfvén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q54945",
+   "wikidata": "Q54945",
+   "aliases": [
+    "Hannes Alfven",
+    "Hannes Olof Gosta Alfvén",
+    "Hannes Olof Gösta Alfvén",
+    "Olof Johannesson"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Mårten Landahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5933416",
+   "wikidata": "Q5933416",
+   "aliases": [
+    "Mårten T. Landahl",
+    "Mårten Teodor Landahl"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Ulf Landegren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5933554",
+   "wikidata": "Q5933554",
+   "aliases": [
+    "U Landegren"
+   ],
+   "orcid": "0000-0002-7820-1000"
+  },
+  {
+   "name": "Mats Larsson (physicist)",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5938205",
+   "wikidata": "Q5938205",
+   "aliases": [
+    "Mats Larsson"
+   ],
+   "orcid": "0000-0001-9784-4151"
+  },
+  {
+   "name": "Stanislav Barabash",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5938230",
+   "wikidata": "Q5938230",
+   "aliases": [
+    "Stas Barabash",
+    "Барабаш Станислав",
+    "Станислав Барабаш"
+   ]
+  },
+  {
+   "name": "Anders Liljas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5951528",
+   "wikidata": "Q5951528",
+   "aliases": [
+    "A. Liljas",
+    "Liljas, Anders"
+   ]
+  },
+  {
+   "name": "Ingolf Lindau",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5953285",
+   "wikidata": "Q5953285",
+   "aliases": [
+    "Evert Ingolf Lindau"
+   ]
+  },
+  {
+   "name": "Svante Lindqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5957723",
+   "wikidata": "Q5957723",
+   "aliases": [
+    "Lars Svante Albert Lindqvist"
+   ]
+  },
+  {
+   "name": "Olle Lindvall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5958975",
+   "wikidata": "Q5958975",
+   "aliases": [
+    "Lindvall O"
+   ]
+  },
+  {
+   "name": "Arne Wyller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6247990",
+   "wikidata": "Q6247990",
+   "aliases": [
+    "A A Wyller",
+    "A. A. Wyller",
+    "A.A. Wyller",
+    "Arne A Wyller",
+    "Arne A. Wyller",
+    "Arne August Wyller"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Åke Öberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6256372",
+   "wikidata": "Q6256372",
+   "aliases": [
+    "Per Öberg"
+   ]
+  },
+  {
+   "name": "Tor Ørvig",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6257437",
+   "wikidata": "Q6257437",
+   "aliases": [
+    "Tor Örvig"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Kari Alitalo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6370341",
+   "wikidata": "Q6370341",
+   "aliases": [
+    "Alitalo, K.",
+    "Alitalo, Kari",
+    "Alitalo, Kari K.",
+    "Alitalo, Kari Kustaa",
+    "Kari Kustaa Alitalo"
+   ],
+   "orcid": "0000-0002-7331-0902"
+  },
+  {
+   "name": "Mieczysław Klimaszewski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6843603",
+   "wikidata": "Q6843603",
+   "aliases": [
+    "Mieczysław Marian Klimaszewski"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Bert Bolin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q565604",
+   "wikidata": "Q565604",
+   "aliases": [
+    "Bert Rickard Johannes Bolin"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Peter Jones",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q568189",
+   "wikidata": "Q568189",
+   "aliases": [
+    "Peter Wilcox Jones"
+   ],
+   "dblp": "79/2907-3"
+  },
+  {
+   "name": "Jens B. Nielsen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16733372",
+   "wikidata": "Q16733372",
+   "aliases": [
+    "Jens Bredal Nielsen",
+    "Jens Nielsen",
+    "J. B. Nielsen"
+   ],
+   "orcid": "0000-0002-9955-6003"
+  },
+  {
+   "name": "Emmanuelle Charpentier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17280087",
+   "wikidata": "Q17280087",
+   "aliases": [
+    "Charpentier E",
+    "E. Charpentier",
+    "E. M. Charpentier",
+    "Emmanuelle M. Charpentier",
+    "Emmanuelle Marie Charpentier",
+    "Emmanuelle Petitfrère",
+    "Charpentier, Emmanuelle Marie",
+    "E. M. Petitfrère"
+   ],
+   "orcid": "0000-0002-0254-0778"
+  },
+  {
+   "name": "Robert Weinberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q701506",
+   "wikidata": "Q701506",
+   "aliases": [
+    "R A Weinberg",
+    "R Weinberg",
+    "R. A. Weinberg",
+    "R. Weinberg",
+    "Robert A Weinberg",
+    "Robert A. Weinberg",
+    "Robert Allan Weinberg"
+   ],
+   "orcid": "0000-0002-0895-3557"
+  },
+  {
+   "name": "Ib Madsen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q704493",
+   "wikidata": "Q704493",
+   "aliases": [
+    "Ib Henning Madsen"
+   ]
+  },
+  {
+   "name": "John Goldthorpe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q713699",
+   "wikidata": "Q713699",
+   "aliases": [
+    "John Harry Goldthorpe"
+   ]
+  },
+  {
+   "name": "Hans Rosling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q588259",
+   "wikidata": "Q588259",
+   "aliases": [
+    "汉斯·罗斯林",
+    "siluosilin han",
+    "si luo si lin han",
+    "han siluosilin",
+    "Dr. Hans Rosling",
+    "Hans Gösta Rosling"
+   ],
+   "orcid": "0000-0003-2732-1210",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Lars E. O. Svensson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q591240",
+   "wikidata": "Q591240",
+   "aliases": [
+    "Lars Erik Oscar Svensson"
+   ]
+  },
+  {
+   "name": "Bodil Jerslev",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16595716",
+   "wikidata": "Q16595716",
+   "aliases": [
+    "B JERSLEV",
+    "Bodil Jerslev Lund"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "David B. Haviland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16633028",
+   "wikidata": "Q16633028",
+   "aliases": [
+    "David Brant Haviland"
+   ]
+  },
+  {
+   "name": "Carl Schalén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6096219",
+   "wikidata": "Q6096219",
+   "aliases": [
+    "Carl Adam Wilhelm Schalén"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "James Barber",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6129350",
+   "wikidata": "Q6129350",
+   "aliases": [
+    "詹姆斯·巴伯",
+    "musibabo zhan",
+    "mu si ba bo zhan",
+    "zhan musibabo",
+    "Jim Barber"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "E. Karlsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6141771",
+   "wikidata": "Q6141771",
+   "aliases": [
+    "Erik Karlsson"
+   ]
+  },
+  {
+   "name": "James Wyngaarden",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6145879",
+   "wikidata": "Q6145879",
+   "aliases": [
+    "James B. Wyngaarden",
+    "James Barnes Wyngaarden"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Gösta Selling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6172436",
+   "wikidata": "Q6172436",
+   "aliases": [
+    "Carl Gösta August Selling"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Jason Shogren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6175131",
+   "wikidata": "Q6175131",
+   "aliases": [
+    "Jason F. Shogren"
+   ],
+   "orcid": "0000-0003-3757-959X"
+  },
+  {
+   "name": "Lars Silén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6175833",
+   "wikidata": "Q6175833",
+   "aliases": [
+    "Lars Silen"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Hans Wigzell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6240885",
+   "wikidata": "Q6240885",
+   "aliases": [
+    "Hans L. R. Wigzell",
+    "Hans Lennart Rudolf Wigzell"
+   ]
+  },
+  {
+   "name": "Mårten Wikström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6241658",
+   "wikidata": "Q6241658",
+   "aliases": [
+    "Wikstrom, M.",
+    "Wikström, M.",
+    "Wikström, M. K. F.",
+    "Wikström, Mårten"
+   ],
+   "orcid": "0000-0002-7527-4415",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Martinus W. Woerdeman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6245634",
+   "wikidata": "Q6245634",
+   "aliases": [
+    "M.W. Woerdeman",
+    "Martinus Willem",
+    "Martinus Willem Woerdeman",
+    "Martinus Woerdeman"
+   ],
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Veerabhadran Ramanathan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q670496",
+   "wikidata": "Q670496",
+   "aliases": [
+    "V. Ramanathan"
+   ],
+   "orcid": "0000-0002-3534-5987"
+  },
+  {
+   "name": "Aleksandr Skrinsky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q709201",
+   "wikidata": "Q709201",
+   "aliases": [
+    "Aleksandr Nikolayevich Skrinsky",
+    "Alexander N. Skrinskiy",
+    "Alexander Nikolayevich Skrinsky"
+   ]
+  },
+  {
+   "name": "Léon van Hove",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q726083",
+   "wikidata": "Q726083",
+   "aliases": [
+    "莱昂·范霍夫",
+    "angfanhuofu lai",
+    "ang fan huo fu lai",
+    "lai angfanhuofu",
+    "L. van Hove",
+    "L.C.P. van Hove",
+    "Leon Charles Prudent van Hove",
+    "Léon Charles Prudent van Hove"
+   ],
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Pekka Pyykkö",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7161093",
+   "wikidata": "Q7161093",
+   "aliases": [
+    "佩卡·皮寇",
+    "kapikou pei",
+    "ka pi kou pei",
+    "pei kapikou",
+    "P. Pyykkö",
+    "Pyykkö, P.",
+    "Pyykkö, Pekka"
+   ],
+   "orcid": "0000-0003-1395-8712"
+  },
+  {
+   "name": "Stephen R. Carpenter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7610304",
+   "wikidata": "Q7610304",
+   "aliases": [
+    "Stephen Carpenter",
+    "Stephen Russell Carpenter"
+   ],
+   "orcid": "0000-0001-8097-8700"
+  },
+  {
+   "name": "Stig Stenholm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7616455",
+   "wikidata": "Q7616455",
+   "aliases": [
+    "Stig Torsten Stenholm"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Meemann Chang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9136194",
+   "wikidata": "Q9136194",
+   "aliases": [
+    "张弥曼",
+    "miman zhang",
+    "mi man zhang",
+    "zhang miman",
+    "Mee-Mann Chang"
+   ]
+  },
+  {
+   "name": "Tōru Yano",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11584389",
+   "wikidata": "Q11584389",
+   "aliases": [
+    "Tooru Yano",
+    "Toru Yano",
+    "Yano Tooru",
+    "Yano Toru",
+    "Yano Tōru"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Søren Egerod",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q12338505",
+   "wikidata": "Q12338505",
+   "aliases": [
+    "易家樂",
+    "jiale yi",
+    "jia le yi",
+    "yi jiale",
+    "Søren Christian Egerod"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Julius Borcea",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q14492060",
+   "wikidata": "Q14492060",
+   "aliases": [
+    "Julius Bogdan Borcea"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "John Nye",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q14749248",
+   "wikidata": "Q14749248",
+   "aliases": [
+    "約翰·奈",
+    "hannai yue",
+    "han nai yue",
+    "yue hannai",
+    "J.F. Nye",
+    "John Frederick Nye"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "John Conway",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15042467",
+   "wikidata": "Q15042467",
+   "aliases": [
+    "John E. Conway"
+   ],
+   "orcid": "0000-0003-2448-9181"
+  },
+  {
+   "name": "Susanne Aalto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15587381",
+   "wikidata": "Q15587381",
+   "aliases": [
+    "Susanne E. Aalto"
+   ],
+   "orcid": "0000-0002-5828-7660"
+  },
+  {
+   "name": "Folke K. Skoog",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q750802",
+   "wikidata": "Q750802",
+   "aliases": [
+    "Folke Karl Skoog"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Vladimir G. Maz'ya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q828834",
+   "wikidata": "Q828834",
+   "aliases": [
+    "Vladimir Gilelevich Maz'ya",
+    "Vladimir Mazya"
+   ],
+   "dblp": "05/861"
+  },
+  {
+   "name": "Peter H. Raven",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q851890",
+   "wikidata": "Q851890",
+   "aliases": [
+    "彼得·雷文",
+    "deleiwen bi",
+    "de lei wen bi",
+    "bi deleiwen",
+    "Peter H Raven",
+    "Peter Hamilton Raven"
+   ],
+   "orcid": "0000-0002-8536-2646",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Boris Borisovich Kadomtsev",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q893630",
+   "wikidata": "Q893630",
+   "aliases": [
+    "Boris B. Kadomtsev",
+    "Boris Kadomtsev"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Bruce N. Ames",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q904168",
+   "wikidata": "Q904168",
+   "aliases": [
+    "Bruce Ames",
+    "Bruce N Ames",
+    "Bruce Nathan Ames"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Vitalii Goldanskii",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q907162",
+   "wikidata": "Q907162",
+   "aliases": [
+    "Vitaly Goldansky"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Gunnar Jarring",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q977052",
+   "wikidata": "Q977052",
+   "aliases": [
+    "贡纳尔·雅林",
+    "naeryalin gong",
+    "na er ya lin gong",
+    "gong naeryalin",
+    "Gunnar Valfrid Jarring"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Peter Gärdenfors",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1148805",
+   "wikidata": "Q1148805",
+   "aliases": [
+    "Björn Peter Gärdenfors"
+   ],
+   "orcid": "0000-0001-7423-828X",
+   "dblp": "69/2326"
+  },
+  {
+   "name": "Dagfinn Føllesdal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1157217",
+   "wikidata": "Q1157217",
+   "aliases": [
+    "Dagfinn Foellesdal",
+    "Dagfinn Follesdal",
+    "Dagfinn Kåre Føllesdal",
+    "Dagfinn Kaare Follesdal"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Alan Cottrell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q728463",
+   "wikidata": "Q728463",
+   "aliases": [
+    "Alan Howard Cottrell",
+    "Sir Alan Cottrell",
+    "Sir Alan Howard Cottrell"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Assar Lindbeck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q739274",
+   "wikidata": "Q739274",
+   "aliases": [
+    "Carl Assar Eugen Lindbeck",
+    "Carl Assar Eugén Lindbeck"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "James G. March",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1352604",
+   "wikidata": "Q1352604",
+   "aliases": [
+    "James Gardner March",
+    "James March"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Erik Jarvik",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1353988",
+   "wikidata": "Q1353988",
+   "aliases": [
+    "Anders Erik Vilhelm Jarvik"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Guy von Dardel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q931535",
+   "wikidata": "Q931535",
+   "aliases": [
+    "Guy Fredrik von Dardel"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Partha Dasgupta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q965646",
+   "wikidata": "Q965646",
+   "aliases": [
+    "Partha S. Dasgupta",
+    "Partha Sarathi Dasgupta",
+    "Sir Partha Sarathi Dasgupta"
+   ]
+  },
+  {
+   "name": "Bill S. Hansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q862423",
+   "wikidata": "Q862423",
+   "aliases": [
+    "B Hansson",
+    "B S Hansson",
+    "B. Hansson",
+    "B. S. Hansson",
+    "Bill Hansson",
+    "Bill S Hansson",
+    "Hansson B",
+    "Hansson B."
+   ],
+   "orcid": "0000-0002-4811-1223"
+  },
+  {
+   "name": "Lars Gyllensten",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q921268",
+   "wikidata": "Q921268",
+   "aliases": [
+    "Lars Johan Wictor Gyllensten"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Ludvig Faddeev",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1030228",
+   "wikidata": "Q1030228",
+   "aliases": [
+    "Ludvig D. Faddeev",
+    "Ludvig Dmitrievich Faddeev",
+    "Lyudvig D Faddeev"
+   ],
+   "orcid": "0000-0002-8708-7561",
+   "dblp": "94/7420",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Denys Wilkinson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1190053",
+   "wikidata": "Q1190053",
+   "aliases": [
+    "Denys Haigh Wilkinson",
+    "Sir Denys Haigh Wilkinson"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Robert Williams",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1193089",
+   "wikidata": "Q1193089",
+   "aliases": [
+    "Bob Williams",
+    "R. J. P. Williams",
+    "RJP Williams",
+    "Robert J. P. Williams"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "David M. Wilson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1245779",
+   "wikidata": "Q1245779",
+   "aliases": [
+    "D. M. Wilson",
+    "Sir David Mackenzie Wilson"
+   ]
+  },
+  {
+   "name": "Göran Malmqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q935013",
+   "wikidata": "Q935013",
+   "aliases": [
+    "马悦然",
+    "yueran ma",
+    "yue ran ma",
+    "ma yueran",
+    "Nils Göran David Malmqvist"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "P. C. Jersild",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1384133",
+   "wikidata": "Q1384133",
+   "aliases": [
+    "Per Christian Jersild"
+   ]
+  },
+  {
+   "name": "William T. Stearn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1484289",
+   "wikidata": "Q1484289",
+   "aliases": [
+    "W T Stearn",
+    "William T Stearn"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Nils Ahrbom",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1576532",
+   "wikidata": "Q1576532",
+   "aliases": [
+    "Nils Olof Ahrbom"
+   ],
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Tomas Lindahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1886068",
+   "wikidata": "Q1886068",
+   "aliases": [
+    "Tomas R. Lindahl",
+    "Tomas Robert Lindahl"
+   ],
+   "orcid": "0000-0003-0174-8152",
+   "dblp": "126/7200"
+  },
+  {
+   "name": "Masao Itō",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1660659",
+   "wikidata": "Q1660659",
+   "aliases": [
+    "伊藤正男",
+    "tengzhengnan yi",
+    "teng zheng nan yi",
+    "yi tengzhengnan",
+    "Masao Ito"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Tomas Hökfelt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2440397",
+   "wikidata": "Q2440397",
+   "aliases": [
+    "T. Hokfelt",
+    "T. Hökfelt",
+    "Tomas Hokfelt"
+   ],
+   "orcid": "0000-0002-3587-0116"
+  },
+  {
+   "name": "Olli Lounasmaa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2757755",
+   "wikidata": "Q2757755",
+   "aliases": [
+    "Olli Viktor Lounasmaa"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Jan G. Waldenström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1682340",
+   "wikidata": "Q1682340",
+   "aliases": [
+    "Jan Gösta Waldenström",
+    "Jan Waldenström"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Anders Wijkman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1976379",
+   "wikidata": "Q1976379",
+   "aliases": [
+    "Anders Ivar Sven Wijkman"
+   ]
+  },
+  {
+   "name": "Birgitta Bremer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2022786",
+   "wikidata": "Q2022786",
+   "orcid": "0000-0002-8809-4480"
+  },
+  {
+   "name": "Ilkka Hanski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3566415",
+   "wikidata": "Q3566415",
+   "aliases": [
+    "Hanski, I",
+    "Hanski, I A",
+    "Hanski, I.",
+    "Hanski, I. A.",
+    "Hanski, I.A.",
+    "Hanski, IA",
+    "I A Hanski",
+    "I Hanski"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Dag Norberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3700818",
+   "wikidata": "Q3700818",
+   "aliases": [
+    "Dag Ludvig Norberg"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Hans Rickman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3783177",
+   "wikidata": "Q3783177",
+   "aliases": [
+    "H Rickman"
+   ],
+   "orcid": "0000-0002-9603-6619"
+  },
+  {
+   "name": "Roald Sagdeev",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2038350",
+   "wikidata": "Q2038350",
+   "aliases": [
+    "Roald Z. Sagdeev",
+    "Roald Zinnurovich Sagdeev"
+   ]
+  },
+  {
+   "name": "William Fulton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2061291",
+   "wikidata": "Q2061291",
+   "aliases": [
+    "William Edgar Fulton"
+   ]
+  },
+  {
+   "name": "Paul Åström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2063496",
+   "wikidata": "Q2063496",
+   "aliases": [
+    "Paul Fredrik Karl Åström"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Catherine Cesarsky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2941858",
+   "wikidata": "Q2941858",
+   "aliases": [
+    "Catherine Gattegno",
+    "Catherine Jeanne Cesarsky"
+   ]
+  },
+  {
+   "name": "Dag Prawitz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3011853",
+   "wikidata": "Q3011853",
+   "aliases": [
+    "Dag Hjalmar Prawitz"
+   ],
+   "dblp": "86/173"
+  },
+  {
+   "name": "Jennifer Clack",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2165093",
+   "wikidata": "Q2165093",
+   "aliases": [
+    "珍妮·克拉克",
+    "nikelake zhen",
+    "ni ke la ke zhen",
+    "zhen nikelake",
+    "J. A. Agnew",
+    "J. A. Clack",
+    "Jennifer A. Agnew",
+    "Jennifer A. Clack"
+   ],
+   "orcid": "0000-0003-0017-5831",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Kåre Bremer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2207077",
+   "wikidata": "Q2207077",
+   "orcid": "0009-0001-1981-5854"
+  },
+  {
+   "name": "Jörgen Weibull",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1715609",
+   "wikidata": "Q1715609",
+   "aliases": [
+    "Jörgen Waloddi Weibull"
+   ],
+   "orcid": "0000-0003-0817-0285"
+  },
+  {
+   "name": "Arne Engstrom",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4121440",
+   "wikidata": "Q4121440",
+   "aliases": [
+    "Arne Engström"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Nikolay Vorontsov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4125778",
+   "wikidata": "Q4125778",
+   "aliases": [
+    "Nikolai Vorontsov",
+    "Nikolai Nikolaevich Vorontsov",
+    "Nikolay Nikolayevich Vorontsov"
+   ],
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Östen Dahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4154203",
+   "wikidata": "Q4154203",
+   "orcid": "0000-0001-8914-7129"
+  },
+  {
+   "name": "Svante Janson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4181206",
+   "wikidata": "Q4181206",
+   "aliases": [
+    "Carl Svante Janson"
+   ],
+   "orcid": "0000-0002-9680-2790"
+  },
+  {
+   "name": "Yelena Melnikova",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4289916",
+   "wikidata": "Q4289916",
+   "aliases": [
+    "Elena Melnikova",
+    "Yelena Aleksandrovna Melnikova"
+   ]
+  },
+  {
+   "name": "Lars Heikensten",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3122784",
+   "wikidata": "Q3122784",
+   "aliases": [
+    "海克斯坦",
+    "kesitan hai",
+    "ke si tan hai",
+    "hai kesitan",
+    "Lars Johan Heikensten"
+   ]
+  },
+  {
+   "name": "Hans Vliegenthart",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2507714",
+   "wikidata": "Q2507714",
+   "aliases": [
+    "J F G Vliegenthart",
+    "J. F. G. Vliegenthart",
+    "J.F.G. Vliegenthart",
+    "Johannes F G Vliegenthart",
+    "Johannes F. G. Vliegenthart",
+    "Johannes F.G. Vliegenthart",
+    "Johannes Frederik Gerardus Vliegenthart"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Gunnar Fant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2560493",
+   "wikidata": "Q2560493",
+   "aliases": [
+    "Carl Gunnar Michael Fant"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Winifred Watkins",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2584463",
+   "wikidata": "Q2584463",
+   "aliases": [
+    "Winifred M. Watkins",
+    "Winifred May Watkins",
+    "Winifred May Watkins"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Tom Fenchel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4993341",
+   "wikidata": "Q4993341",
+   "aliases": [
+    "Tom M. Fenchel",
+    "Tom Michael Fenchel"
+   ],
+   "orcid": "0000-0003-0023-2402"
+  },
+  {
+   "name": "John Birks",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2252186",
+   "wikidata": "Q2252186",
+   "aliases": [
+    "H. J. B. Birks",
+    "H. J. Birks",
+    "H. John B. Birks",
+    "Harry John Betteley Birks"
+   ],
+   "orcid": "0000-0002-5891-9859"
+  },
+  {
+   "name": "Julius Rebek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2370162",
+   "wikidata": "Q2370162",
+   "aliases": [
+    "雷贝克",
+    "beike lei",
+    "bei ke lei",
+    "lei beike",
+    "Julius Rebek Jr.",
+    "Julius Rebeck"
+   ],
+   "orcid": "0000-0002-2768-0945"
+  },
+  {
+   "name": "Erik Lönnroth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3352137",
+   "wikidata": "Q3352137",
+   "aliases": [
+    "Nils Erik Magnus Lönnroth"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Crawford S. Holling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5006830",
+   "wikidata": "Q5006830",
+   "aliases": [
+    "Buzz Holling",
+    "C. S. Holling",
+    "Crawford S Holling",
+    "Crawford Stanley Holling"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Carl-Gunne Fälthammar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5039762",
+   "wikidata": "Q5039762",
+   "aliases": [
+    "Carl-Gunne Sigvard Fälthammar"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Daniel Tarschys",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5218897",
+   "wikidata": "Q5218897",
+   "aliases": [
+    "Nils Daniel Tarschys"
+   ]
+  },
+  {
+   "name": "Jon Magne Leinaas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5233595",
+   "wikidata": "Q5233595",
+   "aliases": [
+    "J. M. Leinaas"
+   ]
+  },
+  {
+   "name": "Donald Canfield",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5294150",
+   "wikidata": "Q5294150",
+   "aliases": [
+    "Don Canfield",
+    "Donald Eugene Canfield",
+    "Don E. Canfield"
+   ],
+   "orcid": "0000-0001-7602-8366"
+  },
+  {
+   "name": "Erik Sandewall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5388817",
+   "wikidata": "Q5388817",
+   "aliases": [
+    "Erik Johan Sandewall"
+   ],
+   "orcid": "0000-0003-3609-6377",
+   "dblp": "s/ErikSandewall",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "William René Shea",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5408090",
+   "wikidata": "Q5408090",
+   "aliases": [
+    "William Shea",
+    "William R. Shea",
+    "William R.J. Shea",
+    "William Rene Shea"
+   ]
+  },
+  {
+   "name": "Frank W. J. Olver",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5490152",
+   "wikidata": "Q5490152",
+   "aliases": [
+    "Frank Olver",
+    "Frank William John Olver"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Per Andersen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1796208",
+   "wikidata": "Q1796208",
+   "aliases": [
+    "佩尔·安德森",
+    "erandesen pei",
+    "er an de sen pei",
+    "pei erandesen",
+    "Per Oskar Andersen"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Lars Brink",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1806184",
+   "wikidata": "Q1806184",
+   "aliases": [
+    "Lars Elof Gustaf Brink"
+   ],
+   "orcid": "0000-0002-8703-2034",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Yoshinori Tokura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2601013",
+   "wikidata": "Q2601013",
+   "aliases": [
+    "十倉好紀",
+    "canghaoji shi",
+    "cang hao ji shi",
+    "shi canghaoji",
+    "Tokura Yoshinori"
+   ],
+   "orcid": "0000-0002-2732-4983"
+  },
+  {
+   "name": "Rita R. Colwell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3433234",
+   "wikidata": "Q3433234",
+   "aliases": [
+    "瑞塔·柯威爾",
+    "takeweier rui",
+    "ta ke wei er rui",
+    "rui takeweier",
+    "Colwell R",
+    "Colwell R.",
+    "Colwell R. R.",
+    "Colwell RR"
+   ],
+   "orcid": "0000-0001-5432-1502"
+  },
+  {
+   "name": "Alwyn Jones",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4738526",
+   "wikidata": "Q4738526",
+   "aliases": [
+    "T. Alwyn Jones",
+    "Thomas Alwyn Jones"
+   ]
+  },
+  {
+   "name": "Barbara Czarniawska",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4858846",
+   "wikidata": "Q4858846",
+   "aliases": [
+    "B. Czarniawska-Joerges",
+    "Barbara Czarniawska-Joerges"
+   ],
+   "orcid": "0000-0001-7052-3606",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Bengt Nordén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4887827",
+   "wikidata": "Q4887827",
+   "aliases": [
+    "Bengt Norden"
+   ],
+   "orcid": "0000-0002-7946-200X"
+  },
+  {
+   "name": "Peter A. Lawrence",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4893533",
+   "wikidata": "Q4893533",
+   "aliases": [
+    "彼得·劳伦斯",
+    "delaolunsi bi",
+    "de lao lun si bi",
+    "bi delaolunsi",
+    "P. A. Lawrence",
+    "Peter Lawrence",
+    "Lawrence PA",
+    "P A Lawrence"
+   ],
+   "orcid": "0000-0002-9554-8268"
+  },
+  {
+   "name": "Bertil Nordenstam",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4895698",
+   "wikidata": "Q4895698",
+   "aliases": [
+    "B. Nordenstam",
+    "Bertil Rune Nordenstam",
+    "Rune Bertil Nordenstam",
+    "Rune Nordenstam"
+   ]
+  },
+  {
+   "name": "Gene E. Likens",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5531316",
+   "wikidata": "Q5531316",
+   "aliases": [
+    "Gene Elden Likens",
+    "Gene Likens"
+   ]
+  },
+  {
+   "name": "Marcus Aldén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5545826",
+   "wikidata": "Q5545826",
+   "aliases": [
+    "Marcus Alden"
+   ]
+  },
+  {
+   "name": "Torsten Almén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5547322",
+   "wikidata": "Q5547322",
+   "aliases": [
+    "Torsten Almen"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Leif G. Anderson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5553649",
+   "wikidata": "Q5553649",
+   "aliases": [
+    "Leif Anderson",
+    "L G Anderson",
+    "L. G. Anderson",
+    "L.G. Anderson",
+    "Leif G Anderson",
+    "LG Anderson"
+   ],
+   "orcid": "0000-0001-7363-0212"
+  },
+  {
+   "name": "Bengt Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5554086",
+   "wikidata": "Q5554086",
+   "aliases": [
+    "Bengt Erik Andersson",
+    "Bengt E Andersson"
+   ],
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Carl-Gustaf Andrén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5556663",
+   "wikidata": "Q5556663",
+   "aliases": [
+    "Carl-Gustaf Andren"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Jan Backman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5563664",
+   "wikidata": "Q5563664",
+   "aliases": [
+    "J. Backman"
+   ],
+   "orcid": "0000-0002-1954-0985"
+  },
+  {
+   "name": "Gerald Joyce",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2654814",
+   "wikidata": "Q2654814",
+   "aliases": [
+    "Gerald F. Joyce",
+    "Gerald Francis Joyce"
+   ]
+  },
+  {
+   "name": "Bo Rothstein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4931156",
+   "wikidata": "Q4931156",
+   "aliases": [
+    "Bo Abraham Mendel Rothstein"
+   ],
+   "orcid": "0000-0002-6053-1087"
+  },
+  {
+   "name": "Bo Sundqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4931174",
+   "wikidata": "Q4931174",
+   "aliases": [
+    "B. U. R. Sundqvist",
+    "Bo U. R. Sundqvist",
+    "Bo Ulf Robert Sundqvist"
+   ]
+  },
+  {
+   "name": "Siv G. E. Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4935921",
+   "wikidata": "Q4935921",
+   "aliases": [
+    "Siv Andersson",
+    "Siv G E Andersson",
+    "Siv Gun Elisabeth Andersson"
+   ]
+  },
+  {
+   "name": "Eleanor Campbell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4941702",
+   "wikidata": "Q4941702",
+   "aliases": [
+    "Eleanor E.B. Campbell",
+    "Eleanor Elizabeth Bryce Campbell"
+   ],
+   "orcid": "0000-0002-4656-3218"
+  },
+  {
+   "name": "Georgia Destouni",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4944699",
+   "wikidata": "Q4944699",
+   "aliases": [
+    "Gia Destouni"
+   ],
+   "orcid": "0000-0001-9408-4425"
+  },
+  {
+   "name": "Helena Edlund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4945723",
+   "wikidata": "Q4945723",
+   "aliases": [
+    "Helena Ohlsson"
+   ],
+   "orcid": "0000-0002-3553-7348"
+  },
+  {
+   "name": "Aina Elvius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4946596",
+   "wikidata": "Q4946596",
+   "aliases": [
+    "Aina Margareta Elvius",
+    "Aina Margareta Eriksson"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Sofia Feltzing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4947795",
+   "wikidata": "Q4947795",
+   "aliases": [
+    "Johanna Sofia Nikolina Feltzing"
+   ],
+   "orcid": "0000-0002-7539-1638"
+  },
+  {
+   "name": "Astrid Gräslund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4951154",
+   "wikidata": "Q4951154",
+   "aliases": [
+    "Ruth Astrid Olivia Gräslund"
+   ],
+   "orcid": "0000-0003-2187-1537"
+  },
+  {
+   "name": "Kerstin Hall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4952108",
+   "wikidata": "Q4952108",
+   "aliases": [
+    "Kerstin E. Hall",
+    "Kerstin Elisabet Hall"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Kersti Hermansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4953737",
+   "wikidata": "Q4953737",
+   "aliases": [
+    "Kersti Gunnela Hermansson"
+   ]
+  },
+  {
+   "name": "Lena Kjellén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4958976",
+   "wikidata": "Q4958976",
+   "aliases": [
+    "Lena Kjellen"
+   ]
+  },
+  {
+   "name": "Danica Kragic",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4959723",
+   "wikidata": "Q4959723",
+   "aliases": [
+    "Danica Kragic Jensfelt"
+   ],
+   "orcid": "0000-0003-2965-2953",
+   "dblp": "82/1211"
+  },
+  {
+   "name": "Kerstin Lidén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4962016",
+   "wikidata": "Q4962016",
+   "aliases": [
+    "Kerstin Liden"
+   ],
+   "orcid": "0000-0002-5911-9503"
+  },
+  {
+   "name": "Sara Snogerup Linse",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4963094",
+   "wikidata": "Q4963094",
+   "aliases": [
+    "Sara Linse"
+   ],
+   "orcid": "0000-0001-9629-7109"
+  },
+  {
+   "name": "Marianne Rasmuson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4974120",
+   "wikidata": "Q4974120",
+   "aliases": [
+    "Marianne T. Rasmuson"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Mildred Thornton Stahlman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4979972",
+   "wikidata": "Q4979972",
+   "aliases": [
+    "Dr. Mildred Thornton Stahlman",
+    "Mildred Stahlman",
+    "Mildred T. Stahlman"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Maria Strømme",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4980983",
+   "wikidata": "Q4980983",
+   "aliases": [
+    "M Stromme",
+    "M Strømme",
+    "M. Stromme",
+    "M. Strømme",
+    "Maria Stromme",
+    "Stromme M",
+    "Strømme M",
+    "Stromme M."
+   ],
+   "orcid": "0000-0002-5496-9664"
+  },
+  {
+   "name": "Ann-Christine Syvänen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4981688",
+   "wikidata": "Q4981688",
+   "aliases": [
+    "Ann-Christine Syvanen",
+    "Anne-Christine Syvänen",
+    "Syvänen, A-C."
+   ],
+   "orcid": "0000-0002-9681-9146"
+  },
+  {
+   "name": "Astrid Söderbergh Widding",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4981797",
+   "wikidata": "Q4981797",
+   "aliases": [
+    "Astrid Naemi Söderbergh Widding"
+   ],
+   "orcid": "0000-0002-6518-0298"
+  },
+  {
+   "name": "Juleen Zierath",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4990943",
+   "wikidata": "Q4990943",
+   "aliases": [
+    "J.R. Zierath",
+    "Juleen R Zierath",
+    "Juleen R. Zierath"
+   ],
+   "orcid": "0000-0001-6891-7497"
+  },
+  {
+   "name": "Otto Bastiansen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3444620",
+   "wikidata": "Q3444620",
+   "aliases": [
+    "Otto Chr. Bastiansen",
+    "Otto Christian Astrup Bastiansen"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Venkatraman Radhakrishnan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3521431",
+   "wikidata": "Q3521431",
+   "aliases": [
+    "Venkataraman Radhakrishnan"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Wolf Lepenies",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66216",
+   "wikidata": "Q66216"
+  },
+  {
+   "name": "Heinz Ellenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q71821",
+   "wikidata": "Q71821",
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Ernst Gombrich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q78504",
+   "wikidata": "Q78504",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Helga Nowotny",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q84702",
+   "wikidata": "Q84702",
+   "orcid": "0000-0003-3719-4227"
+  },
+  {
+   "name": "Heinz Maier-Leibnitz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91169",
+   "wikidata": "Q91169",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Wolfgang Wahlster",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92995",
+   "wikidata": "Q92995",
+   "dblp": "w/WolfgangWahlster"
+  },
+  {
+   "name": "Klaus Blaum",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q101550",
+   "wikidata": "Q101550",
+   "orcid": "0000-0003-4468-9316"
+  },
+  {
+   "name": "Padma Kant Shukla",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107453",
+   "wikidata": "Q107453",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Andre Gingrich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q114747",
+   "wikidata": "Q114747",
+   "orcid": "0000-0003-2922-0552"
+  },
+  {
+   "name": "Guido Calabresi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q121995",
+   "wikidata": "Q121995"
+  },
+  {
+   "name": "Paula Eerola",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q128337",
+   "wikidata": "Q128337",
+   "orcid": "0000-0002-3244-0591"
+  },
+  {
+   "name": "Henri Cartan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q164405",
+   "wikidata": "Q164405",
+   "aliases": [
+    "昂利·嘉当",
+    "lijiadang ang",
+    "li jia dang ang",
+    "ang lijiadang"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Svante Pääbo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q170342",
+   "wikidata": "Q170342",
+   "aliases": [
+    "斯万特·帕博",
+    "wantepabo si",
+    "wan te pa bo si",
+    "si wantepabo"
+   ],
+   "orcid": "0000-0002-4670-6311",
+   "dblp": "61/525"
+  },
+  {
+   "name": "Gerson Goldhaber",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q203461",
+   "wikidata": "Q203461",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Atle Selberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q211041",
+   "wikidata": "Q211041",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Jean Bourgain",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q260802",
+   "wikidata": "Q260802",
+   "aliases": [
+    "讓·布爾甘",
+    "buergan rang",
+    "bu er gan rang",
+    "rang buergan"
+   ],
+   "dblp": "96/6288",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Åke Wallenquist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q270927",
+   "wikidata": "Q270927",
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Arvid Carlsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q298045",
+   "wikidata": "Q298045",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Torsten Persson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q316031",
+   "wikidata": "Q316031"
+  },
+  {
+   "name": "Abraham Pais",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q330492",
+   "wikidata": "Q330492",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Enrico Bombieri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q333538",
+   "wikidata": "Q333538",
+   "dblp": "129/8689"
+  },
+  {
+   "name": "Lars Hörmander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q333941",
+   "wikidata": "Q333941",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Albert Levan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q368377",
+   "wikidata": "Q368377",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Harry B. Gray",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q369975",
+   "wikidata": "Q369975",
+   "aliases": [
+    "哈里·格雷",
+    "ligelei ha",
+    "li ge lei ha",
+    "ha ligelei"
+   ],
+   "orcid": "0000-0002-7937-7876"
+  },
+  {
+   "name": "Eigil Friis-Christensen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q432805",
+   "wikidata": "Q432805",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Eva Ström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q434974",
+   "wikidata": "Q434974"
+  },
+  {
+   "name": "George Klein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q513281",
+   "wikidata": "Q513281",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Per-Olov Löwdin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q526271",
+   "wikidata": "Q526271",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Louis Leprince-Ringuet",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q554018",
+   "wikidata": "Q554018",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Peter Nilson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q563361",
+   "wikidata": "Q563361",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Britton Chance",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q638558",
+   "wikidata": "Q638558",
+   "aliases": [
+    "钱百敦",
+    "baidun qian",
+    "bai dun qian",
+    "qian baidun"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Ari Laptev",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q653786",
+   "wikidata": "Q653786",
+   "orcid": "0000-0002-1286-8670",
+   "dblp": "151/7937"
+  },
+  {
+   "name": "Ekrem Akurgal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q678483",
+   "wikidata": "Q678483",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Sigvard Arne Eklund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q699801",
+   "wikidata": "Q699801",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Ulf Hannerz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q713023",
+   "wikidata": "Q713023"
+  },
+  {
+   "name": "Francis Sejersted",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q713176",
+   "wikidata": "Q713176",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Hans Frauenfelder",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q823151",
+   "wikidata": "Q823151",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Bertil Holmlund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q828231",
+   "wikidata": "Q828231",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Björn Engquist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q879600",
+   "wikidata": "Q879600",
+   "dblp": "26/5447"
+  },
+  {
+   "name": "Björn von Sydow",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q879773",
+   "wikidata": "Q879773"
+  },
+  {
+   "name": "Endel Tulving",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q907933",
+   "wikidata": "Q907933",
+   "aliases": [
+    "安道爾·圖威",
+    "daoertuwei an",
+    "dao er tu wei an",
+    "an daoertuwei"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Ivar Waller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q909260",
+   "wikidata": "Q909260",
+   "aliases": [
+    "伊瓦尔·沃勒",
+    "waerwolei yi",
+    "wa er wo lei yi",
+    "yi waerwolei"
+   ],
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Jean-Pierre Changeux",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q910163",
+   "wikidata": "Q910163",
+   "orcid": "0000-0003-0297-1583"
+  },
+  {
+   "name": "Oded Schramm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q923813",
+   "wikidata": "Q923813",
+   "aliases": [
+    "奧代·施拉姆",
+    "daishilamu ao",
+    "dai shi la mu ao",
+    "ao daishilamu"
+   ],
+   "dblp": "s/OdedSchramm",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Lars Gårding",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q924485",
+   "wikidata": "Q924485",
+   "aliases": [
+    "拉斯·戈丁",
+    "sigeding la",
+    "si ge ding la",
+    "la sigeding"
+   ],
+   "dblp": "199/3398",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Aksel C. Wiin-Nielsen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q939119",
+   "wikidata": "Q939119",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Hans Ramberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q945301",
+   "wikidata": "Q945301",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Jacques Friedel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q980676",
+   "wikidata": "Q980676",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Willi Dansgaard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1038902",
+   "wikidata": "Q1038902",
+   "aliases": [
+    "丹司葛德",
+    "sigede dan",
+    "si ge de dan",
+    "dan sigede"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Cecilia Jarlskog",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1052394",
+   "wikidata": "Q1052394"
+  },
+  {
+   "name": "Fritz Paul",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1243694",
+   "wikidata": "Q1243694",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Fritz Buchthal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1288946",
+   "wikidata": "Q1288946",
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "John R. Pierce",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1340677",
+   "wikidata": "Q1340677",
+   "dblp": "42/3290",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Ursula Keller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1340732",
+   "wikidata": "Q1340732",
+   "aliases": [
+    "厄休拉·凱勒",
+    "xiulakailei e",
+    "xiu la kai lei e",
+    "e xiulakailei"
+   ],
+   "orcid": "0000-0002-1689-8041"
+  },
+  {
+   "name": "Erik Holmberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1353853",
+   "wikidata": "Q1353853",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Nils Christie",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1356426",
+   "wikidata": "Q1356426",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Herman Wold",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1367730",
+   "wikidata": "Q1367730",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Pierre Chambon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1388486",
+   "wikidata": "Q1388486",
+   "aliases": [
+    "皮埃尔·尚邦",
+    "aiershangbang pi",
+    "ai er shang bang pi",
+    "pi aiershangbang"
+   ],
+   "orcid": "0000-0002-7861-6046",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Klas Kärre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1518416",
+   "wikidata": "Q1518416",
+   "orcid": "0000-0001-8869-3195"
+  },
+  {
+   "name": "Heinz-Otto Kreiss",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1599941",
+   "wikidata": "Q1599941",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Sune Svanberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1606226",
+   "wikidata": "Q1606226",
+   "orcid": "0000-0003-4948-6972"
+  },
+  {
+   "name": "Horst Albach",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1629129",
+   "wikidata": "Q1629129",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Sven Yngve Torbjörn Lagerwall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1642038",
+   "wikidata": "Q1642038"
+  },
+  {
+   "name": "Inge Jonsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1662780",
+   "wikidata": "Q1662780",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Lars Bergström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1682217",
+   "wikidata": "Q1682217"
+  },
+  {
+   "name": "John L. Heilbron",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1700413",
+   "wikidata": "Q1700413",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Tõnu Pullerits",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1752871",
+   "wikidata": "Q1752871",
+   "orcid": "0000-0003-1428-5564"
+  },
+  {
+   "name": "Stefan Bengtson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1771028",
+   "wikidata": "Q1771028",
+   "orcid": "0000-0003-0206-5791",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Idun Reiten",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1789785",
+   "wikidata": "Q1789785",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Sture Fronæus",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1797725",
+   "wikidata": "Q1797725",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Per Martin-Löf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2067227",
+   "wikidata": "Q2067227",
+   "dblp": "19/1882"
+  },
+  {
+   "name": "F.J. Billeskov Jansen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2207868",
+   "wikidata": "Q2207868",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Sten Grillner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2342583",
+   "wikidata": "Q2342583",
+   "orcid": "0000-0002-8951-3691"
+  },
+  {
+   "name": "Risto Näätänen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2376744",
+   "wikidata": "Q2376744",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Takashi Sugimura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2389239",
+   "wikidata": "Q2389239",
+   "aliases": [
+    "杉村崇",
+    "cunchong shan",
+    "cun chong shan",
+    "shan cunchong"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Henrik Meinander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2576494",
+   "wikidata": "Q2576494",
+   "orcid": "0000-0003-4205-5563"
+  },
+  {
+   "name": "Dan Olof Riska",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2598230",
+   "wikidata": "Q2598230"
+  },
+  {
+   "name": "Alfred Jost",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2835223",
+   "wikidata": "Q2835223",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Jean Blondel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2994602",
+   "wikidata": "Q2994602",
+   "aliases": [
+    "布隆铎",
+    "longduo bu",
+    "long duo bu",
+    "bu longduo"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Erich Spitz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3056489",
+   "wikidata": "Q3056489"
+  },
+  {
+   "name": "Gustaf Arrhenius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3121039",
+   "wikidata": "Q3121039",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Matthew Black",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3299669",
+   "wikidata": "Q3299669",
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Eva Österberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3370115",
+   "wikidata": "Q3370115",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Gösta Hjalmar Liljequist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3376536",
+   "wikidata": "Q3376536",
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Martin Kylhammar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3430397",
+   "wikidata": "Q3430397",
+   "orcid": "0000-0003-1456-8249"
+  },
+  {
+   "name": "Gunnar Wetterberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3434020",
+   "wikidata": "Q3434020"
+  },
+  {
+   "name": "Anders Hallberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3437917",
+   "wikidata": "Q3437917"
+  },
+  {
+   "name": "Roger-Maurice Bonnet",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3438615",
+   "wikidata": "Q3438615",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Ulf Grenander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3566428",
+   "wikidata": "Q3566428",
+   "dblp": "g/UlfGrenander",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Henry Wallman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3710481",
+   "wikidata": "Q3710481",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Giuseppe Montalenti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3771033",
+   "wikidata": "Q3771033",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Michael Roberts",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3856252",
+   "wikidata": "Q3856252",
+   "aliases": [
+    "麥克·羅勃茲",
+    "keluobozi mai",
+    "ke luo bo zi mai",
+    "mai keluobozi"
+   ],
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Paolo Galluzzi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3894082",
+   "wikidata": "Q3894082",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Floyd E. Bloom",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4119494",
+   "wikidata": "Q4119494",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Lincoln Constance",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4231273",
+   "wikidata": "Q4231273",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Tuula Teeri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4354688",
+   "wikidata": "Q4354688",
+   "aliases": [
+    "图拉·泰里",
+    "lataili tu",
+    "la tai li tu",
+    "tu lataili"
+   ]
+  },
+  {
+   "name": "Arne Fredga",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4492548",
+   "wikidata": "Q4492548",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Agnar Sandmo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4587934",
+   "wikidata": "Q4587934",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Anders Rapp",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4753901",
+   "wikidata": "Q4753901",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Arne Holmgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4794582",
+   "wikidata": "Q4794582",
+   "orcid": "0000-0001-5046-1815",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Arne Semb-Johansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4794665",
+   "wikidata": "Q4794665",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Bengt Gustafsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4887802",
+   "wikidata": "Q4887802"
+  },
+  {
+   "name": "Bertil Gustafsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4895683",
+   "wikidata": "Q4895683"
+  },
+  {
+   "name": "Bertil Näslund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4895702",
+   "wikidata": "Q4895702",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Björn Vennström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4919779",
+   "wikidata": "Q4919779"
+  },
+  {
+   "name": "Bo Berndtsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4931057",
+   "wikidata": "Q4931057",
+   "orcid": "0000-0003-1418-0260"
+  },
+  {
+   "name": "Anita Aperia-Broberger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4936328",
+   "wikidata": "Q4936328"
+  },
+  {
+   "name": "Birgit Arrhenius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4936595",
+   "wikidata": "Q4936595",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Li Bennich-Björkman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4938209",
+   "wikidata": "Q4938209",
+   "orcid": "0000-0002-6760-8649"
+  },
+  {
+   "name": "Birgitta Bergman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4938538",
+   "wikidata": "Q4938538"
+  },
+  {
+   "name": "Olga Botner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4940250",
+   "wikidata": "Q4940250",
+   "orcid": "0000-0001-8588-7306"
+  },
+  {
+   "name": "Nina Burton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4941321",
+   "wikidata": "Q4941321"
+  },
+  {
+   "name": "Barbara Cannon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4941742",
+   "wikidata": "Q4941742",
+   "orcid": "0000-0001-6594-2363"
+  },
+  {
+   "name": "Görel Cavalli-Björkman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4942257",
+   "wikidata": "Q4942257"
+  },
+  {
+   "name": "Lena Claesson-Welsh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4942989",
+   "wikidata": "Q4942989",
+   "orcid": "0000-0003-4275-2000"
+  },
+  {
+   "name": "Ylva Engström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4946831",
+   "wikidata": "Q4946831",
+   "orcid": "0000-0002-8731-4613"
+  },
+  {
+   "name": "Inga Fischer-Hjalmars",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4948133",
+   "wikidata": "Q4948133",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Anne-Marie Hermansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4953731",
+   "wikidata": "Q4953731"
+  },
+  {
+   "name": "Kerstin Johannesson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4956824",
+   "wikidata": "Q4956824",
+   "orcid": "0000-0003-0176-7986"
+  },
+  {
+   "name": "Karin Johannisson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4956830",
+   "wikidata": "Q4956830",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Sheila Kirkwood",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4958910",
+   "wikidata": "Q4958910"
+  },
+  {
+   "name": "Reiko Kuroda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4960171",
+   "wikidata": "Q4960171",
+   "aliases": [
+    "黑田玲子",
+    "tianlingzi hei",
+    "tian ling zi hei",
+    "hei tianlingzi"
+   ],
+   "orcid": "0000-0002-0268-7729"
+  },
+  {
+   "name": "Catharina Larsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4961068",
+   "wikidata": "Q4961068"
+  },
+  {
+   "name": "Karna Lidmar-Bergström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4962028",
+   "wikidata": "Q4962028"
+  },
+  {
+   "name": "Kerstin Lindahl-Kiessling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4962346",
+   "wikidata": "Q4962346",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Lena Marcusson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4965552",
+   "wikidata": "Q4965552"
+  },
+  {
+   "name": "Karin Markides",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4966035",
+   "wikidata": "Q4966035"
+  },
+  {
+   "name": "Maria Masucci",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4966258",
+   "wikidata": "Q4966258",
+   "orcid": "0000-0002-5541-2809"
+  },
+  {
+   "name": "Erna Möller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4968736",
+   "wikidata": "Q4968736"
+  },
+  {
+   "name": "Kerstin Niblaeus",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4969345",
+   "wikidata": "Q4969345"
+  },
+  {
+   "name": "Eva Olsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4971115",
+   "wikidata": "Q4971115",
+   "aliases": [
+    "埃娃·奥尔松",
+    "waaoersong ai",
+    "wa ao er song ai",
+    "ai waaoersong"
+   ],
+   "orcid": "0000-0002-3791-9569"
+  },
+  {
+   "name": "Elisabeth Rachlew",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4973862",
+   "wikidata": "Q4973862"
+  },
+  {
+   "name": "Kerstin Sahlin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4976491",
+   "wikidata": "Q4976491",
+   "orcid": "0000-0002-5402-1291"
+  },
+  {
+   "name": "Ingrid Sandahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4976770",
+   "wikidata": "Q4976770",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Britt-Marie Sjöberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4978874",
+   "wikidata": "Q4978874",
+   "orcid": "0000-0001-5953-3360"
+  },
+  {
+   "name": "Catharina Svanborg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4981372",
+   "wikidata": "Q4981372"
+  },
+  {
+   "name": "Ann-Mari Svennerholm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4981458",
+   "wikidata": "Q4981458"
+  },
+  {
+   "name": "Birgitta Tullberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4983587",
+   "wikidata": "Q4983587",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Kerstin Fredga",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4988508",
+   "wikidata": "Q4988508",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Christina Moberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4989273",
+   "wikidata": "Q4989273",
+   "orcid": "0000-0002-1743-7650"
+  },
+  {
+   "name": "Suzanne Wennberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4990293",
+   "wikidata": "Q4990293"
+  },
+  {
+   "name": "Barbro Åsman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4991085",
+   "wikidata": "Q4991085"
+  },
+  {
+   "name": "Carl-Bertil Laurell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5039753",
+   "wikidata": "Q5039753",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Carl-Göran Hedén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5039763",
+   "wikidata": "Q5039763",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Carl Gustaf Bernhard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5040248",
+   "wikidata": "Q5040248",
+   "aliases": [
+    "伯納",
+    "na bo",
+    "bo na"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Carl Nordling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5040589",
+   "wikidata": "Q5040589",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Claes-Göran Granqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5124989",
+   "wikidata": "Q5124989"
+  },
+  {
+   "name": "Dilip Mahalanabis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5276806",
+   "wikidata": "Q5276806",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Olavi Granö",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5396811",
+   "wikidata": "Q5396811",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Michael Benedicks",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5422803",
+   "wikidata": "Q5422803"
+  },
+  {
+   "name": "Felix Mitelman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5442283",
+   "wikidata": "Q5442283",
+   "orcid": "0000-0002-3757-7212"
+  },
+  {
+   "name": "Hans-Olov Adami",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5542230",
+   "wikidata": "Q5542230",
+   "orcid": "0000-0001-9592-5791"
+  },
+  {
+   "name": "William Agace",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5543319",
+   "wikidata": "Q5543319"
+  },
+  {
+   "name": "Carl Gustaf Ahlström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5544266",
+   "wikidata": "Q5544266",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Per-Åke Albertsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5545570",
+   "wikidata": "Q5545570",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Bert Allard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5546818",
+   "wikidata": "Q5546818",
+   "orcid": "0000-0002-2104-4593"
+  },
+  {
+   "name": "Ronny Ambjörnsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5548590",
+   "wikidata": "Q5548590"
+  },
+  {
+   "name": "Per Ahlberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5551712",
+   "wikidata": "Q5551712",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Bertil Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5554146",
+   "wikidata": "Q5554146",
+   "aliases": [
+    "安博迪",
+    "bodi an",
+    "bo di an",
+    "an bodi"
+   ]
+  },
+  {
+   "name": "Göran Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5554667",
+   "wikidata": "Q5554667"
+  },
+  {
+   "name": "Leif Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5555319",
+   "wikidata": "Q5555319",
+   "aliases": [
+    "莱夫·安德森",
+    "fuandesen lai",
+    "fu an de sen lai",
+    "lai fuandesen"
+   ],
+   "orcid": "0000-0002-4085-6968"
+  },
+  {
+   "name": "Malte Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5555411",
+   "wikidata": "Q5555411"
+  },
+  {
+   "name": "Bertil Daneholt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5616545",
+   "wikidata": "Q5616545",
+   "orcid": "0000-0001-8589-5373"
+  },
+  {
+   "name": "Gunnar Öquist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5619165",
+   "wikidata": "Q5619165"
+  },
+  {
+   "name": "Per Delsing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5619970",
+   "wikidata": "Q5619970",
+   "orcid": "0000-0002-1222-3506"
+  },
+  {
+   "name": "Alexander J. Dessler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5620926",
+   "wikidata": "Q5620926",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Kai Otto Donner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5623554",
+   "wikidata": "Q5623554",
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Bo Döös",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5626495",
+   "wikidata": "Q5626495",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Göran K. Hansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5626632",
+   "wikidata": "Q5626632",
+   "aliases": [
+    "戈蘭·漢森",
+    "lanhansen ge",
+    "lan han sen ge",
+    "ge lanhansen"
+   ]
+  },
+  {
+   "name": "Lennart Eberson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5626696",
+   "wikidata": "Q5626696",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Rolf Edberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5626921",
+   "wikidata": "Q5626921",
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Ragnar Edenman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5627064",
+   "wikidata": "Q5627064",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Thomas Edlund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5627316",
+   "wikidata": "Q5627316"
+  },
+  {
+   "name": "Jan-Erik Edström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5627426",
+   "wikidata": "Q5627426",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Suad Efendic",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5627647",
+   "wikidata": "Q5627647",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Lars Ehrenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5628111",
+   "wikidata": "Q5628111",
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Måns Ehrenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5628115",
+   "wikidata": "Q5628115"
+  },
+  {
+   "name": "Peter Ekblom",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5629502",
+   "wikidata": "Q5629502",
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Torsten Ekedahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5629601",
+   "wikidata": "Q5629601",
+   "dblp": "53/10720",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Per Olof Ekelöf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5629736",
+   "wikidata": "Q5629736",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Jan-Olof Eklundh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5707116",
+   "wikidata": "Q5707116",
+   "dblp": "69/1593",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Johan Elf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5708240",
+   "wikidata": "Q5708240",
+   "orcid": "0000-0001-5522-1810"
+  },
+  {
+   "name": "Lennart Eliasson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5708842",
+   "wikidata": "Q5708842",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Ulf Ellervik",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5709312",
+   "wikidata": "Q5709312",
+   "orcid": "0000-0001-5287-0137"
+  },
+  {
+   "name": "Tore Ellingsen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5709415",
+   "wikidata": "Q5709415",
+   "orcid": "0000-0001-9501-0137"
+  },
+  {
+   "name": "Sten-Åke Elming",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5710035",
+   "wikidata": "Q5710035"
+  },
+  {
+   "name": "Rolf Elofsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5710167",
+   "wikidata": "Q5710167"
+  },
+  {
+   "name": "Tord Elvius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5710420",
+   "wikidata": "Q5710420",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Anders Enemar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5711483",
+   "wikidata": "Q5711483",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Sven Enerbäck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5711500",
+   "wikidata": "Q5711500",
+   "orcid": "0000-0003-2911-9710"
+  },
+  {
+   "name": "Gunnar Engström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5712989",
+   "wikidata": "Q5712989",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Lars Ericson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5714795",
+   "wikidata": "Q5714795"
+  },
+  {
+   "name": "Robert Erikson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5715860",
+   "wikidata": "Q5715860",
+   "orcid": "0000-0003-2284-1962"
+  },
+  {
+   "name": "Erik Eriksson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5716286",
+   "wikidata": "Q5716286",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Olle Eriksson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5717084",
+   "wikidata": "Q5717084",
+   "orcid": "0000-0001-5111-1374"
+  },
+  {
+   "name": "Peter Erman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5717956",
+   "wikidata": "Q5717956",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Lars Ernster",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5718294",
+   "wikidata": "Q5718294",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Torbjörn Fagerström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5722892",
+   "wikidata": "Q5722892"
+  },
+  {
+   "name": "Claes Fahlander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5723069",
+   "wikidata": "Q5723069"
+  },
+  {
+   "name": "Carl Folke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5735344",
+   "wikidata": "Q5735344",
+   "orcid": "0000-0002-4050-3281"
+  },
+  {
+   "name": "Björn Folkow",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5735392",
+   "wikidata": "Q5735392",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Hans Forssman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5737801",
+   "wikidata": "Q5737801",
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Harry Frank",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5740135",
+   "wikidata": "Q5740135"
+  },
+  {
+   "name": "Claes Fransson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5740594",
+   "wikidata": "Q5740594",
+   "orcid": "0000-0001-8532-3594"
+  },
+  {
+   "name": "Karl Fredga",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5741509",
+   "wikidata": "Q5741509",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Bertil Fredholm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5741538",
+   "wikidata": "Q5741538"
+  },
+  {
+   "name": "Torbjörn Frejd",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5742600",
+   "wikidata": "Q5742600"
+  },
+  {
+   "name": "Sten von Friesen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5744418",
+   "wikidata": "Q5744418",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Tore Frängsmyr",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5746257",
+   "wikidata": "Q5746257",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Ragnar Fänge",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5748157",
+   "wikidata": "Q5748157",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Sven Gard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5751717",
+   "wikidata": "Q5751717",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Sven Gavelin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5753612",
+   "wikidata": "Q5753612",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Tor Ragnar Gerholm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5756674",
+   "wikidata": "Q5756674",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Sten Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5556016",
+   "wikidata": "Q5556016",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Stig Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5556031",
+   "wikidata": "Q5556031"
+  },
+  {
+   "name": "Bo Angelin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5557057",
+   "wikidata": "Q5557057"
+  },
+  {
+   "name": "Hans Annersten",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5557480",
+   "wikidata": "Q5557480"
+  },
+  {
+   "name": "Arne Ardeberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5558748",
+   "wikidata": "Q5558748"
+  },
+  {
+   "name": "Bertil Aronsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5559941",
+   "wikidata": "Q5559941",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Thomas Aronsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5559999",
+   "wikidata": "Q5559999"
+  },
+  {
+   "name": "Børge Bak",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5564370",
+   "wikidata": "Q5564370",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Tamas Bartfai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5566469",
+   "wikidata": "Q5566469"
+  },
+  {
+   "name": "Jean-François Battail",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5567167",
+   "wikidata": "Q5567167",
+   "orcid": "0000-0002-4171-1357"
+  },
+  {
+   "name": "Bertil Bengtsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5570113",
+   "wikidata": "Q5570113"
+  },
+  {
+   "name": "Lennart Bengtsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5570282",
+   "wikidata": "Q5570282"
+  },
+  {
+   "name": "Hans Bennich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5570672",
+   "wikidata": "Q5570672"
+  },
+  {
+   "name": "Ragnar Bentzel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5570885",
+   "wikidata": "Q5570885",
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Per-Olof Berggren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5571984",
+   "wikidata": "Q5571984"
+  },
+  {
+   "name": "Björn E. Berglund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5572330",
+   "wikidata": "Q5572330"
+  },
+  {
+   "name": "Göran Bergson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5573072",
+   "wikidata": "Q5573072",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "L. Gunnar W. Bergström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5573473",
+   "wikidata": "Q5573473"
+  },
+  {
+   "name": "Lars Bergström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5573491",
+   "wikidata": "Q5573491"
+  },
+  {
+   "name": "Christer Betsholtz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5574883",
+   "wikidata": "Q5574883",
+   "orcid": "0000-0002-8494-971X"
+  },
+  {
+   "name": "Jannik Bjerrum",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5577180",
+   "wikidata": "Q5577180",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Lars Björck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5577431",
+   "wikidata": "Q5577431"
+  },
+  {
+   "name": "Svante Björck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5577440",
+   "wikidata": "Q5577440",
+   "orcid": "0000-0001-8824-9000",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Glenn Björk",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5577479",
+   "wikidata": "Q5577479"
+  },
+  {
+   "name": "Sven Björk",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5577566",
+   "wikidata": "Q5577566",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Lars Olof Björn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5578233",
+   "wikidata": "Q5578233"
+  },
+  {
+   "name": "Lars Block",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5579235",
+   "wikidata": "Q5579235",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Roy Booth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5582130",
+   "wikidata": "Q5582130",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Ulf Borell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5582295",
+   "wikidata": "Q5582295",
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Olle Bosemark",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5583062",
+   "wikidata": "Q5583062",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Kurt Boström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5583247",
+   "wikidata": "Q5583247",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Rolf Boström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5583275",
+   "wikidata": "Q5583275",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Gert Brodin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5587048",
+   "wikidata": "Q5587048"
+  },
+  {
+   "name": "Gunnar Brodin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5587051",
+   "wikidata": "Q5587051",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "John Broome",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5587507",
+   "wikidata": "Q5587507",
+   "orcid": "0000-0002-9421-889X"
+  },
+  {
+   "name": "Tore Browaldh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5587638",
+   "wikidata": "Q5587638",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Peter Brzezinski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5588924",
+   "wikidata": "Q5588924",
+   "orcid": "0000-0003-3860-4988"
+  },
+  {
+   "name": "Carl-Ivar Brändén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5588940",
+   "wikidata": "Q5588940",
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Dan Brändström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5588948",
+   "wikidata": "Q5588948"
+  },
+  {
+   "name": "Lars Bäckman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5591621",
+   "wikidata": "Q5591621",
+   "orcid": "0000-0002-4312-7357"
+  },
+  {
+   "name": "Jan Bergström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5596980",
+   "wikidata": "Q5596980",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Lars Calmfors",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5601158",
+   "wikidata": "Q5601158"
+  },
+  {
+   "name": "Per Carlson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5602937",
+   "wikidata": "Q5602937"
+  },
+  {
+   "name": "Sune Carlson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5602944",
+   "wikidata": "Q5602944",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Gösta Carlsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5603122",
+   "wikidata": "Q5603122",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Jan-Otto Carlsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5603188",
+   "wikidata": "Q5603188"
+  },
+  {
+   "name": "Janne Carlsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5603197",
+   "wikidata": "Q5603197",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Johan Celsing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5605890",
+   "wikidata": "Q5605890"
+  },
+  {
+   "name": "Stefan Claesson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5609177",
+   "wikidata": "Q5609177"
+  },
+  {
+   "name": "Carl-Johan Clemedson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5609825",
+   "wikidata": "Q5609825",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Björn Dahlbäck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5615315",
+   "wikidata": "Q5615315",
+   "orcid": "0000-0003-1546-0328"
+  },
+  {
+   "name": "Urban Dahllöf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5615624",
+   "wikidata": "Q5615624",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Arne Johansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5885376",
+   "wikidata": "Q5885376"
+  },
+  {
+   "name": "Arne V. Johansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5885383",
+   "wikidata": "Q5885383"
+  },
+  {
+   "name": "Börje Johansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5885662",
+   "wikidata": "Q5885662",
+   "aliases": [
+    "伯耶·约翰松",
+    "yeyuehansong bo",
+    "ye yue han song bo",
+    "bo yeyuehansong"
+   ]
+  },
+  {
+   "name": "Kurt Johansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5886854",
+   "wikidata": "Q5886854",
+   "orcid": "0000-0003-2943-7006"
+  },
+  {
+   "name": "Sven Johansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5887861",
+   "wikidata": "Q5887861",
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Alf Johnels",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5888323",
+   "wikidata": "Q5888323",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Björn Jonson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5891244",
+   "wikidata": "Q5891244",
+   "orcid": "0000-0002-9697-9115"
+  },
+  {
+   "name": "Mats Jonson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5891298",
+   "wikidata": "Q5891298"
+  },
+  {
+   "name": "Jan O. Jonsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5891665",
+   "wikidata": "Q5891665"
+  },
+  {
+   "name": "Kjell Jonsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5891774",
+   "wikidata": "Q5891774"
+  },
+  {
+   "name": "Christopher Juhlin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5893674",
+   "wikidata": "Q5893674"
+  },
+  {
+   "name": "Christer Jönsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5895803",
+   "wikidata": "Q5895803"
+  },
+  {
+   "name": "Lennart Jörberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5896237",
+   "wikidata": "Q5896237",
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Hans Jörnvall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5896429",
+   "wikidata": "Q5896429"
+  },
+  {
+   "name": "Anders Karlhede",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5900899",
+   "wikidata": "Q5900899"
+  },
+  {
+   "name": "Gunnar Karlström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5902390",
+   "wikidata": "Q5902390"
+  },
+  {
+   "name": "Bengt Kasemo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5903104",
+   "wikidata": "Q5903104",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Peder Kierkegaard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5908495",
+   "wikidata": "Q5908495",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Roland Kiessling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5908555",
+   "wikidata": "Q5908555",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Jan Erik Kihlström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5908755",
+   "wikidata": "Q5908755",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Bertil Kullenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5925942",
+   "wikidata": "Q5925942",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Börje Kullenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5925948",
+   "wikidata": "Q5925948",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Charles Kurland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5926728",
+   "wikidata": "Q5926728"
+  },
+  {
+   "name": "Albin Lagerqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5931465",
+   "wikidata": "Q5931465",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Dan Laksov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5932286",
+   "wikidata": "Q5932286",
+   "aliases": [
+    "丹·拉科索夫",
+    "lakesuofu dan",
+    "la ke suo fu dan",
+    "dan lakesuofu"
+   ],
+   "dblp": "127/2694",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Ove Eriksson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5933547",
+   "wikidata": "Q5933547"
+  },
+  {
+   "name": "Lars Lannfelt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5935335",
+   "wikidata": "Q5935335"
+  },
+  {
+   "name": "Dan Larhammar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5935888",
+   "wikidata": "Q5935888",
+   "aliases": [
+    "丹·拉罕馬爾",
+    "lahanmaer dan",
+    "la han ma er dan",
+    "dan lahanmaer"
+   ],
+   "orcid": "0000-0002-6736-0663"
+  },
+  {
+   "name": "Karl-Erik Larsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5937911",
+   "wikidata": "Q5937911",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Kåre Larsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5937950",
+   "wikidata": "Q5937950",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Lars Larsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5937977",
+   "wikidata": "Q5937977"
+  },
+  {
+   "name": "Nils-Göran Larsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5938385",
+   "wikidata": "Q5938385",
+   "orcid": "0000-0001-5100-996X"
+  },
+  {
+   "name": "Gunnar Larsson-Leander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5939093",
+   "wikidata": "Q5939093",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Thomas Laurell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5940282",
+   "wikidata": "Q5940282"
+  },
+  {
+   "name": "Torvard C. Laurent",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5940426",
+   "wikidata": "Q5940426",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Bo Lehnert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5944511",
+   "wikidata": "Q5944511",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Leif Lewin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5949191",
+   "wikidata": "Q5949191"
+  },
+  {
+   "name": "Halvard Liander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5949893",
+   "wikidata": "Q5949893",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Sven Lidin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5950374",
+   "wikidata": "Q5950374"
+  },
+  {
+   "name": "Anders Lidtgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5950526",
+   "wikidata": "Q5950526"
+  },
+  {
+   "name": "Per Eric Lindahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5953181",
+   "wikidata": "Q5953181",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Ulf Lindahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5953253",
+   "wikidata": "Q5953253"
+  },
+  {
+   "name": "Alf A. Lindberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5953343",
+   "wikidata": "Q5953343",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Bengt Lindberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5953399",
+   "wikidata": "Q5953399",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Olov Lindberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5953862",
+   "wikidata": "Q5953862",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Uno Lindberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5954051",
+   "wikidata": "Q5954051",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Per Olof Lindblad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5954266",
+   "wikidata": "Q5954266",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Göran Lindblom",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5954372",
+   "wikidata": "Q5954372"
+  },
+  {
+   "name": "Lennart Lindegren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5954921",
+   "wikidata": "Q5954921",
+   "orcid": "0000-0002-5443-3026"
+  },
+  {
+   "name": "Gustaf Lindencrona",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5955294",
+   "wikidata": "Q5955294"
+  },
+  {
+   "name": "Ingvar Lindgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5956034",
+   "wikidata": "Q5956034",
+   "orcid": "0000-0003-0896-1044"
+  },
+  {
+   "name": "Björn Lindman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5957048",
+   "wikidata": "Q5957048",
+   "orcid": "0000-0002-7493-9112"
+  },
+  {
+   "name": "Ingvar Lindqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5957556",
+   "wikidata": "Q5957556",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Anders Lindroth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5957836",
+   "wikidata": "Q5957836",
+   "orcid": "0000-0002-7669-784X"
+  },
+  {
+   "name": "Jan E. Lindsten",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5958259",
+   "wikidata": "Q5958259"
+  },
+  {
+   "name": "Lennart Ljung",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5960769",
+   "wikidata": "Q5960769",
+   "orcid": "0000-0003-4881-8955",
+   "dblp": "77/2831"
+  },
+  {
+   "name": "Jerker Porath",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6053893",
+   "wikidata": "Q6053893",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Wlodek Rabinowicz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6060402",
+   "wikidata": "Q6060402"
+  },
+  {
+   "name": "Jöran Ramberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6062186",
+   "wikidata": "Q6062186",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Claes Ramel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6062253",
+   "wikidata": "Q6062253",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Stig Ramel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6062322",
+   "wikidata": "Q6062322",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Lars Ramqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6062579",
+   "wikidata": "Q6062579",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Olof Ramström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6062889",
+   "wikidata": "Q6062889",
+   "orcid": "0000-0002-1533-6514"
+  },
+  {
+   "name": "Lars Rask",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6063799",
+   "wikidata": "Q6063799",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Ingemar Renberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6067864",
+   "wikidata": "Q6067864"
+  },
+  {
+   "name": "Rudolf Rigler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6072322",
+   "wikidata": "Q6072322",
+   "orcid": "0000-0003-4742-0857",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Andrea Rinaldo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6072767",
+   "wikidata": "Q6072767",
+   "orcid": "0000-0002-2546-9548"
+  },
+  {
+   "name": "Hans Ringström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6073181",
+   "wikidata": "Q6073181",
+   "orcid": "0000-0001-9383-0748"
+  },
+  {
+   "name": "Henning Rodhe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6075866",
+   "wikidata": "Q6075866"
+  },
+  {
+   "name": "Holger Rootzén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6078583",
+   "wikidata": "Q6078583",
+   "dblp": "184/0531"
+  },
+  {
+   "name": "Thomas Rosswall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6080912",
+   "wikidata": "Q6080912"
+  },
+  {
+   "name": "Stig Rundqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6083529",
+   "wikidata": "Q6083529",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Nils Ryde",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6085246",
+   "wikidata": "Q6085246",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Lars Samuelson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6090775",
+   "wikidata": "Q6090775"
+  },
+  {
+   "name": "Olof Samuelson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6090790",
+   "wikidata": "Q6090790",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Alf Samuelsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6090827",
+   "wikidata": "Q6090827",
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Göran Sandberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6091761",
+   "wikidata": "Q6091761"
+  },
+  {
+   "name": "Surendra Saxena",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6095641",
+   "wikidata": "Q6095641"
+  },
+  {
+   "name": "Göran Scharmer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6096420",
+   "wikidata": "Q6096420"
+  },
+  {
+   "name": "Tore Scherstén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6097233",
+   "wikidata": "Q6097233",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Gösta Jägersten",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6140902",
+   "wikidata": "Q6140902",
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Erik Kollberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6144201",
+   "wikidata": "Q6144201",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Maurits Lindström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6149802",
+   "wikidata": "Q6149802",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Karl-Gustaf Löfgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6151387",
+   "wikidata": "Q6151387",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Hans Ryde",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6166391",
+   "wikidata": "Q6166391"
+  },
+  {
+   "name": "Reinhold Schuch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6169452",
+   "wikidata": "Q6169452"
+  },
+  {
+   "name": "Nils-Herman Schöön",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6170784",
+   "wikidata": "Q6170784"
+  },
+  {
+   "name": "Harrison Shull",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6175290",
+   "wikidata": "Q6175290",
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Per Siegbahn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6175530",
+   "wikidata": "Q6175530"
+  },
+  {
+   "name": "Alf Sjölander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6178761",
+   "wikidata": "Q6178761",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Michael Sohlman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6182911",
+   "wikidata": "Q6182911"
+  },
+  {
+   "name": "Rolf Luft",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5965177",
+   "wikidata": "Q5965177",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Rickard Lundin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5967114",
+   "wikidata": "Q5967114"
+  },
+  {
+   "name": "Jan Lundqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5967542",
+   "wikidata": "Q5967542",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Stig Lundqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5967614",
+   "wikidata": "Q5967614",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Ingemar Lundström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5967829",
+   "wikidata": "Q5967829"
+  },
+  {
+   "name": "Eddy van der Maarel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5970319",
+   "wikidata": "Q5970319",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Lars Magnusson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5972070",
+   "wikidata": "Q5972070"
+  },
+  {
+   "name": "Anders Malmberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5973606",
+   "wikidata": "Q5973606"
+  },
+  {
+   "name": "Björn Malmgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5973890",
+   "wikidata": "Q5973890",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Göran Marklund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5976913",
+   "wikidata": "Q5976913"
+  },
+  {
+   "name": "Indrek Martinson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5978410",
+   "wikidata": "Q5978410",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Lars Melander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5983582",
+   "wikidata": "Q5983582",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Anders Melin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5983740",
+   "wikidata": "Q5983740"
+  },
+  {
+   "name": "Ernst Michanek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5986127",
+   "wikidata": "Q5986127",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Lennart Minnhagen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5988580",
+   "wikidata": "Q5988580",
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Petter Minnhagen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5988588",
+   "wikidata": "Q5988588"
+  },
+  {
+   "name": "Per Molander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5990884",
+   "wikidata": "Q5990884",
+   "orcid": "0009-0008-3600-2995"
+  },
+  {
+   "name": "Viktor Mutt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5998653",
+   "wikidata": "Q5998653",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Nils Mårtensson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6000604",
+   "wikidata": "Q6000604"
+  },
+  {
+   "name": "Bengt Nagel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6002126",
+   "wikidata": "Q6002126",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Curt Nicolin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6007384",
+   "wikidata": "Q6007384",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Dan-Eric Nilsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6010010",
+   "wikidata": "Q6010010",
+   "orcid": "0000-0003-1028-9314"
+  },
+  {
+   "name": "Jan S. Nilsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6010612",
+   "wikidata": "Q6010612",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Lars-Göran Nilsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6010991",
+   "wikidata": "Q6010991",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Stefan Nilsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6011871",
+   "wikidata": "Q6011871"
+  },
+  {
+   "name": "Arne Noe-Nygaard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6013296",
+   "wikidata": "Q6013296",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Joseph Nordgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6015022",
+   "wikidata": "Q6015022"
+  },
+  {
+   "name": "Sture Nordholm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6015124",
+   "wikidata": "Q6015124"
+  },
+  {
+   "name": "Pär Nordlund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6015729",
+   "wikidata": "Q6015729",
+   "orcid": "0000-0002-7794-702X"
+  },
+  {
+   "name": "Kurt Nordström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6016200",
+   "wikidata": "Q6016200",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Torbjörn Norin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6016825",
+   "wikidata": "Q6016825",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Staffan Normark",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6017281",
+   "wikidata": "Q6017281"
+  },
+  {
+   "name": "Lars Nyberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6019191",
+   "wikidata": "Q6019191",
+   "orcid": "0000-0002-3367-1746"
+  },
+  {
+   "name": "Gunnar Nybrant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6019386",
+   "wikidata": "Q6019386",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Karl-Georg Nyholm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6019763",
+   "wikidata": "Q6019763",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Thomas Nyström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6020781",
+   "wikidata": "Q6020781",
+   "orcid": "0000-0001-5489-2903"
+  },
+  {
+   "name": "Wilhelm Odelberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6022280",
+   "wikidata": "Q6022280",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Thomas Olivecrona",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6025004",
+   "wikidata": "Q6025004"
+  },
+  {
+   "name": "Hans Olofsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6025651",
+   "wikidata": "Q6025651",
+   "orcid": "0000-0003-0626-1060"
+  },
+  {
+   "name": "Ivar Olovsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6025883",
+   "wikidata": "Q6025883"
+  },
+  {
+   "name": "Ragnar Olsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6027874",
+   "wikidata": "Q6027874",
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Sven Olving",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6028280",
+   "wikidata": "Q6028280",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Sten Orrenius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6029586",
+   "wikidata": "Q6029586",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "David Ottoson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6031117",
+   "wikidata": "Q6031117",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Laust B. Pedersen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6039234",
+   "wikidata": "Q6039234"
+  },
+  {
+   "name": "Jaak Peetre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6039582",
+   "wikidata": "Q6039582",
+   "dblp": "129/7984",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Lennart Persson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6043286",
+   "wikidata": "Q6043286"
+  },
+  {
+   "name": "Mats Persson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6043363",
+   "wikidata": "Q6043363"
+  },
+  {
+   "name": "Carsten Peterson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6044946",
+   "wikidata": "Q6044946"
+  },
+  {
+   "name": "Per Peterson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6045111",
+   "wikidata": "Q6045111"
+  },
+  {
+   "name": "Ralf Pettersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6047314",
+   "wikidata": "Q6047314",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Ulf Pettersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6047449",
+   "wikidata": "Q6047449",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Heinz Goerke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5762480",
+   "wikidata": "Q5762480",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Kjell Goldmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5762926",
+   "wikidata": "Q5762926"
+  },
+  {
+   "name": "Gordon Goodman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5764447",
+   "wikidata": "Q5764447",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Roland Gorbatschev",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5764710",
+   "wikidata": "Q5764710",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Ingmar Grenthe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5771065",
+   "wikidata": "Q5771065",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Hermann Grimmeiss",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5771954",
+   "wikidata": "Q5771954"
+  },
+  {
+   "name": "Salo Gronowitz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5772656",
+   "wikidata": "Q5772656",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Rune Grubb",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5773279",
+   "wikidata": "Q5773279",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Tore Gullstrand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5776468",
+   "wikidata": "Q5776468",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Georg Gustafsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5777659",
+   "wikidata": "Q5777659"
+  },
+  {
+   "name": "Jan-Eric Gustafsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5777763",
+   "wikidata": "Q5777763",
+   "orcid": "0000-0003-2612-0329"
+  },
+  {
+   "name": "Sten Gustafsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5778075",
+   "wikidata": "Q5778075",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Gerhard Haerendel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5781718",
+   "wikidata": "Q5781718"
+  },
+  {
+   "name": "Arne Hagberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5781878",
+   "wikidata": "Q5781878",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Paul Hagenmuller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5782319",
+   "wikidata": "Q5782319",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Stig Hagström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5782823",
+   "wikidata": "Q5782823",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Rolf O. Hallberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5784327",
+   "wikidata": "Q5784327"
+  },
+  {
+   "name": "Gunnar Hambraeus",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5785625",
+   "wikidata": "Q5785625",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Bengt Hamdahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5785696",
+   "wikidata": "Q5785696",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Thors Hans Hansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5789698",
+   "wikidata": "Q5789698"
+  },
+  {
+   "name": "Morten Harboe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5790043",
+   "wikidata": "Q5790043",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Nils Hast",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5793011",
+   "wikidata": "Q5793011",
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Dick Heinegård",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5797903",
+   "wikidata": "Q5797903",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Carl-Henrik Heldin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5798483",
+   "wikidata": "Q5798483",
+   "orcid": "0000-0002-9508-896X"
+  },
+  {
+   "name": "Jan Hellner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5799437",
+   "wikidata": "Q5799437",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Staffan Helmfrid",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5799920",
+   "wikidata": "Q5799920",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Torsten Hemberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5800222",
+   "wikidata": "Q5800222",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Nicolai Herlofson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5802327",
+   "wikidata": "Q5802327",
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Ivar Hessland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5804067",
+   "wikidata": "Q5804067",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Mats Hillert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5806004",
+   "wikidata": "Q5806004",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Sven Hjelmqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5807435",
+   "wikidata": "Q5807435",
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Göran Holm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5810360",
+   "wikidata": "Q5810360",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Sven-Olof Holmgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5811618",
+   "wikidata": "Q5811618"
+  },
+  {
+   "name": "Göran Hoppe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5813424",
+   "wikidata": "Q5813424"
+  },
+  {
+   "name": "Jan Hult",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5816374",
+   "wikidata": "Q5816374",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Per Olof Hulth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5816626",
+   "wikidata": "Q5816626",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Lars Hultman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5816809",
+   "wikidata": "Q5816809",
+   "orcid": "0000-0002-2837-3656"
+  },
+  {
+   "name": "Olle Häggström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5819438",
+   "wikidata": "Q5819438",
+   "orcid": "0000-0001-6123-3770",
+   "dblp": "h/OlleHaggstrom"
+  },
+  {
+   "name": "Torleif Härd",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5819684",
+   "wikidata": "Q5819684",
+   "orcid": "0000-0001-9813-9913"
+  },
+  {
+   "name": "Kjell Härnqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5819789",
+   "wikidata": "Q5819789",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Torgny Håstad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5820412",
+   "wikidata": "Q5820412"
+  },
+  {
+   "name": "Olof Hörmander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5821322",
+   "wikidata": "Q5821322",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Sven Hörstadius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5821411",
+   "wikidata": "Q5821411",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Olle Inganäs",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5823104",
+   "wikidata": "Q5823104",
+   "orcid": "0000-0002-6243-1450"
+  },
+  {
+   "name": "Gunnar Ingelman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5823183",
+   "wikidata": "Q5823183"
+  },
+  {
+   "name": "Carl-Olof Jacobson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5826375",
+   "wikidata": "Q5826375",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Peter Jagers",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5826995",
+   "wikidata": "Q5826995",
+   "orcid": "0000-0002-7324-8029",
+   "dblp": "178/7624"
+  },
+  {
+   "name": "Bengt-Owe Jansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5828592",
+   "wikidata": "Q5828592",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Arne Jarrick",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5880547",
+   "wikidata": "Q5880547",
+   "orcid": "0000-0002-2746-5241"
+  },
+  {
+   "name": "Richard Brenner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q61637031",
+   "wikidata": "Q61637031",
+   "orcid": "0000-0002-8204-4124"
+  },
+  {
+   "name": "Jan Nilsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88330735",
+   "wikidata": "Q88330735",
+   "orcid": "0000-0002-9752-7479"
+  },
+  {
+   "name": "Nobuhide Kasagi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q100455270",
+   "wikidata": "Q100455270",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Stephanie Reimann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q113627917",
+   "wikidata": "Q113627917"
+  },
+  {
+   "name": "Azra Selimovic",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q114955301",
+   "wikidata": "Q114955301"
+  },
+  {
+   "name": "Gustaf Fredrik Leijonancker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q123506311",
+   "wikidata": "Q123506311"
+  },
+  {
+   "name": "Göran Stemme",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6188533",
+   "wikidata": "Q6188533"
+  },
+  {
+   "name": "Johan Stenflo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6189051",
+   "wikidata": "Q6189051"
+  },
+  {
+   "name": "Lennart Stenflo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6189056",
+   "wikidata": "Q6189056"
+  },
+  {
+   "name": "Håkan Sterky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6189635",
+   "wikidata": "Q6189635",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Anders Stigebrandt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6190422",
+   "wikidata": "Q6190422",
+   "orcid": "0000-0003-0684-643X"
+  },
+  {
+   "name": "Marcus Storch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6191495",
+   "wikidata": "Q6191495"
+  },
+  {
+   "name": "Ingemar Ståhl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6194206",
+   "wikidata": "Q6194206",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Christer Sundqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6196419",
+   "wikidata": "Q6196419",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Nils Svartholm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6197593",
+   "wikidata": "Q6197593",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Jan Svartvik",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6197609",
+   "wikidata": "Q6197609",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Christer Svensson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6198353",
+   "wikidata": "Q6198353",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Jakob Svensson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6198633",
+   "wikidata": "Q6198633"
+  },
+  {
+   "name": "Gunnar Svärdson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6199565",
+   "wikidata": "Q6199565",
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Anders Szepessy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6200933",
+   "wikidata": "Q6200933"
+  },
+  {
+   "name": "Torgny Säve-Söderbergh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6201348",
+   "wikidata": "Q6201348",
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Ernst Söderlund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6202039",
+   "wikidata": "Q6202039",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Carl Olof Tamm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6203635",
+   "wikidata": "Q6203635",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Lars Terenius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6206120",
+   "wikidata": "Q6206120"
+  },
+  {
+   "name": "Folke Tersman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6206354",
+   "wikidata": "Q6206354"
+  },
+  {
+   "name": "Timo Teräsvirta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6206476",
+   "wikidata": "Q6206476",
+   "orcid": "0000-0002-0947-2114"
+  },
+  {
+   "name": "Lars Thelander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6207102",
+   "wikidata": "Q6207102"
+  },
+  {
+   "name": "Vidar Thomée",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6208559",
+   "wikidata": "Q6208559",
+   "dblp": "30/6733"
+  },
+  {
+   "name": "Stefan Thor",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6208968",
+   "wikidata": "Q6208968"
+  },
+  {
+   "name": "Bengt Thordeman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6209021",
+   "wikidata": "Q6209021",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Martin Trow",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6215832",
+   "wikidata": "Q6215832",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Karl Tryggvason",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6216049",
+   "wikidata": "Q6216049"
+  },
+  {
+   "name": "Germund Tyler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6217553",
+   "wikidata": "Q6217553"
+  },
+  {
+   "name": "Gunnar Törnqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6218369",
+   "wikidata": "Q6218369",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Staffan Ulfstrand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6219228",
+   "wikidata": "Q6219228",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Börje Uvnäs",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6220862",
+   "wikidata": "Q6220862",
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Mats Viberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6224529",
+   "wikidata": "Q6224529",
+   "orcid": "0000-0003-1549-419X",
+   "dblp": "61/3471"
+  },
+  {
+   "name": "Hemming Virgin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6225974",
+   "wikidata": "Q6225974",
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Tore Vanngard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6227686",
+   "wikidata": "Q6227686"
+  },
+  {
+   "name": "Claes-Göran Wahlström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6229051",
+   "wikidata": "Q6229051"
+  },
+  {
+   "name": "Lars Wallentin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6230815",
+   "wikidata": "Q6230815",
+   "orcid": "0000-0003-0378-6531"
+  },
+  {
+   "name": "Henrik Wallgren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6230999",
+   "wikidata": "Q6230999",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Leif Wastenson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6233076",
+   "wikidata": "Q6233076",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Eric Welin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6235132",
+   "wikidata": "Q6235132",
+   "aliases": [
+    "埃里克·韦林",
+    "likeweilin ai",
+    "li ke wei lin ai",
+    "ai likeweilin"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Håkan Wennerström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6236035",
+   "wikidata": "Q6236035"
+  },
+  {
+   "name": "Lars Werin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6236377",
+   "wikidata": "Q6236377"
+  },
+  {
+   "name": "Bengt Westermark",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6237912",
+   "wikidata": "Q6237912"
+  },
+  {
+   "name": "Torbjörn Westermark",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6237933",
+   "wikidata": "Q6237933",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Dag Westerståhl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6237959",
+   "wikidata": "Q6237959",
+   "orcid": "0000-0002-9925-3811",
+   "dblp": "21/4137"
+  },
+  {
+   "name": "Jörgen Westerståhl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6237965",
+   "wikidata": "Q6237965",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Börje Wickberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6239716",
+   "wikidata": "Q6239716",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Frans E. Wickman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6239819",
+   "wikidata": "Q6239819",
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Lars Wieslander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6240683",
+   "wikidata": "Q6240683",
+   "orcid": "0000-0003-3271-6946"
+  },
+  {
+   "name": "Christer Wiklund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6241314",
+   "wikidata": "Q6241314",
+   "orcid": "0000-0003-4719-487X",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Hans Wilhelmsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6242130",
+   "wikidata": "Q6242130",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Karl Georg Wingstrand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6244247",
+   "wikidata": "Q6244247",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Arne Wittlöv",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6245478",
+   "wikidata": "Q6245478"
+  },
+  {
+   "name": "Björn Wittrock",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6245508",
+   "wikidata": "Q6245508"
+  },
+  {
+   "name": "Hans Wolf-Watz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6245911",
+   "wikidata": "Q6245911"
+  },
+  {
+   "name": "Bengt-Christer Ysander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6250188",
+   "wikidata": "Q6250188",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Udo Zander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6251134",
+   "wikidata": "Q6251134"
+  },
+  {
+   "name": "Lars H Zetterberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6252067",
+   "wikidata": "Q6252067",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Rolf Zetterström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6252300",
+   "wikidata": "Q6252300",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Bertil Åberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6254436",
+   "wikidata": "Q6254436",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Börje Åberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6254446",
+   "wikidata": "Q6254446",
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Johan Åqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6255800",
+   "wikidata": "Q6255800",
+   "orcid": "0000-0003-2091-0610"
+  },
+  {
+   "name": "Nils Åslund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6255965",
+   "wikidata": "Q6255965",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Arne Öhman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6256686",
+   "wikidata": "Q6256686",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Göran Östlin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6258026",
+   "wikidata": "Q6258026",
+   "orcid": "0000-0002-3005-1349"
+  },
+  {
+   "name": "Johannes Sjöstrand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6327927",
+   "wikidata": "Q6327927",
+   "orcid": "0000-0003-2383-481X"
+  },
+  {
+   "name": "Mats Sonesson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6328882",
+   "wikidata": "Q6328882"
+  },
+  {
+   "name": "Åke Sundborg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6331247",
+   "wikidata": "Q6331247",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Otto Vogl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6337390",
+   "wikidata": "Q6337390",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Kerstin Lindblad-Toh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6394763",
+   "wikidata": "Q6394763",
+   "orcid": "0000-0001-8338-0253"
+  },
+  {
+   "name": "Eytan Sheshinski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6970257",
+   "wikidata": "Q6970257"
+  },
+  {
+   "name": "Peter Pagin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7176270",
+   "wikidata": "Q7176270",
+   "orcid": "0000-0002-5250-1881"
+  },
+  {
+   "name": "Sjur Brækhus",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7533582",
+   "wikidata": "Q7533582",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Johannes Holtfreter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11247871",
+   "wikidata": "Q11247871",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Mart Saarma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11881241",
+   "wikidata": "Q11881241",
+   "orcid": "0000-0001-5543-7160"
+  },
+  {
+   "name": "Richard Villems",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q12373913",
+   "wikidata": "Q12373913"
+  },
+  {
+   "name": "Gotthard Schettler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q13460725",
+   "wikidata": "Q13460725",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Tünde Fülöp",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16592601",
+   "wikidata": "Q16592601",
+   "orcid": "0000-0002-5898-0393"
+  },
+  {
+   "name": "Louise Vinge",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16596643",
+   "wikidata": "Q16596643"
+  },
+  {
+   "name": "Stefan Svallfors",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16633465",
+   "wikidata": "Q16633465"
+  },
+  {
+   "name": "Axel Brandenburg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16945136",
+   "wikidata": "Q16945136",
+   "orcid": "0000-0002-7304-021X"
+  },
+  {
+   "name": "Anna-Karin Tornberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17094052",
+   "wikidata": "Q17094052",
+   "orcid": "0000-0002-4290-1670",
+   "dblp": "54/581"
+  },
+  {
+   "name": "Per Strömberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18246174",
+   "wikidata": "Q18246174",
+   "orcid": "0000-0002-4269-7251"
+  },
+  {
+   "name": "Örjan Gustafsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18450869",
+   "wikidata": "Q18450869",
+   "orcid": "0000-0002-1922-0527"
+  },
+  {
+   "name": "Stefan Jansson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19946500",
+   "wikidata": "Q19946500",
+   "orcid": "0000-0002-7906-6891"
+  },
+  {
+   "name": "Patrik Ernfors",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19975955",
+   "wikidata": "Q19975955",
+   "orcid": "0000-0002-1140-3986"
+  },
+  {
+   "name": "Annemarie Hübner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20638639",
+   "wikidata": "Q20638639",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Claudia Köhler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21257568",
+   "wikidata": "Q21257568",
+   "orcid": "0000-0002-2619-4857"
+  },
+  {
+   "name": "Krister Holmberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21836434",
+   "wikidata": "Q21836434",
+   "orcid": "0000-0002-9079-1402"
+  },
+  {
+   "name": "Hans Ellegren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22570180",
+   "wikidata": "Q22570180",
+   "orcid": "0000-0002-5035-1736"
+  },
+  {
+   "name": "Dan I. Andersson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22570259",
+   "wikidata": "Q22570259"
+  },
+  {
+   "name": "Anders Ynnerman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23784626",
+   "wikidata": "Q23784626"
+  },
+  {
+   "name": "Heiner Linke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23915045",
+   "wikidata": "Q23915045",
+   "orcid": "0000-0003-4451-4006"
+  },
+  {
+   "name": "Torsten Åkesson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23915065",
+   "wikidata": "Q23915065"
+  },
+  {
+   "name": "Martin Jakobsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23916392",
+   "wikidata": "Q23916392",
+   "orcid": "0000-0002-9033-3559"
+  },
+  {
+   "name": "Katarina Le Blanc",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q33851656",
+   "wikidata": "Q33851656"
+  },
+  {
+   "name": "Åsa Wikforss",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q42393941",
+   "wikidata": "Q42393941",
+   "orcid": "0000-0002-8662-6770"
+  },
+  {
+   "name": "Kristina Edström",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q42552693",
+   "wikidata": "Q42552693",
+   "orcid": "0000-0003-4440-2952"
+  },
+  {
+   "name": "Olle Kämpe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q42670114",
+   "wikidata": "Q42670114",
+   "orcid": "0000-0001-6091-9914"
+  },
+  {
+   "name": "Barbara Wohlfarth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q47166119",
+   "wikidata": "Q47166119",
+   "orcid": "0000-0003-0374-1368"
+  },
+  {
+   "name": "Britt-Marie Drottz-Sjöberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q47506215",
+   "wikidata": "Q47506215"
+  },
+  {
+   "name": "Bernt Eric Uhlin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q50768811",
+   "wikidata": "Q50768811"
+  },
+  {
+   "name": "Marie Cronqvist",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q57954979",
+   "wikidata": "Q57954979",
+   "orcid": "0000-0003-2340-3729"
+  },
+  {
+   "name": "Nikolai Piskunov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q59401042",
+   "wikidata": "Q59401042",
+   "orcid": "0000-0001-5742-7767"
+  }
+ ]
+}

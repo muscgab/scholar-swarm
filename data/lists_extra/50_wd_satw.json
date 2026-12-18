@@ -1,0 +1,114 @@
+{
+ "title": "瑞士工程科学院院士",
+ "source": "https://www.wikidata.org/wiki/Q2256437",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q2256437；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Patrick Aebischer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3369179",
+   "wikidata": "Q3369179"
+  },
+  {
+   "name": "Monica Duca Widmer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q64685491",
+   "wikidata": "Q64685491"
+  },
+  {
+   "name": "Konrad Osterwalder",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q125728",
+   "wikidata": "Q125728",
+   "aliases": [
+    "K Osterwalder"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Sarah Springman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1985463",
+   "wikidata": "Q1985463",
+   "aliases": [
+    "Dame Sarah Marcella Springman",
+    "Sarah Marcella Springman"
+   ],
+   "orcid": "0000-0003-1411-7720"
+  },
+  {
+   "name": "Stéphane Garelli",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3501768",
+   "wikidata": "Q3501768",
+   "aliases": [
+    "Stephane Garelli"
+   ]
+  },
+  {
+   "name": "Solange Ghernaouti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16267466",
+   "wikidata": "Q16267466",
+   "aliases": [
+    "Solange Ghernaouti-Helie"
+   ],
+   "dblp": "43/4758"
+  },
+  {
+   "name": "Ulrich W. Suter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q44531939",
+   "wikidata": "Q44531939",
+   "aliases": [
+    "Ulrich Suter",
+    "Ueli Suter",
+    "U. W. Suter",
+    "Ulrich Werner Suter"
+   ],
+   "orcid": "0000-0001-7467-7346",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Liu Junguo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q53576066",
+   "wikidata": "Q53576066",
+   "aliases": [
+    "刘俊国",
+    "junguo liu",
+    "jun guo liu",
+    "liu junguo",
+    "Junguo Liu"
+   ],
+   "orcid": "0000-0002-5745-6311",
+   "dblp": "20/7683"
+  },
+  {
+   "name": "Mario El-Khoury",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q97119683",
+   "wikidata": "Q97119683",
+   "aliases": [
+    "M. Khoury",
+    "M. El-Khoury",
+    "M. ElKhoury",
+    "Mario ElKhoury",
+    "Mario Khoury"
+   ],
+   "orcid": "0000-0002-2894-3890"
+  }
+ ]
+}

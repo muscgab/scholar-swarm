@@ -1,0 +1,731 @@
+{
+ "title": "CNRS 金奖",
+ "source": "https://www.wikidata.org/wiki/Q1957671",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q1957671；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Claude Lévi-Strauss",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q128126",
+   "wikidata": "Q128126",
+   "aliases": [
+    "C. Lévi-Strauss",
+    "Lévi-Strauss, Claude",
+    "Claude Gustave Levi-Strauss",
+    "Claude Levi-Strauss",
+    "Klod Levi-Stros",
+    "קלוד לוי-שטראוס"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Louis Néel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q155781",
+   "wikidata": "Q155781",
+   "aliases": [
+    "路易·奈耳",
+    "yinaier lu",
+    "yi nai er lu",
+    "lu yinaier",
+    "yinaier lv",
+    "yi nai er lv",
+    "lv yinaier",
+    "Louis Eugène Felix Néel"
+   ],
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Jean-Marie Lehn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107690",
+   "wikidata": "Q107690",
+   "aliases": [
+    "Jean-Marie Pierre Lehn"
+   ],
+   "orcid": "0000-0001-8981-4593"
+  },
+  {
+   "name": "Pierre Bourdieu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q156268",
+   "wikidata": "Q156268",
+   "aliases": [
+    "Félix Bourdieu",
+    "P. Burdé",
+    "Pér Burdé"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Pierre-Gilles de Gennes",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q187224",
+   "wikidata": "Q187224",
+   "aliases": [
+    "De Gennes, P.-G.",
+    "P. de Gennes",
+    "Pierre deGennes"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Claude Cohen-Tannoudji",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q190697",
+   "wikidata": "Q190697",
+   "aliases": [
+    "C. Cohen-Tannoudji"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Jean-Pierre Serre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q212063",
+   "wikidata": "Q212063",
+   "aliases": [
+    "Jean-Pierre Albert Achille Serre"
+   ],
+   "dblp": "73/9527"
+  },
+  {
+   "name": "Christiane Desroches Noblecourt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q270319",
+   "wikidata": "Q270319",
+   "aliases": [
+    "Christiane Desroches-Noblecourt"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Claude Lorius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q327707",
+   "wikidata": "Q327707",
+   "aliases": [
+    "C.J. Lorius"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Thomas Ebbesen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q449369",
+   "wikidata": "Q449369",
+   "aliases": [
+    "Thomas W Ebbesen"
+   ],
+   "orcid": "0000-0002-3999-1636"
+  },
+  {
+   "name": "Raimond Castaing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q522090",
+   "wikidata": "Q522090",
+   "aliases": [
+    "Raymond Bernard Castaing",
+    "Raymond Castaing"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Gérard Férey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q531151",
+   "wikidata": "Q531151",
+   "aliases": [
+    "Gerard Ferey"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Piotr Słonimski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q558234",
+   "wikidata": "Q558234",
+   "aliases": [
+    "Piotr Slonimski",
+    "Piotr P. Słonimski"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Pierre Joliot",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q899355",
+   "wikidata": "Q899355",
+   "aliases": [
+    "Pierre Adrien Joliot-Curie",
+    "Pierre Adrien Joliot"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Stéphane Mallat",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q952195",
+   "wikidata": "Q952195",
+   "aliases": [
+    "Stéphane Georges Mallat",
+    "Stephane Mallat"
+   ],
+   "orcid": "0000-0001-5263-8960",
+   "dblp": "61/3978"
+  },
+  {
+   "name": "Jean Rouxel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q979113",
+   "wikidata": "Q979113",
+   "aliases": [
+    "Jean Marcel Rouxel",
+    "Jean Marcel Marie Rouxel"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Evry Schatzman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q984330",
+   "wikidata": "Q984330",
+   "aliases": [
+    "Évry Schatzman",
+    "E. L.Schatzman",
+    "E. LSchatzman",
+    "E. Lシャッツマン",
+    "Evry L.Schatzman",
+    "Évry L.Schatzman",
+    "Evry L.Schatzmann",
+    "Évry LéonSchatzman"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Claude Allègre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1096420",
+   "wikidata": "Q1096420",
+   "aliases": [
+    "Claude J. Allègre",
+    "Claude-Jean Allègre",
+    "Claude Jean Allègre"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Philippe Nozières",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1391816",
+   "wikidata": "Q1391816",
+   "aliases": [
+    "P. Nozières"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Jean Weissenbach",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1685910",
+   "wikidata": "Q1685910",
+   "aliases": [
+    "让·魏森巴赫",
+    "weisenbahe rang",
+    "wei sen ba he rang",
+    "rang weisenbahe",
+    "J Weissenbach",
+    "J. Weissenbach",
+    "Weissenbach J",
+    "Weissenbach J."
+   ],
+   "orcid": "0000-0001-6564-0840"
+  },
+  {
+   "name": "Françoise Combes",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3086447",
+   "wikidata": "Q3086447",
+   "aliases": [
+    "F. Combes"
+   ],
+   "orcid": "0000-0003-2658-7893"
+  },
+  {
+   "name": "Gérard Berry",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3123761",
+   "wikidata": "Q3123761",
+   "aliases": [
+    "Gerard Berry"
+   ]
+  },
+  {
+   "name": "Margaret Buckingham",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q14921947",
+   "wikidata": "Q14921947",
+   "aliases": [
+    "Margaret Elizabeth Buckingham"
+   ]
+  },
+  {
+   "name": "Éric Karsenti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21006139",
+   "wikidata": "Q21006139",
+   "aliases": [
+    "Eric Karsenti"
+   ],
+   "orcid": "0000-0002-4444-6229"
+  },
+  {
+   "name": "Jacqueline Bloch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30005864",
+   "wikidata": "Q30005864",
+   "aliases": [
+    "J. Bloch"
+   ],
+   "orcid": "0000-0001-7823-8420"
+  },
+  {
+   "name": "Claude Hagège",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q12909",
+   "wikidata": "Q12909",
+   "aliases": [
+    "海然熱",
+    "ranre hai",
+    "ran re hai",
+    "hai ranre"
+   ]
+  },
+  {
+   "name": "Jacques Stern",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93087",
+   "wikidata": "Q93087"
+  },
+  {
+   "name": "Jules A. Hoffmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q105605",
+   "wikidata": "Q105605"
+  },
+  {
+   "name": "Maurice Allais",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q105962",
+   "wikidata": "Q105962",
+   "aliases": [
+    "莫里斯·阿莱",
+    "lisialai mo",
+    "li si a lai mo",
+    "mo lisialai"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Serge Haroche",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109588",
+   "wikidata": "Q109588",
+   "dblp": "121/3046"
+  },
+  {
+   "name": "Albert Fert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q153219",
+   "wikidata": "Q153219",
+   "aliases": [
+    "阿尔贝·费尔",
+    "erbeifeier a",
+    "er bei fei er a",
+    "a erbeifeier"
+   ],
+   "orcid": "0000-0003-0670-8539",
+   "dblp": "62/9579"
+  },
+  {
+   "name": "Henri Cartan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q164405",
+   "wikidata": "Q164405",
+   "aliases": [
+    "昂利·嘉当",
+    "lijiadang ang",
+    "li jia dang ang",
+    "ang lijiadang"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Jean Tirole",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q173994",
+   "wikidata": "Q173994",
+   "aliases": [
+    "让·梯若尔",
+    "tiruoer rang",
+    "ti ruo er rang",
+    "rang tiruoer"
+   ],
+   "dblp": "29/9491"
+  },
+  {
+   "name": "Marc Julia",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q182371",
+   "wikidata": "Q182371",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Jacques Le Goff",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q213992",
+   "wikidata": "Q213992",
+   "aliases": [
+    "雅克·勒高夫",
+    "keleigaofu ya",
+    "ke lei gao fu ya",
+    "ya keleigaofu"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Alain Connes",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q313590",
+   "wikidata": "Q313590",
+   "aliases": [
+    "阿兰·科纳",
+    "lankena a",
+    "lan ke na a",
+    "a lankena"
+   ],
+   "dblp": "45/9490"
+  },
+  {
+   "name": "Jean Dalibard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q322711",
+   "wikidata": "Q322711",
+   "orcid": "0000-0001-8469-3913"
+  },
+  {
+   "name": "Jean Brossel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q327633",
+   "wikidata": "Q327633",
+   "aliases": [
+    "尚·布魯塞爾",
+    "bulusaier shang",
+    "bu lu sai er shang",
+    "shang bulusaier"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Jean Jouzel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q350873",
+   "wikidata": "Q350873"
+  },
+  {
+   "name": "Alain Aspect",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q364997",
+   "wikidata": "Q364997",
+   "aliases": [
+    "阿兰·阿斯佩",
+    "lanasipei a",
+    "lan a si pei a",
+    "a lanasipei"
+   ],
+   "orcid": "0000-0003-0094-5584"
+  },
+  {
+   "name": "Georges Canguilhem",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q433741",
+   "wikidata": "Q433741",
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Nicole Marthe Le Douarin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q457343",
+   "wikidata": "Q457343",
+   "orcid": "0000-0003-4071-9418"
+  },
+  {
+   "name": "Claire Voisin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q468049",
+   "wikidata": "Q468049",
+   "aliases": [
+    "克莱尔·瓦赞",
+    "laierwazan ke",
+    "lai er wa zan ke",
+    "ke laierwazan"
+   ],
+   "dblp": "258/9918"
+  },
+  {
+   "name": "Jean-Pierre Vernant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q472206",
+   "wikidata": "Q472206",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Jean-Claude Risset",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q524697",
+   "wikidata": "Q524697",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Charles Fehrenbach",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q647250",
+   "wikidata": "Q647250",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Jean-Pierre Changeux",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q910163",
+   "wikidata": "Q910163",
+   "orcid": "0000-0003-0297-1583"
+  },
+  {
+   "name": "Maurice Godelier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q960473",
+   "wikidata": "Q960473"
+  },
+  {
+   "name": "Jacques Friedel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q980676",
+   "wikidata": "Q980676",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Philippe Descola",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1197333",
+   "wikidata": "Q1197333"
+  },
+  {
+   "name": "Thibault Damour",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1303301",
+   "wikidata": "Q1303301",
+   "aliases": [
+    "蒂博·達穆爾",
+    "bodamuer di",
+    "bo da mu er di",
+    "di bodamuer"
+   ],
+   "orcid": "0000-0003-4519-6265"
+  },
+  {
+   "name": "Roland Martin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1386481",
+   "wikidata": "Q1386481",
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Pierre Chambon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1388486",
+   "wikidata": "Q1388486",
+   "aliases": [
+    "皮埃尔·尚邦",
+    "aiershangbang pi",
+    "ai er shang bang pi",
+    "pi aiershangbang"
+   ],
+   "orcid": "0000-0002-7861-6046",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Michel Jouvet",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1657681",
+   "wikidata": "Q1657681",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Michel Lazdunski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1930803",
+   "wikidata": "Q1930803"
+  },
+  {
+   "name": "Barbara Cassin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1984757",
+   "wikidata": "Q1984757",
+   "aliases": [
+    "芭芭拉·卡森",
+    "balakasen ba",
+    "ba la ka sen ba",
+    "ba balakasen"
+   ],
+   "orcid": "0000-0002-9587-0812"
+  },
+  {
+   "name": "Pierre Jacquinot",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2093554",
+   "wikidata": "Q2093554",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Pierre Potier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2093792",
+   "wikidata": "Q2093792",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Edith Heard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15994420",
+   "wikidata": "Q15994420",
+   "aliases": [
+    "伊迪丝·赫德",
+    "disihede yi",
+    "di si he de yi",
+    "yi disihede"
+   ],
+   "orcid": "0000-0001-8052-7117"
+  },
+  {
+   "name": "Sandra Lavorel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16675540",
+   "wikidata": "Q16675540",
+   "orcid": "0000-0002-7300-2811"
+  },
+  {
+   "name": "Jean-Marie Tarascon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18646210",
+   "wikidata": "Q18646210",
+   "orcid": "0000-0002-7059-6845"
+  },
+  {
+   "name": "Alain Brillet",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q33133919",
+   "wikidata": "Q33133919",
+   "aliases": [
+    "阿兰·布里耶",
+    "lanbuliye a",
+    "lan bu li ye a",
+    "a lanbuliye"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  }
+ ]
+}

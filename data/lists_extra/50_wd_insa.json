@@ -1,0 +1,4457 @@
+{
+ "title": "印度国家科学院院士",
+ "source": "https://www.wikidata.org/wiki/Q2095524",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q2095524；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Nikolay Basov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q83557",
+   "wikidata": "Q83557",
+   "aliases": [
+    "Nicolay Gennadijevitj Basov",
+    "Nikolay Gennadiyevich Basov"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "R. S. Krishnan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q75601",
+   "wikidata": "Q75601",
+   "aliases": [
+    "Rappal Sangameswaran Krishnan"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Achim Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q75944",
+   "wikidata": "Q75944",
+   "aliases": [
+    "A. Müller",
+    "A Müller"
+   ],
+   "orcid": "0000-0003-0117-4021",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Raj Reddy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92820",
+   "wikidata": "Q92820",
+   "aliases": [
+    "拉吉·瑞迪",
+    "jiruidi la",
+    "ji rui di la",
+    "la jiruidi",
+    "Dabbala Rajagopal \"Raj\" Reddy",
+    "Dabbala Rajagopal Reddy"
+   ],
+   "dblp": "r/RajReddy"
+  },
+  {
+   "name": "Michael Rossmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q101728",
+   "wikidata": "Q101728",
+   "aliases": [
+    "Michael G Rossmann",
+    "Michael G. Rossmann",
+    "Michael George Rossmann"
+   ],
+   "orcid": "0000-0002-9468-9309",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "C. M. Gupta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16106645",
+   "wikidata": "Q16106645",
+   "aliases": [
+    "Chhitar Mal Gupta"
+   ]
+  },
+  {
+   "name": "Vidita Vaidya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16886275",
+   "wikidata": "Q16886275",
+   "aliases": [
+    "Vidita Ashok Vaidya"
+   ],
+   "orcid": "0000-0002-3907-8580"
+  },
+  {
+   "name": "Shashikumar Chitre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17488996",
+   "wikidata": "Q17488996",
+   "aliases": [
+    "Shashikumar Madhusudan Chitre"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Vijayalakshmi Ravindranath",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18211727",
+   "wikidata": "Q18211727",
+   "aliases": [
+    "Ravindranath, Vijayalakshmi"
+   ],
+   "orcid": "0000-0003-3226-0782"
+  },
+  {
+   "name": "Ajit Iqbal Singh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18249276",
+   "wikidata": "Q18249276",
+   "aliases": [
+    "Ajit Kaur Chilana",
+    "A. K. Chilana"
+   ]
+  },
+  {
+   "name": "Sanghamitra Bandyopadhyay",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18354700",
+   "wikidata": "Q18354700",
+   "aliases": [
+    "Sanghamitra Bandopadhyay",
+    "Dr. Sanghamitra Bandopadhyay"
+   ],
+   "orcid": "0000-0001-6370-2083",
+   "dblp": "b/SanghamitraBandyopadhyay"
+  },
+  {
+   "name": "Usha Kehar Luthra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18357516",
+   "wikidata": "Q18357516",
+   "aliases": [
+    "Luthra, Usha Kehar"
+   ]
+  },
+  {
+   "name": "Veronica Rodrigues",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18358809",
+   "wikidata": "Q18358809",
+   "aliases": [
+    "Veronica Filomena Rodrigues"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Ushadevi Bhosle.",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18395116",
+   "wikidata": "Q18395116",
+   "aliases": [
+    "Ushadevi Narendra Bhosle"
+   ]
+  },
+  {
+   "name": "B. L. Deekshatulu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18421903",
+   "wikidata": "Q18421903",
+   "aliases": [
+    "Bulusu Lakshmana Deekshatulu"
+   ],
+   "dblp": "125/9730"
+  },
+  {
+   "name": "N. Viswanadham",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19276808",
+   "wikidata": "Q19276808",
+   "aliases": [
+    "Nukala Viswanadham"
+   ]
+  },
+  {
+   "name": "Narayana Panicker Kochupillai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19321887",
+   "wikidata": "Q19321887",
+   "aliases": [
+    "N. P. Kochupillai"
+   ]
+  },
+  {
+   "name": "Khadg Singh Valdiya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19650149",
+   "wikidata": "Q19650149",
+   "aliases": [
+    "Kharag Singh Valdiya",
+    "KS Valdiya"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Vishnu Madhav Ghatage",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19891564",
+   "wikidata": "Q19891564",
+   "aliases": [
+    "Vishnu Madav Ghatage"
+   ],
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Amar Prasad Ray",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19895800",
+   "wikidata": "Q19895800",
+   "aliases": [
+    "A.P. Ray"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Vladimir Platonov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3561844",
+   "wikidata": "Q3561844",
+   "aliases": [
+    "Vladimir Petrovich Platonov"
+   ]
+  },
+  {
+   "name": "Daulat Singh Kothari",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3595701",
+   "wikidata": "Q3595701",
+   "aliases": [
+    "Dr. D. S. Kothari"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Alan R. Katritzky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3607769",
+   "wikidata": "Q3607769",
+   "aliases": [
+    "Alan Roy Katritzky"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Keith O'Nions",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4170934",
+   "wikidata": "Q4170934",
+   "aliases": [
+    "R. Keith O'Nions",
+    "R.K. O'Nions",
+    "Robert Keith O'Nions",
+    "Sir Robert Keith O'Nions"
+   ]
+  },
+  {
+   "name": "Vladimir Kadyshevsky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4207436",
+   "wikidata": "Q4207436",
+   "aliases": [
+    "Vladimir Georgiyevich Kadyshevsky",
+    "V. G. Kadyshevsky",
+    "Vladimir G. Kadyshevsky",
+    "Volodymyr Heorhiiovych Kadyshevskyi"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Anna Mani",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4511444",
+   "wikidata": "Q4511444",
+   "aliases": [
+    "Anna Mari",
+    "Anna Modayil Mani",
+    "A. M. Mani"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Animesh Chakravorty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4765176",
+   "wikidata": "Q4765176",
+   "aliases": [
+    "Animesh Chakraborty"
+   ]
+  },
+  {
+   "name": "Jim Peacock",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6197418",
+   "wikidata": "Q6197418",
+   "aliases": [
+    "James Peacock",
+    "William Peacock",
+    "J Peacock",
+    "J. Peacock",
+    "Peacock J",
+    "Peacock J.",
+    "Peacock W",
+    "Peacock W."
+   ],
+   "orcid": "0000-0001-7314-9074",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Jorge Allende",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6277634",
+   "wikidata": "Q6277634",
+   "aliases": [
+    "Jorge Eduardo Allende Rivera"
+   ]
+  },
+  {
+   "name": "Kamal Ranadive",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6355512",
+   "wikidata": "Q6355512",
+   "aliases": [
+    "K. J. Ranadive",
+    "K. Ranadive",
+    "Kamal J. Ranadive",
+    "Kamal Jaisingh Ranadive",
+    "Kamal Jayasing Ranadive",
+    "Kamal Jaysing Ranadive"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Manchanahalli Rangaswamy Satyanarayana Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6713037",
+   "wikidata": "Q6713037",
+   "aliases": [
+    "M R S Rao",
+    "M. R. S. Rao",
+    "Manchanahalli R Satyanarayana Rao"
+   ],
+   "orcid": "0000-0003-0201-9437",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "M. S. Valiathan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6713130",
+   "wikidata": "Q6713130",
+   "aliases": [
+    "Marthanda Varma Sankaran Valiathan",
+    "President of the Indian National Science Academy and National Research Professor of the Government of India"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "M. Vijayan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6713244",
+   "wikidata": "Q6713244",
+   "aliases": [
+    "Mamannamana Vijayan"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Madhav Gadgil",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6727256",
+   "wikidata": "Q6727256",
+   "aliases": [
+    "Madhav Dhananjaya Gadgil"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Padmanabhan Balaram",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7117143",
+   "wikidata": "Q7117143",
+   "aliases": [
+    "P. Balaram"
+   ]
+  },
+  {
+   "name": "Raghunath Anant Mashelkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7283012",
+   "wikidata": "Q7283012",
+   "aliases": [
+    "R. A. Mashelkar",
+    "Raghunath Mashelkar",
+    "Ramesh Mashelkar"
+   ]
+  },
+  {
+   "name": "E. A. Siddiq",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19898360",
+   "wikidata": "Q19898360",
+   "aliases": [
+    "Εμπραιμάλι Αμπουμπάκερ Σιντίκ"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "B. V. Sreekantan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20675717",
+   "wikidata": "Q20675717",
+   "aliases": [
+    "Badanaval Venkatasubba Sreekantan"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "M. G. Deo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20986574",
+   "wikidata": "Q20986574",
+   "aliases": [
+    "Madhav Gajanan Deo"
+   ]
+  },
+  {
+   "name": "P. V. S. Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21062262",
+   "wikidata": "Q21062262",
+   "aliases": [
+    "Paranandi Venkata Suryanarayana Rao"
+   ]
+  },
+  {
+   "name": "Soumya Swaminathan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21062285",
+   "wikidata": "Q21062285",
+   "aliases": [
+    "S. Swaminathan",
+    "Soumya Swaminathan Yadav"
+   ],
+   "orcid": "0009-0004-2233-7250"
+  },
+  {
+   "name": "Alla Venkata Rama Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21062343",
+   "wikidata": "Q21062343",
+   "aliases": [
+    "A. V. Rama Rao"
+   ]
+  },
+  {
+   "name": "V. G. Bhide",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21151443",
+   "wikidata": "Q21151443",
+   "aliases": [
+    "Vishnu Ganesh Bhide"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "G. S. Venkataraman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21191107",
+   "wikidata": "Q21191107",
+   "aliases": [
+    "Gopalasamudram Sitaraman Venkataraman"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Mandayam Jeersannidhi Thirumalachar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21342024",
+   "wikidata": "Q21342024",
+   "aliases": [
+    "M. J. Thirumalachar"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Guntupalli V.R. Prasad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21502454",
+   "wikidata": "Q21502454",
+   "aliases": [
+    "G. V. R. Prasad",
+    "Guntupalli Prasad",
+    "Guntupalli Veera Raghavendra Prasad"
+   ],
+   "orcid": "0000-0002-0620-4712"
+  },
+  {
+   "name": "Arun Kumar Sharma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21608740",
+   "wikidata": "Q21608740",
+   "aliases": [
+    "A.K. Sharma"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Darshan Ranganathan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7255",
+   "wikidata": "Q7255",
+   "aliases": [
+    "Ranganathan, Darshan"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Asima Chatterjee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7450",
+   "wikidata": "Q7450",
+   "aliases": [
+    "Asima Chattopadhyay"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Abdus Salam",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28189",
+   "wikidata": "Q28189",
+   "aliases": [
+    "Muhammad Abdus Salam",
+    "Mohammad Abdus Salam"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "David Gross",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q40262",
+   "wikidata": "Q40262",
+   "aliases": [
+    "戴维·格罗斯",
+    "weigeluosi dai",
+    "wei ge luo si dai",
+    "dai weigeluosi",
+    "D.J. Gross"
+   ],
+   "orcid": "0000-0002-1485-7107"
+  },
+  {
+   "name": "Rudolf Ludwig Mössbauer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q44286",
+   "wikidata": "Q44286",
+   "aliases": [
+    "Rudolf Mössbauer",
+    "Rudolf L. Mössbauer"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Katepalli R. Sreenivasan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11179906",
+   "wikidata": "Q11179906",
+   "aliases": [
+    "Katepalli R. Screenivasan",
+    "Katepalli Screenivasan",
+    "K. R. Sreenivasan",
+    "Katepalli R Sreenivasan",
+    "Katepalli Raju Sreenivasan",
+    "Katepalli Sreenivasan"
+   ],
+   "orcid": "0000-0002-3943-6827",
+   "dblp": "80/428"
+  },
+  {
+   "name": "Indira Nath",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q13637900",
+   "wikidata": "Q13637900",
+   "aliases": [
+    "Nath I."
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Maharani Chakravorty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15055290",
+   "wikidata": "Q15055290",
+   "aliases": [
+    "Chakravorty, Maharani"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Minnie M. Mathan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15144914",
+   "wikidata": "Q15144914",
+   "aliases": [
+    "M.M. Mathan",
+    "Minnie Mariam Mathan",
+    "Minnie Mathan"
+   ]
+  },
+  {
+   "name": "Asha Mathur",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15144919",
+   "wikidata": "Q15144919",
+   "aliases": [
+    "Dr. Asha Mathur"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Archana Bhattacharyya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15145171",
+   "wikidata": "Q15145171",
+   "aliases": [
+    "A. Bhattacharyya",
+    "Dr. Archana Bhattacharyya"
+   ],
+   "orcid": "0000-0001-9762-3025"
+  },
+  {
+   "name": "Rajani A. Bhisey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15145311",
+   "wikidata": "Q15145311",
+   "aliases": [
+    "Rajani Avinash Bhisey",
+    "Rajani Bhisey",
+    "Dr. Rajani Avinash Bhisey",
+    "R. A. Bhisey",
+    "Dr. Rajani Bhisey",
+    "R.A. Bhisey"
+   ]
+  },
+  {
+   "name": "Rajeev Kumar Varshney",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7285945",
+   "wikidata": "Q7285945",
+   "aliases": [
+    "Rajeev K. Varshney",
+    "Rajeev Varshney"
+   ],
+   "orcid": "0000-0002-4562-9131"
+  },
+  {
+   "name": "Rameshwar Nath Koul Bamezai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7289458",
+   "wikidata": "Q7289458",
+   "aliases": [
+    "R.N.K. Bamezai"
+   ]
+  },
+  {
+   "name": "S. G. Dani",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7387480",
+   "wikidata": "Q7387480",
+   "aliases": [
+    "Shrikrishna Gopalrao Dani"
+   ]
+  },
+  {
+   "name": "Samir K. Brahmachari",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7409509",
+   "wikidata": "Q7409509",
+   "aliases": [
+    "Samir Kumar Brahmachari"
+   ]
+  },
+  {
+   "name": "Shubha Tole",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7504561",
+   "wikidata": "Q7504561",
+   "aliases": [
+    "Subha Tole"
+   ],
+   "orcid": "0000-0001-6584-443X"
+  },
+  {
+   "name": "Sudipta Sengupta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7633856",
+   "wikidata": "Q7633856",
+   "aliases": [
+    "Sengupta, Sudipta"
+   ]
+  },
+  {
+   "name": "Sujatha Ramdorai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7635640",
+   "wikidata": "Q7635640",
+   "aliases": [
+    "Sujatha Ramadorai"
+   ]
+  },
+  {
+   "name": "Tej P. Singh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7695159",
+   "wikidata": "Q7695159",
+   "aliases": [
+    "Tej Pal Singh"
+   ]
+  },
+  {
+   "name": "Tom Blundell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7814993",
+   "wikidata": "Q7814993",
+   "aliases": [
+    "Thomas Blundell",
+    "Blundell T",
+    "Blundell T.",
+    "Blundell T. L.",
+    "Blundell TL",
+    "Sir Thomas Blundell",
+    "Sir Thomas Leon Blundell",
+    "Sir Tom Blundell"
+   ],
+   "orcid": "0000-0002-2708-8992",
+   "dblp": "43/583"
+  },
+  {
+   "name": "Udupi Ramachandra Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7877236",
+   "wikidata": "Q7877236",
+   "aliases": [
+    "U. R. Rao"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Ved Prakash Kamboj",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7917879",
+   "wikidata": "Q7917879",
+   "aliases": [
+    "Dr Ved Prakash Kamboj"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Yang Huanming",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8048406",
+   "wikidata": "Q8048406",
+   "aliases": [
+    "杨焕明",
+    "huanming yang",
+    "huan ming yang",
+    "yang huanming",
+    "Henry Yang",
+    "Huanming Yang"
+   ],
+   "orcid": "0000-0002-0858-3410",
+   "dblp": "74/911"
+  },
+  {
+   "name": "Mambillikalathil Govind Kumar Menon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11179743",
+   "wikidata": "Q11179743",
+   "aliases": [
+    "M. G. K. Menon"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Hannes Alfvén",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q54945",
+   "wikidata": "Q54945",
+   "aliases": [
+    "Hannes Alfven",
+    "Hannes Olof Gosta Alfvén",
+    "Hannes Olof Gösta Alfvén",
+    "Olof Johannesson"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Venkatraman Ramakrishnan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q60061",
+   "wikidata": "Q60061",
+   "aliases": [
+    "V. Ramakrishnan",
+    "Venkatraman \"Venki\" Ramakrishnan",
+    "Venki Ramakrishnan"
+   ],
+   "orcid": "0000-0002-4699-2194"
+  },
+  {
+   "name": "Chirayathumadom Venkatachalier Subramanian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21610001",
+   "wikidata": "Q21610001",
+   "aliases": [
+    "C. V. Subramanian"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "D.D Bhawalkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22003383",
+   "wikidata": "Q22003383",
+   "aliases": [
+    "Dilip Devidas Bhawalkar",
+    "lazer Physicist"
+   ]
+  },
+  {
+   "name": "Harsh Gupta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22097370",
+   "wikidata": "Q22097370",
+   "aliases": [
+    "Harsh Kumar Gupta"
+   ]
+  },
+  {
+   "name": "S. K. Sikka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22908777",
+   "wikidata": "Q22908777",
+   "aliases": [
+    "Satinder Kumar Sikka"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Virender Lal Chopra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24053925",
+   "wikidata": "Q24053925",
+   "aliases": [
+    "V. L. Chopra"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Badri Nath Tandon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24054003",
+   "wikidata": "Q24054003",
+   "aliases": [
+    "B. N. Tandon"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "L. K. Doraiswamy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24069547",
+   "wikidata": "Q24069547",
+   "aliases": [
+    "Laxmangudi Krishnamurthy Doraiswamy"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Vaidyeswaran Rajaraman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24565774",
+   "wikidata": "Q24565774",
+   "aliases": [
+    "Rajaraman Vaidyeswaran"
+   ],
+   "dblp": "160/1196",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "K. K. Talwar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24809972",
+   "wikidata": "Q24809972",
+   "aliases": [
+    "Kewal Kishan Talwar"
+   ]
+  },
+  {
+   "name": "Yadvendradev Vikramsinh Jhala",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q25439772",
+   "wikidata": "Q25439772",
+   "aliases": [
+    "Yadvendradev Jhala",
+    "Yadvendradev V Jhala"
+   ],
+   "orcid": "0000-0003-3276-1384"
+  },
+  {
+   "name": "Kamala Krishnaswamy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q25906886",
+   "wikidata": "Q25906886",
+   "aliases": [
+    "Krishnaswamy, Kamala"
+   ]
+  },
+  {
+   "name": "G. D. Yadav",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26465835",
+   "wikidata": "Q26465835",
+   "aliases": [
+    "Ganapati Dadasaheb Yadav"
+   ]
+  },
+  {
+   "name": "Ahmed Zewail",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q106624",
+   "wikidata": "Q106624",
+   "aliases": [
+    "Ahmed Hassan Zewail",
+    "Ahmed H. Zewail"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "George Porter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q106762",
+   "wikidata": "Q106762",
+   "aliases": [
+    "乔治·波特",
+    "zhibote qiao",
+    "zhi bo te qiao",
+    "qiao zhibote",
+    "George Porter, Baron Porter of Luddenham"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Jörg Hacker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107600",
+   "wikidata": "Q107600",
+   "aliases": [
+    "Jörg H. Hacker",
+    "Jörg Hinrich Hacker"
+   ]
+  },
+  {
+   "name": "Kurt Wüthrich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110957",
+   "wikidata": "Q110957",
+   "aliases": [
+    "K Wuethrich",
+    "K Wuthrich",
+    "K Wüthrich",
+    "K. Wuethrich",
+    "K. Wuthrich",
+    "K. Wüthrich",
+    "Kurt Wuethrich",
+    "Kurt Wuthrich"
+   ],
+   "orcid": "0000-0001-8739-6965",
+   "dblp": "22/3744"
+  },
+  {
+   "name": "Robert W. Cahn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15456652",
+   "wikidata": "Q15456652",
+   "aliases": [
+    "Robert Cahn"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Mike Bate",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15505663",
+   "wikidata": "Q15505663",
+   "aliases": [
+    "Michael Bate",
+    "C. M. Bate",
+    "Christopher Michael Bate"
+   ]
+  },
+  {
+   "name": "Chitra Sarkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15700453",
+   "wikidata": "Q15700453",
+   "aliases": [
+    "C. Sarkar",
+    "Sarkar Chitra"
+   ]
+  },
+  {
+   "name": "T. N. Venkataramana",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15995558",
+   "wikidata": "Q15995558",
+   "aliases": [
+    "Tyakal Nanjundiah Venkataramana"
+   ]
+  },
+  {
+   "name": "Subrahmanyan Chandrasekhar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q148109",
+   "wikidata": "Q148109",
+   "aliases": [
+    "Chandrasekhar Subrahmanyan",
+    "Subrahmanya Chandrasekhar",
+    "Subramanyan Chandrasekhar"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Renu Khanna-Chopra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15146752",
+   "wikidata": "Q15146752",
+   "aliases": [
+    "Professor Renu Khanna-Chopra",
+    "Renu Khanna Chopra"
+   ]
+  },
+  {
+   "name": "Rohini Godbole",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15146765",
+   "wikidata": "Q15146765",
+   "aliases": [
+    "Rohini M. Godbole",
+    "Rohini Madhusudan Godbole"
+   ],
+   "orcid": "0000-0001-9306-9338",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Barry Ramachandra Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29249777",
+   "wikidata": "Q29249777",
+   "aliases": [
+    "Barri Ramachandra Rao",
+    "B. R. Rao"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "S. C. Jain",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29308633",
+   "wikidata": "Q29308633",
+   "aliases": [
+    "Suresh Chand Jain"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "E. S. Raja Gopal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29512608",
+   "wikidata": "Q29512608",
+   "aliases": [
+    "Erode Subramanian Raja Gopal"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "B. J. Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29588981",
+   "wikidata": "Q29588981",
+   "aliases": [
+    "Basuthkar Jagadeeshwar Rao"
+   ]
+  },
+  {
+   "name": "N. V. Madhusudana",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29962834",
+   "wikidata": "Q29962834",
+   "aliases": [
+    "Nelamangala Vedavyasachar Madhusudana"
+   ]
+  },
+  {
+   "name": "Chandrima Shaha",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q52714961",
+   "wikidata": "Q52714961",
+   "aliases": [
+    "Shaha, Chandrima"
+   ],
+   "orcid": "0000-0002-8185-3501"
+  },
+  {
+   "name": "Mahtab Sohrab Bamji",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66286961",
+   "wikidata": "Q66286961",
+   "aliases": [
+    "Mahtab Bamji",
+    "Mahtab S Bamji",
+    "Mahtaab S. Bamji",
+    "Mahtaab Sohrab Bamji",
+    "Mahtab S. Bamji"
+   ],
+   "orcid": "0000-0003-3339-7449"
+  },
+  {
+   "name": "Rajinder Jeet Hans-Gill",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66287306",
+   "wikidata": "Q66287306",
+   "aliases": [
+    "R.J. Hans-Gill",
+    "R. J. Hans-Gill",
+    "Hans-Gill, Rajinder Jeet"
+   ]
+  },
+  {
+   "name": "Hiriyakkanavar Ila",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66301262",
+   "wikidata": "Q66301262",
+   "aliases": [
+    "H. Ila"
+   ],
+   "orcid": "0000-0002-6971-8374"
+  },
+  {
+   "name": "Handanahal Subbarao Savithri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66305362",
+   "wikidata": "Q66305362",
+   "aliases": [
+    "H.S. Savithri"
+   ]
+  },
+  {
+   "name": "Sudesh Kaur Khanduja",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66305846",
+   "wikidata": "Q66305846",
+   "aliases": [
+    "S.K. Khanduja"
+   ]
+  },
+  {
+   "name": "Andrew Huxley",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q104607",
+   "wikidata": "Q104607",
+   "aliases": [
+    "A. F. Huxley",
+    "Andrew Fielding Huxley",
+    "Sir Andrew Fielding Huxley",
+    "Sir Andrew Huxley"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Vitaly Ginzburg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q104668",
+   "wikidata": "Q104668",
+   "aliases": [
+    "Vitaly L. Ginzburg",
+    "Vitaly Lazarevich Ginzburg"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "John Ellis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q116386",
+   "wikidata": "Q116386",
+   "aliases": [
+    "Jonathan Richard Ellis"
+   ],
+   "orcid": "0000-0002-7399-0813"
+  },
+  {
+   "name": "B. R. Murty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26997664",
+   "wikidata": "Q26997664",
+   "aliases": [
+    "Bhyravabhotla Radhakrishna Murty"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Bhabatarak Bhattacharyya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662416",
+   "wikidata": "Q27662416",
+   "aliases": [
+    "Bablu Bhattacharyya"
+   ]
+  },
+  {
+   "name": "Kalappa Muniyappa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662770",
+   "wikidata": "Q27662770",
+   "aliases": [
+    "K Muniyappa"
+   ],
+   "orcid": "0000-0002-9192-9194"
+  },
+  {
+   "name": "Kanury Venkata Subba Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662860",
+   "wikidata": "Q27662860",
+   "aliases": [
+    "Kanury Rao"
+   ]
+  },
+  {
+   "name": "Jayant B. Udgaonkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27663021",
+   "wikidata": "Q27663021",
+   "aliases": [
+    "Jayant Bhalchandra Udgaonkar"
+   ]
+  },
+  {
+   "name": "L. S. Shashidhara",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27734942",
+   "wikidata": "Q27734942",
+   "aliases": [
+    "L.S. Shashidhara",
+    "Lingadahalli Subrahmanya Shashidhara",
+    "Shashidhara LS"
+   ]
+  },
+  {
+   "name": "Sanjeev Galande",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27734962",
+   "wikidata": "Q27734962",
+   "aliases": [
+    "Sanjeev Anant Galande"
+   ]
+  },
+  {
+   "name": "T. R. Govindachari",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27786162",
+   "wikidata": "Q27786162",
+   "aliases": [
+    "Tuticorin Raghavachari Govindachari"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "N. A. Ramaiah",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27825302",
+   "wikidata": "Q27825302",
+   "aliases": [
+    "Nanduri Atchuta Ramaiah"
+   ]
+  },
+  {
+   "name": "P. T. Narasimhan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27829222",
+   "wikidata": "Q27829222",
+   "aliases": [
+    "Palliakaranai Thirumalai Narasimhan"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "A. P. B. Sinha",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27832598",
+   "wikidata": "Q27832598",
+   "aliases": [
+    "Akhoury Purnendu Bhusan Sinha"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Chunni Lal Khetrapal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27889036",
+   "wikidata": "Q27889036",
+   "aliases": [
+    "C.L. Khetrapal",
+    "Khetrapal, C",
+    "Khetrapal, Chunni Lal"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "G. S. R. Subba Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27899121",
+   "wikidata": "Q27899121",
+   "aliases": [
+    "Ganugapati Sree Rama Subba Rao"
+   ]
+  },
+  {
+   "name": "Kalya Jagannath Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27909425",
+   "wikidata": "Q27909425",
+   "aliases": [
+    "K. J. Rao"
+   ]
+  },
+  {
+   "name": "B. M. Choudary",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27909954",
+   "wikidata": "Q27909954",
+   "aliases": [
+    "Boyapeti Choudary",
+    "Boyapeti Manoranjan Choudary"
+   ]
+  },
+  {
+   "name": "Narayanan Chandrakumar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27919824",
+   "wikidata": "Q27919824",
+   "aliases": [
+    "Chandrakumar, Narayanan"
+   ]
+  },
+  {
+   "name": "Subramania Ranganathan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27926057",
+   "wikidata": "Q27926057",
+   "aliases": [
+    "S. Ranganathan"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "K. George Thomas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27929662",
+   "wikidata": "Q27929662",
+   "aliases": [
+    "Kakkudiyil George Thomas"
+   ]
+  },
+  {
+   "name": "B. L. K. Somayajulu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28002882",
+   "wikidata": "Q28002882",
+   "aliases": [
+    "Bhamidipati Lakshmidhara Kanakadri Somayajulu",
+    "Bhmidipati Lakshmidhara Kanakadri Somayajulu"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Vinod Kumar Gaur",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28006790",
+   "wikidata": "Q28006790",
+   "aliases": [
+    "Vinod K Gaur",
+    "Vinod K. Gaur"
+   ]
+  },
+  {
+   "name": "Charles Hard Townes",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q184566",
+   "wikidata": "Q184566",
+   "aliases": [
+    "查尔斯·汤斯",
+    "ersitangsi zha",
+    "er si tang si zha",
+    "zha ersitangsi",
+    "Charles H. Townes"
+   ],
+   "dblp": "42/11359",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Claude Cohen-Tannoudji",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q190697",
+   "wikidata": "Q190697",
+   "aliases": [
+    "C. Cohen-Tannoudji"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Victor Ambartsumian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q164396",
+   "wikidata": "Q164396",
+   "aliases": [
+    "Hambardzumyan Viktor",
+    "Victor Hamazaspovich Hambardzumyan",
+    "Victor Hambardzumyan",
+    "Viktor Hambardzumyan",
+    "Viktor Amazaspovich Ambartsumian"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Anthony James Leggett",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q192718",
+   "wikidata": "Q192718",
+   "aliases": [
+    "Anthony Leggett",
+    "Sir Anthony Leggett",
+    "Sir Anthony James Leggett"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Michael Atiyah",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q208356",
+   "wikidata": "Q208356",
+   "aliases": [
+    "Michael F. Atiyah",
+    "Michael Francis Atiyah",
+    "Sir Michael Francis Atiyah"
+   ],
+   "dblp": "92/9504",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "John Polanyi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q237825",
+   "wikidata": "Q237825",
+   "aliases": [
+    "John C Polanyi",
+    "John Charles Polanyi"
+   ],
+   "orcid": "0000-0002-4401-7758"
+  },
+  {
+   "name": "Yuan T. Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q243190",
+   "wikidata": "Q243190",
+   "aliases": [
+    "李远哲",
+    "yuanzhe li",
+    "yuan zhe li",
+    "li yuanzhe",
+    "Lee YT",
+    "Lee Yuan-tseh",
+    "Li Yuanzhe",
+    "Yuan Tseh Lee"
+   ]
+  },
+  {
+   "name": "Philip W. Anderson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q190770",
+   "wikidata": "Q190770",
+   "aliases": [
+    "Philip Anderson",
+    "P. Anderson",
+    "P. W. Anderson",
+    "Philip Warren Anderson"
+   ],
+   "dblp": "129/5048",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Torsten Nils Wiesel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q271421",
+   "wikidata": "Q271421",
+   "aliases": [
+    "T. N. Wiesel",
+    "Torsten N. Wiesel",
+    "Torsten Wiesel"
+   ]
+  },
+  {
+   "name": "Roald Hoffmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q273279",
+   "wikidata": "Q273279",
+   "aliases": [
+    "罗德·霍夫曼",
+    "dehuofuman luo",
+    "de huo fu man luo",
+    "luo dehuofuman",
+    "Roald Safran"
+   ],
+   "orcid": "0000-0001-5369-6046",
+   "dblp": "30/5599"
+  },
+  {
+   "name": "Norman Borlaug",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q154824",
+   "wikidata": "Q154824",
+   "aliases": [
+    "诺曼·布劳格",
+    "manbulaoge nuo",
+    "man bu lao ge nuo",
+    "nuo manbulaoge",
+    "Norman E. Borlaug"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Jayant Narlikar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q179201",
+   "wikidata": "Q179201",
+   "aliases": [
+    "Jayant Vishnu Naralikar"
+   ],
+   "orcid": "0000-0003-2373-4958",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Ayyappanpillai Ajayaghosh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4831899",
+   "wikidata": "Q4831899",
+   "aliases": [
+    "Ayyappanpillai Ajayagosh"
+   ],
+   "orcid": "0000-0001-8574-5391"
+  },
+  {
+   "name": "B. K. Anand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4834076",
+   "wikidata": "Q4834076",
+   "aliases": [
+    "Bal Krishan Anand",
+    "Professor Bal Krishan Anand"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Chetan Eknath Chitnis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5094149",
+   "wikidata": "Q5094149",
+   "aliases": [
+    "Chetan Chitnis",
+    "Chetan E. Chitnis"
+   ],
+   "orcid": "0000-0002-8773-9865"
+  },
+  {
+   "name": "David Hopwood",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5235135",
+   "wikidata": "Q5235135",
+   "aliases": [
+    "DA Hopwood",
+    "David Alan Hopwood",
+    "Sir David Alan Hopwood"
+   ]
+  },
+  {
+   "name": "Edward S. Ayensu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5345157",
+   "wikidata": "Q5345157",
+   "aliases": [
+    "E S Ayensu",
+    "E. S. Ayensu",
+    "E.S. Ayensu",
+    "Edward Ayensu",
+    "Edward S Ayensu",
+    "Edward Solomon Ayensu"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Govindarajan Padmanabhan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5589905",
+   "wikidata": "Q5589905",
+   "aliases": [
+    "Govindarajan Padmanaban"
+   ]
+  },
+  {
+   "name": "Graham Fleming",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5592825",
+   "wikidata": "Q5592825",
+   "aliases": [
+    "Graham R Fleming",
+    "Graham R. Fleming",
+    "Graham Richard Fleming"
+   ],
+   "orcid": "0000-0003-0847-1838"
+  },
+  {
+   "name": "Gurdev Khush",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5619925",
+   "wikidata": "Q5619925",
+   "aliases": [
+    "库什",
+    "shen ku",
+    "ku shen",
+    "G. S. Khush",
+    "Gurdev S Khush",
+    "Gurdev Singh Khush"
+   ],
+   "orcid": "0000-0002-7668-7705"
+  },
+  {
+   "name": "Guy Dodson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5622209",
+   "wikidata": "Q5622209",
+   "aliases": [
+    "G. Guy Dodson",
+    "George Guy Dodson"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Inder M Verma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6017693",
+   "wikidata": "Q6017693",
+   "aliases": [
+    "I M Verma",
+    "Inder M. Verma",
+    "Inder Mohan Verma",
+    "Inder Verma",
+    "Verma IM"
+   ],
+   "orcid": "0000-0002-4059-075X"
+  },
+  {
+   "name": "S. K. Satheesh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28151684",
+   "wikidata": "Q28151684",
+   "aliases": [
+    "Sreedharan Krishnakumari Satheesh"
+   ]
+  },
+  {
+   "name": "Mangalore Anantha Pai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28313136",
+   "wikidata": "Q28313136",
+   "aliases": [
+    "Anantha Pai"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Suhas Chandra Dutta Roy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28363958",
+   "wikidata": "Q28363958",
+   "aliases": [
+    "Suhash Chandra Dutta Roy"
+   ],
+   "orcid": "0000-0002-1723-3850",
+   "dblp": "50/9520"
+  },
+  {
+   "name": "B. D. Kulkarni",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28474399",
+   "wikidata": "Q28474399",
+   "aliases": [
+    "Bhaskar Dattatraya Kulkarni"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Vivek Borkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28481221",
+   "wikidata": "Q28481221",
+   "aliases": [
+    "Vivek Shripad Borkar"
+   ],
+   "orcid": "0000-0003-0756-5402",
+   "dblp": "44/92"
+  },
+  {
+   "name": "Atul Chokshi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28555310",
+   "wikidata": "Q28555310",
+   "aliases": [
+    "Atul Harish Chokshi"
+   ]
+  },
+  {
+   "name": "Vivek Ranade",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28648844",
+   "wikidata": "Q28648844",
+   "aliases": [
+    "Vivek Vinayak Ranade"
+   ]
+  },
+  {
+   "name": "Ranjan Mallik",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28729641",
+   "wikidata": "Q28729641",
+   "aliases": [
+    "Ranjan Kumar Mallik"
+   ]
+  },
+  {
+   "name": "U. C. Chaturvedi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28842125",
+   "wikidata": "Q28842125",
+   "aliases": [
+    "Umesh Chandra Chaturvedi"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Poonam Salotra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28869475",
+   "wikidata": "Q28869475",
+   "aliases": [
+    "Salotra, Poonam"
+   ],
+   "orcid": "0000-0002-4057-4872"
+  },
+  {
+   "name": "Y. D. Sharma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28935702",
+   "wikidata": "Q28935702",
+   "aliases": [
+    "Yagya Dutta Sharma"
+   ]
+  },
+  {
+   "name": "Satish K. Gupta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28962328",
+   "wikidata": "Q28962328",
+   "aliases": [
+    "Satish Gupta",
+    "Satish Kumar Gupta"
+   ],
+   "orcid": "0000-0003-3717-0436"
+  },
+  {
+   "name": "Javed Agrewala",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29050623",
+   "wikidata": "Q29050623",
+   "aliases": [
+    "Javed Naim Agrewala"
+   ]
+  },
+  {
+   "name": "P. N. Rangarajan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29068637",
+   "wikidata": "Q29068637",
+   "aliases": [
+    "Pundi Narasimhan Rangarajan"
+   ]
+  },
+  {
+   "name": "Sudha Gajanan Gangal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66310039",
+   "wikidata": "Q66310039",
+   "aliases": [
+    "Sudha Gangal"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Vinodini Reddy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66316869",
+   "wikidata": "Q66316869",
+   "aliases": [
+    "Reddy, Vinodini"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Indra B. Singh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q95833341",
+   "wikidata": "Q95833341",
+   "aliases": [
+    "Indra Bir Singh"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Hirendra Kumar Das",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q137964934",
+   "wikidata": "Q137964934",
+   "aliases": [
+    "Das Hirendra Kumar",
+    "H.K. Das",
+    "Hirendra Das",
+    "HK Das",
+    "Prof. H.K. Das",
+    "Prof. Hirendra K. Das",
+    "DAS HK",
+    "Professor Hirendra Kumar Das"
+   ],
+   "orcid": "0000-0002-9091-8370"
+  },
+  {
+   "name": "Sathamangalam Ranga Iyengar Srinivasa Varadhan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q370247",
+   "wikidata": "Q370247",
+   "aliases": [
+    "S. R. Srinivasa Varadhan",
+    "S.R.S. Varadhan"
+   ]
+  },
+  {
+   "name": "Raman Parimala",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q450277",
+   "wikidata": "Q450277",
+   "aliases": [
+    "Parimala, Raman"
+   ]
+  },
+  {
+   "name": "Nikolai Bogolyubov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q454925",
+   "wikidata": "Q454925",
+   "aliases": [
+    "Nikolay Nikolayevich Bogolyubov",
+    "Bogoliouboff, Nicolas",
+    "Bogolioubov, Nicolas",
+    "Bogoliuboff, Nicolas",
+    "Bogoliubov, N. N.",
+    "Bogolubov, N. N.",
+    "Bogolyubov Nikolai Nikolaevich",
+    "N. N. Bogoli︠u︡bov"
+   ],
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "C. Kumar N. Patel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q462446",
+   "wikidata": "Q462446",
+   "aliases": [
+    "C. K. N. Patel",
+    "Chandra Kumar Naranbhai Patel",
+    "Chandra Kumar Patel",
+    "Kumar Patel"
+   ]
+  },
+  {
+   "name": "William Fyfe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q466510",
+   "wikidata": "Q466510",
+   "aliases": [
+    "William S. Fyfe",
+    "William Sefton Fyfe"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Kiran Mazumdar-Shaw",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q467215",
+   "wikidata": "Q467215",
+   "aliases": [
+    "Kiran Mazumdar Shaw"
+   ]
+  },
+  {
+   "name": "Avrion Mitchison",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q791396",
+   "wikidata": "Q791396",
+   "aliases": [
+    "Hon. [Nicholas] Avrion Mitchison",
+    "Hon. Nicolas Avrion Mitchison",
+    "N. A. Mitchison",
+    "N. Avrion Mitchison",
+    "Nicolas Avrion Mitchison"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Barbara Hohn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q807471",
+   "wikidata": "Q807471",
+   "aliases": [
+    "芭芭拉·霍恩",
+    "balahuoen ba",
+    "ba la huo en ba",
+    "ba balahuoen",
+    "Barbara Leonare Hohn"
+   ]
+  },
+  {
+   "name": "Peter H. Raven",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q851890",
+   "wikidata": "Q851890",
+   "aliases": [
+    "彼得·雷文",
+    "deleiwen bi",
+    "de lei wen bi",
+    "bi deleiwen",
+    "Peter H Raven",
+    "Peter Hamilton Raven"
+   ],
+   "orcid": "0000-0002-8536-2646",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Bruce Alberts",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q902112",
+   "wikidata": "Q902112",
+   "aliases": [
+    "Bruce M. Alberts",
+    "Bruce Michael Alberts"
+   ]
+  },
+  {
+   "name": "Alan R. Battersby",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q907583",
+   "wikidata": "Q907583",
+   "aliases": [
+    "A. R. Battersby",
+    "Alan Battersby"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Ronald Breslow",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q907664",
+   "wikidata": "Q907664",
+   "aliases": [
+    "Ronald Charles David Breslow"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Gury Marchuk",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q574605",
+   "wikidata": "Q574605",
+   "aliases": [
+    "Gury Ivanovich Marchuk"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Steven V. Ley",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q639012",
+   "wikidata": "Q639012",
+   "aliases": [
+    "Steven Ley",
+    "Steven V Ley",
+    "Steven Victor Ley"
+   ],
+   "orcid": "0000-0002-7816-0042"
+  },
+  {
+   "name": "George M. Whitesides",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q701501",
+   "wikidata": "Q701501",
+   "aliases": [
+    "George Whitesides",
+    "George M Whitesides",
+    "George McClelland Whitesides"
+   ],
+   "orcid": "0000-0001-9451-2442",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "M. Ram Murty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q470508",
+   "wikidata": "Q470508",
+   "aliases": [
+    "Maruti Ram Pedaprolu Murty",
+    "Murty, Maruti Ram"
+   ]
+  },
+  {
+   "name": "John Graham Ramsay",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q506719",
+   "wikidata": "Q506719",
+   "aliases": [
+    "John Ramsay"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "John Meurig Thomas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q514935",
+   "wikidata": "Q514935",
+   "aliases": [
+    "J Thomas",
+    "J. Thomas",
+    "John M. Thomas",
+    "J M Thomas",
+    "J. M. Thomas",
+    "J.M. Thomas",
+    "JM Thomas",
+    "John M Thomas"
+   ],
+   "orcid": "0000-0003-1147-8838",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Ronald Vale",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q542242",
+   "wikidata": "Q542242",
+   "aliases": [
+    "罗纳德·韦尔",
+    "nadeweier luo",
+    "na de wei er luo",
+    "luo nadeweier",
+    "R D Vale",
+    "R Vale",
+    "R. D. Vale",
+    "R. Vale"
+   ],
+   "orcid": "0000-0003-3460-2758"
+  },
+  {
+   "name": "Robert Parr",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q908642",
+   "wikidata": "Q908642",
+   "aliases": [
+    "Robert Ghormley Parr"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Homi Sethna",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q910638",
+   "wikidata": "Q910638",
+   "aliases": [
+    "霍米·塞特納",
+    "misaitena huo",
+    "mi sai te na huo",
+    "huo misaitena",
+    "Homi Nusserwanji Sethna"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "G. N. Ramachandran",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q910690",
+   "wikidata": "Q910690",
+   "aliases": [
+    "G. Ramachandran",
+    "G Ramachandran",
+    "G N Ramachandran",
+    "G.N. Ramachandran",
+    "Gopalasamudram Narayana Iyer Ramachandran",
+    "Gopalasamudram Narayanan Ramachandran",
+    "Ramachandran G",
+    "Ramachandran G N."
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Jacob Palis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q966663",
+   "wikidata": "Q966663",
+   "aliases": [
+    "Jacob Palis Jr.",
+    "Jacob Palis Junior"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Mayank jangid",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q982109",
+   "wikidata": "Q982109",
+   "aliases": [
+    "Mankombu Sambasivan Swaminathan",
+    "Monkombu Sambasivan Swaminathan"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Christopher Llewellyn Smith",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1086825",
+   "wikidata": "Q1086825",
+   "aliases": [
+    "C.H. Llewellyn Smith",
+    "Christopher Hubert Llewellyn Smith",
+    "Sir Christopher Hubert Llewellyn Smith"
+   ]
+  },
+  {
+   "name": "Vallampadugai Srinivasa Raghavan Arunachalam",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1088650",
+   "wikidata": "Q1088650",
+   "aliases": [
+    "V. S. R. Arunachalam"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Claude Allègre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1096420",
+   "wikidata": "Q1096420",
+   "aliases": [
+    "Claude J. Allègre",
+    "Claude-Jean Allègre",
+    "Claude Jean Allègre"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Cornelis de Jager",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1133624",
+   "wikidata": "Q1133624",
+   "aliases": [
+    "Cees de Jager",
+    "Kees de Jager"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Dan McKenzie",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1159121",
+   "wikidata": "Q1159121",
+   "aliases": [
+    "丹·麥克肯澤",
+    "maikekenze dan",
+    "mai ke ken ze dan",
+    "dan maikekenze",
+    "D. P. McKenzie",
+    "D.P. McKenzie",
+    "Dan P McKenzie",
+    "Dan P. McKenzie"
+   ]
+  },
+  {
+   "name": "Girish Agarwal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1246404",
+   "wikidata": "Q1246404",
+   "aliases": [
+    "Girish Saran Agarwal"
+   ],
+   "orcid": "0000-0002-8320-4708"
+  },
+  {
+   "name": "Chintamani Nagesa Ramachandra Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1248892",
+   "wikidata": "Q1248892",
+   "aliases": [
+    "C N R Rao",
+    "C.N.R. Rao"
+   ],
+   "orcid": "0000-0003-4088-0615"
+  },
+  {
+   "name": "E. C. George Sudarshan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1384866",
+   "wikidata": "Q1384866",
+   "aliases": [
+    "Ennackal C. G. Sudarshan",
+    "Ennackal Chandy George Sudarshan"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Alexei Starobinski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2643921",
+   "wikidata": "Q2643921",
+   "aliases": [
+    "Aleksey Aleksandrovich Starobinsky",
+    "Alexei A. Starobinsky",
+    "Alexei Alexandrovich Starobinsky",
+    "Alexei Starobinsky"
+   ],
+   "orcid": "0000-0002-8946-9088",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Borys Paton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2704774",
+   "wikidata": "Q2704774",
+   "aliases": [
+    "Boris Yevgenyevich Paton",
+    "Borys Yevhenovych Paton",
+    "B E Paton",
+    "Boris E. Paton"
+   ],
+   "orcid": "0000-0001-9067-8322",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Guy Ourisson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3122051",
+   "wikidata": "Q3122051",
+   "aliases": [
+    "Guy Henry Ourisson"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "James R. Arnold",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3156839",
+   "wikidata": "Q3156839",
+   "aliases": [
+    "Jim Arnold",
+    "James Richard Arnold"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Peter John Wyllie",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1545460",
+   "wikidata": "Q1545460",
+   "aliases": [
+    "P J Wyllie",
+    "P. J. Wyllie",
+    "P.J. Wyllie",
+    "Peter J. Wyllie",
+    "Peter Wyllie"
+   ]
+  },
+  {
+   "name": "Gustav Nossal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1556241",
+   "wikidata": "Q1556241",
+   "aliases": [
+    "G Nossal",
+    "G V J Nossal",
+    "G V Nossal",
+    "G. Nossal",
+    "G. V. J. Nossal",
+    "G. V. Nossal",
+    "Gustav V J Nossal",
+    "Gustav V Nossal"
+   ]
+  },
+  {
+   "name": "Jack Lewis, Baron Lewis of Newnham",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1677098",
+   "wikidata": "Q1677098",
+   "aliases": [
+    "Jack Lewis",
+    "Professor Jack Lewis, Baron Lewis of Newnham"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Arnold Wolfendale",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2353799",
+   "wikidata": "Q2353799",
+   "aliases": [
+    "Sir Arnold Whittaker Wolfendale"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Robert Huber",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q76623",
+   "wikidata": "Q76623",
+   "orcid": "0000-0002-0133-5334"
+  },
+  {
+   "name": "Manindra Agrawal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93029",
+   "wikidata": "Q93029",
+   "dblp": "a/ManindraAgrawal"
+  },
+  {
+   "name": "Herbert Gleiter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109372",
+   "wikidata": "Q109372"
+  },
+  {
+   "name": "Otto Kinne",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q121762",
+   "wikidata": "Q121762",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Frederick Sanger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q151564",
+   "wikidata": "Q151564",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Murray Gell-Mann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q172840",
+   "wikidata": "Q172840",
+   "aliases": [
+    "默里·盖尔曼",
+    "ligaierman mo",
+    "li gai er man mo",
+    "mo ligaierman"
+   ],
+   "dblp": "129/5052",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Antony Hewish",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q189990",
+   "wikidata": "Q189990",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Alan Baker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q310769",
+   "wikidata": "Q310769",
+   "aliases": [
+    "艾伦·贝克",
+    "lunbeike ai",
+    "lun bei ke ai",
+    "ai lunbeike"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Gilles Pisier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q366192",
+   "wikidata": "Q366192",
+   "dblp": "70/11143"
+  },
+  {
+   "name": "Joshua Jortner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q445138",
+   "wikidata": "Q445138"
+  },
+  {
+   "name": "Ashoke Sen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q726244",
+   "wikidata": "Q726244",
+   "aliases": [
+    "阿寿克·森",
+    "shoukesen a",
+    "shou ke sen a",
+    "a shoukesen"
+   ],
+   "orcid": "0000-0003-0449-8312"
+  },
+  {
+   "name": "Seiji Ogawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1247924",
+   "wikidata": "Q1247924",
+   "aliases": [
+    "小川诚二",
+    "chuanchenger xiao",
+    "chuan cheng er xiao",
+    "xiao chuanchenger"
+   ],
+   "orcid": "0000-0002-0742-192X"
+  },
+  {
+   "name": "Manjul Bhargava",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1398727",
+   "wikidata": "Q1398727",
+   "dblp": "83/5533"
+  },
+  {
+   "name": "Man Mohan Sharma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1522801",
+   "wikidata": "Q1522801"
+  },
+  {
+   "name": "Robin Holliday",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2063918",
+   "wikidata": "Q2063918",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Ramachandran Balasubramanian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2129894",
+   "wikidata": "Q2129894"
+  },
+  {
+   "name": "Roger N. Beachy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2161811",
+   "wikidata": "Q2161811"
+  },
+  {
+   "name": "Anny Cazenave",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2851811",
+   "wikidata": "Q2851811"
+  },
+  {
+   "name": "Jacques Blamont",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3158294",
+   "wikidata": "Q3158294",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Thomas Kailath",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3353479",
+   "wikidata": "Q3353479",
+   "dblp": "k/ThomasKailath"
+  },
+  {
+   "name": "Amitava Raychaudhuri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4746928",
+   "wikidata": "Q4746928"
+  },
+  {
+   "name": "Anadi Sankar Gupta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4750757",
+   "wikidata": "Q4750757",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Anil Bhardwaj",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4764626",
+   "wikidata": "Q4764626",
+   "orcid": "0000-0003-1693-453X"
+  },
+  {
+   "name": "Deepak Pental",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5250523",
+   "wikidata": "Q5250523"
+  },
+  {
+   "name": "Dipendra Prasad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5279720",
+   "wikidata": "Q5279720",
+   "dblp": "287/0584"
+  },
+  {
+   "name": "Imran Siddiqi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6008238",
+   "wikidata": "Q6008238"
+  },
+  {
+   "name": "John Frank Davidson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6233969",
+   "wikidata": "Q6233969",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Kuppuswamy Nagarajan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6445436",
+   "wikidata": "Q6445436",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Madhu Sudan Kanungo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6727429",
+   "wikidata": "Q6727429",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Mriganka Sur",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6929572",
+   "wikidata": "Q6929572",
+   "orcid": "0000-0003-2442-5671"
+  },
+  {
+   "name": "Nitya Anand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7041590",
+   "wikidata": "Q7041590",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Obaid Siddiqi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7074581",
+   "wikidata": "Q7074581",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Palle Rama Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7127802",
+   "wikidata": "Q7127802",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Patcha Ramachandra Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7144338",
+   "wikidata": "Q7144338",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Peter Lachmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7175326",
+   "wikidata": "Q7175326",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Raghavendra Gadagkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7282949",
+   "wikidata": "Q7282949",
+   "orcid": "0000-0002-0328-9378"
+  },
+  {
+   "name": "Rajendra Singh Paroda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7286026",
+   "wikidata": "Q7286026"
+  },
+  {
+   "name": "Sankar Kumar Pal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7418633",
+   "wikidata": "Q7418633",
+   "dblp": "p/SankarKPal"
+  },
+  {
+   "name": "Satyajit Mayor",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7426900",
+   "wikidata": "Q7426900"
+  },
+  {
+   "name": "Shri Krishna Joshi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7503808",
+   "wikidata": "Q7503808",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Sulochana Gadgil",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7636487",
+   "wikidata": "Q7636487",
+   "orcid": "0000-0002-9782-9397",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Syed Mahmood Naqvi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7660365",
+   "wikidata": "Q7660365",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Tanjore Ramachandra Anantharaman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7683396",
+   "wikidata": "Q7683396",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Thirumalachari Ramasami",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7785316",
+   "wikidata": "Q7785316"
+  },
+  {
+   "name": "U. B. Desai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7863512",
+   "wikidata": "Q7863512"
+  },
+  {
+   "name": "Vikraman Balaji",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q10965084",
+   "wikidata": "Q10965084"
+  },
+  {
+   "name": "Khem Singh Gill",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q12422592",
+   "wikidata": "Q12422592",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Shiv Kumar Sarin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q12454193",
+   "wikidata": "Q12454193",
+   "orcid": "0000-0002-0544-5610"
+  },
+  {
+   "name": "Charusita Chakravarty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15144922",
+   "wikidata": "Q15144922",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Sudha Bhattacharya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15145166",
+   "wikidata": "Q15145166"
+  },
+  {
+   "name": "Bimla Buti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15146736",
+   "wikidata": "Q15146736",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Rama Govindarajan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15146786",
+   "wikidata": "Q15146786",
+   "orcid": "0009-0007-4794-4964",
+   "dblp": "272/8776"
+  },
+  {
+   "name": "Rajendra Bhatia",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15967113",
+   "wikidata": "Q15967113",
+   "dblp": "93/5088"
+  },
+  {
+   "name": "Asoke Nath Mitra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16091107",
+   "wikidata": "Q16091107",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Phoolan Prasad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16106766",
+   "wikidata": "Q16106766",
+   "dblp": "32/8628"
+  },
+  {
+   "name": "Arup Bose",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16193018",
+   "wikidata": "Q16193018",
+   "dblp": "46/8507"
+  },
+  {
+   "name": "Probal Chaudhuri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16195278",
+   "wikidata": "Q16195278",
+   "dblp": "22/7028"
+  },
+  {
+   "name": "Archana Sharma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16745047",
+   "wikidata": "Q16745047",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Kapil Hari Paranjape",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16873249",
+   "wikidata": "Q16873249"
+  },
+  {
+   "name": "Partha Pratim Chakraborty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17081976",
+   "wikidata": "Q17081976"
+  },
+  {
+   "name": "Syed Wajih Ahmad Naqvi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17132253",
+   "wikidata": "Q17132253"
+  },
+  {
+   "name": "Sudeshna Sinha",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17141300",
+   "wikidata": "Q17141300",
+   "orcid": "0000-0002-1364-5276"
+  },
+  {
+   "name": "N H Wadia",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17145933",
+   "wikidata": "Q17145933",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Goverdhan Mehta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17385986",
+   "wikidata": "Q17385986"
+  },
+  {
+   "name": "Arcot Ramachandran",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17517341",
+   "wikidata": "Q17517341",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Saroj Chooramani Gopal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18378016",
+   "wikidata": "Q18378016"
+  },
+  {
+   "name": "Vijay Prasad Dimri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18685737",
+   "wikidata": "Q18685737"
+  },
+  {
+   "name": "Sandip Kumar Basu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18719297",
+   "wikidata": "Q18719297"
+  },
+  {
+   "name": "Prem Shanker Goel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18719432",
+   "wikidata": "Q18719432"
+  },
+  {
+   "name": "Dorairajan Balasubramanian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18921382",
+   "wikidata": "Q18921382"
+  },
+  {
+   "name": "Vadapalli Chandrasekhar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27924806",
+   "wikidata": "Q27924806"
+  },
+  {
+   "name": "Sushil Kumar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27924858",
+   "wikidata": "Q27924858"
+  },
+  {
+   "name": "Jayaraman Chandrasekhar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27926900",
+   "wikidata": "Q27926900"
+  },
+  {
+   "name": "Srinivasan Sampath",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27947733",
+   "wikidata": "Q27947733"
+  },
+  {
+   "name": "Amalendu Chandra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27950825",
+   "wikidata": "Q27950825"
+  },
+  {
+   "name": "Govindasamy Mugesh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27969770",
+   "wikidata": "Q27969770"
+  },
+  {
+   "name": "Kshitindramohan Naha",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27983990",
+   "wikidata": "Q27983990",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Mihir Kumar Bose",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27995766",
+   "wikidata": "Q27995766",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Subir Kumar Ghosh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27995799",
+   "wikidata": "Q27995799",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Kunchithapadam Gopalan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28018837",
+   "wikidata": "Q28018837"
+  },
+  {
+   "name": "Sethunathasarma Krishnaswami",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28026189",
+   "wikidata": "Q28026189",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Alok Krishna Gupta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28037388",
+   "wikidata": "Q28037388"
+  },
+  {
+   "name": "Rishi Narain Singh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28037526",
+   "wikidata": "Q28037526"
+  },
+  {
+   "name": "Sampat Kumar Tandon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28047833",
+   "wikidata": "Q28047833"
+  },
+  {
+   "name": "Sri Niwas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28047836",
+   "wikidata": "Q28047836",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Satish Ramnath Shetye",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28054158",
+   "wikidata": "Q28054158"
+  },
+  {
+   "name": "Uma Charan Mohanty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28055476",
+   "wikidata": "Q28055476"
+  },
+  {
+   "name": "Bhupendra Nath Goswami",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28059252",
+   "wikidata": "Q28059252"
+  },
+  {
+   "name": "Shyam Sundar Rai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28062398",
+   "wikidata": "Q28062398"
+  },
+  {
+   "name": "Rengaswamy Ramesh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28065945",
+   "wikidata": "Q28065945",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Kolluru Sree Krishna",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28094295",
+   "wikidata": "Q28094295"
+  },
+  {
+   "name": "Nibir Mandal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28131400",
+   "wikidata": "Q28131400"
+  },
+  {
+   "name": "Pulak Sengupta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28131403",
+   "wikidata": "Q28131403"
+  },
+  {
+   "name": "Amitabha Bhattacharyya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28196258",
+   "wikidata": "Q28196258",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Digvijai Singh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28325011",
+   "wikidata": "Q28325011",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Rajinder Kumar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28325135",
+   "wikidata": "Q28325135",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Manohar Lal Munjal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28382569",
+   "wikidata": "Q28382569"
+  },
+  {
+   "name": "Surendra Prasad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28465322",
+   "wikidata": "Q28465322"
+  },
+  {
+   "name": "Kamanio Chattopadhyay",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28528665",
+   "wikidata": "Q28528665"
+  },
+  {
+   "name": "Devang Vipin Khakhar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28530131",
+   "wikidata": "Q28530131"
+  },
+  {
+   "name": "Anurag Sharma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28534247",
+   "wikidata": "Q28534247"
+  },
+  {
+   "name": "Viswanathan Kumaran",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28549858",
+   "wikidata": "Q28549858"
+  },
+  {
+   "name": "Soumitro Banerjee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28595350",
+   "wikidata": "Q28595350"
+  },
+  {
+   "name": "Subhasis Chaudhuri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28606460",
+   "wikidata": "Q28606460",
+   "orcid": "0000-0002-1680-0016",
+   "dblp": "c/SubhasisChaudhuri"
+  },
+  {
+   "name": "Perdur Radhakantha Adiga",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28831224",
+   "wikidata": "Q28831224",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Shyam Swarup Agarwal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28864264",
+   "wikidata": "Q28864264",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Sampa Das",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28922442",
+   "wikidata": "Q28922442",
+   "orcid": "0000-0003-4221-9740"
+  },
+  {
+   "name": "Narinder Kumar Mehra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28925086",
+   "wikidata": "Q28925086"
+  },
+  {
+   "name": "Subrat Kumar Panda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28959466",
+   "wikidata": "Q28959466",
+   "orcid": "0000-0003-0761-8631"
+  },
+  {
+   "name": "Shahid Jameel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29016703",
+   "wikidata": "Q29016703",
+   "orcid": "0000-0001-5424-9774"
+  },
+  {
+   "name": "Birendra Nath Mallick",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29022413",
+   "wikidata": "Q29022413"
+  },
+  {
+   "name": "Chinmoy Sankar Dey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29034393",
+   "wikidata": "Q29034393"
+  },
+  {
+   "name": "Krityunjai Prasad Sinha",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29379562",
+   "wikidata": "Q29379562",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Biswa Ranjan Nag",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29401275",
+   "wikidata": "Q29401275",
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Chanchal Kumar Majumdar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29471544",
+   "wikidata": "Q29471544",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Virendra Singh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29518576",
+   "wikidata": "Q29518576"
+  },
+  {
+   "name": "Sudhanshu Shekhar Jha",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29557135",
+   "wikidata": "Q29557135"
+  },
+  {
+   "name": "Shasanka Mohan Roy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29578749",
+   "wikidata": "Q29578749"
+  },
+  {
+   "name": "Shyam Sunder Kapoor",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29604372",
+   "wikidata": "Q29604372"
+  },
+  {
+   "name": "Narendra Kumar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29829871",
+   "wikidata": "Q29829871",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Probir Roy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29869898",
+   "wikidata": "Q29869898",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Vijay Kumar Kapahi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29891063",
+   "wikidata": "Q29891063",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Muthusamy Lakshmanan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29950587",
+   "wikidata": "Q29950587"
+  },
+  {
+   "name": "Deepak Dhar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29995025",
+   "wikidata": "Q29995025"
+  },
+  {
+   "name": "Uma Ramakrishnan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q31704168",
+   "wikidata": "Q31704168",
+   "orcid": "0000-0002-5370-5966"
+  },
+  {
+   "name": "Bushra Ateeq",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q42413779",
+   "wikidata": "Q42413779",
+   "orcid": "0000-0003-4682-9773"
+  },
+  {
+   "name": "Kasturi Datta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66300489",
+   "wikidata": "Q66300489",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Subra Suresh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q68711545",
+   "wikidata": "Q68711545",
+   "orcid": "0000-0002-6223-6831"
+  },
+  {
+   "name": "Girish Sahni",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q89223702",
+   "wikidata": "Q89223702",
+   "orcid": "0000-0002-9116-2368",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Jyotsna Dhawan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90450762",
+   "wikidata": "Q90450762",
+   "orcid": "0000-0001-7117-7418"
+  },
+  {
+   "name": "Akshayananda Bose",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q135230745",
+   "wikidata": "Q135230745",
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Narayanaswamy Balakrishnan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18921380",
+   "wikidata": "Q18921380"
+  },
+  {
+   "name": "Ramanath Cowsik",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18921580",
+   "wikidata": "Q18921580"
+  },
+  {
+   "name": "Gyan Chandra Mishra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19276769",
+   "wikidata": "Q19276769"
+  },
+  {
+   "name": "Jai Pal Mittal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19276775",
+   "wikidata": "Q19276775"
+  },
+  {
+   "name": "Paul Ratnasamy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19276882",
+   "wikidata": "Q19276882"
+  },
+  {
+   "name": "Atmaram Bhairav Joshi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19804318",
+   "wikidata": "Q19804318",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Bal Raj Nijhawan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19845220",
+   "wikidata": "Q19845220",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Tarun Kant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19892469",
+   "wikidata": "Q19892469"
+  },
+  {
+   "name": "Navalpakkam Parthasarthy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19895115",
+   "wikidata": "Q19895115",
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Dipankar Das Sarma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19896167",
+   "wikidata": "Q19896167",
+   "orcid": "0000-0001-6433-1069"
+  },
+  {
+   "name": "Govindan Sundararajan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19898509",
+   "wikidata": "Q19898509"
+  },
+  {
+   "name": "Sarvagya Singh Katiyar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19899013",
+   "wikidata": "Q19899013",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Ratan Shankar Mishra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20006860",
+   "wikidata": "Q20006860",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Nagarur Gopinath",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20639155",
+   "wikidata": "Q20639155",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Vishwa Gopal Jhingran",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20684242",
+   "wikidata": "Q20684242",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Rangaswamy Narasimhan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20684925",
+   "wikidata": "Q20684925",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "V. S. Ramamurthy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20685240",
+   "wikidata": "Q20685240"
+  },
+  {
+   "name": "Aditya Narayan Purohit",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20716936",
+   "wikidata": "Q20716936"
+  },
+  {
+   "name": "Sibte Hasan Zaidi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20737611",
+   "wikidata": "Q20737611",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Amitava Datta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20740763",
+   "wikidata": "Q20740763"
+  },
+  {
+   "name": "Ganeshan Venkataraman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21598390",
+   "wikidata": "Q21598390"
+  },
+  {
+   "name": "Asis Datta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22003857",
+   "wikidata": "Q22003857"
+  },
+  {
+   "name": "Swaminathan Sivaram",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22096822",
+   "wikidata": "Q22096822"
+  },
+  {
+   "name": "Sudhir Kumar Sopory",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22097096",
+   "wikidata": "Q22097096"
+  },
+  {
+   "name": "Chintaman Govind Pandit",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23071493",
+   "wikidata": "Q23071493",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Sabyasachi Sarkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23682455",
+   "wikidata": "Q23682455"
+  },
+  {
+   "name": "Ram Narayan Chakravarti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23751617",
+   "wikidata": "Q23751617",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Darab Jehangir Jussawala",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23932777",
+   "wikidata": "Q23932777",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Pancheti Koteswaram",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23988339",
+   "wikidata": "Q23988339",
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Swapan Kumar Datta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24006574",
+   "wikidata": "Q24006574"
+  },
+  {
+   "name": "Srinivasan Varadarajan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24007474",
+   "wikidata": "Q24007474",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Arunachala Sreenivasan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24284394",
+   "wikidata": "Q24284394",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Toppur Seethapathy Sadasivan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24298886",
+   "wikidata": "Q24298886",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Narinder Singh Randhawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26179548",
+   "wikidata": "Q26179548",
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Dipankar Chatterji",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26251252",
+   "wikidata": "Q26251252",
+   "orcid": "0000-0002-9985-0632"
+  },
+  {
+   "name": "Onkar Nath Srivastava",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26466079",
+   "wikidata": "Q26466079",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Kasturi Lal Chopra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26708579",
+   "wikidata": "Q26708579",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Neelamraju Ganga Prasada Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26828669",
+   "wikidata": "Q26828669",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Hari Krishan Jain",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26924418",
+   "wikidata": "Q26924418",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Sardul Singh Guraya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26997670",
+   "wikidata": "Q26997670",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "John Barnabas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26998217",
+   "wikidata": "Q26998217",
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Amar Nath Bhaduri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27044055",
+   "wikidata": "Q27044055",
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Birendra Bijoy Biswas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27058226",
+   "wikidata": "Q27058226",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Satish Chandra Maheshwari",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27063248",
+   "wikidata": "Q27063248",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Guru Prakash Dutta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27063478",
+   "wikidata": "Q27063478",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Jamuna Sharan Singh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27063714",
+   "wikidata": "Q27063714"
+  },
+  {
+   "name": "V. Nagaraja",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27063790",
+   "wikidata": "Q27063790"
+  },
+  {
+   "name": "Prafullachandra Vishnu Sane",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27063840",
+   "wikidata": "Q27063840"
+  },
+  {
+   "name": "Thavamani Jegajothivel Pandian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27064105",
+   "wikidata": "Q27064105"
+  },
+  {
+   "name": "Subhash Chandra Lakhotia",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662444",
+   "wikidata": "Q27662444"
+  },
+  {
+   "name": "Srinivas Kishanrao Saidapur",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662506",
+   "wikidata": "Q27662506"
+  },
+  {
+   "name": "Ramakrishnan Nagaraj",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662560",
+   "wikidata": "Q27662560"
+  },
+  {
+   "name": "Alok Bhattacharya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662631",
+   "wikidata": "Q27662631"
+  },
+  {
+   "name": "Ghanshyam Swarup",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662821",
+   "wikidata": "Q27662821"
+  },
+  {
+   "name": "Debi Prasad Sarkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27662925",
+   "wikidata": "Q27662925"
+  },
+  {
+   "name": "Umesh Varshney",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27663064",
+   "wikidata": "Q27663064",
+   "orcid": "0000-0003-3196-5908"
+  },
+  {
+   "name": "Raghavan Varadarajan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27663254",
+   "wikidata": "Q27663254"
+  },
+  {
+   "name": "Rajesh Sudhir Gokhale",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27663509",
+   "wikidata": "Q27663509"
+  },
+  {
+   "name": "Siddhartha Roy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27663696",
+   "wikidata": "Q27663696"
+  },
+  {
+   "name": "Tapas Kumar Kundu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27663720",
+   "wikidata": "Q27663720"
+  },
+  {
+   "name": "Upinder Singh Bhalla",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27734992",
+   "wikidata": "Q27734992"
+  },
+  {
+   "name": "Balasubramanian Gopal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27735273",
+   "wikidata": "Q27735273"
+  },
+  {
+   "name": "Suman Kumar Dhar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27735566",
+   "wikidata": "Q27735566",
+   "orcid": "0000-0002-9732-9456"
+  },
+  {
+   "name": "Sasanka Chandra Bhattacharyya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27786160",
+   "wikidata": "Q27786160",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Amolak Chand Jain",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27825222",
+   "wikidata": "Q27825222",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Mushi Santappa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27825300",
+   "wikidata": "Q27825300",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Ram Charan Mehrotra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27825315",
+   "wikidata": "Q27825315",
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Manojit Mohan Dhar, Rajkumar II of the House of Dar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27832645",
+   "wikidata": "Q27832645",
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Amitabh Joshi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27838006",
+   "wikidata": "Q27838006"
+  },
+  {
+   "name": "Satinder Vir Kessar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27860240",
+   "wikidata": "Q27860240"
+  },
+  {
+   "name": "Manapurathu Verghese George",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27862103",
+   "wikidata": "Q27862103",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Dewan Singh Bhakuni",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27881286",
+   "wikidata": "Q27881286",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Mihir Chowdhury",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27881369",
+   "wikidata": "Q27881369",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Usha Ranjan Ghatak",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27881501",
+   "wikidata": "Q27881501",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Girjesh Govil",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27886533",
+   "wikidata": "Q27886533",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Bidyendu Mohan Deb",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27889031",
+   "wikidata": "Q27889031"
+  },
+  {
+   "name": "Paramasivam Natarajan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27899190",
+   "wikidata": "Q27899190",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Samaresh Mitra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27899209",
+   "wikidata": "Q27899209"
+  },
+  {
+   "name": "Mihir Kanti Chaudhuri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27909459",
+   "wikidata": "Q27909459",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Srinivasan Chandrasekaran",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27909512",
+   "wikidata": "Q27909512"
+  },
+  {
+   "name": "Biman Bagchi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27914778",
+   "wikidata": "Q27914778",
+   "orcid": "0000-0002-7146-5994"
+  },
+  {
+   "name": "Jhillu Singh Yadav",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27917074",
+   "wikidata": "Q27917074"
+  },
+  {
+   "name": "Sumit Bhaduri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27917092",
+   "wikidata": "Q27917092"
+  },
+  {
+   "name": "Suryanarayanasastry Ramasesha",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27917093",
+   "wikidata": "Q27917093"
+  },
+  {
+   "name": "Mariappan Periasamy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27918231",
+   "wikidata": "Q27918231"
+  },
+  {
+   "name": "Kaushal Kishore",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27918303",
+   "wikidata": "Q27918303",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Adusumilli Srikrishna",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27919784",
+   "wikidata": "Q27919784",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Akhil Ranjan Chakravarty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27919785",
+   "wikidata": "Q27919785"
+  },
+  {
+   "name": "Deb Shankar Ray",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27922215",
+   "wikidata": "Q27922215"
+  },
+  {
+   "name": "Ganesh Prasad Pandey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27922218",
+   "wikidata": "Q27922218"
+  },
+  {
+   "name": "Tavarekere Kalliah Chandrashekar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27922253",
+   "wikidata": "Q27922253"
+  },
+  {
+   "name": "Tushar Kanti Chakraborty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27922259",
+   "wikidata": "Q27922259"
+  },
+  {
+   "name": "Santanu Bhattacharya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27924802",
+   "wikidata": "Q27924802"
+  }
+ ]
+}

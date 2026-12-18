@@ -1,0 +1,220 @@
+{
+ "title": "ACM Prize in Computing",
+ "source": "https://www.wikidata.org/wiki/Q29836618",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q29836618；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Jon Kleinberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92978",
+   "wikidata": "Q92978",
+   "aliases": [
+    "Jon M. Kleinberg",
+    "Jon Michael Kleinberg"
+   ],
+   "orcid": "0000-0002-1929-2512",
+   "dblp": "k/JonMKleinberg"
+  },
+  {
+   "name": "David M. Blei",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3017519",
+   "wikidata": "Q3017519",
+   "aliases": [
+    "David Blei",
+    "David M Blei"
+   ],
+   "orcid": "0000-0002-5588-4611",
+   "dblp": "86/1910"
+  },
+  {
+   "name": "Scott Aaronson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4054157",
+   "wikidata": "Q4054157",
+   "aliases": [
+    "Scott J. Aaronson"
+   ],
+   "dblp": "56/1358"
+  },
+  {
+   "name": "Eric Brewer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4354667",
+   "wikidata": "Q4354667",
+   "aliases": [
+    "Eric A. Brewer",
+    "Eric Allen Brewer"
+   ],
+   "orcid": "0000-0003-0250-9268",
+   "dblp": "b/EricABrewer"
+  },
+  {
+   "name": "Jeff Dean",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6173703",
+   "wikidata": "Q6173703",
+   "aliases": [
+    "杰夫·迪恩",
+    "fudien jie",
+    "fu di en jie",
+    "jie fudien",
+    "J. Dean",
+    "Jeffrey Adgate Dean"
+   ],
+   "dblp": "d/JeffreyDean"
+  },
+  {
+   "name": "Shwetak Patel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7505887",
+   "wikidata": "Q7505887",
+   "aliases": [
+    "Shwetak Naran Patel"
+   ],
+   "orcid": "0000-0002-6300-4389",
+   "dblp": "p/ShwetakNPatel"
+  },
+  {
+   "name": "David Silver",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q25208036",
+   "wikidata": "Q25208036",
+   "aliases": [
+    "大卫·席尔瓦",
+    "weixierwa da",
+    "wei xi er wa da",
+    "da weixierwa",
+    "D. Silver"
+   ],
+   "orcid": "0000-0002-5197-2892",
+   "dblp": "34/3601"
+  },
+  {
+   "name": "Alexei A. Efros",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30226019",
+   "wikidata": "Q30226019",
+   "aliases": [
+    "Alexei (Alyosha) Efros",
+    "Alexei Efros",
+    "Alyosha Efros"
+   ],
+   "dblp": "40/6158"
+  },
+  {
+   "name": "Sanjay Ghemawat",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q32751373",
+   "wikidata": "Q32751373",
+   "aliases": [
+    "سانجاي غيماوات"
+   ],
+   "dblp": "g/SGhemawat"
+  },
+  {
+   "name": "Daphne Koller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11755",
+   "wikidata": "Q11755",
+   "aliases": [
+    "达芙妮·科勒",
+    "funikelei da",
+    "fu ni ke lei da",
+    "da funikelei"
+   ],
+   "dblp": "k/DaphneKoller"
+  },
+  {
+   "name": "Sanjeev Arora",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92664",
+   "wikidata": "Q92664",
+   "orcid": "0000-0002-8636-9970",
+   "dblp": "a/SArora"
+  },
+  {
+   "name": "Dan Boneh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2896470",
+   "wikidata": "Q2896470",
+   "aliases": [
+    "丹·博內",
+    "bonei dan",
+    "bo nei dan",
+    "dan bonei"
+   ],
+   "orcid": "0000-0003-0820-0421",
+   "dblp": "b/DanBoneh"
+  },
+  {
+   "name": "Stefan Savage",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7606255",
+   "wikidata": "Q7606255",
+   "dblp": "s/StefanSavage"
+  },
+  {
+   "name": "Dina Katabi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15995234",
+   "wikidata": "Q15995234",
+   "orcid": "0000-0003-4854-4157",
+   "dblp": "k/DinaKatabi"
+  },
+  {
+   "name": "Frans Kaashoek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16195136",
+   "wikidata": "Q16195136",
+   "dblp": "k/MFransKaashoek"
+  },
+  {
+   "name": "Pieter Abbeel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q33374357",
+   "wikidata": "Q33374357",
+   "aliases": [
+    "彼得·阿比爾",
+    "deabier bi",
+    "de a bi er bi",
+    "bi deabier"
+   ],
+   "dblp": "a/PieterAbbeel"
+  },
+  {
+   "name": "Yael Tauman Kalai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56065688",
+   "wikidata": "Q56065688",
+   "dblp": "k/YaelTaumanKalai"
+  },
+  {
+   "name": "Amanda Randles",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q63244115",
+   "wikidata": "Q63244115",
+   "orcid": "0000-0001-6318-3885",
+   "dblp": "128/1814"
+  }
+ ]
+}

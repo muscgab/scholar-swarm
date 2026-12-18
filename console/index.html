@@ -95,11 +95,12 @@ input[type=range]{flex:1;accent-color:var(--fg)}
 .link-group .link-full{fill:none;stroke:var(--blue);stroke-width:2.0;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none;transition:opacity .15s,stroke .15s,stroke-width .15s}
 .link-group .link-hit{fill:none;stroke:transparent;stroke-width:14;cursor:grab}
 .link-group.dim .link{opacity:.2}
-.link-group:hover .link-full{opacity:1;stroke:#4f94eb;stroke-width:1.95}
-.link-group.hi .link-full{opacity:1;stroke:var(--blue);stroke-width:2.05}
-.link-group.hi-anc .link-full{opacity:1;stroke:#3a82dc;stroke-width:1.95}
-.link-group.sel .link-full{opacity:1;stroke:var(--blue);stroke-width:2.25}
-.link-group.sub .link-full{opacity:1;stroke:#6ba6ee;stroke-width:1.85}
+/* 高亮线用浅蓝、细线，避免整片深蓝刺眼 */
+.link-group:hover .link-full{opacity:1;stroke:#a9cdf5;stroke-width:1.5}
+.link-group.hi .link-full{opacity:1;stroke:#8dbdf2;stroke-width:1.6}
+.link-group.hi-anc .link-full{opacity:1;stroke:#a9cdf5;stroke-width:1.5}
+.link-group.sel .link-full{opacity:1;stroke:#7ab2ef;stroke-width:1.7}
+.link-group.sub .link-full{opacity:1;stroke:#bcd8f7;stroke-width:1.4}
 .link-group.dragging .link-hit{cursor:grabbing}
 
 .node{cursor:grab;transition:opacity .15s}
@@ -114,7 +115,7 @@ input[type=range]{flex:1;accent-color:var(--fg)}
 .node .say{fill:var(--mute2);font-size:10px}
 .node .core{fill:#fff;stroke-width:1.5;transition:stroke .15s}
 .node.sel .core{stroke-width:2.4}
-.node.in-sub .core{stroke:var(--blue)!important;stroke-width:2}
+.node.in-sub .core{stroke:#7ab2ef!important;stroke-width:1.7}
 .node.pinned .pin-dot{opacity:1}
 .pin-dot{opacity:0;fill:var(--fg);pointer-events:none;transition:opacity .15s}
 .ring{fill:none;stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
@@ -317,6 +318,13 @@ a{color:var(--blue);text-decoration:none}
 #stage.with-report #citerIframe{width:calc(100% - var(--rep-w))!important}
 #stage.with-report #dockResizer{display:none}
 #stage.with-report .stage-tools{display:none}
+/* 引用视图：默认只显示引用图；报告和对话栏都收起，点右上按钮再弹出 */
+#app.citer-mode:not(.chat-open){--aside-w:0px}
+#app.citer-mode:not(.chat-open) > aside{display:none}
+.citer-tools{position:absolute;right:16px;top:14px;z-index:16;display:none;gap:6px}
+#app.citer-mode .citer-tools{display:flex}
+#stage.with-report .citer-tools{right:calc(var(--rep-w) + 16px)}
+#stage.with-report #reportDock{box-shadow:-12px 0 32px rgba(29,29,31,.08)}
 .seg-btn .tdot{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;margin-right:5px;vertical-align:1px}
 .seg-btn .tdot.done{background:var(--green)}
 .seg-btn .tdot.idle{background:var(--gray)}
@@ -538,6 +546,10 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
         <span style="color:var(--mute)">○ Agent ◇ Triage □ Hub</span>
       </div>
     </div>
+    <div class="citer-tools">
+      <button class="tool-btn" id="btnRepToggle" title="打开或收起报告侧栏">报告</button>
+      <button class="tool-btn" id="btnChatToggle" title="打开或收起对话栏">对话</button>
+    </div>
     <iframe id="citerIframe" src="/console/citer-graph.html"
       style="display:none;width:100%;height:100%;border:0;background:#fbfbfd;position:absolute;inset:0;z-index:5"></iframe>
   </div>
@@ -557,7 +569,7 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
   </section>
   <footer>
     <button class="btn" id="play">▶︎</button>
-    <select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option><option value="64">64×</option></select>
+    <select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option><option value="32">32×</option><option value="64">64×</option></select>
     <input type="range" id="scrub" min="0" max="1000" value="0">
     <span class="time" id="tlabel">0:00 / 0:00</span>
     <button class="btn" id="live">实时</button>
@@ -580,6 +592,7 @@ const ROLE = {
   eco_redteam:{name:"Eco Red Team", r:15, kind:"service", station:true, desc:"生态复核的 Hub（代码）：为每个生态结论指派独立的 Eco Auditor，排除同名无关项目与夸大描述；做完的 Eco Auditor 收在这里，点开看清单"},
   auditor:{name:"Auditor", r:10, kind:"agent", desc:"独立复核：先逐字核对原文摘录，再独立审阅结论"},
   auditor_case:{name:"Auditor", r:7, kind:"agent", desc:"独立复核员：看不到分析员的推理过程，自己翻原文核实结论是否成立"},
+  arbiter:{name:"Arbiter", r:7, kind:"agent", desc:"仲裁员：Analyst 与 Auditor 质询后仍有分歧时，读原文和双方理由做终裁（支持一方或标为存疑）"},
   eco_auditor_case:{name:"Eco Auditor", r:7, kind:"agent", desc:"独立开源复核员：核查仓库 README 与网页内容，排除同名无关项目和夸大表述"},
   ecoscout:{name:"EcoScout", r:15, kind:"service", station:true, desc:"生态调查的 Hub（代码）：开源线检索 GitHub / Hugging Face，产业线查公司产品、技术博客与平台托管；做完的 EcoAnalyst 收在这里，点开看清单"},
   eco_analyst:{name:"EcoAnalyst", r:7, kind:"agent", desc:"生态核查：开源线读仓库 README，产业线查公司或平台自有页面，确认是否与代表作真正相关"},
@@ -720,6 +733,10 @@ function plainNodeLabel(n){
     const num = (n.id || "").split("-")[1] || "";
     return num ? `Auditor · #${num}` : plainText(n.label || n.id);
   }
+  if(n.role === "arbiter"){
+    const num = (n.id || "").split("-")[1] || "";
+    return num ? `Arbiter · #${num}` : plainText(n.label || n.id);
+  }
   if(n.role === "eco_auditor_case"){
     const tail = (n.id || "").split("-").slice(2).join("-") || (n.id || "").split("-").pop();
     return tail ? `Eco Auditor · #${tail}` : plainText(n.label || n.id);
@@ -763,9 +780,9 @@ let treeOffset={x:0, y:0}, bbPinned=false;
 let dragFixed=new Set(), dragWhole=false, gwOffset={x:0, y:0};
 let openConvs=[], activeConv=null, convThread={}, convOpen=new Set(), TX={};
 const AGG_THRESHOLD = 20;          // 同一父节点下同类节点超过这么多，已完成的收进叠片
-const DWELL_S = 3;                 // 节点完成后先在原位停留约 3 秒（按现实时间；回放时乘以倍速）再收进叠片
-const CLUSTER_ROLES = new Set(["analyst", "auditor_case", "verifier", "eco_analyst", "eco_auditor_case"]);
-const CLUSTER_ROLE_NAME = {analyst:"Analyst", auditor_case:"Auditor", verifier:"Verifier", eco_analyst:"EcoAnalyst", eco_auditor_case:"Eco Auditor"};
+const DWELL_S = 3;                 // 节点完成后先在原位停留 3 秒运行时间再收进 Hub（随倍速等比缩短）
+const CLUSTER_ROLES = new Set(["analyst", "auditor_case", "arbiter", "verifier", "eco_analyst", "eco_auditor_case"]);
+const CLUSTER_ROLE_NAME = {analyst:"Analyst", auditor_case:"Auditor", arbiter:"Arbiter", verifier:"Verifier", eco_analyst:"EcoAnalyst", eco_auditor_case:"Eco Auditor"};
 let autoCluster = true, clusterCache = new Map(), activeCluster = null, lastCluster = null, clusterQuery = "";
 
 function fresh(){
@@ -785,12 +802,18 @@ function isAgent(n){ return !n?.isCluster && ROLE[n?.role]?.kind === "agent"; }
 // 判断节点当前是否应在节点图中显示：
 // Red Team 是代码调度模块（方盒子，挂 Commander 下），各案审计员圆圈挂在它下面，始终显示；
 // 已隐藏：被过滤的节点，以及运行结束时仍空闲（没接到任务）的节点。不删除，点“已隐藏的节点”时以淡色显示。已完成绿色节点（done）永不隐藏。
-// 完成（含未收录、失败）后的停留期：期间仍作为独立节点显示
-// 完成后原位停留按真实时间算（约 3 秒），不再按事件时间 × 倍速：
-// 此前 64× 回放时停留期折合 192 s 事件时间，而运行收尾阶段事件稀疏，最后几个节点会一直停在图上收不回去
+// 完成（含未收录、失败）后的停留期：期间仍作为独立节点显示。
+// 停留期按运行时间算（3 秒运行时间），与倍速严格对应：64× 时只停 3/64 秒，屏幕上同时出现的节点与 1× 同一时刻完全一致。
+// 回放到结尾、或运行已经结束时，时间轴不再前进，此时把还在停留期的节点一次性全部收回（旧版正是因为这里卡住才改用真实时间）。
+function atTimelineEnd(){
+  if(!S) return false;
+  if(S.meta?.runEnded || S.meta?.stopped || S.meta?.error) return true;
+  return ended && cursor >= EVENTS.length && !live;
+}
 function inDwell(n){
-  if(!n || n.doneWall == null || !S) return false;
-  return (performance.now() - n.doneWall) < DWELL_S * 1000;
+  if(!n || n.doneT == null || !S) return false;
+  if(atTimelineEnd()) return false;
+  return (tView - n.doneT) < DWELL_S;
 }
 function expireDwell(){
   if(!S || !S.dwell || !S.dwell.size) return false;
@@ -839,7 +862,9 @@ function makeOrUpdateCluster(parentId, role, members){
     else seg.done++;
   }
   const st = seg.queued && !seg.done && !seg.filtered && !seg.failed ? "queued" : ((seg.done || seg.filtered) ? "done" : (seg.failed ? "failed" : "queued"));
-  const roleZh = CLUSTER_ROLE_NAME[role] || "Analyst";
+  const roleZh = role === "*"
+    ? [...new Set(members.map(m => CLUSTER_ROLE_NAME[m.role] || m.role))].join(" · ")
+    : (CLUSTER_ROLE_NAME[role] || "Analyst");
   const parts = [];
   if(seg.queued) parts.push(`排队 ${seg.queued}`);
   if(seg.done) parts.push(`完成 ${seg.done}`);
@@ -872,7 +897,8 @@ function computeVisibleGraphNodes(){
   const base = [];
   for(const n of raw){
     if(CLUSTER_ROLES.has(n.role) && n.parent && S.nodes.has(n.parent)){
-      const gk = n.parent + "|" + n.role;
+      // Hub 下的不同角色（如 Red Team 下的 Auditor 与 Arbiter）合并成一组，统一记在 Hub 方块上
+      const gk = n.parent + "|" + (ROLE[S.nodes.get(n.parent)?.role]?.station ? "*" : n.role);
       let arr = groups.get(gk);
       if(!arr){ arr = []; groups.set(gk, arr); }
       arr.push(n);
@@ -899,7 +925,7 @@ function computeVisibleGraphNodes(){
       aliveClusters.add(cl.id);
       // 父节点是调度站（PaperLead / Red Team / Verifier Hub）：收起的成员直接记在调度站方块上，不再单独出一个大球
       if(isStation){ par._stack = cl; } else { out.push(cl); }
-    } else if(isStation && par._stack && par._stack.role === role){
+    } else if(isStation && par._stack && (par._stack.role === role || role === "*")){
       par._stack = null;
     }
   }
@@ -990,10 +1016,9 @@ function apply(e, animate){
       if(["working","thinking","waiting","done"].includes(d.status)) n._hadWork = true;
       if(["done","filtered","failed"].includes(d.status) && prevSt !== d.status){
         n.doneT = e.t; n.slotWait = false;
-        n.doneWall = animate ? performance.now() : null;  // 跳转重建时不停留，直接收回
-        if(CLUSTER_ROLES.has(n.role)){ (S.dwell ||= new Set()).add(n.id); }
+        if(CLUSTER_ROLES.has(n.role)){ (S.dwell ||= new Set()).add(n.id); }  // 跳转重建时也按运行时间判断：跳到的时刻前 3 秒内做完的仍在原位
       } else if(!["done","filtered","failed"].includes(d.status)){
-        n.doneT = null; n.doneWall = null;
+        n.doneT = null;
       }
       n.log.push({t:e.t, status:d.status, text:d.activity||""}); if(n.log.length>400) n.log.shift();
       if(animate && n.role==="machine" && d.status==="working" && e.t-(n._lastPulse??-9) > 0.8 && isNodeVisibleInGraph(node("gateway"))){
@@ -1164,7 +1189,7 @@ function anchoredStackKind(n){
   const p = S.nodes.get(n.parent);
   if(!p || !isNodeVisibleInGraph(p)) return null;
   if(n.role === "analyst" && p.role === "paperlead") return "up";
-  if(n.role === "auditor_case" && p.role === "redteam") return "side";
+  if((n.role === "auditor_case"||n.role === "arbiter") && p.role === "redteam") return "side";
   if(n.role === "verifier" && p.role === "verifier_hub") return "side";  // Verifier 叠片钉在 Verifier Hub 左侧，避免与左侧 PaperLead 上方的叠片相撞
   return null;
 }
@@ -1237,7 +1262,7 @@ function nodePadX(n){
   if(!n) return 34;
   if(n.isCluster) return 54;  // 叠片下方有两行说明文字，留足边距避免贴边被裁
   if(n.role==="blackboard") return 122;
-  if(n.role==="analyst" || n.role==="auditor_case" || n.role==="eco_auditor_case" || n.role==="eco_analyst" || n.role==="verifier") return 22;
+  if(n.role==="analyst" || (n.role==="auditor_case"||n.role==="arbiter") || n.role==="eco_auditor_case" || n.role==="eco_analyst" || n.role==="verifier") return 22;
   if(n.role==="redteam") return 68;
   if(n.role==="eco_redteam") return 92;
   if(n.role==="triage") return 34;
@@ -1248,14 +1273,14 @@ function nodePadTop(n){
   if(!n) return 22;
   if(n.isCluster) return 18;
   if(n.role==="blackboard") return 40;
-  if(n.role==="auditor_case" || n.role==="eco_auditor_case") return 34;
+  if((n.role==="auditor_case"||n.role==="arbiter") || n.role==="eco_auditor_case") return 34;
   return 22;
 }
 function nodePadBot(n){
   if(!n) return 34;
   if(n.isCluster) return 18;
   if(n.role==="blackboard") return 40;
-  if(n.role==="auditor_case" || n.role==="eco_auditor_case") return 16;
+  if((n.role==="auditor_case"||n.role==="arbiter") || n.role==="eco_auditor_case") return 16;
   if(n.role==="redteam" || n.role==="eco_redteam") return 18;
   if(n.role==="analyst" || n.role==="eco_analyst") return 28;
   return 34;
@@ -1305,7 +1330,7 @@ function nodeZone(n){
     const p = n.parent && S?.nodes.get(n.parent);
     return (p && (p.role === "redteam" || p.role === "eco_redteam")) ? "north_leaf" : "north_hub";
   }
-  if(n.role === "auditor_case" || n.role === "eco_auditor_case") return "north_leaf";
+  if((n.role === "auditor_case"||n.role === "arbiter") || n.role === "eco_auditor_case") return "north_leaf";
   if(n.role === "paperlead") return "south_hub";
   if(anchoredStackKind(n)) return "anchored";
   if(n.role === "triage") return isBoundTriage(n) ? "south_triage" : "south_leaf";
@@ -1459,7 +1484,7 @@ function clampNodeToStage(n, stageOnly){
   else if(n.y > lim.maxY){ n.y = lim.maxY; if(n.vy > 0) n.vy = 0; }
 }
 
-const CMD_ORDER = {disambiguator:0, verifier_hub:1, verifier_solo:1, verifier:1, redteam:2, eco_redteam:2.5, auditor:2, auditor_case:2, eco_auditor_case:2.5, paperlead:3, ecoscout:4, reporter:5, gateway:6};
+const CMD_ORDER = {disambiguator:0, verifier_hub:1, verifier_solo:1, verifier:1, redteam:2, eco_redteam:2.5, auditor:2, auditor_case:2, arbiter:2, eco_auditor_case:2.5, paperlead:3, ecoscout:4, reporter:5, gateway:6};
 
 // 四向方位引导位：Commander 居中；Red Team/Auditor 朝上开；PaperLead 与子代理朝下开；其余辅助节点约束在左右两翼
 // 网格分层：叶子节点（Analyst / Auditor 等）按“一层排满再排下一层”的固定格位摆放。
@@ -1467,7 +1492,7 @@ const CMD_ORDER = {disambiguator:0, verifier_hub:1, verifier_solo:1, verifier:1,
 const GRID_SLOTS = new Map();  // 父节点 id -> Map(节点 id -> 格位号)
 let COMPACT = false;           // 缩放到 0.8 以下时隐藏状态行
 let LEAF_K = 1;                // 成员节点缩放：同时显示的成员越多越小（20 个以内 1.0，约 70 个以上 0.6），减少后自动变回去
-const GRID_LEAF_ROLES = new Set(["analyst", "auditor_case", "verifier", "eco_analyst", "eco_auditor_case"]);
+const GRID_LEAF_ROLES = new Set(["analyst", "auditor_case", "arbiter", "verifier", "eco_analyst", "eco_auditor_case"]);
 function gridSlots(pid, kids){
   let m = GRID_SLOTS.get(pid);
   if(!m){ m = new Map(); GRID_SLOTS.set(pid, m); }
@@ -1489,12 +1514,33 @@ function everKids(pid){
   return k;
 }
 
+// 成员格位：按稳定格位号排序后紧凑编号，每行居中、等间距，不留空位（避免少量节点被旧格位甩得很远）
+function packedRows(kids, slots, perRow, sp){
+  const order = kids.slice().sort((a,b) => (slots.get(a.id) ?? 1e9) - (slots.get(b.id) ?? 1e9));
+  const k = order.length, out = new Map();
+  order.forEach((c, j) => {
+    const row = Math.floor(j / perRow), col = j % perRow;
+    const m = Math.min(perRow, k - row * perRow);
+    out.set(c.id, {row, dx: (col - (m - 1) / 2) * sp});
+  });
+  return out;
+}
+// 每行放几个：不超过可用宽度；优先叠成接近方形的几行，避免一行拉得很长；行数受可用高度限制
+function compactPerRow(k, maxPerRow, maxRows){
+  if(k <= 0) return 1;
+  let per = Math.min(k, Math.max(6, Math.ceil(Math.sqrt(k * 3))));
+  per = Math.max(per, Math.ceil(k / Math.max(1, maxRows)));
+  return Math.max(1, Math.min(k, Math.max(3, maxPerRow), per));
+}
 function computeTreeGuides(){
   if(!S || !S.nodes.size || W < 40 || H < 40) return;
   const vis = visibleGraphNodes();
   for(const n of vis) n._grid = false;
   const nLeaf = vis.filter(n => !n.isCluster && GRID_LEAF_ROLES.has(n.role)).length;
-  LEAF_K = Math.round(Math.max(0.6, Math.min(1, 1 - Math.max(0, nLeaf - 20) / 125)) * 25) / 25;  // 按 0.04 取整，避免细小抖动
+  // 成员节点大小只在严重偏离时才调整（目标与当前相差 0.2 以上），避免节点数小幅进出时整图反复放缩
+  const kTarget = Math.round(Math.max(0.6, Math.min(1, 1 - Math.max(0, nLeaf - 20) / 125)) * 5) / 5;
+  // 变小：节点多到目标比当前小 0.2 才缩；变大：节点明显减少（目标大 0.4 以上）才放大，避免来回跳
+  if(LEAF_K - kTarget >= 0.2 - 1e-9 || kTarget - LEAF_K >= 0.4 - 1e-9) LEAF_K = kTarget;
   COMPACT = LEAF_K < 0.8;
   const GSP = Math.max(28, Math.round(46 * LEAF_K));                                   // 同层横向间距
   const GROW = COMPACT ? Math.max(26, Math.round(40 * LEAF_K)) : Math.max(36, Math.round(46 * LEAF_K));  // 层间距
@@ -1638,16 +1684,18 @@ function computeTreeGuides(){
         for(const g of groups){
           const gw = spanW * (upW.get(g.p.id) / totalUpW);
           // 网格分层（朝上）：每层按固定间距排满再往上加一层；格位稳定，进出不挤动别人
-          const perRow = Math.max(3, Math.floor(gw / GSP));
-          const slots = gridSlots(g.p.id, g.kids);
-          const nRows = Math.floor(Math.max(0, ...slots.values()) / perRow) + 1;
           const baseY = g.p._treeY - Math.max(70, Math.min(110, upSpace * 0.36));
+          const perRow = compactPerRow(g.kids.length, Math.floor(gw / GSP), Math.floor((baseY - topY - 16) / 24) + 1);
+          const slots = gridSlots(g.p.id, g.kids);
+          const nRows = Math.ceil(g.kids.length / perRow);
           const rowGap = nRows > 1 ? Math.max(22, Math.min(GROW, (baseY - (topY + 16)) / (nRows - 1))) : 0;
-          const cellW = gw / perRow;
+          const rowW = Math.min(g.kids.length, perRow) * GSP;
+          const cx0 = Math.max(gx + rowW / 2, Math.min(gx + gw - rowW / 2, g.p._treeX));
+          const packed = packedRows(g.kids, slots, perRow, GSP);
           for(const c of g.kids){
-            const sl = slots.get(c.id), row = Math.floor(sl / perRow), col = sl % perRow;
-            const rawX = gx + (col + 0.5) * cellW;
-            const rawY = baseY - row * rowGap;
+            const pk = packed.get(c.id);
+            const rawX = cx0 + pk.dx;
+            const rawY = baseY - pk.row * rowGap;
             const lim = zoneLimits(c, {ignoreParentRef: true});
             c._grid = true;
             c._treeX = Math.max(lim.minX, Math.min(lim.maxX, rawX));
@@ -1715,28 +1763,48 @@ function computeTreeGuides(){
       const spanW = Math.max(120, usableW - gap * (groups.length - 1));
       let gx = padSide;
       const groupCenters = new Map();
+      // 先给每组成员块定宽度，再以各自 PaperLead 为中心横向排开：块之间只做最小挪动避免重叠，
+      // 不再按权重切出固定的横向区段（区段和 PaperLead 位置对不上时，成员会被夹到远处别人的下方）
+      const plan = new Map();
+      for(const g of groups){
+        const gridKids = g.kids.filter(c => !c.isCluster && c.role !== "ecoscout");
+        const ecoUnder = !!(ecoPartner(g.p) && (kidsMap.get(ecoPartner(g.p).id) || []).length);
+        const leafBaseY = g.p._treeY + (ecoUnder ? Math.max(80, Math.min(96, downSpace * 0.3)) : Math.max(56, Math.min(100, downSpace * 0.3)));
+        const maxPer = Math.floor(Math.max(usableW * 0.45, spanW * (dW.get(g.p.id) / totalDW)) / GSP);
+        const perRow = compactPerRow(gridKids.length, maxPer, Math.floor((botY - 12 - leafBaseY) / 24) + 1);
+        const rowW = gridKids.length ? Math.min(gridKids.length, perRow) * GSP : 0;
+        plan.set(g.p.id, {gridKids, leafBaseY, perRow, rowW, cx: Number.isFinite(g.p._treeX) ? g.p._treeX : W / 2});
+      }
+      {
+        const order = groups.map(g => plan.get(g.p.id)).filter(q => q.rowW > 0).sort((a, b) => a.cx - b.cx);
+        const blockGap = 16, lo = padSide, hi = W - padSide;
+        let right = -Infinity;
+        for(const q of order){ q.cx = Math.max(q.cx, lo + q.rowW / 2, right + blockGap + q.rowW / 2); right = q.cx + q.rowW / 2; }
+        let left = Infinity;
+        for(let i = order.length - 1; i >= 0; i--){ const q = order[i]; q.cx = Math.min(q.cx, hi - q.rowW / 2, left - blockGap - q.rowW / 2); left = q.cx - q.rowW / 2; }
+      }
       for(const g of groups){
         const gw = spanW * (dW.get(g.p.id) / totalDW);
         const k = g.kids.length;
         const centerX = gx + gw / 2 + treeOffset.x * 0.35;
-        groupCenters.set(g.p.id, centerX);
         const archDip = k >= 5 ? Math.min(28, downSpace * 0.09) : (k >= 2 ? 8 : 0);
         // 网格分层（朝下）：每层按固定间距排满再往下加一层；格位稳定，进出不挤动别人
-        const gridKids = g.kids.filter(c => !c.isCluster && c.role !== "ecoscout");
-        const perRow = Math.max(3, Math.floor(gw / GSP));
+        const {gridKids, leafBaseY, perRow} = plan.get(g.p.id);
         const slots = gridSlots(g.p.id, gridKids);
-        const nRows = gridKids.length ? Math.floor(Math.max(0, ...slots.values()) / perRow) + 1 : 1;
-        const ecoUnder = !!(ecoPartner(g.p) && (kidsMap.get(ecoPartner(g.p).id) || []).length);
-        const leafBaseY = g.p._treeY + (ecoUnder ? Math.max(80, Math.min(96, downSpace * 0.3)) : Math.max(56, Math.min(100, downSpace * 0.3)));
+        const nRows = gridKids.length ? Math.ceil(gridKids.length / perRow) : 1;
+        const packed = packedRows(gridKids, slots, perRow, GSP);
+        // 成员块以自己的 PaperLead 为中心（只为避开相邻块做最小挪动），连线基本左右对称
+        const kidCX = plan.get(g.p.id).cx;
+        groupCenters.set(g.p.id, Number.isFinite(g.p._treeX) ? g.p._treeX : centerX);
         const rowGap = nRows > 1 ? Math.max(22, Math.min(GROW, (botY - 12 - leafBaseY) / (nRows - 1))) : 0;
         const cellW = gw / perRow;
         for(let j=0; j<k; j++){
           const c = g.kids[j];
           let rawX, rawY;
-          if(slots.has(c.id)){
-            const sl = slots.get(c.id), row = Math.floor(sl / perRow), col = sl % perRow;
-            rawX = gx + (col + 0.5) * cellW + treeOffset.x * 0.35;
-            rawY = leafBaseY + row * rowGap;
+          if(packed.has(c.id)){
+            const pk = packed.get(c.id);
+            rawX = kidCX + pk.dx;
+            rawY = leafBaseY + pk.row * rowGap;
             c._grid = true;
           } else {
             const frac = (j + 0.5) / k;
@@ -1822,6 +1890,28 @@ function computeTreeGuides(){
   }
   placeWing(westD1, -1);
   placeWing(eastD1, +1);
+
+  // 4a) 左右侧 Hub 的成员（如 Verifier Hub 下的 Verifier）：向外按列排开，每列居中等距
+  for(const [pid, kids0] of kidsMap){
+    const p = S.nodes.get(pid);
+    if(!p || !Number.isFinite(p._treeX) || p.role === "commander") continue;
+    const kids = kids0.filter(c => !c.isCluster && GRID_LEAF_ROLES.has(c.role));
+    if(!kids.length) continue;
+    const dir = edgeDirection(p, kids[0]);
+    if(dir !== "left" && dir !== "right") continue;
+    const sign = dir === "left" ? -1 : 1;
+    const rowSp = Math.max(30, Math.round(40 * LEAF_K));
+    const colSp = Math.max(40, Math.round(56 * LEAF_K));
+    const perCol = Math.max(3, Math.min(kids.length, Math.floor(Math.min(H * 0.46, 300) / rowSp)));
+    const packed = packedRows(kids, gridSlots(pid, kids), perCol, rowSp);
+    for(const c of kids){
+      const pk = packed.get(c.id);
+      const lim = zoneLimits(c, {ignoreParentRef: true});
+      c._grid = true;
+      c._treeX = Math.max(lim.minX, Math.min(lim.maxX, p._treeX + sign * (78 + pk.row * colSp)));
+      c._treeY = Math.max(lim.minY, Math.min(lim.maxY, p._treeY + pk.dx));
+    }
+  }
 
   // 4) 兜底支持任意更深层或孤立节点，确保落在所属方位盒内
   for(const n of vis){
@@ -1910,6 +2000,53 @@ function siblingHorizontalSeparationForce(){
   return force;
 }
 
+// 成员避让方块：Hub 方块（含下方名称、状态两行字）和 Triage 菱形是“障碍物”，只把压上来的 Agent 推出去，障碍物本身不动
+function boxAvoidForce(){
+  let nodes = [];
+  function force(alpha){
+    const k = Math.min(1, alpha * 4);
+    if(k <= 0) return;
+    const boxes = [];
+    for(const b of nodes){
+      if(!Number.isFinite(b.x) || b.isCluster) continue;
+      if(ROLE[b.role]?.station) boxes.push({b, l: b.x - 40, r: b.x + 40, t: b.y - 26, btm: b.y + 44});
+      else if(b.role === "triage" && isBoundTriage(b)) boxes.push({b, l: b.x - 30, r: b.x + 30, t: b.y - 18, btm: b.y + 40});
+    }
+    for(const n of nodes){
+      if(!Number.isFinite(n.x) || n.fx != null || n.isCluster || ROLE[n.role]?.station || isBoundTriage(n)) continue;
+      if(n.role === "blackboard" || n.role === "commander" || n.role === "user") continue;
+      const rr = (ROLE[n.role]?.r || 8) + 4;
+      for(const bx of boxes){
+        if(bx.b === n) continue;
+        const l = bx.l - rr, r = bx.r + rr, t = bx.t - rr, btm = bx.btm + rr;
+        if(n.x <= l || n.x >= r || n.y <= t || n.y >= btm) continue;
+        const dl = n.x - l, dr = r - n.x, dt = n.y - t, db = btm - n.y;
+        const m = Math.min(dl, dr, dt, db);
+        const push = Math.min(4, m * 0.35 + 0.6) * k;
+        if(m === db) n.vy += push; else if(m === dt) n.vy -= push;
+        else if(m === dl) n.vx -= push; else n.vx += push;
+      }
+    }
+  }
+  force.initialize = _ => { nodes = _; };
+  return force;
+}
+
+// Hub 方块（PaperLead、Red Team、Verifier Hub 等）是骨架：直接按布局引导位平滑归位，不受成员的斥力、连线拉扯，避免整排被推歪
+function hubLockForce(){
+  let nodes = [];
+  function force(){
+    for(const n of nodes){
+      if(!ROLE[n.role]?.station || n.isCluster || n.fx != null || n._userPinned) continue;
+      if(!Number.isFinite(n._treeX) || !Number.isFinite(n._treeY) || !Number.isFinite(n.x)) continue;
+      n.vx = (n._treeX - n.x) * 0.22;
+      n.vy = (n._treeY - n.y) * 0.22;
+    }
+  }
+  force.initialize = _ => { nodes = _; };
+  return force;
+}
+
 // 方位盒 + 画布边墙柔缓冲 + 避让底部告示板：随 alpha 衰减，冷却后零抖动
 function softBoundsAndBoardForce(){
   let nodes = [];
@@ -1959,6 +2096,7 @@ function refreshSimForces(){
   const downAvgGap = downLeafCount > 0 ? Math.max(16, (W - 64) / downLeafCount) : 44;
   sim.force("charge").strength(n=>{
     const z = nodeZone(n);
+    if(n._grid) return -18;  // 网格成员靠格位定位，只留很弱的斥力，避免几十个成员合力把 Hub 推走
     if(z === "blackboard") return -110;
     if(z === "south_triage") return 0;
     if(z === "gateway" || z === "gateway_leaf") return -90 * sc;
@@ -2050,7 +2188,7 @@ function resize(snapNow){
 const sim=d3.forceSimulation()
   .alphaDecay(0.03)
   .velocityDecay(0.44)
-  .force("charge", d3.forceManyBody().strength(n=>n._grid ? -18 : (n.role==="analyst"||n.role==="auditor_case"||n.role==="verifier" ? -130 : -280)).distanceMax(320))
+  .force("charge", d3.forceManyBody().strength(n=>n._grid ? -18 : (n.role==="analyst"||(n.role==="auditor_case"||n.role==="arbiter")||n.role==="verifier" ? -130 : -280)).distanceMax(320))
   .force("collide", d3.forceCollide(n=>n.role==="blackboard" ? 66 : n.isCluster ? (Math.ceil((n._clW||86)/2) + 22) : n._grid ? Math.max(10, 16 * LEAF_K) : (ROLE[n.role]?.r||8) + 18).iterations(3))
   .force("link", d3.forceLink().id(n=>n.id)
     .distance(l=>{
@@ -2060,15 +2198,18 @@ const sim=d3.forceSimulation()
       if(Number.isFinite(s._treeX) && Number.isFinite(t._treeX)){
         return Math.max(52, Math.min(230, Math.hypot(t._treeX - s._treeX, t._treeY - s._treeY) * 0.90));
       }
-      return (t.role==="analyst" || t.role==="auditor_case" || t.role==="eco_auditor_case" || t.role==="eco_analyst" || t.role==="verifier") ? 105 : 135;
+      return (t.role==="analyst" || (t.role==="auditor_case"||t.role==="arbiter") || t.role==="eco_auditor_case" || t.role==="eco_analyst" || t.role==="verifier") ? 105 : 135;
     })
-    .strength(l => (l.source?.role==="paperlead" && (l.target?.role==="triage" || l.target?.role==="ecoscout")) ? 0 : (isBoundTriage(l.source) ? 0.06 : 0.14)))
+    // 网格成员已有自己的格位引导；它们的连线几乎不拉父节点，否则几十个成员会把 PaperLead / Hub 整个拽歪
+    .strength(l => (l.source?.role==="paperlead" && (l.target?.role==="triage" || l.target?.role==="ecoscout")) ? 0 : l.target?._grid ? 0.01 : (isBoundTriage(l.source) ? 0.06 : 0.14)))
   .force("x", d3.forceX(n=>Number.isFinite(n._treeX) ? n._treeX : baseX())
-    .strength(n=>(n.role==="blackboard"||n.role==="user"||n.role==="commander"||isBoundTriage(n)) ? 0 : n._grid ? 0.32 : (n.role==="analyst"||n.role==="auditor_case"||n.role==="eco_auditor_case"||n.role==="eco_analyst") ? 0.18 : 0.24))
+    .strength(n=>(n.role==="blackboard"||n.role==="user"||n.role==="commander"||isBoundTriage(n)) ? 0 : n._grid ? 0.32 : (n.role==="analyst"||(n.role==="auditor_case"||n.role==="arbiter")||n.role==="eco_auditor_case"||n.role==="eco_analyst") ? 0.18 : 0.24))
   .force("y", d3.forceY(n=>Number.isFinite(n._treeY) ? n._treeY : (baseY() + (n.depth||0)*140))
     .strength(n=>(n.role==="blackboard"||n.role==="user"||n.role==="commander"||isBoundTriage(n)) ? 0 : (n.depth >= 2) ? 0.48 : 0.56))
   .force("sibSep", siblingHorizontalSeparationForce())
   .force("fan", fanAngleForce())
+  .force("boxAvoid", boxAvoidForce())
+  .force("hubLock", hubLockForce())
   .force("bounds", softBoundsAndBoardForce())
   .on("tick", ()=>{
     lastTickTs = performance.now();
@@ -2390,6 +2531,7 @@ function waitLabel(n){
 function shortName(n){
   if(n.role==="analyst") return "A"+n.id.split("-")[1];
   if(n.role==="auditor_case") return "R"+n.id.split("-")[1];
+  if(n.role==="arbiter") return "J"+n.id.split("-")[1];
   if(n.role==="verifier") return "V"+(n.id.split("-")[1]||"");
   if(n.role==="eco_auditor_case") return "ER"+(n.id.split("-")[2]||n.id.split("-").pop());
   if(n.role==="eco_analyst"){
@@ -2928,7 +3070,7 @@ function draw(){
         g.append("circle").attr("class","dot").attr("r",Math.max(2.5,r*0.36));
       }
       g.append("circle").attr("class","pin-dot").attr("cx",r+3).attr("cy",-r-2).attr("r",2);
-      if(n.role==="auditor_case" || n.role==="eco_auditor_case"){
+      if((n.role==="auditor_case"||n.role==="arbiter") || n.role==="eco_auditor_case"){
         // 论文红队与生态红队审计员均朝上扇形展开，外形一致、仅编号区分（Rxx vs ERxx），标签置上方零遮挡
         g.append("text").attr("class","nm").attr("text-anchor","middle").attr("y",-r-7);
         g.append("text").attr("class","st").attr("text-anchor","middle").attr("y",-r-18);
@@ -3305,7 +3447,7 @@ function computeStageIdx(){
   const m = S.meta;
   if(m.reportReady) return 5;
   if(S.nodes.has("reporter")) return 4;
-  if([...S.nodes.values()].some(n => n.role==="analyst" || n.role==="auditor_case") || S.evidence.length) return 3;
+  if([...S.nodes.values()].some(n => n.role==="analyst" || (n.role==="auditor_case"||n.role==="arbiter")) || S.evidence.length) return 3;
   if([...S.nodes.values()].some(n => n.role==="triage") || [...m.papers.values()].some(p=>p.sources||p.citations)) return 2;
   if(m.papers.size > 0 || m.selectionSay) return 1;
   return 0;
@@ -3772,7 +3914,7 @@ function openCluster(cid){
 function clusterPaneHTML(cl){
   const p = S?.nodes.get(cl.parent);
   const pName = p ? shortName(p) : cl.parent;
-  const roleZh = CLUSTER_ROLE_NAME[cl.role] || "Analyst";
+  const roleZh = cl.roleZh || CLUSTER_ROLE_NAME[cl.role] || "Analyst";
   const bucketZh = cl.label || "";
   const q = (clusterQuery || "").trim().toLowerCase();
   const order = m => clusterBucketOf(m) === "queued" ? 0 : (m.status === "failed" ? 1 : 2);
@@ -3911,9 +4053,24 @@ function toggleCiterMode(){
   if(legend) legend.style.display = citerMode ? "none" : "flex";
   if(btnCluster) btnCluster.style.display = citerMode ? "none" : "";
   if(btnResetEl) btnResetEl.style.display = citerMode ? "none" : "";
-  toggleDock(citerMode);
+  const appEl = document.getElementById("app");
+  appEl.classList.toggle("citer-mode", citerMode);
+  appEl.classList.remove("chat-open");
+  toggleDock(false);
+  syncCiterTools();
+  requestAnimationFrame(()=>resize(true));
   if(citerMode) syncCiterRun();
 }
+function syncCiterTools(){
+  document.getElementById("btnRepToggle")?.classList.toggle("on", dockOpen);
+  document.getElementById("btnChatToggle")?.classList.toggle("on", document.getElementById("app").classList.contains("chat-open"));
+}
+document.getElementById("btnRepToggle").onclick = () => { toggleDock(); syncCiterTools(); };
+document.getElementById("btnChatToggle").onclick = () => {
+  document.getElementById("app").classList.toggle("chat-open");
+  syncCiterTools();
+  requestAnimationFrame(()=>resize(true));
+};
 function syncCiterRun(){
   // 向 iframe 通知当前 runId；iframe 侧 postMessage 监听后自动 loadRun
   const id = citerIframe?.contentWindow;
@@ -4205,12 +4362,27 @@ function liveBtn(){ liveB.classList.toggle("on",live); }
 liveB.onclick=()=>{ live=!live; if(live){ playing=false; play.textContent="▶︎"; const T=EVENTS.length?EVENTS[EVENTS.length-1].t:0; while(cursor<EVENTS.length){apply(EVENTS[cursor],false);cursor++;} tView=T; syncSim(); renderPanel(true); renderHeader(); } liveBtn(); };
 
 let lastSyncTs = 0, lastTickTs = 0, lastKeyPanel = 0;
+// 力学冷却停表后，偏离引导位的 Hub 方块每帧缓缓滑回（不重新加温整张图，其他节点不动）
+function settleHubs(){
+  if(!S || sim.alpha() > 0.01) return false;
+  let moved = false;
+  for(const n of S.nodes.values()){
+    if(!ROLE[n.role]?.station || n.isCluster || n.fx != null || n._userPinned) continue;
+    if(!Number.isFinite(n._treeX) || !Number.isFinite(n._treeY) || !Number.isFinite(n.x)) continue;
+    const dx = n._treeX - n.x, dy = n._treeY - n.y;
+    if(Math.abs(dx) < 0.6 && Math.abs(dy) < 0.6) continue;
+    n.x += dx * 0.15; n.y += dy * 0.15; moved = true;
+  }
+  if(moved) syncTriagePeers();
+  return moved;
+}
 function frame(ts){
   const dt=lastFrame?(ts-lastFrame)/1000:0; lastFrame=ts;
   _visCache = null;
   // 没有新事件时也要让停留期到期的节点收回（运行收尾、暂停时）
   if(expireDwell() && !(playing || live)){ syncSim(); draw(); }
   pushCiterLive(false);
+  if(settleHubs()) draw();
   if(playing){ const T=EVENTS.length?EVENTS[EVENTS.length-1].t:0; tView=Math.min(tView+dt*speed, ended?T:Infinity); }
   if(live){ tView=EVENTS.length?EVENTS[EVENTS.length-1].t:0; }
   if(playing||live){

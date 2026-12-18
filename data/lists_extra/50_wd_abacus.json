@@ -1,0 +1,158 @@
+{
+ "title": "IMU 算盘奖",
+ "source": "https://www.wikidata.org/wiki/Q902556",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q902556；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Subhash Khot",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7631228",
+   "wikidata": "Q7631228",
+   "aliases": [
+    "Subhash A. Khot",
+    "Subhash Ajit Khot"
+   ],
+   "dblp": "25/1492"
+  },
+  {
+   "name": "Leslie Valiant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93154",
+   "wikidata": "Q93154",
+   "aliases": [
+    "L. G. Valiant",
+    "Leslie G. Valiant",
+    "Leslie Gabriel Valiant"
+   ],
+   "dblp": "v/LeslieGValiant"
+  },
+  {
+   "name": "Peter Shor",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q370071",
+   "wikidata": "Q370071",
+   "aliases": [
+    "彼得·秀尔",
+    "dexiuer bi",
+    "de xiu er bi",
+    "bi dexiuer",
+    "P. W. Shor",
+    "Peter W. Shor",
+    "Peter Williston Shor"
+   ],
+   "orcid": "0000-0003-4626-5648",
+   "dblp": "s/PeterWShor"
+  },
+  {
+   "name": "Avi Wigderson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92957",
+   "wikidata": "Q92957",
+   "orcid": "0000-0002-1539-1417",
+   "dblp": "w/AviWigderson"
+  },
+  {
+   "name": "Madhu Sudan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93149",
+   "wikidata": "Q93149",
+   "aliases": [
+    "马杜·苏丹",
+    "dusudan ma",
+    "du su dan ma",
+    "ma dusudan"
+   ],
+   "dblp": "s/MadhuSudan"
+  },
+  {
+   "name": "Constantinos Daskalakis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5163886",
+   "wikidata": "Q5163886",
+   "orcid": "0000-0002-5451-0490",
+   "dblp": "d/ConstantinosDaskalakis"
+  },
+  {
+   "name": "Mark Braverman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q25929363",
+   "wikidata": "Q25929363",
+   "orcid": "0000-0003-1276-6081",
+   "dblp": "16/6136"
+  },
+  {
+   "name": "Shayan Oveis Gharan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109044374",
+   "wikidata": "Q109044374",
+   "orcid": "0000-0002-5504-0849"
+  },
+  {
+   "name": "Robert Tarjan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92638",
+   "wikidata": "Q92638",
+   "aliases": [
+    "罗伯特·塔扬",
+    "botetayang luo",
+    "bo te ta yang luo",
+    "luo botetayang",
+    "R.E. Tarjan",
+    "Robert E. Tarjan",
+    "Robert Endre Tarjan"
+   ],
+   "dblp": "t/RobertEndreTarjan"
+  },
+  {
+   "name": "Jon Kleinberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92978",
+   "wikidata": "Q92978",
+   "aliases": [
+    "Jon M. Kleinberg",
+    "Jon Michael Kleinberg"
+   ],
+   "orcid": "0000-0002-1929-2512",
+   "dblp": "k/JonMKleinberg"
+  },
+  {
+   "name": "Alexander Razborov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93019",
+   "wikidata": "Q93019",
+   "aliases": [
+    "A.A. Razborov",
+    "Aleksandr Aleksandrovich Razborov",
+    "Alexander Alexandrovich Razborov",
+    "Alexander Razboroven",
+    "Sasha Razborov"
+   ],
+   "dblp": "r/AARazborov"
+  },
+  {
+   "name": "Daniel Spielman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93078",
+   "wikidata": "Q93078",
+   "aliases": [
+    "Daniel A. Spielman",
+    "Daniel Alan Spielman"
+   ],
+   "orcid": "0000-0002-8958-879X",
+   "dblp": "s/DanielASpielman"
+  }
+ ]
+}

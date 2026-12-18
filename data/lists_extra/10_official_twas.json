@@ -1,0 +1,8510 @@
+{
+ "title": "TWAS 院士",
+ "source": "https://twas.org/directory",
+ "fetched": "2026-12-19",
+ "origin": "TWAS 官网院士目录 page=0..28（2026-12-19 下载，只收 Fellow）",
+ "entries": [
+  {
+   "name": "Ahmed E. Abdel Moneim",
+   "affiliation": "Helwan University",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Amal Amin Ibrahim Shendi",
+   "affiliation": "National Research Centre-Egypt",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ruchi Anand",
+   "affiliation": "Indian Institute of Technology Bombay, Department of Chemistry",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Asfawossen Asrat Kassaye",
+   "affiliation": "Department of Geology and Geological Engineering, School of Earth Sciences and Engineering, Botswana International University of Science and Technology, Botswana",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rajasekhar Balasubramanian",
+   "affiliation": "National University of Singapore",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gang Bao",
+   "affiliation": "Zhejiang University, School of Mathematical Sciences",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Md Taufiqur Rahman Bhuiyan",
+   "affiliation": "International Centre for Diarrhoeal Disease Research, Bangladesh (icddr,b)",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jefferson Cardia Simões",
+   "affiliation": "Instituto de Geociências, Universidade Federal do Rio Grande do Sul",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sok Ching Cheong",
+   "affiliation": "Cancer Research Malaysia",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luís Carlos Bassalo Crispino",
+   "affiliation": "Universidade Federal do Pará, Faculdade de Física",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Celina Miraglia Herrera De Figueiredo",
+   "affiliation": "Federal University of Rio de Janeiro (UFRJ), Institute for Graduate Studies and Research in Engineering (COPPE)",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qingyun Di",
+   "affiliation": "Institute of Geology and Geophysics, Chinese Academy of Sciences",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Huiling Duan",
+   "affiliation": "Peking University",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed Eddaoudi",
+   "affiliation": "King Abdullah University of Science and Technology (KAUST)",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiaomin Fang",
+   "affiliation": "Institute of Tibetan Plateau Research, Chinese Academy of Sciences",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ebenezer Olatunde Farombi",
+   "affiliation": "Department of Biochemistry, University of Ibadan",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Daniel Garcia Rivera",
+   "affiliation": "Universidad de La Habana & Universidad Nacional Autónoma de México",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dagmar García-Rivera",
+   "affiliation": "Finlay Vaccine Institute",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Irvy Marian Archibald Gledhill",
+   "affiliation": "University of the Witwatersrand",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rama Govindarajan",
+   "affiliation": "International Centre for Theoretical Sciences, Tata Institute of Fundamental Research",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamad Ali Hassan",
+   "affiliation": "Universiti Putra Malaysia",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bahram Hemmateenejad",
+   "affiliation": "Shiraz University",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sanwen Huang",
+   "affiliation": "Chinese Academy of Agricultural Sciences (CAAS), Agricultural Genomics Institute at Shenzhen (AGIS)",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiaojun Huang",
+   "affiliation": "Peking University Institute of Hematology",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shang-Cheng Hung",
+   "affiliation": "Genomics Research Center / Academia Sinica",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Prakash Kumar",
+   "affiliation": "CSIR-National Geophysical Research Institute",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mei-Po Kwan",
+   "affiliation": "The Chinese University of Hong Kong",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Changsheng Liu",
+   "affiliation": "Chongqing University",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Teresa Bernarda Ludermir",
+   "affiliation": "Federal University of Pernambuco",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mamun Al Mahtab",
+   "affiliation": "Bangladesh Medical University",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thomas Andreas Meyer",
+   "affiliation": "University of Cape Town",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gabriel Mindlin",
+   "affiliation": "Departamento de Fisica, FCEyN, UBA and INFINA, CONICET, Argentina",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Samir Suresh Mitragotri",
+   "affiliation": "Harvard University",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ajit Kumar Mohanty",
+   "affiliation": "Department of Atomic Energy",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pius Tshimankinda Mpiana",
+   "affiliation": "University of Kinshasa",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "U. Kamachi Mudali",
+   "affiliation": "Homi Bhabha National Institute (HBNI)",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Antonio Egidio Nardi",
+   "affiliation": "School of Medicine - Federal University of Rio de Janeiro, Brazil",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bao Chau Ngo",
+   "affiliation": "University of Chicago",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Keng Boon Ooi",
+   "affiliation": "UCSI University",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sharon Prince",
+   "affiliation": "Faculty of Health Sciences, University of Cape Town",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Flor Helene Pujol",
+   "affiliation": "IVIC",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Singh Ramesh",
+   "affiliation": "Universiti Malaya, Faculty of Engineering",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sumathi Rao",
+   "affiliation": "International Centre for Theoretical Studies, TIFR",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nima Rezaei",
+   "affiliation": "Research Center for Immunodeficiencies, Children's Medical Center, Tehran University of Medical Sciences, Tehran, Iran",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Blanca Patricia Ríos-Touma",
+   "affiliation": "Colegio de Ciencias Biológicas y Ambientales (COCIBA), Universidad San Francisco de Quito",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Federico Rosei",
+   "affiliation": "Department of Chemical and Pharmaceutical Sciences, University of Trieste",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Liane Marcia Rossi",
+   "affiliation": "University of São Paulo",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Arun Shukla",
+   "affiliation": "Indian Institute of Technology, Kanpur, India",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcio Silva-Filho",
+   "affiliation": "University of Sao Paulo",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anjana Singh",
+   "affiliation": "Central Department of Microbiology, Tribhuvan University, Kathmandu, Nepal",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Narpinder Singh",
+   "affiliation": "Graphic Era Deemed to be University",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zora Singh",
+   "affiliation": "Edith Cowan University, Australia",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sirirurg Songsivilai",
+   "affiliation": "Thailand Science Research and Innovation (TSRI)",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Soumya Swaminathan",
+   "affiliation": "M S Swaminathan Research Foundation (MSSRF)",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lehana Thabane",
+   "affiliation": "McMaster University/St Joseph's Health System",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Noemi Sandra Tirado",
+   "affiliation": "Genetics Institute, Medicine School Universidad Mayor de San Andrés (UMSA)",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yi-Fang Tsay",
+   "affiliation": "Academia Sinica",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ana Tereza Vasconcelos Ribeiro",
+   "affiliation": "National Laboratory for Scientific Computing",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paul Woafo",
+   "affiliation": "Faculty of Sciences, University of Yaoundé I",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mui Yun Wong",
+   "affiliation": "Department of Plant Protection, Faculty of Agriculture, Universiti Putra Malaysia",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sammer Yousuf",
+   "affiliation": "H.E.J. Research Institute of Chemistry, International Center for Chemical and Biological Sciences, University of Karachi, Karachi-75270, Pakistan",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Suojiang Zhang",
+   "affiliation": "Henan University; Institute of Process Engineering, Chinese Academy of Sciences",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gang Zhao",
+   "affiliation": "National Astronomical Observatories, Chinese Academy of Sciences",
+   "year": 2026,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anurag Agrawal",
+   "affiliation": "Ashoka University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdul Latif Ahmad",
+   "affiliation": "School of Chemical Engineering, Universiti Sains Malaysia",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mushtaq Ahmad",
+   "affiliation": "Department of Plant Sciences, Quaid -i-Azam University Islamabad Pakistan",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Liaquat Ali",
+   "affiliation": "Pothikrit Foundation",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ahmad Zaharin Aris",
+   "affiliation": "Universiti Putra Malaysia",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ramy Karam Aziz",
+   "affiliation": "Faculty of Pharmacy, Cairo University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "K C Bansal",
+   "affiliation": "Department of Biotechnology, Guru Jambheshwar University of Science and Technology, Hisar",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rafael Bello Pérez",
+   "affiliation": "Universidad Central \"Marta Abreu\" de Las Villas",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Adel Belouchrani",
+   "affiliation": "Ecole Nationale Polytechnique",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vladimir Armando Besada Pérez",
+   "affiliation": "Center for Genetic Engineering and Biotechnology",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohd Basyaruddin Bin Abdul Rahman",
+   "affiliation": "Universiti Putra Malaysia",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maria Valnice Boldrin Zanoni",
+   "affiliation": "São Paulo State University - UNESP",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Celia Regina Carlini",
+   "affiliation": "Federal University of Rio Grande do Sul (UFRGS); Federal University of Health Sciences of Porto Alegre (UFCSPA)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dipshikha Chakravortty",
+   "affiliation": "Indian Institute of Science",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Subhasis Chaudhuri",
+   "affiliation": "Indian Institute of Technology Bombay",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chunying Chen",
+   "affiliation": "National Center for Nanoscience and Technology of China",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sylvia Xiaohua Chen",
+   "affiliation": "The Hong Kong Polytechnic University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rana Dajani",
+   "affiliation": "The Hashemite University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Odir Antonio Dellagostin",
+   "affiliation": "Federal University of Pelotas",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Donald Bruce Dingwell",
+   "affiliation": "University of Munich",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lalla Btissam Drissi",
+   "affiliation": "Faculty of Sciences, Mohamed V University in Rabat",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hichem Eleuch",
+   "affiliation": "Univ. Polytechnique Hauts-de-France",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Khalil Ezzinbi",
+   "affiliation": "Cadi Ayyad University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maohong Fan",
+   "affiliation": "University of Wyoming",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chunhai Fan",
+   "affiliation": "Shanghai Jiao Tong University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mounir Ghogho",
+   "affiliation": "University Mohammed VI Polytechnic",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Steven Michael Goodman",
+   "affiliation": "Field Museum of Natural History",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mazen Hasna",
+   "affiliation": "Qatar University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zuhua He",
+   "affiliation": "Center for Excellence in Molecular Plant Sciences, Chinese Academy of Sciences",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "M. Anwar Hossain",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rahinah Ibrahim",
+   "affiliation": "Universiti Putra Malaysia",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raymond Compton Jagessar",
+   "affiliation": "Faculty of Natural Sciences, University of Guyana",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jinfeng Jia",
+   "affiliation": "School of Physics and Astronomy, Shanghai Jiao Tong University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kuijuan Jin",
+   "affiliation": "Institute of Physics, Chinese Academy of Sciences",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bal Krishna Joshi",
+   "affiliation": "Nepal Agricultural Research Council",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vahid Karimipour",
+   "affiliation": "Sharif University of Technology",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Devang Khakhar",
+   "affiliation": "Indian Institute of Technology Bombay",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sardar Khan",
+   "affiliation": "Department of Environmental Sciences, University of Peshawar",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcelo Knobel",
+   "affiliation": "The World Academy of Sciences (TWAS)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Giridhar Kulkarni",
+   "affiliation": "Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Alison Emslie Lewis",
+   "affiliation": "University of Cape Town",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hui Li",
+   "affiliation": "Harbin Institute of Technology",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tapas Kumar Maji",
+   "affiliation": "Chemistry and Physics of Materials Unit (CPMU), Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcos Rodolfo Michel Lopez",
+   "affiliation": "National Academy of Sciences of Bolivia",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muhammad Golam Morshed",
+   "affiliation": "Department of Pathology and Laboratory Medicine, University of British Columbia; British Columbia Centre for Disease Control Public Health Laboratory",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yacob Mulugetta",
+   "affiliation": "University College London (UCL)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Aliya Naheed",
+   "affiliation": "icddr,b",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sheila Nathan",
+   "affiliation": "Universiti Kebangsaan Malaysia",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "The Hoang Nguyen",
+   "affiliation": "Military Central Hospital 108",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thi Thanh Mai Nguyen",
+   "affiliation": "Vietnam National University Ho Chi Minh City",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ntobeko Ayanda Bubele Ntusi",
+   "affiliation": "South African Medical Research Council",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Salah Obayya",
+   "affiliation": "Zewail City of Science, Technology and Innovation",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mayowa Ojo Owolabi",
+   "affiliation": "University of Ibadan",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Suzana Pereira Nunes",
+   "affiliation": "King Abdullah University of Science and Technology (KAUST)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chuan Qin",
+   "affiliation": "Institute of Laboratory Animal Science, Chinese Academy of Medical Sciences ＆ Peking Union Medical College",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raja Noor Zaliha Rahman",
+   "affiliation": "Universiti Putra Malaysia",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Antonio José Roque Da Silva",
+   "affiliation": "Brazilian Center for Research in Energy and Materials (CNPEM)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paulo Saldiva",
+   "affiliation": "Faculty of Medicine University of São Paulo",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ravigadevi Sambanthamurthi",
+   "affiliation": "Advanced Biotechnology and Breeding Centre, Malaysian Palm Oil Board",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muhammad Raza Shah",
+   "affiliation": "International Center for Chemical and Biological Sciences, H.E.J. Research Institute of Chemistry, University of Karachi",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Milena B. P. Soares",
+   "affiliation": "Oswaldo Cruz Foundation (FIOCRUZ)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hang Sun",
+   "affiliation": "Kunming Institute of Botany Chinese Academy of Science",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raymond R. Tan",
+   "affiliation": "De La Salle University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Francisco de Assis Tenório de Carvalho",
+   "affiliation": "Universidade Federal de Pernambuco (UFPE)",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ricardo Ivan Ferreira Trindade",
+   "affiliation": "Institute of Astronomy, Geophysics and Atmospheric Sciences",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuri Tschinkel",
+   "affiliation": "Simons Foundation",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shahlo Turdikulova",
+   "affiliation": "Academy of Sciences of Republic of Uzbekistan",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chandra Venkataraman",
+   "affiliation": "Indian Institute of Technology Bombay",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anna Wienhard",
+   "affiliation": "Max Planck Institute for Mathematics in the Sciences",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Harald Winkler",
+   "affiliation": "PRISM, School of Economics, University of Cape Town",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Seikh Mohammad Yusuf",
+   "affiliation": "Bhabha Atomic Research Centre, Mumbai",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tong Zhu",
+   "affiliation": "Peking University",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Liesl Johanna Zühlke",
+   "affiliation": "South African Medical Research Council",
+   "year": 2025,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Noorsaadah Abd Rahman",
+   "affiliation": "Universiti Malaya / Malaysia Academy of Sciences",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rashad Abdul-Ghani",
+   "affiliation": "Sana'a University",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Avinash Kumar Agarwal",
+   "affiliation": "Indian Institute of Technology Kanpur",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gabriela Araujo-Pardo",
+   "affiliation": "Math Institute, National University of Mexico (UNAM)",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sayera Banu",
+   "affiliation": "icddr,b",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Giriraj Ratan Chandak",
+   "affiliation": "CSIR-Centre for Cellular and Molecular Biology",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rohana Chandrajith",
+   "affiliation": "University of Peradeniya",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Li-Chyong Chen",
+   "affiliation": "National Taiwan University, Department of Physics",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lifeng Chi",
+   "affiliation": "Soochow University",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sunday Ekesi",
+   "affiliation": "ICIPE – International Centre of Insect Physiology & Ecology",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Elizabeth P. B. Fontes",
+   "affiliation": "Universidade Federal de Viçosa",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abba B. Gumel",
+   "affiliation": "Department of Mathematics, University of Maryland, College Park, USA",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Aizan Hamid",
+   "affiliation": "Board of Private Pension Administration, Malaysia",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mirza Hasanuzzaman",
+   "affiliation": "Department of Agronomy, Sher-e-Bangla Agricultural University",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Monica Heilbron",
+   "affiliation": "UERJ - Rio de Janeiro State University",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jianping Huang",
+   "affiliation": "Lanzhou University",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Weiping Jia",
+   "affiliation": "Shanghai Sixth People's Hospital Affiliated to Shanghai Jiao Tong University School of Medicine; Shanghai Diabetes Institute; Institute for Proactive Healthcare, Shanghai Jiao Tong University",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Khalid Mohammed Khan",
+   "affiliation": "H. E. J. Research Institute of Chemistry, International Center for Chemical and Biological Sciences (ICCBS), University of Karachi",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lauro Tatsuo Kubota",
+   "affiliation": "University of Campinas",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tatia Mei Chun Lee",
+   "affiliation": "The University of Hong Kong",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Iscia Lopes-Cendes",
+   "affiliation": "Department of Medical Genetics and Genomic Medicine. School of Medical Sciences, University of Campinas (UNICAMP)",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guanghui Ma",
+   "affiliation": "Institute of Process Engineering, Chinese Academy of Sciences",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sergei Mosyakin",
+   "affiliation": "M.G. Kholodny Institute of Botany, National Academy of Sciences of Ukraine",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sohail Nadeem",
+   "affiliation": "Quaid-i-Azam University Islamabad",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Harini Nagendra",
+   "affiliation": "School of Climate Change and Sustainability, Azim Premji University",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chukwumerije Okereke",
+   "affiliation": "School of Policy Studies, University of Bristol",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anthony Ifeanyin Okoh",
+   "affiliation": "SAMRC Microbial Water Quality Monitoring Centre, University of Fort Hare",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Youssef Ouknine",
+   "affiliation": "Cadi Ayyad University, Faculty of Sciences Semlalia",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hem Raj Pant",
+   "affiliation": "Tribhuvan University, Department of Applied Sciences and Chemical Engineering",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Giorgio Parisi",
+   "affiliation": "Accademia Nazionale dei Lincei",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Eduardo Rios-Neto",
+   "affiliation": "Federal University of Ouro Preto (UFOP)",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohd Sapuan Salit",
+   "affiliation": "Universiti Putra Malaysia",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shamala Devi Sekaran",
+   "affiliation": "UCSI Hospital - Research & Development",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kadambot Siddique",
+   "affiliation": "The University of Western Australia",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdolreza (Arash) Simchi",
+   "affiliation": "Sharif University of Technology",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rekha S. Singhal",
+   "affiliation": "Institute of Chemical Technology",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Antonio Souza Filho",
+   "affiliation": "Federal University of Ceará",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Miriam Cristina Del Milagro Strumia",
+   "affiliation": "Universidad Nacional de Córdoba, Argentina and CONICET",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tao Tang",
+   "affiliation": "BNU HKBU United International College",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yahya Tayalati",
+   "affiliation": "University Mohammed V in Rabat, Faculty of Sciences",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Michael Alexander Taylor",
+   "affiliation": "University of the West Indies",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marisol Toledo",
+   "affiliation": "Biology Department, Universidad Autónoma Gabriel René Moreno",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Romildo Dias Toledo Filho",
+   "affiliation": "UFRJ-Universidade Federal do Rio de Janeiro",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Judith Ndongo Embola Torimiro",
+   "affiliation": "Faculty of Medicine and Biomedical Sciences, University of Yaounde I",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Avesh Kumar Tyagi",
+   "affiliation": "Dean and Senior Professor, Homi Bhabha National Institute, Mumbai, India",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ambroise Wonkam",
+   "affiliation": "Johns Hopkins University School of Medicine, USA; Faculty of Health Sciences, University of Cape Town, South Africa",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiyun Yan",
+   "affiliation": "Institute of Biophysics, Chinese Academy of Sciences",
+   "year": 2024,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Itziar Aretxaga",
+   "affiliation": "Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE)",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shireen Kamal Assem Abd El-Halim Assem",
+   "affiliation": "Agricultural Research Center (ARC)",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fabio Bellot Noronha",
+   "affiliation": "National Institute of Technology",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Allan B. I. Bernardo",
+   "affiliation": "De La Salle University",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yonas Beyene",
+   "affiliation": "French Research Center for Ethiopian Studies (CFEE) and Ethiopian Heritage Authority (EHA)",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Patricia T. Bozza",
+   "affiliation": "Instituto Oswaldo Cruz, Fundação Oswaldo Cruz",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yaile Caballero Mota",
+   "affiliation": "Universidad de Camaguey",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anirban Chakraborti",
+   "affiliation": "Jawaharlal Nehru University, India",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Susana Ines Cordoba De Torresi",
+   "affiliation": "Universidade de São Paulo",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Elisabete Maria De Gouveia Dal Pino",
+   "affiliation": "Universidade de São Paulo, Instituto de Astronomia, Geofísica e Ciências Atmosféricas (IAG/USP)",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Madhu Dikshit",
+   "affiliation": "Council of Scientific and Industrial Research - Central Drug Research Institute, Lucknow",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fayçal Djeffal",
+   "affiliation": "Department of Electronics, Faculty of Technology, University of Batna-2",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wenhui Duan",
+   "affiliation": "Department of Physics, Tsinghua University",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Elfatih Eltahir",
+   "affiliation": "Massachusetts Institute of Technology",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mahmud Fotuhi-Firuzabad",
+   "affiliation": "Sharif University of Technology",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dionicia Baziliza Gamboa Vilela",
+   "affiliation": "Universidad Peruana Cayetano Heredia",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anderson Stevens Leonidas Gomes",
+   "affiliation": "Physics Department, Universidade Federal of Pernambuco",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zijian Guo",
+   "affiliation": "Nanjing University",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tingwen Huang",
+   "affiliation": "Shenzhen University of Advanced Technology",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mien-Chie Hung",
+   "affiliation": "China Medical University",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Aini Ideris",
+   "affiliation": "International Medical University (IMU University)",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jayaraj Jayaraman",
+   "affiliation": "The University of the West Indies",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yearul Kabir",
+   "affiliation": "Bangladesh Maritime University",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jinsong Li",
+   "affiliation": "Shanghai Institute of Biochemistry and Cell Biology, Center for Excellence in Molecular Cell Science, Chinese Academy of Sciences",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paulo Mazzafera",
+   "affiliation": "State University of Campinas",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maggy Ndombo Benteke Momba",
+   "affiliation": "Tshwane University of Technology",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Partha Sarathi Mukherjee",
+   "affiliation": "Indian Institute of Science",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sultana Nurun Nahar",
+   "affiliation": "Deaprtment of Astronomy, The Ohio State University",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Helena Judith Nussenzveig Lopes",
+   "affiliation": "Universidade Federal do Rio de Janeiro",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Faith Hope Among'in Osier",
+   "affiliation": "Imperial College London",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bruce Ovbiagele",
+   "affiliation": "University of California, San Francisco",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bijaya Pant",
+   "affiliation": "Central Department of Botany, Tribhuvan University, Kathmandu",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shilong Piao",
+   "affiliation": "Peking University",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dipendra Prasad",
+   "affiliation": "Indian Institute of Technology Bombay",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jurgenne Honculada Primavera",
+   "affiliation": "Zoological Society of London",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jie Qiao",
+   "affiliation": "Peking University",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kanchugarakoppal Rangappa",
+   "affiliation": "University of Mysore",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Valipe Ramgopal Rao",
+   "affiliation": "Birla Institute of Technology & Science, Pilani (BITS Pilani)",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammad Sal Moslehian",
+   "affiliation": "Ferdowsi University of Mashhad",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rokia Sanogo",
+   "affiliation": "Department of Traditional Medicine, University of Sciences, Techniques and Technologies of Bamako",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Celia Shahnaz",
+   "affiliation": "Department of Electrical and Electronic Engineering, Bangladesh University of Engineering and Technology",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zabta Khan Shinwari",
+   "affiliation": "Federal Urdu University of Arts Science and Technology",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ramesh T Subramaniam",
+   "affiliation": "Universiti Malaya",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marie-Anne Van Sluys",
+   "affiliation": "Department of Botany, Institute of Biosciences, Universidade de São Paulo",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammad Wasay",
+   "affiliation": "Aga Khan University, Karachi",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cuihong Yang",
+   "affiliation": "Academy of Mathematics and Systems Science, Chinese Academy of Sciences",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Weicai Yang",
+   "affiliation": "Insitute of Genetics and Developmental Biology, Chinese Academy of Sciences",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiangdong Ye",
+   "affiliation": "University of Science and Technology of China",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yue Zhang",
+   "affiliation": "University of Science and Technology Beijing",
+   "year": 2023,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shakeel Ahmed",
+   "affiliation": "Islamic University of Science and Technology",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed-Slim Alouini",
+   "affiliation": "King Abdullah University of Science and Technology (KAUST)",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ernesto Altshuler",
+   "affiliation": "Physics Faculty, University of Havana",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdon Atangana",
+   "affiliation": "University of the Free State",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Amin Badshah",
+   "affiliation": "University of Buner, Pakistan",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Suresh Kumar Bhargava",
+   "affiliation": "RMIT University, Melbourne, Australia",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mitali Chatterjee",
+   "affiliation": "Indian Council of Medical Research-National Institute of Research in Bacterial Infections, ICMR-NIRBI",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zi-Jiang Chen",
+   "affiliation": "Shandong University",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Majed Chergui",
+   "affiliation": "Ecole Polytechnique Fédérale de Lausanne",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tania Crombet Ramos",
+   "affiliation": "Center of Molecular Immunology",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Atish Dabholkar",
+   "affiliation": "The Abdus Salam International Centre for Theoretical Physics (ICTP)",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wan Ramli Wan Daud",
+   "affiliation": "University of Malaya",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Márcia Walquíria de Carvalho Dezotti",
+   "affiliation": "Universidade Federal do Rio de Janeiro",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anuradha Dube",
+   "affiliation": "CSIR- Central Drug Research Institute",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dilfuza Egamberdieva",
+   "affiliation": "National University of Uzbekistan",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zahra Emam-Djomeh",
+   "affiliation": "University of Tehran",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Oumar Gaye",
+   "affiliation": "University Cheikh Anta Diop of Dakar",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Peter David Gluckman",
+   "affiliation": "Koi Tū: The Centre for Informed Futures",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gerardo Guillen",
+   "affiliation": "Center for Genetic Engineering and Biotechnology / Centro de Ingeniería Genética y Biotecnología",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "John G. Hildebrand",
+   "affiliation": "College of Science, University of Arizona",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mariangela Hungria",
+   "affiliation": "Embrapa - Empresa Brasileira de Pesquisa Agropecuária",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Md Tofazzal Islam",
+   "affiliation": "Institute of Biotechnology and Genetic Engineering (IBGE), Gazipur Agricultural University (GAU) & Associate Secretary, Bangladesh Academy of Sciences Council",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mihajlo Jakovljevic",
+   "affiliation": "University of Kragujevac, Serbia",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Assan Jaye",
+   "affiliation": "Medical Research Council (MRC) The Gambia Unit at London School of Hygiene and Tropical Medicine (LSHTM)",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pramod Kumar Jha",
+   "affiliation": "Tribhuvan University, Nepal; Nepal Academy of Science and Technology",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ado Jorio de Vasconcelos",
+   "affiliation": "Universidade Federal de Minas Gerais",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pui-Yan Kwok",
+   "affiliation": "Institute of Biomedical Sciences, Academia Sinica",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ruxin Li",
+   "affiliation": "Shanghai Institute of Optics and Fine Mechanics, Chinese Academy of Sciences",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jianbin Luo",
+   "affiliation": "Tsinghua University",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Priya Mahadevan",
+   "affiliation": "S.N. Bose National Centre for Basic Sciences",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wilfred Fon Mbacham",
+   "affiliation": "University of Yaounde I; Fobang Institutes for Innovations in Science and Technologies (FINISTECH)",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yalemtsehay Mekonnen",
+   "affiliation": "Addis Ababa University",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sushmita Mitra",
+   "affiliation": "Indian Statistical Institute",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Farrukh Mukhamedov",
+   "affiliation": "United Arab Emirates University",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Saleh Hasan Naqib",
+   "affiliation": "University of Rajshahi",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kwan Hoong Ng",
+   "affiliation": "University of Malaya, Kuala Lumpur, Malaysia",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Francine Ntoumi",
+   "affiliation": "Fondation Congolaise pour la Recherche Médicale, Brazzaville, Republic of Congo | Insitute of Tropical Medicine, University of Tübingen, Germany",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Daniel Ochieng Olago",
+   "affiliation": "University of Nairobi",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marilia Oliveira Fonseca Goulart",
+   "affiliation": "Federal University of Alagoas",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bakhrom Omirov",
+   "affiliation": "National University of Uzbekistan",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ahmad Oryan",
+   "affiliation": "Department of Pathology – School of Veterinary Medicine – Shiraz University",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "El Maati Ouhabaz",
+   "affiliation": "University of Bordeaux",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dulal Panda",
+   "affiliation": "National Institute of Pharmaceutical Education and Research",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ana Rada Tarifa",
+   "affiliation": "Cytogenetics Unit, Genetics Institute, Faculty of Medicine, Universidad Mayor de San Andrés",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bashar Saad",
+   "affiliation": "Faculty of Medicine, Arab American University Jenin",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tinatin Sadunishvili",
+   "affiliation": "Georgian National Academy of Sciences | Agricultural University of Georgia",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mamokgethi Setati-Phakeng",
+   "affiliation": "University of Cape Town",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Winston Oluwole Soboyejo",
+   "affiliation": "Worcester Polytechnic Institute",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Youba Sokona",
+   "affiliation": "Intergovernmental Panel on Climate Change",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dacheng Tao",
+   "affiliation": "The University of Sydney",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Santuza Teixeira",
+   "affiliation": "Universidade Federal de Minas Gerais",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nísia Trindade Lima",
+   "affiliation": "Oswaldo Cruz Foundation",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Adalberto Luis Val",
+   "affiliation": "Brazilian National Institute for Research of the Amazon (INPA)",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Joachim Von Braun",
+   "affiliation": "Center for Development Research (ZEF), Bonn University",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiaoyun Wang",
+   "affiliation": "Institute for Advanced Study, Tsinghua University",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Li-Zhu Wu",
+   "affiliation": "Technical Institute of Physics and Chemistry | Chinese Academy of Sciences",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gui-Rui Yu",
+   "affiliation": "Institute of Geographic Sciences and Natural Resources Research, Chinese Academy of Sciences",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Alimuddin Zumla",
+   "affiliation": "University College London",
+   "year": 2022,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "María Aurora Armienta",
+   "affiliation": "Instituto de Geofísica, Universidad Nacional Autónoma de México",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Olubukola Oluranti Babalola",
+   "affiliation": "North-West University / Imperial College London",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Claudia Maria Bauzer Medeiros",
+   "affiliation": "University of Campinas",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Heloisa Beraldo",
+   "affiliation": "Departamento de Química, Universidade Federal de Minas Gerais",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Agnès Binagwaho",
+   "affiliation": "University of Global Health Equity",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Alejandro Buschiazzo",
+   "affiliation": "Institut Pasteur de Montevideo",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rong-Gen Cai",
+   "affiliation": "Institute of Theoretical Physics, Chinese Academy of Sciences",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jun Chen",
+   "affiliation": "Nankai University",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdoulaye Djimde",
+   "affiliation": "University of Science, Techniques and Technologies of Bamako, Mali",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Aster Gebrekirstos",
+   "affiliation": "Center for International Forestry Research (CIFOR) and World Agroforestry (ICRAF) / Erlangen University, Germany",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gustavo Francisco Gonzales",
+   "affiliation": "Universidad Peruana Cayetano Heredia",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Srubabati Goswami",
+   "affiliation": "Physical Research Laboratory, Ahmedabad, India",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Liejin Guo",
+   "affiliation": "State Key Laboratory of Multiphase Flow in Power Engineering",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mara Helena Hutz",
+   "affiliation": "Universidade Federal do Rio Grande do Sul",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pankaj S. Joshi",
+   "affiliation": "Charotar University of Science and Technology",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nadira Dharshani Karunaweera",
+   "affiliation": "Faculty of Medicine, University of Colombo / Harvard University (visitng)",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "A A Mamun",
+   "affiliation": "Jahangirnagar University",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Concepta McManus",
+   "affiliation": "University of Brasilia",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Philippa Musoke",
+   "affiliation": "Makerere University",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juan Pablo Paz",
+   "affiliation": "Ministery of Science Technology and Innovation / Universidad de Buenos Aires, Argentina / CONICET",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Germán Poveda",
+   "affiliation": "Department of Geosciences and Environment, Universidad Nacional de Colombia, Medellín, Colombia",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rubhana Raqib",
+   "affiliation": "icddr,b",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jonah Ratsimbazafy",
+   "affiliation": "Madagascar Primate Research Group (GERP)",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nteranya Sanginga",
+   "affiliation": "International Institute of Tropical Agriculture, Consortium of International Agricultural Research Centers (IITA, CGIAR)",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ali H. Sayed",
+   "affiliation": "École polytechnique fédérale de Lausanne (EPFL)",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zeba Islam Seraj",
+   "affiliation": "University of Dhaka",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ahmad Shaabani",
+   "affiliation": "Shahid Beheshti University",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juma Shabani",
+   "affiliation": "University of Burundi",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Elena Stashenko",
+   "affiliation": "Universidad Industrial de Santander / Cromatography and Mass Spectrometry Center (CROM-MASS) / Research Center for Biomolecules (CIBIMOL)",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Patricia Ann Whitelock",
+   "affiliation": "South African  Astronomical  Observatory / University of Cape Town",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tong Yang",
+   "affiliation": "The Hong Kong Polytechnic University",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guochun Zhao",
+   "affiliation": "The University of Hong Kong / Northwest University",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yongguan Zhu",
+   "affiliation": "Chinese Academy of Sciences",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shiping Zhu",
+   "affiliation": "The Chinese University of Hong Kong, Shenzhen",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Meifang Zhu",
+   "affiliation": "State Key Laboratory of Advanced Fiber Materials, Donghua University",
+   "year": 2021,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hossein Baharvand",
+   "affiliation": "Royan Institute",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sanghamitra Bandyopadhyay",
+   "affiliation": "Indian Statistical Institute",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcia Cristina Bernardes Barbosa",
+   "affiliation": "Universidade Federal do Rio Grande do Sul",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nicholas Budeo Biekpe",
+   "affiliation": "University of Cape Town",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ram Prasad Chaudhary",
+   "affiliation": "Research Centre for Applied Science and Technology, Tribhuvan University, Kirtipur, Nepal",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ye-Guang Chen",
+   "affiliation": "Tsinghua University",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xianhui Chen",
+   "affiliation": "University of Science and Technology of China",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bon-Chu Chung",
+   "affiliation": "Academia Sinica",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed Jamal Deen",
+   "affiliation": "McMaster University, Canada",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rosa Erra-Balsells",
+   "affiliation": "University of Buenos Aires (UBA), Argentina and CONICET (Argentine Science Council)",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed Ali Farag",
+   "affiliation": "1. Faculty of Pharmacy, Cairo University / 2. The American University in Cairo, School of Sciences & Engineering",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Celia Regina Da Silva Garcia",
+   "affiliation": "University of São Paulo",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Glenda Elisabeth Gray",
+   "affiliation": "South African Medical Research Council",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Helge Holden",
+   "affiliation": "Norwegian University of Science and Technology",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zengqian Hou",
+   "affiliation": "National Natural Science Foundation of China",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ru Huang",
+   "affiliation": "Peking University",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "M Jahiruddin",
+   "affiliation": "Bangladesh Agricultural University",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hualiang Jiang",
+   "affiliation": "Shanghai Institute of Materia Medica, Chinese Academy of Sciences",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Young Hee Lee",
+   "affiliation": "Sungkyunkwan University / IBS Center for Integrated Nanostructure Physics",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chih-Yuan (C. Y.) Lu",
+   "affiliation": "Macronix International; National Taiwan University",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Satyajit Mayor",
+   "affiliation": "National Centre for Biological Science Tata Institute for Fundamental Research, bangalore 560065",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lynn Morris",
+   "affiliation": "University of the Witwatersrand",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jane Catherine Ngila",
+   "affiliation": "African Foundation for Women & Youth in Education & STI",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wilson Savino",
+   "affiliation": "Oswaldo Cruz Foundation",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "David Serwadda",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zuowei Shen",
+   "affiliation": "National University of Singapore",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sampath Srinivasan",
+   "affiliation": "Indian Institute of Science, Bangalore, India",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ben Zhong Tang",
+   "affiliation": "The Chinese University of Hong Kong, Shenzhen",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Edson Antonio Ticianelli",
+   "affiliation": "São Carlos Institute of Chemistry - USP",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lam-Son Tran",
+   "affiliation": "Texas Tech University",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luisa Lina Villa",
+   "affiliation": "Faculdade de Medicina, Universidade de São Paulo and Instituto do Câncer do Estado de São Paulo",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhaohui Wu",
+   "affiliation": "Zhejiang University",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lixin Wu",
+   "affiliation": "Qingdao National Laboratory for Marine Science and Technology, QNLM/Ocean University of China, OUC",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yufang Yang",
+   "affiliation": "Institute of Psychology, Chinese Academy of Sciences",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Noemí Elisabet Zaritzky",
+   "affiliation": "University of La Plata / CONICET",
+   "year": 2020,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Naeem Mohamed Abdurrahman",
+   "affiliation": "Department of Nuclear Engineering - University of Tripoli",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Olanike Kudirat Adeyemo",
+   "affiliation": "Department of Veterinary Public Health and Preventive Medicine - University of Ibadan",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bobomurat Ahmedov",
+   "affiliation": "Theoretical Astrophysics Department - Ulugh Beg Astronomical Institute (AI) Uzbekistan",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ahmad Al-Salman",
+   "affiliation": "Department of Mathematics - Yarmouk  University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Emad Yousif Al-Sarraj",
+   "affiliation": "Al-Nahrain University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ousmane Badiane",
+   "affiliation": "International Food Policy Research Institute (IFPRI)",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bounthong Bouahom",
+   "affiliation": "Lao Rubber Association",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mercedes Bustamante",
+   "affiliation": "University of Brasília",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hualan Chen",
+   "affiliation": "Harbin Veterinary Research Institute - Chinese Academy of Agricultural Sciences",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mei-Yin Chou",
+   "affiliation": "Academia Sinica",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Turgay Dalkara",
+   "affiliation": "Institute of Neurological Sciences and Psychiatry - Hacettepe University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ahmed Hassan Fahal",
+   "affiliation": "Mycetoma Research Centre - University of Khartoum",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fuquan Fang",
+   "affiliation": "Department of Mathematics - Capital Normal University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Falguni Guharay",
+   "affiliation": "Universidad Americana UAM Nicaragua",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "He-Feng Huang",
+   "affiliation": "Obstetrics and Gynecology Hospital of Fudan University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anil Kumar Jain",
+   "affiliation": "Department of Computer Science and Engineering - Michigan State University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "JongHae Keum",
+   "affiliation": "Korea Institute for Advanced Study (KIAS)",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yoshiharu Kohayakawa",
+   "affiliation": "Instituto de Matemática e Estatística USP - University of São Paulo, Brazil",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marta Irene Litter",
+   "affiliation": "National Research Council (CONICET) and University of General San Martín",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Leroy F. Liu",
+   "affiliation": "Taipei Medical University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yansui Liu",
+   "affiliation": "Faculty of Geographical Science and Engineering. Henan University; Institute of Geographic Sciences and Natural Resources Research, Chinese Academy of Sciences",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ming Liu",
+   "affiliation": "Fudan University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cristina Hemilse Mandrini",
+   "affiliation": "National Council of Scientific and Technological Research; Instituto de Astronomía y Física del Espacio",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jose Antonio Marengo Orsini",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kevin Marsh",
+   "affiliation": "Nuffield Department of Medicine - Oxford University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mónica Moraes R.",
+   "affiliation": "Instituto de Ecologia, Universidad Mayor de San Andrés & Academia Nacional de Ciencias Bolivia",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Budaraju Srinivasa Murty",
+   "affiliation": "Department of Metallurgical and Materials Engineering - Indian Institute of Technology, Madras",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kapil Hari Paranjape",
+   "affiliation": "Shiv Nadar Institute of Eminence, Delhi-NCR",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thalappil Pradeep",
+   "affiliation": "Department of Chemistry - Indian institute of Technology Madras",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jiuhui Qu",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tanusri Saha-Dasgupta",
+   "affiliation": "S. N. Bose National Centre for Basic Sciences",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mary Catherine Scholes",
+   "affiliation": "School of  Plant and Environmental Sciences - University of the Witwatersrand",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Stephen Simukanga",
+   "affiliation": "Higher Education Authority",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yongjun Tian",
+   "affiliation": "College of Materials Science and Engineering - Yanshan University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Daniel Mario Ugarte",
+   "affiliation": "Instituto de Física “Gleb Wataghin” (IFGW) - Universidade Estadual de Campinas (UNICAMP)",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Umesh Varshney",
+   "affiliation": "Department of Microbiology and Cell Biology - Indian Institute of Science",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Boviengkham Vongdara",
+   "affiliation": "Ministry of Science and Technology",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fuwen Wei",
+   "affiliation": "Institute of Zoology - Chinese Academy of Sciences",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Angela Terezinha de Souza Wyse",
+   "affiliation": "Universidade Federal do rio Grande do Sul (UFRGS)",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hongxing Xu",
+   "affiliation": "School of Physics and Technology, Wuhan University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tao Xu",
+   "affiliation": "University of Chinese Academy of Sciences (UCAS)",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yi Zeng",
+   "affiliation": "National School of Development - Peking University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fusuo Zhang",
+   "affiliation": "National Academy of Agriculture Green Development, China Agricultural University",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tao Zhang",
+   "affiliation": "Chinese Academy of Sciences",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuliang Zhao",
+   "affiliation": "National Center for Nanoscience and Technology",
+   "year": 2019,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Adi Adimurthi",
+   "affiliation": "Tata Institute of Fundamental Research",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bina Agarwal",
+   "affiliation": "Institute of Economic Growth - University of Delhi",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sulayma Albarwani",
+   "affiliation": "Sultan Qaboos University",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gustavo Bruzual",
+   "affiliation": "Instituto de Radioastronomia y Astrofisica (IRyA)",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sylvio Canuto",
+   "affiliation": "Instituto de Física - Universidade de São Paulo",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mei-Hwei Chang",
+   "affiliation": "Department of Pediatrics, College of Medicine - National Taiwan University Hospital",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Amitabha Chattopadhyay",
+   "affiliation": "CSIR-Centre for Cellular and Molecular Biology",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shiyi Chen",
+   "affiliation": "Southern University of Science and Technology",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rajaa Cherkaoui El Moursli",
+   "affiliation": "Faculty of Sciences - Université Mohammed V in Rabat",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fanny Miu-Ching Cheung",
+   "affiliation": "The Chinese University of Hong Kong",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sun-Lin Chung",
+   "affiliation": "Institute of Earth Sciences - Academia Sinica",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "James Collins",
+   "affiliation": "Massachusetts Institute of Technology (MIT)",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Felix Dapare Dakora",
+   "affiliation": "Tshwane University of Technology and African Academy of Sciences",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lorenzo Justiniano Diaz Casado",
+   "affiliation": "Departamento de Matematica PUC-Rio",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anantha Duraiappah",
+   "affiliation": "IISDS-UCSI University, Kuala Lumpur, Malaysia",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Askar Dzhumadil'daev",
+   "affiliation": "Institute of Mathematics - Academy of Sciences of Kazakhstan",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qihuang Gong",
+   "affiliation": "School of Physics - Peking University",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhengtang Guo",
+   "affiliation": "Institute of Geology and Geophysics - Chinese Academy of Sciences",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Buxing Han",
+   "affiliation": "Institute of Chemistry - Chinese Academy of Sciences",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lusheng Huang",
+   "affiliation": "Jiangxi Agricultural University",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luna Kamau",
+   "affiliation": "Centre for Biotechnology Research and Development, Kenya Medical Research Institute",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lakshmi Mannepalli Kantam",
+   "affiliation": "Department of Chemical Engineering - Institute of Chemical Technology",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Emmanuel Kasimbazi",
+   "affiliation": "School of Law - Makerere University",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sami Ahmed Khalid",
+   "affiliation": "Faculty of Pharmacy - University of Science & Technology",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Haseena Khan",
+   "affiliation": "University Professor and Director, Asian University of Women-AMR Center (AARC)  Asian University for Women, Chittagong, Bangladesh",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Viswanathan Kumaran",
+   "affiliation": "Department of Chemical Engineering - Indian Institute of Science",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wen-Hwa Lee",
+   "affiliation": "China Medical University",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rose Leke Gana Fomban",
+   "affiliation": "Immunology Laboratory -Biotechnology Center,  University of Yaounde I",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yunqi Liu",
+   "affiliation": "Institute of Chemistry - Chinese Academy of Sciences",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Susana Lizano",
+   "affiliation": "Instituto de Radioastronomía y Astrofísica",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shabir Ahmed Madhi",
+   "affiliation": "University of the Witwatersrand",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pablo A. Marquet",
+   "affiliation": "Departamento de Ecología - Pontificia Universidad Católica de Chile",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos Frederico Martins Menck",
+   "affiliation": "Depto. de Microbiologia - Universidade de São Paulo",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shiraz Minwalla",
+   "affiliation": "Tata Institute of Fundamental Research",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kit Fai Pun",
+   "affiliation": "Industrial Engineering Office - The University of the West Indies",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jagannatha Kosagisharaf Rao",
+   "affiliation": "Koneru Lakshmaiah Education Foundation - KL University",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Siddhartha Roy",
+   "affiliation": "Department of Biophysics - Bose Institute",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Utkir Rozikov",
+   "affiliation": "V.I.Romanovskii Institute of Mathematics, Tashkent.",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Varun Sahni",
+   "affiliation": "Inter-University Centre for Astronomy and Astrophysics",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sudeshna Sinha",
+   "affiliation": "Department of Physical Sciences - Indian Institute of Science Education and Research",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Idah Sithole-Niang",
+   "affiliation": "University of Zimbabwe",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Inez Slamet-Loedin",
+   "affiliation": "International Rice Research Institute",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nils Christian Stenseth",
+   "affiliation": "The Centre for Ecological and Evolutionary Synthesis (CEES) - University of Oslo",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jennifer Ann Thomson",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Siu Mui Tsai",
+   "affiliation": "University of São Paulo",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cesar Gomes Victora",
+   "affiliation": "International Center for Equity in Health - Universidade Federal de Pelotas",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sandhya Visweswariah",
+   "affiliation": "Department of Molecular Reproduction, Development and Genetics - Indian Institute of Science",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Roberto Juan José Williams",
+   "affiliation": "INTEMA - Universidad Nacional de Mar del Plata – CONICET",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xin-Cheng Xie",
+   "affiliation": "School of Physics - Peking University",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Siamak Yassemi",
+   "affiliation": "Department of Mathematics, University of Purdue",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xu Zhang",
+   "affiliation": "Institute of Neuroscience - Chinese Academy of Sciences",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiangyu Zhou",
+   "affiliation": "Institute of Mathematics - Chinese Academy of Sciences",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qi Zhou",
+   "affiliation": "Institute of Zoology - Chinese Academy of Sciences",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhigang Zou",
+   "affiliation": "Nanjing University",
+   "year": 2018,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Moh'd Ahmad Mohammad Al-Nimr",
+   "affiliation": "jordan university of science and technology",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nahid Ali",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "David Justin Bakibinga",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Eliete Bouskela",
+   "affiliation": "State University of Rio de Janeiro",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "XiaoFeng Cao",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fahu Chen",
+   "affiliation": "Institute of Tibetan Plateau Research, Chinese Academy of Sciences",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ann-Shyn Chiang",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Arnab Rai Choudhuri",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yun-han Chu",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juan Carlos De los Reyes",
+   "affiliation": "MODEMAT Research Center for Mathematical Modeling and Optimization",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Demel Teketay Fanta",
+   "affiliation": "College of Natural and Computational Sciences, Addis Ababa University",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Valderez P. Ferreira",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Terrence Forrester",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Martin Grötschel",
+   "affiliation": "Technische Universität Berlin, Berlin, Germany",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sudesh Kaur Khanduja",
+   "affiliation": "IISER Mohali and Panjab university, Chandigarh",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paramjit Khurana",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Markku Tapio Kulmala",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Peng Li",
+   "affiliation": "Tsinghua University",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chao-Jun Li",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Weimin Liu",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gaoqing (Max) Lu",
+   "affiliation": "The University of Wollongong",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Arturo Menchaca-Rocha",
+   "affiliation": "Instituto de Física – Universidad Nacional Autónoma de México – A.P. 20-364, Mexico City – México",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nikhil Ranjan Pal",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Enrique Pujals",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Upadrasta Ramamurty",
+   "affiliation": "Indian Institute of Science",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Madhubala Rentala",
+   "affiliation": "Jawaharlal Nehru University, India / Centre for Infectious diseases, Seattle, USA",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcelo Rubinstein",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vinod Kumar Singh",
+   "affiliation": "IIT Kanpur",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Weihong Tan",
+   "affiliation": "Hunan University",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sandip Trivedi",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Najoua Turki Kamoun",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vera Lúcia da Silva Valente Gaiesky",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rajeev Kumar Varshney",
+   "affiliation": "Murdoch University, Australia",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yifang Wang",
+   "affiliation": "Institute of High Energy Physics, Chinese Academy of Sciences",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wei Hua Wang",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tlektes Yespolov",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jihong Yu",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pingwen Zhang",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiaoying Zheng",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Quarraisha Abdool Karim",
+   "affiliation": "Centre for the AIDS Programme of Research in South Africa (CAPRISA)",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wasim Ahmad",
+   "affiliation": "Quaid-i-Azam University, Islamabad",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ayyappanpillai Ajayaghosh",
+   "affiliation": "CSIR-National Institute for Interdisciplinary Science and Technology, Thiruvananthapuram, India",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Samit Chattopadhyay",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guanrong (Ron) Chen",
+   "affiliation": "City University of Hong Kong",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yongchuan (William) Chen",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Deliang Chen",
+   "affiliation": "University of Gothenburg",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Virgínia Sampaio Teixeira Ciminelli",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gisela Concepcion",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ingrid Daubechies",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jian Ding",
+   "affiliation": "Shanghai Institute of Materia Medica, CAS",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Adnan Enshassi",
+   "affiliation": "TU Berlin",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Debora Foguel",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Andre Gingrich",
+   "affiliation": "Austrian Academy of Sciences (Full Member), The British Academy (Corresponding Fellow), The Royal Swedish Academy of Sciences (Foreign Member)",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rajesh Gopakumar",
+   "affiliation": "International Centre for Theoretical Sciences (ICTS-TIFR)",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jian-Fang Gui",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gaiti Hasan",
+   "affiliation": "National Centre for Biological Sciences and CHINTA, TCG-Crest",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yongmiao Hong",
+   "affiliation": "Chinese Academy of Sciences; University of Chinese Academy of Sciences",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chanda J. Jog",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Segenet Kelemu",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jacques Lepine",
+   "affiliation": "University of São Paulo",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shushen Li",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhongfan Liu",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Indranil Manna",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jean Claude Nganou Mbanya",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ali Akbar Moosavi-Movahedi",
+   "affiliation": "Institute of Biochemistry and Biophysics – University of Tehran – Tehran – Iran",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ramesh Narayan",
+   "affiliation": "Harvard University",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Francisca Nneka Okeke",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Aniruddha Bhalchandra Pandit",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rahul Pandit",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Harold Vincent Poor",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gabriel Adrián Rabinovich",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Milan K. Sanyal",
+   "affiliation": "Saha Institute of Nuclear Physics",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Amit Sharma",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yong Shi",
+   "affiliation": "Chinese Academy of Sciences",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ranbir Chander Sobti",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shyam Sundar",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kalulu Taba",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tao Xiang",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yi Xie",
+   "affiliation": "University of Science and Technology of China",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jing Yu",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yaxiang Yuan",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hongjie Zhang",
+   "affiliation": "Department of Chemistry, Tsinghua University",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhonghe Zhou",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ibrokhim Abdurakhmonov",
+   "affiliation": "Ministry of Agriculture of the Republic of  Uzbekistan",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sabah Ahmed Abdul-Wahab Al-Sulaiman",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Trevor Alleyne",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Samir Kumar Brahmachari",
+   "affiliation": "CSIR-Institute of Genomics & Integrative Biology",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Siva Ram Murthy Chebiyyam",
+   "affiliation": "Indian Institute of Technology Hyderabad",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hui-Ming Cheng",
+   "affiliation": "Shenyang National Laboratory for Materials Science, Institute of Metal Research, CAS; Institute of Technology for Carbon Neutrality, Shenzhen Institute of Advanced Technology, CAS",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fernando de Queiroz Cunha",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Swapan Kumar Datta",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ana Belen Elgoyhen",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sarah Feresu",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fu (George) Gao",
+   "affiliation": "Institute of Microbiology, Chinese Academy of Sciences (CAS)",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maria Fatima Grossi de Sá",
+   "affiliation": "Embrapa Genetic Resources and Biotechnology",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bin Han",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nianzhi Jiao",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chung-Ming Kuan",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Reiko Kuroda",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ker-Chau Li",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yadong Li",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wolfgang Lutz",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yunus Daud Mgaya",
+   "affiliation": "University of Dar es Salaam",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Igor-Felix Mirabel",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sunil Mukhi",
+   "affiliation": "IISER Pune",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rana Ellen Munns",
+   "affiliation": "University of Western Australia",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Theonest Kahangwa Mutabingwa",
+   "affiliation": "Hubert Kairuki Memorial University",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gaston Mandata N'Guerekata",
+   "affiliation": "Morgan State University",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Samira Omar Asem",
+   "affiliation": "Kuwait Institute for Scientific Research (Retired)",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "József Pálinkás",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Swapan Kumar Pati",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcos Assunção Pimenta",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Santiago Ron",
+   "affiliation": "Pontificia Universidad Católica del Ecuador",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Poonam Salotra",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dinakar M. Salunke",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chandrima Shaha",
+   "affiliation": "Indian Institute of Chemical Biology, Kolkata",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vasudevan Srinivas",
+   "affiliation": "University at Buffalo - SUNY",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tieniu Tan",
+   "affiliation": "Nanjing University and CAS Institute of Automation",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhongqun Tian",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ming-Daw Tsai",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yue-Liang Wu",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anton Zeilinger",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mingguo Zhai",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Linxiu Zhang",
+   "affiliation": "United Nations Environment Programme-International Ecosystem Management Partnership",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jincai Zhao",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ali M. Abbasov",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Christian Amatore",
+   "affiliation": "Centre national de la recherche scientifique-Ecole Normale Supérieure Paris-Paris Sciences Lettres University",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abraham Aseffa",
+   "affiliation": "Armauer Hansen Research Institute (AHRI)",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ricardo Antunes de Azevedo",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mauricio L. Barreto",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kaushik Basu",
+   "affiliation": "Cornell University",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nathan Berkovits",
+   "affiliation": "ICTP-SAIFR/IFT-UNESP",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Eduardo Luiz Damiani Bica",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vanderlan da Silva Bolzani",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pratim Kumar Chattaraj",
+   "affiliation": "S.N.Bose National Center for Basic Sciences",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kathryn Song Eng Cheah",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiao-Ming Chen",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Soo-Chen Cheng",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Adalberto Fazzio",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anamaría Font",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Song Gao",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anwar-ul Hassan Gilani",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Takashi Gojobori",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tao-Shih Hsieh",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jikun Huang",
+   "affiliation": "China Center for Agricultural Policy, School of Advanced Agricultural Sciences, Peking University",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chennupati Jagadish",
+   "affiliation": "Australian National University",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Alexander Wilhelm Armin Kellner",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zeyaur Rahman Khan",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jitendra Paul Khurana",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anurag Kumar",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luiz Drude Lacerda",
+   "affiliation": "Universidade Federal do Ceara",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sang Yup Lee",
+   "affiliation": "Korea Advanced institute of Science and Technology (KAIST)",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shih-Chang Lee",
+   "affiliation": "Institute of Physics, Academia Sinica",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shaw Chen Liu",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuk Ming Dennis Lo",
+   "affiliation": "The Chinese University of Hong Kong",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Artur Oscar Lopes",
+   "affiliation": "UFRGS",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juan Martin Maldacena",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ranjan Kumar Mallik",
+   "affiliation": "Indian Institute of Technology Delhi",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Deepak Mathur",
+   "affiliation": "Tata Institute of Fundamental Research",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Evelyne Isaack Mbede",
+   "affiliation": "School of Mines and Geosciences, University of Dar es Salaam",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Narinder Kumar Mehra",
+   "affiliation": "Vice President (international affairs), India National Science Academy",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hong Mei",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Viswanathan Mohan",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Helena B. Nader",
+   "affiliation": "Federal University of São Paulo (UNIFESP) and Brazilian Academy of Science (ABC).",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Quoc Khanh Phan",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hoang Xuan Phu",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Martyn Poliakoff",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "David Ruffolo",
+   "affiliation": "Mahidol University",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sreedharan Krishnakumari Satheesh",
+   "affiliation": "Indian Institute of Science",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Papa Abdoulaye Seck",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bao-Gen Shen",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ivan Shestakov",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bhim Singh",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raman Sukumar",
+   "affiliation": "Indian Institute of Science",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "He Tian",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jayant Udgaonkar",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuxian Zhu",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shaukat Ali Abdulrazak",
+   "affiliation": "State Department for Science, Research and Innovation, Office of Prime Cabinet Secretary.",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Manindra Agrawal",
+   "affiliation": "IIT Kanpur",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Victor O. Anosa",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Soumitro Banerjee",
+   "affiliation": "Indian Institute of Science Education & Research, Kolkata, India",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Santanu Bhattacharya",
+   "affiliation": "Indian Institute of Science, Bangalore, India",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vivek Shripad Borkar",
+   "affiliation": "Indian Institute of Technology Bombay",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jianping Chen",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shih-I Chu",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Renato Machado Cotta",
+   "affiliation": "Federal University of Rio de Janeiro",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Roberto Dall'Agnol",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sebsebe Demissew",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jairton Dupont",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Daan Frenkel",
+   "affiliation": "University of Cambridge",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bo-Jie Fu",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hong-Jun Gao",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zulma N. Gasparini",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Huadong Guo",
+   "affiliation": "Institute of Remote Sensing and Digital Earth, Chinese Academy of Sciences",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anil Kumar Gupta",
+   "affiliation": "Indian Institute of Technology Kharagpur",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abramo Hefez",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fan Fan Hou",
+   "affiliation": "Nanfang Hospital, Southern Medical University",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chenming Hu",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guibin Jiang",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lei Jiang",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ya-Qiu Jin",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ishenkumba A. Kahwa",
+   "affiliation": "The University of the West Indies, Mona Campus, Jamaica.",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Le Kang",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kung-Yee Liang",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yonglong Lu",
+   "affiliation": "Xiamen University/ Chinese Academy of Sciences",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Magdy Madkour",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos Gustavo (Tamm de Araujo) Moreira",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Valakunja Nagaraja",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ce-Wen Nan",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vincent Olusegun Sowemimo Olunloyo",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Noriko Osumi",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jian-Wei Pan",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Stuart Stephen Papworth Parkin",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Echur Varadadesikan Sampathkumaran",
+   "affiliation": "HBCSE, Tata Institute of Fundamental Research",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nelson K. Sewankambo",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hong-Bing Shu",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdel Nasser Tawfik",
+   "affiliation": "Future University in Egypt",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mauro M. Teixeira",
+   "affiliation": "Department of Biochemistry and Immunology, Institute of Biological Sciences, Universidade Federal de Minas Gerais",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anibal E. Vercesi",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kuan Wang",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lu-Hai Wang",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hong Kun Xu",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chun-Hua Yan",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hilário Alencar da Silva",
+   "affiliation": "Universidade Federal de Alagoas",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ohara Augusto",
+   "affiliation": "Departamento de Bioquímica, Instituto de Química, Universidade de São Paulo",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Neela Badrie",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xinhe Bao",
+   "affiliation": "University of Science and Technology of China",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mostapha Bousmina",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "María Ester Brandan",
+   "affiliation": "Instituto de Física, Universidad Nacional Autónoma de México",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos Henrique Brito Cruz",
+   "affiliation": "University of Campinas, Unicamp",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pinakpani Chakrabarti",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wen-Chang Chang",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shih-Lin Chang",
+   "affiliation": "National Synchrotron Radiation Research Center/National Tsing Hua University",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bidyut Baran Chaudhuri",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pei-Jer Chen",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kanchan Chopra",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anthony Clayton",
+   "affiliation": "Institute for Sustainable Development, University of the West Indies",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lourdes J. Cruz",
+   "affiliation": "Marine Science Institute, University of the Philippines",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hala El-Khozondar",
+   "affiliation": "Islamic University of Gaza",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jill Margaret Farrant",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Harald Fuchs",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ratna Ghosh",
+   "affiliation": "McGill University",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Felipe Guhl",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lê Tuân Hoa",
+   "affiliation": "Institute of Mathematics, Vietnam Academy of Science and Technology (IM-VAST)",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hulikal R. Krishnamurthy",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuan-Pern Lee",
+   "affiliation": "National Yang Ming Chiao Tung University",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wenjuan Lin",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Partha Pratim Majumder",
+   "affiliation": "Indian Statistical Institute (ISI) and John C. Martin Center for Liver Research & Innovations (JCMLRI)",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Roberto Jorge Miatello",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mansourou Moudachirou",
+   "affiliation": "Académie nationale des sciences, arts et lettres du Bénin",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Glaucius Oliva",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sérgio Costa Oliveira",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guntupalli V.R. Prasad",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Firdausi Qadri",
+   "affiliation": "icddr,b",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Suryanarayana Sastry Ramasesha",
+   "affiliation": "Indian Institute of Science, Bengaluru, India",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thaisa Storchi-Bergmann",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chang-Pu Sun",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Narendra Tuteja",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shouyang Wang",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hongyang Wang",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ningsheng Xu",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Andrew Chi-Chih Yao",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Edgar Dutra Zanotto",
+   "affiliation": "FEDERAL UNIVERSITY OF SÃO CARLOS",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guo-ping Zhao",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yong-fei Zheng",
+   "affiliation": "University of Science and Technology of China",
+   "year": 2011,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Salma Muhammed Zahran Al-Kindy",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Virgílio Augusto F. Almeida",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sabah AlMomin",
+   "affiliation": "Kuwait Institute for Scientific Research",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paulo Arruda",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Berhane Asfaw",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Francisco Baralle",
+   "affiliation": "Italian Liver Disease Foundation",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Saouma BouJaoude",
+   "affiliation": "American University of Beirut",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Akhil R. Chakravarty",
+   "affiliation": "Indian Institute of Science",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cyrus Chin-Yi Chu",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiangqun Cui",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sandra Myrna Diaz",
+   "affiliation": "Instituto Multidisciplinario de Biología Vegetal (IMBIV)",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shoushan Fan",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xin Fang",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fernando Galembeck",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ricardo T. Gazzinelli",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Swapan Kumar Ghosh",
+   "affiliation": "UM-DAE-Centre for Excellence in Basic Sciences, University of Mumbai, Kalina Campus, Santacruz (East), Mumbai 400098, India",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Eric Goles",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tasawar Hayat",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lin He",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kong Luen Heong",
+   "affiliation": "Zhejiang University, Hangzhou, CHINA / Universiti Putra Malaysia",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paul Ho",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Haiyan Hu",
+   "affiliation": "Beijing Institute of Technology",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Asma Ismail",
+   "affiliation": "Academy of Sciences Malaysia",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jonathan David Jansen",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Afaf Kamal-Eldin",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Timoléon Crépin Kofané",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Belita Koiller",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Panganamala Ramana Kumar",
+   "affiliation": "Texas A&M University",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Claudio Landim",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hugo J.F. Maccioni",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wendimagegn Mammo Deneke",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tshilidzi Marwala",
+   "affiliation": "UN University",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Naba Kumar Mondal",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "K. Muniyappa",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fernando Quevedo",
+   "affiliation": "University of Cambridge",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ashutosh Sharma",
+   "affiliation": "Indian Institute of Technology Kanpur",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcio Gomes Soares",
+   "affiliation": "Universidade Federal de Minas Gerais",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Soroosh Sorooshian",
+   "affiliation": "University of California, Irvine",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shuk-yin Tong",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ovid Jyh-Lang Tzeng",
+   "affiliation": "National Chiao Tung University",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Krishnaswamy VijayRaghavan",
+   "affiliation": "National Centre for Biological Sciences, Tata Institute of Fundamental Research, Bangalore 560065, India",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Li-Jun Wan",
+   "affiliation": "Institute of Chemistry, Chinese Academy of Sciences, China",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kenneth K. Wu",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ganapati Dadasaheb Yadav",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Meng-Chao Yao",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anthony Gar-On Yeh",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Khatijah Mohamad Yusoff",
+   "affiliation": "Universiti Putra Malaysia",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dongyuan Zhao",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jindong Zhao",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiaojing Zheng",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Weijian Zhou",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wen-ying Zhuang",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Salim Abdool Karim",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Asad Abidi",
+   "affiliation": "University of California, Los Angeles",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paulo Artaxo",
+   "affiliation": "University of São Paulo",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vanderelei Bagnato",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raymundo Bautista Ramos",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Roger Beachy",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rajendra Bhatia",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maria Manuela Carneiro da Cunha",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Arcadio Alberto Cerda",
+   "affiliation": "University of Talca",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "M. Thameur Chaibi",
+   "affiliation": "National Institute for Research in Rural Engineering Water and Forestry",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ali Hani Chamseddine",
+   "affiliation": "Physics Department",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vadapalli Chandrasekhar",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lin Chen",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mu-Fa Chen",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lih Juann Chen",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anusuya Chinsamy-Turan",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anna Coutsoudis",
+   "affiliation": "University of KwaZulu-Natal",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Robin Crewe",
+   "affiliation": "University of Pretyoria",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shrikrishna Gopalrao Dani",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nelson Francisco Favilla Ebecken",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jean-Pierre Onvêhoun Ezin",
+   "affiliation": "Université d'Abomey-Calavi, Institut de Mathématiques et de Sciences Physiques",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bhupendra Nath Goswami",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guang-Can Guo",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cecilia Hidalgo",
+   "affiliation": "Faculty of Medicine, Universidad de Chile",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muthusamy Lakshmanan",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wen-Hsiung Li",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdoulaye Mando",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bengt Nordén",
+   "affiliation": "Chemistry at Chalmers University of Technology",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tebello Nyokong",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Esther Orozco",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammad Qaiser",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohan Chintalagiri Rao",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Klaus Reichardt",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Srinivas K. Saidapur",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Benjamin R. Scharifker",
+   "affiliation": "Universidad Simón Bolívar, Academia de Ciencias Físicas, Matemáticas y Naturales",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Che-Kun Shen",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yunyu Shi",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rudrapatna Kallikote Shyamasundar",
+   "affiliation": "IIT Bombay",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Alcides Nobrega Sial",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Peter Alexander Singer",
+   "affiliation": "WHO",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Akhilesh Kumar Tyagi",
+   "affiliation": "Department of Plant Molecular Biology, University of Delhi, South Campus, New Delhi 110021, India",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Brenda Diana Wingfield",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Richard N. Zare",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Daoben Zhu",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lilliam Margarita Alvarez Díaz",
+   "affiliation": "Cuban Academy of Sciences",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ganapathy Baskaran",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Endashaw Bekele",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tom Blundell",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yong Cao",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tavarekere Kalliah Chandrashekar",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiao-Ya Chen",
+   "affiliation": "Institute of Plant Physiology and Ecology – Shanghai Institutes for Biological Sciences – Chinese Academy of Sciences",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ermias Dagne",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vijay Prasad Dimri",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shumin Duan",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ruy Exel",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jingyun Fang",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rashid A. Ganeev",
+   "affiliation": "Institute for Advanced Studies at New Uzbekistan University",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Narinder Kumar Gupta",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ramakrishna Vijayacharya Hosur",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jyeshtharaj B. Joshi",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Der-Tsai Lee",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pierre-Louis Lions",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Depei Liu",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yiming Long",
+   "affiliation": "Chern Institute of Mathematics, Nankai University",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos J.P. Lucena",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shengming Ma",
+   "affiliation": "Fudan University",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sean Alistair McDowell",
+   "affiliation": "The University of the West Indies, Cave Hill Campus, Barbados",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lucia Mendonça Previato",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anming Meng",
+   "affiliation": "Tsinghua University School of Life Sciences",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos Medicis Morel",
+   "affiliation": "Oswaldo Cruz Foundation (Fiocruz), Ministry of Health of Brazil",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vivaldo Moura-Neto",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Van C. Mow",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mu Mu",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Syed Wajih Ahmad Naqvi",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sergio Danilo Junho Pena",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ramakrishna Ramaswamy",
+   "affiliation": "IISER Berhampur",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sune Svanberg",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Enge Wang",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Huanming Yang",
+   "affiliation": "BGI-Shenzhen",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pan-Chyr Yang",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yi-Xin Zeng",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jie Zhang",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos Antonio Balseiro",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Srikumar Banerjee",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Beatriz Leonor Silveira Barbuy",
+   "affiliation": "Universidade de São Paulo",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dipankar Chatterji",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chi-Ming Che",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sai-Juan Chen",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chien-Te Chen",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Philippe G. Ciarlet",
+   "affiliation": "Hong Kong Institute for Advanced Study, City University of Hong Kong",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdallah Salim Said Daar",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chandan Dasgupta",
+   "affiliation": "Indian Institute of Science",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Somnath Dasgupta",
+   "affiliation": "Indian Statistical Institute",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rongxiang Fang",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shah Mohammad Faruque",
+   "affiliation": "Independent University Bangladesh (IUB)",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mirtha María Flawiá de Torres",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jamts Garidkhuu",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "David Gross",
+   "affiliation": "KITP, University of California Santa Barbara",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Heba Handoussa",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Baiyun Huang",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muntaser Eltayeb Ibrahim",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Typhoon Lee",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yan-Hwa Lee Wu",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nelson Maculan",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maria José Pacifico",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed Iqbal Parker",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Arogyaswami Joseph Paulraj",
+   "affiliation": "Stanford University",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Samuel George Philander",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Elibio Leopoldo Rech",
+   "affiliation": "Embrapa Genetic Resources and Biotechnology",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Martin John Rees",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cristian Samper",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dipankar Das Sarma",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mojtaba Shamsipur",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "João Steiner",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pieter S. Steyn",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mriganka Sur",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Horacio F. Vanegas",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vicente Verez Bencomo",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chi-Huey Wong",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhiqin Xu",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marco Antonio Zago",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ya-Ping Zhang",
+   "affiliation": "Chinese Academy of Sciences",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jing Zhu",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mustansir Barma",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zohra Ben Lakhdar-Akrout",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Richard Catlow",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Virander Singh Chauhan",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuan-Tsong Chen",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Michael Tran Clegg",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Trong Thi Dao",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zixin Deng",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Deepak Dhar",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhongli Ding",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ayse Erzan",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Krishnarajanagar Nagapa Ganesh",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rajinder Jeet Hans-Gill",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jorge Kalil",
+   "affiliation": "School of Medicine - São Paulo University - USP / Heart Institute (InCor) / Institute of Investigation in Immunology (iii-INCT)",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kiyoshi Kurokawa",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Michael M.C. Lai",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cato Thomas Laurencin",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shuit-Tong Lee",
+   "affiliation": "Institute of Functional Nano and Soft Materials",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lou-Chuang Lee",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tai-Ping Liu",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos Afonso Nobre",
+   "affiliation": "University of São Paulo, Brazil",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Timothy Uzochukwu Obi",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sang-Dai Park",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Agepati Srinivasa Raghavendra",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Elisa Reis",
+   "affiliation": "Federal University pf Rio de Janeiro",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shiv Kumar Sarin",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jerson L. Silva",
+   "affiliation": "Universidade Federal do Rio de Janeiro",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mandyam Veerambudi Srinivasan",
+   "affiliation": "The Queensland Brain Institute, University of Queensland",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mauricio Terrones",
+   "affiliation": "The Pennsylvania State University",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chuanyi Tu",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bishal Nath Upreti",
+   "affiliation": "Nepal Academy of Science and Technology (NAST)/ Tribhuvan University (Retired)",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dora Fix Ventura",
+   "affiliation": "Institute of Psychology, University of São Paulo, São Paulo, SP, Brazil",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Spenta Rustom Wadia",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "En-Duo Wang",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jhillu Singh Yadav",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vivian Wing-Wah Yam",
+   "affiliation": "Department of Chemistry, The University of Hong Kong",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xiongli Yang",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kan Zhang",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juan Alfonso Asenjo",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luis Héctor Barbeito Erba",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dipankar Chakravorty",
+   "affiliation": "Indian Association for the Cultivation of Science Kolkata 700032",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chien-Jen Chen",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Han-Fu Chen",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcos Dajczer",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Veena Das",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cid Bartolomeu de Araújo",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Reinaldo DiPolo Aleman",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Adel El Sayed Tawfik El-Beltagy",
+   "affiliation": "International Dryland Development Commission (IDDC)",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cheng Fang",
+   "affiliation": "Nanjing University",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rodolfo Gambini",
+   "affiliation": "Universidad de la República del Uruguay",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bing-Lin Gu",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fuchu He",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maochun Hong",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mahir Saleh Hussein",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Monty Patrick Jones",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Can Li",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Justin Yifu Lin",
+   "affiliation": "Institute of New Structural Economics, Peking University",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kopin Liu",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bindu Nath Lohani",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Servet Martinez Aguilera",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Romain Murenzi",
+   "affiliation": "Worcester Polytechnic Institute (WPI)",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Octavio Paredes-Lopez",
+   "affiliation": "Laboratory of Food Molecular Biotechnology, Center for Research and Advanced Studies of the National Polytechnic Institute (CINVESTAV)",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Manuel Elkin Patarroyo-Murillo",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Veerabhadran Ramanathan",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wanigasekara Daya Ratnasooriya",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Afsaneh Safavi",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ashok Sahni",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Narayanasami Sathyamurthy",
+   "affiliation": "Indian Institute of Science Education and Research Mohali",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yaolin Shi",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Frank Hsia-San Shu",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sudhir Kumar Sopory",
+   "affiliation": "International Center for Genetic Engineering and Biotechnology, New Delhi India",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Keti Tenenblat",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhizhen (Chih-Chen) Wang",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Andrew H.-J. Wang",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lan Wen",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Su-May Yu",
+   "affiliation": "Academia Sinica",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rixiang Zhu",
+   "affiliation": "Institute of Geology and Geophysics, Chinese Academy of Sciences",
+   "year": 2005,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Najib Mohd Hadi Al Khaja",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fayzah M.A. Al-Kharafi",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mary Therese Kalin Arroyo",
+   "affiliation": "Institute of Ecology and Biodiversity (IEB)",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mogessie Ashenafi",
+   "affiliation": "Addis Ababa University",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Louis Jean Claude Autrey",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Biman Bagchi",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "João Lucas Marques Barbosa",
+   "affiliation": "UNIVERSIDADE FEDERAL DO CEARA",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xavier Caicedo",
+   "affiliation": "Los Andes University, Bogotá",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juan Carlos Castilla Zenobi",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "George Ellis",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ting-Dong Fu",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jitendra Nath Goswami",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Celso Grebogi",
+   "affiliation": "University of Aberdeen",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yawovi Mawuena Dieudonne Gumedzoe",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Huy Khoai Ha",
+   "affiliation": "Thang Long University, Hanoi, Vietnam",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Asaf Haji Oglu Hajiyev",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Riyad Yousif Hamzah",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qide (Chide) Han",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hans Rudolf Herren",
+   "affiliation": "Millennium Institute",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luis Rafael Herrera-Estrella",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tuan-Hua David Ho",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jianguo Hou",
+   "affiliation": "Chinese Academy of Sciences (CAS)",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mahouton Norbert Hounkonnou",
+   "affiliation": "University of Abomey-Calavi",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Malek G.M. Hussain",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nancy Yuk-Yu Ip",
+   "affiliation": "The Hong Kong University of Science and Technology",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Keramatollah Izadpanah-Jahromi",
+   "affiliation": "Shiraz University",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Eluvathingal Devassy Jemmis",
+   "affiliation": "Indian Institute of Science",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Michael Lawrence Klein",
+   "affiliation": "Temple University",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jiayang Li",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chao-Han Liu",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ke Lu",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jane Lubchenco",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Reza Malekzadeh",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Peter Ndimbirwe Mugyenyi",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sospeter Mwijarubi Muhongo",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mathur Ramabhadrashastry Narasimha Murthy",
+   "affiliation": "Indian Institute of Science",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gopinath Balakrish Nair",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raúl Alejandro Padrón",
+   "affiliation": "Professor, Department of Radiology, Division of Cell Biology and Imaging, University of Massachusetts Chan Medical School, Worcester, Massachusetts, U.S.A.",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shie-Ming Peng",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dahe Qin",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rafael Radi",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zihe Rao",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sergio Rezende",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ashoke Sen",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jameson Henry Seyani",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammed Musa Shabat",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdul Rauf Shakoori",
+   "affiliation": "School of Biological Sciences, University of the Punjab",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ashok Kumar Singhvi",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Subra Suresh",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vincent Ngwang Tanya",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Humberto Terrones",
+   "affiliation": "Rensselaer Polytechnic Institute",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vincent Pryde Kehdingha Titanji",
+   "affiliation": "University of Buea",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jaime Urrutia-Fucugauchi",
+   "affiliation": "Universidad Nacional Autonoma de Mexico",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Henry Nai Ching Wong",
+   "affiliation": "The Chinese University of Hong Kong (Shenzhen)",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maw-Kuen Wu",
+   "affiliation": "Institute of Physics, Academia Sinica",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhizhan Xu",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wei Yang",
+   "affiliation": "Zhejiang University",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mayana Zatz",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Howard Alper",
+   "affiliation": "University of Ottawa",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ashima Anand",
+   "affiliation": "Vallabhbhai Patel Chest Institute, Delhi University, Delhi, India",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Aloisio Pessoa de Araújo",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hessamaddin Arfaei",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muhammad Ashraf",
+   "affiliation": "The University of Lahore",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shavkat Abdullaevich Ayupov",
+   "affiliation": "Uzbekistan Academy of Sciences",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Akiça (Akissa) Bahri",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Narayanaswamy Balakrishnan",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Antonio Carlos Campos de Carvalho",
+   "affiliation": "Federal University of Rio de Janeiro",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Antonio de la Peña",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bidyendu Mohan Deb",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dorj Dorjnamjaa",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Julio Angel Fernández Alves",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nirmal Kumar Ganguly",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Laxmi Chand Gupta",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammad Osman Hassan",
+   "affiliation": "Canadian Health Centre",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rabia Hussain",
+   "affiliation": "The Aga Khan University",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ali Kaveh",
+   "affiliation": "Iran University of Science and Technology",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hameed Ahmed Khan",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muhammad Ajmal Khan",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yong Hae Kim",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kamala Krishnaswamy",
+   "affiliation": "National  Institute of Nutrition",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jinghai Li",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ulmas Mirsaidov",
+   "affiliation": "Chemical, Biological, Radiological, and  Nuclear Safety & Security Agency of Tajikistan",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhong-Can Ou-Yang",
+   "affiliation": "Institute of Theoretical Physics, CAS",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ziyuan Ouyang",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dalim Kumar Paul",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Fernando Perez",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Batmanathan Dayanand Reddy",
+   "affiliation": "University of Cape Town",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ranulfo Romo",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Antonio Seade Kuri",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tej Pal Singh",
+   "affiliation": "All India Institute of Medical Sciences, New Delhi",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Avadhesha Surolia",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bhen Sikina Toguebaye",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Desh Pal Singh Verma",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ruren Xu",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jasem M. Abdul-Salam",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guoxiang Ai",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos Alberto Aragão de Carvalho",
+   "affiliation": "Finep - Agency of the Brazilian Ministry of Science, Technology and Innovation - MCTI",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ahmed Abdullah Azad",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luiz Bevilacqua",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Esper Abrão Cavalheiro",
+   "affiliation": "Escola Paulista de Medicina/Universidade Federal de São Paulo",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Je-Geun Chi",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muhammad Iqbal Choudhary",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Walter Colli",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paulo Domingos Cordaro",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kasturi Datta",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luiz Davidovich",
+   "affiliation": "Instituto de Física, Universidade Federal do Rio de Janeiro",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gautam R. Desiraju",
+   "affiliation": "Indian Institute of Science",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wieland Gevers",
+   "affiliation": "University of Cape Town",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Clovis Caesar Gonzaga",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lei Guo",
+   "affiliation": "Academy of Mathematics and Systems Science, Chinese Academy of Sciences",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "María Guadalupe Guzmàn",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Alfredo Noel Iusem",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammad Qasim Jan",
+   "affiliation": "National Centre of Excellence in Geology, University of Peshawar, Peshawar Pakistan",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dan Marchesin",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mario Alberto Juan Mariscotti",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tikki Pang",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Srinivasa Ranganathan",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thomas Rosswall",
+   "affiliation": "Swedish University of Agricultural Sciences (SLU)",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdin Mohamed Ali Salih",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jamuna Sharan Singh",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kalyan Bidhan Sinha",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Oswaldo Siqueira",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Henrique Eisi Toma",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Baljinova Tsetseg",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shaoxie Xu",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bruce M. Alberts",
+   "affiliation": "Department of Biophysics and Biochemistry, University of California",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hyman Bass",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hombe Gowda Sharat Chandra",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ding-Shinn Chen",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jia-er Chen",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jin-Pei Cheng",
+   "affiliation": "Tsinghua University",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Cheng-Wu Chi",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Partha Sarathi Dasgupta",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chandrasekara Bandara Dissanayake",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Prem Shankar Goel",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tao Hong",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "De-Yuan Hong",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jai-Young Lee",
+   "affiliation": "Korea Advanced Institute of Science & Technology",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guojie Li",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Desheng Li",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ramesh Chander Mahajan",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Valerie Mizrahi",
+   "affiliation": "University of Cape Town",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Debashis Mukherjee",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Roberto Postali Parra",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gang Pei",
+   "affiliation": "Tongji University, Shanghai",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Syed Muhammad Qaim",
+   "affiliation": "Forschungszentrum Jülich, Germany",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Valangiman Subramanian Ramamurthy",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vijayalakshmi Ravindranath",
+   "affiliation": "Centre for Brain Research, Indian Institute of Science",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shasanka Mohan Roy",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Elly Nyambobo Sabiiti",
+   "affiliation": "Busitema University,Tororo,Uganda",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ismail Serageldin",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ajay Kumar Sood",
+   "affiliation": "Government of India",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sampat Kumar Tandon",
+   "affiliation": "IISER Bhopal",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Silvia Torres-Peimbert",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tien Tzou Tsong",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marc Van Montagu",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pin Xian Wang",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guanhua Xu",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chun-Ting Zhang",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Weiping Zhang",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qingshi Zhu",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhisheng An",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Farhad Ardalan",
+   "affiliation": "Institute for Research in Fundamental Sciences (IPM) – School of Particles and Accelerators",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Riad Abdel Latif Bayoumi",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lila Castellanos Serra",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juan José Cazzulo",
+   "affiliation": "IIB-INTECH",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hernán Chaimovich",
+   "affiliation": "Universidade de São Paulo",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Louis H.Y. Chen",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yong Chen",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Djairo Guedes de Figueiredo",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Habib Firouzabadi",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raghavendra Gadagkar",
+   "affiliation": "Indian Institute of Science",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vinod K. Gaur",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Phillip A. Griffiths",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gabriel Guarneros Peña",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chhitar Mal Gupta",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anwar-ul Haq",
+   "affiliation": "Riphah International University",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fayçal Hentati",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wook Hyun Kwon",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Xin-Yuan Liu",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Reza Mansouri",
+   "affiliation": "Sharif University of Technology, and IPM, Tehran, Iran",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Souleymane Mboup",
+   "affiliation": "IRESSEF",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jai Pal Mittal",
+   "affiliation": "Chairman, Academic Board, and NASI  Distinguished Professor- Center for Excellence in Basic Sciences (CEBS): University of Mumbai and Department of Atomic Energy",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Viet Trung Ngo",
+   "affiliation": "Vietnam Academy of Science and Technology",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thirumalachari Ramasami",
+   "affiliation": "Anna University, Chennai",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dolores A. Ramirez",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luis Felipe Rodríguez",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pablo Rudomin Zevnovaty",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "B. Sriram Shastry",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Swaminathan Sivaram",
+   "affiliation": "Indian Institute of Science Education and Research, Pune",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhao-Bin Su",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luguang Yan",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qifa Zhang",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chaochen Zhou",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Samir F. Atweh",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Francisco Bolívar-Zapata",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ana María Cetto Kramis",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Srinivasan Chandrasekaran",
+   "affiliation": "Indian Institute of Science. Bangalore",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yun-Tai Chen",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhu Chen",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sushanta Dattagupta",
+   "affiliation": "Indian National Science Academy; Sister Nivedita University, Kolkata",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Koussay Dellagi",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos Augusto Di Prisco",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Shaojun Dong",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Avílio Antônio Franco",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mashooda Hasan",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Seyed Ehtesham Hasnain",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jih Ru Hwu",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammad Shamim Jairajpuri",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sudhanshu S. Jha",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "David Anthony King",
+   "affiliation": "Climate Crisis Advisory Group",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ricardo Manzo Lantican",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yiyi Li",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qun Lin",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ahmadou Lamine Ndiaye",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thavamani Jegajothivel Pandian",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "David Domingo Sabatini",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maurice Tchuente",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Daniel Chee Tsui",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Marcelo Miranda Viana da Silva",
+   "affiliation": "IMPA, Rio de janeiro",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhi-Xin Wang",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Berhanu Molla Abegaz",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Elias Baydoun",
+   "affiliation": "American University of Beirut",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anthony K. Cheetham",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Asis Datta",
+   "affiliation": "NATIONAL INSTITUTE OF PLANT GENOME RESEARCH (NIPGR), ARUNA ASAF ALI MARG, NEW DELHI-110067, INDIA",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luis de la Peña Auerbach",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sylvio Ferraz-Mello",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ricardo Gattass",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chang-Chieh Hang",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zahurul Karim",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Satinder Vir Kessar",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhi-Ming Ma",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gloria Montenegro",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Antonio Divino Moura",
+   "affiliation": "INPE - Brazilian Institute for Space Research",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Narasimhaiengar Mukunda",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed Najim",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "David Uke Ukiwe Okali",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sankar Kumar Pal",
+   "affiliation": "Indian Statistical Institute, Kolkata; and IIIT Bhubaneswar",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lalit Mohan Patnaik",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Victor Alberto Ramos",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Virendra Singh",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Katepalli Raju Sreenivasan",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jinfa Tang",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juan Tirao",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zuoyan Zhu",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Werner Arber",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdel Ghayoum A. Babiker",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chunli Bai",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mahdi Balali-Mood",
+   "affiliation": "Mashhad University of Medical Sciences",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dorairajan Balasubramanian",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Francisco A. Brieva",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "César Leopoldo Camacho Manco",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yongmin Cho",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bulusu Lakshmana Deekshatulu",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thomas Gordon Egwang",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ralph Michael Garruto",
+   "affiliation": "State University of New York at Binghamton",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "A.A. Leslie Gunatilaka",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Samar Syed Hasnain",
+   "affiliation": "Univeristy of Liverpool",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Luis Saturnino Herrera Martínez",
+   "affiliation": "BioCubafarma",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fazle Hussain",
+   "affiliation": "Texas Tech University, Lubbock, Texas, 79409",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maurizio Iaccarino",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nibaldo C. Inestrosa",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anil Kumar",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tatsien Li",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rajendra Singh Paroda",
+   "affiliation": "Trust for Advancement of Agricultural Sciences (TAAS)",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Armando J. Parodi",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Herminia Pasantes-Morales",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yeya Tiemoko Touré",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Galizia Tundisi",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Girish Saran Agarwal",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Imtiaz Ahmad",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdulrahman Sultan Alsharhan",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Padmanabhan Balaram",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tak-Hang (Bill) Chan",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ramanath Cowsik",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Francisco Hervé Allamand",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sung-Hou Kim",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Varadachari Krishnan",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ramón Latorre",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jean-Marie P. Lehn",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kauser Abdulla Malik",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Venkatesh Narayanamurti",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mehmet Öztürk",
+   "affiliation": "Izmir Tinaztepe University Faculty of Medicine, Turkey",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Giuliano Francesco Panza",
+   "affiliation": "University of Trieste",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paul Ratnasamy",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Edward Robinson",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chandra M. Varma",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mathukumalli Vidyasagar",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Abdul Hamid Zakri",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Animesh Chakravorty",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kumar V.G. Das",
+   "affiliation": "University of Malaya",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Koré Jacques Diopoh",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tariq Salim Durrani",
+   "affiliation": "University of Strathclyde",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Dariush D. Farhud",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Harsh Kumar Gupta",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Eduardo Moacyr Krieger",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Manuel de Jesus Limonta-Vidal",
+   "affiliation": "Regional Office for Latin Américaand the Caribbean - International Science Council (ISC)",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rafael Linden",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paulo A.S. Mourão",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Khavtgain Namsrai",
+   "affiliation": "Institute of Physics and Technology",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Indira Nath",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Palayanoor Sivaswamy Ramakrishnan",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jagadish Shukla",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jisnuson Svasti",
+   "affiliation": "Chulabhorn Research Institute",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paul Piang-Siong Teng",
+   "affiliation": "National Institute of Education International Pte. Ltd.",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nukala Viswanadham",
+   "affiliation": "Indian Institute of science",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhi-Hong Xu",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qing-Cun Zeng",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Saleh Abdulrahman Al-Athel",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sandip Kumar Basu",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kung Ching Chang",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Robert Huber",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yongzheng Hui",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammad Mo Jamshidi",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohan Munasinghe",
+   "affiliation": "Munasinghe Institute for Development (MIND)",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hugo Celso Pérez Rojas",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Madabusi Santanam Raghunathan",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "A. Venkata Rama Rao",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Aziz Sancar",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuanchun Shi",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jilan (Chih-Lan Su) Su",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Inder Mohan Verma",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chang-Hung Chou",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed Ashraf El-Bayoumi",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fuxi Gan",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guo-Fan Hong",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raghunath Anant Mashelkar",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Goverdhan Mehta",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Govindarajan Padmanaban",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Peter H. Raven",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Aron Simis",
+   "affiliation": "Federal University of Pernambuco",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gloria M. Villegas",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Erkang Wang",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jia-Ming Li",
+   "affiliation": "",
+   "year": 1992,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ernesto Medina",
+   "affiliation": "University of Puerto Rico, Rio Piedras, and International Institute of Tropical Forestry (USDA Forest Service), San Juan",
+   "year": 1992,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ghillean T. Prance",
+   "affiliation": "",
+   "year": 1992,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlos E. Rolz-Asturias",
+   "affiliation": "Universidad del Valle de Guatemala",
+   "year": 1992,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Carlo Rubbia",
+   "affiliation": "",
+   "year": 1992,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Prakash Narain Tandon",
+   "affiliation": "",
+   "year": 1992,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rafael Vicuña",
+   "affiliation": "",
+   "year": 1992,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Adnan Badran",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Francisco José Barrantes",
+   "affiliation": "Faculty of Medical Sciences, UCA-CONICET",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Claudio Bunster Weitzman",
+   "affiliation": "Instituto de Ciencia y Exploración (ice)",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Enrique Cadenas",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zang Hee Cho",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fernando G. De Mello",
+   "affiliation": "Federal University of Rio de Janeiro",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohammed Hilmy Elnagdi",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Madhav Gadgil",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Thomas Kailath",
+   "affiliation": "Stanford University",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Maung-U Khin",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rattan Lal",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Swadesh Mitter Mahajan",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Luis Morán López",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Tiruppattur Venkatachalamurti Ramakrishnan",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Roshdi Hifni Rashed",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Juan Gualterio Roederer",
+   "affiliation": "University of Colorado, Laboratory of Atmospheric and Space Physics",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Virulh Sa-yakanit",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hussein S. Salama",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Sarukhán",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lap-Chee Tsui",
+   "affiliation": "",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yongyuth Yuthavong",
+   "affiliation": "National Science and Technoilogy Development Agency (NSTDA), Thailand",
+   "year": 1991,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Umberto Giuseppe Cordani",
+   "affiliation": "Instituto de Geociências - University of São Paulo",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Wanderley De Souza",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "José Goldemberg",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhensheng Li",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "I Chiu Liao",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yongxiang Lu",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Amir Muhammed",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Guillermo Owen",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muhammad Abed Peerally",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Antonio Peña Diaz",
+   "affiliation": "Instituto de Fisiología Celular. Universidad Nacional Autónoma de México",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Qinyue Qu",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Seifallah Randjbar-Daemi",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Man Mohan Sharma",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Azim Surani",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kirthi Tennakone",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Lu Yu",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhidong Bai",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mustapha Benmouna",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Julian Chela-Flores",
+   "affiliation": "ICTP, Trieste, Italy",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Paul C.W. Chu",
+   "affiliation": "University of Houston",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Eugenia María del Pino Veintimilla",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gurdev Singh Khush",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Khursheed Ahmad Malik",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fernando Mönckeberg Barros",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Peter M. Msolla",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gideon Barak Agembo Okelo",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jaime Requena",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Sheikh Riazuddin",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Peter Philips Rogers",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Pradeep K. Rohatgi",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Bina Shaheen Siddiqui",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ronald F. Woodman",
+   "affiliation": "",
+   "year": 1989,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed A. Abdou",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "How Ghee Ang",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Driss Ben Sari",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Christopher J. Chetsanga",
+   "affiliation": "University of Zimbabwe",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Nam-Hai Chua",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Vong Duc Dao",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Heneri Amos Murima Dzinotyiweyi",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Humam Bishara Ghassib",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Frederick Ian Bantubano Kayanja",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Gyong Bong Kim",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Adolfo Martinez-Palomo",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Salvador Moncada",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ignacio Rodríguez-Iturbe",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "S.R. Srinivasa Varadhan",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Alberto Verjovsky Solá",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Anthony Youdeowei",
+   "affiliation": "",
+   "year": 1988,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ali Abdullah Al-Shamlan",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Christophe Bouramoué",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Saad S.M. Hassan",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Omar bin Abdul Rahman",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Augustine Soon Hock Ong",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Manuel Peimbert",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Roald Zinnurovich Sagdeev",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Hamet Seydi",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yousef Sobouti",
+   "affiliation": "Institute for Advanced Studies in Basic Sciences (IASBS), Zanjan, Iran",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Honglie Sun",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Ashok Kumar Vijh",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Zhong-Xian Zhao",
+   "affiliation": "",
+   "year": 1987,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Alfred Yi Cho",
+   "affiliation": "",
+   "year": 1986,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Kenneth Jinghwa Hsu",
+   "affiliation": "",
+   "year": 1986,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuet Wai Kan",
+   "affiliation": "",
+   "year": 1986,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Yuan Tseh Lee",
+   "affiliation": "",
+   "year": 1986,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Rodolfo Llinas",
+   "affiliation": "",
+   "year": 1986,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "James C. Wang",
+   "affiliation": "",
+   "year": 1986,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Jorge Eduardo Allende Rivera",
+   "affiliation": "",
+   "year": 1985,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Raoelina Andriambololona",
+   "affiliation": "Institut National des Sciences et Techniques Nucléaires (INSTN-Madagascar)",
+   "year": 1985,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Farouk El-Baz",
+   "affiliation": "",
+   "year": 1985,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mohamed Hag Ali Hassan",
+   "affiliation": "",
+   "year": 1985,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Emil Quinto Javier",
+   "affiliation": "",
+   "year": 1985,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Boju Jiang",
+   "affiliation": "",
+   "year": 1985,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Atta-ur- Rahman",
+   "affiliation": "INTERNATIONAL CENTER FOR CHEMICAL AND BIOLOGICAL SCIENCES, UNIVERSITY OF KARACHI",
+   "year": 1985,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Moctar Toure",
+   "affiliation": "TWAS",
+   "year": 1985,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Fernando Henrique Cardoso",
+   "affiliation": "",
+   "year": 1984,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Mostafa Fahmi Amr El-Sayed",
+   "affiliation": "",
+   "year": 1984,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chandra Kumar Naranbhai Patel",
+   "affiliation": "",
+   "year": 1984,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Muhammad Akhtar",
+   "affiliation": "",
+   "year": null,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Chintamani Nagesa Ramachandra Rao",
+   "affiliation": "",
+   "year": null,
+   "citation": "TWAS Fellow"
+  },
+  {
+   "name": "Samuel Chao Chung Ting",
+   "affiliation": "",
+   "year": null,
+   "citation": "TWAS Fellow"
+  }
+ ]
+}

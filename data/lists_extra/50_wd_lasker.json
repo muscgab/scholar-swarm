@@ -1,0 +1,57 @@
+{
+ "title": "拉斯克奖",
+ "source": "https://www.wikidata.org/wiki/Q921415",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q921415；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Dirk Görlich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30528426",
+   "wikidata": "Q30528426",
+   "orcid": "0000-0002-4343-5210"
+  },
+  {
+   "name": "Zhijian Chen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8070836",
+   "wikidata": "Q8070836",
+   "aliases": [
+    "陈志坚",
+    "zhijian chen",
+    "zhi jian chen",
+    "chen zhijian",
+    "James Chen",
+    "Chen Zhijian",
+    "Zhijian J Chen"
+   ],
+   "orcid": "0000-0002-8475-8251"
+  },
+  {
+   "name": "Steven McKnight",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15849224",
+   "wikidata": "Q15849224",
+   "aliases": [
+    "Steven L. McKnight",
+    "Steven Lanier McKnight"
+   ],
+   "orcid": "0000-0002-9014-9364"
+  },
+  {
+   "name": "Theodore Cooper",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q64020609",
+   "wikidata": "Q64020609",
+   "aliases": [
+    "Ted Cooper"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "title": "阿贝尔奖",
+ "source": "https://www.wikidata.org/wiki/Q188184",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q188184；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Karen Uhlenbeck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q38636",
+   "wikidata": "Q38636",
+   "aliases": [
+    "Karen K. Uhlenbeck"
+   ]
+  },
+  {
+   "name": "John Forbes Nash",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q128736",
+   "wikidata": "Q128736",
+   "aliases": [
+    "John Nash",
+    "John F. Nash",
+    "John F. Nash Jr.",
+    "John Forbes Nash Jr.",
+    "The Phantom of Fine Hall"
+   ],
+   "dblp": "12/6470",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Andrew Wiles",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q184433",
+   "wikidata": "Q184433",
+   "aliases": [
+    "Andrew J. Wiles",
+    "Andrew John Wiles",
+    "Dr. Andrew Wiles",
+    "Prof. Sir Andrew Wiles FRS",
+    "Sir Andrew John Wiles"
+   ],
+   "dblp": "169/6011"
+  },
+  {
+   "name": "Michael Atiyah",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q208356",
+   "wikidata": "Q208356",
+   "aliases": [
+    "Michael F. Atiyah",
+    "Michael Francis Atiyah",
+    "Sir Michael Francis Atiyah"
+   ],
+   "dblp": "92/9504",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Jean-Pierre Serre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q212063",
+   "wikidata": "Q212063",
+   "aliases": [
+    "Jean-Pierre Albert Achille Serre"
+   ],
+   "dblp": "73/9527"
+  },
+  {
+   "name": "John Milnor",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q215765",
+   "wikidata": "Q215765",
+   "aliases": [
+    "约翰·米尔诺",
+    "hanmiernuo yue",
+    "han mi er nuo yue",
+    "yue hanmiernuo",
+    "Jack Milnor",
+    "John Willard Milnor"
+   ],
+   "orcid": "0000-0002-6648-703X",
+   "dblp": "45/3134"
+  },
+  {
+   "name": "John G. Thompson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q313168",
+   "wikidata": "Q313168",
+   "aliases": [
+    "John Griggs Thompson"
+   ],
+   "dblp": "40/2452-1"
+  },
+  {
+   "name": "Peter Lax",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q323331",
+   "wikidata": "Q323331",
+   "aliases": [
+    "彼得·拉克斯",
+    "delakesi bi",
+    "de la ke si bi",
+    "bi delakesi",
+    "Peter David Lax"
+   ],
+   "dblp": "40/3632",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Grigory Margulis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q325705",
+   "wikidata": "Q325705",
+   "aliases": [
+    "Gregory A. Margulis",
+    "Gregory Margulis",
+    "Grigori Margulis",
+    "Grigory Aleksandrovich Margulis"
+   ],
+   "dblp": "07/6908"
+  },
+  {
+   "name": "Pierre Deligne",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q334045",
+   "wikidata": "Q334045",
+   "aliases": [
+    "Pierre Rene Deligne"
+   ]
+  },
+  {
+   "name": "Lennart Carleson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q343420",
+   "wikidata": "Q343420",
+   "aliases": [
+    "L. Carleson"
+   ]
+  },
+  {
+   "name": "John Tate",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q351822",
+   "wikidata": "Q351822",
+   "aliases": [
+    "约翰·泰特",
+    "hantaite yue",
+    "han tai te yue",
+    "yue hantaite",
+    "John Torrence Tate"
+   ],
+   "dblp": "196/3893",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Mikhail Gromov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q353451",
+   "wikidata": "Q353451",
+   "aliases": [
+    "Mikhael Gromov",
+    "Mikhail Leonidovich Gromov",
+    "Misha Gromov"
+   ],
+   "dblp": "67/8147"
+  },
+  {
+   "name": "Yves Meyer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q574597",
+   "wikidata": "Q574597",
+   "aliases": [
+    "伊夫·梅耶爾",
+    "fumeiyeer yi",
+    "fu mei ye er yi",
+    "yi fumeiyeer",
+    "Yves François Meyer"
+   ],
+   "orcid": "0000-0003-2540-1719",
+   "dblp": "36/9233"
+  },
+  {
+   "name": "László Lovász",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q357918",
+   "wikidata": "Q357918",
+   "aliases": [
+    "L. Lovász",
+    "Laszlo Lovasz"
+   ],
+   "orcid": "0000-0001-6596-0465",
+   "dblp": "l/LaszloLovasz"
+  },
+  {
+   "name": "Sathamangalam Ranga Iyengar Srinivasa Varadhan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q370247",
+   "wikidata": "Q370247",
+   "aliases": [
+    "S. R. Srinivasa Varadhan",
+    "S.R.S. Varadhan"
+   ]
+  },
+  {
+   "name": "Endre Szemerédi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q439709",
+   "wikidata": "Q439709",
+   "aliases": [
+    "Endre Szemeredi"
+   ],
+   "dblp": "94/1611"
+  },
+  {
+   "name": "Robert Langlands",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q711278",
+   "wikidata": "Q711278",
+   "aliases": [
+    "Robert Phelan Langlands"
+   ],
+   "dblp": "01/2109"
+  },
+  {
+   "name": "Dennis Sullivan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q726376",
+   "wikidata": "Q726376",
+   "aliases": [
+    "Dennis P. Sullivan",
+    "Dennis Parnell Sullivan"
+   ],
+   "dblp": "230/9972"
+  },
+  {
+   "name": "Yakov Sinai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q950897",
+   "wikidata": "Q950897",
+   "aliases": [
+    "雅科夫·西奈",
+    "kefuxinai ya",
+    "ke fu xi nai ya",
+    "ya kefuxinai",
+    "Ya. G. Sinai",
+    "Yakov G. Sinai",
+    "Yakov Grigor'evich Sinai",
+    "Yakov Grigorevich Sinai"
+   ],
+   "dblp": "43/6771"
+  },
+  {
+   "name": "Michel Talagrand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q951235",
+   "wikidata": "Q951235",
+   "aliases": [
+    "Michel Pierre Talagrand"
+   ],
+   "dblp": "78/2936"
+  },
+  {
+   "name": "Luis Caffarelli",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1076636",
+   "wikidata": "Q1076636",
+   "aliases": [
+    "Luis Angel Caffarelli"
+   ],
+   "dblp": "27/9162"
+  },
+  {
+   "name": "Gerd Faltings",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77137",
+   "wikidata": "Q77137"
+  },
+  {
+   "name": "Avi Wigderson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92957",
+   "wikidata": "Q92957",
+   "orcid": "0000-0002-1539-1417",
+   "dblp": "w/AviWigderson"
+  },
+  {
+   "name": "Isadore Singer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q353407",
+   "wikidata": "Q353407",
+   "aliases": [
+    "伊萨多·辛格",
+    "saduoxinge yi",
+    "sa duo xin ge yi",
+    "yi saduoxinge"
+   ],
+   "orcid": "0000-0001-5595-9161",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Masaki Kashiwara",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q375000",
+   "wikidata": "Q375000",
+   "aliases": [
+    "柏原正树",
+    "yuanzhengshu bai",
+    "yuan zheng shu bai",
+    "bai yuanzhengshu"
+   ],
+   "dblp": "88/6169"
+  },
+  {
+   "name": "Jacques Tits",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q451331",
+   "wikidata": "Q451331",
+   "aliases": [
+    "雅克·蒂茨",
+    "kedici ya",
+    "ke di ci ya",
+    "ya kedici"
+   ],
+   "dblp": "158/2131",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Hillel Furstenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q556862",
+   "wikidata": "Q556862",
+   "dblp": "50/2739"
+  },
+  {
+   "name": "Louis Nirenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q596590",
+   "wikidata": "Q596590",
+   "deceased": true,
+   "death_year": 2020
+  }
+ ]
+}

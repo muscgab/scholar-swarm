@@ -1,0 +1,1622 @@
+{
+ "title": "中央研究院院士",
+ "source": "https://www.wikidata.org/wiki/Q337266",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q337266、Q10875102；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Charles K. Kao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16389",
+   "wikidata": "Q16389",
+   "aliases": [
+    "高锟",
+    "kun gao",
+    "gao kun",
+    "Gao Kun",
+    "Charles Kao",
+    "Charles Kuen Kao",
+    "Kao Kuen",
+    "Kuen Kao"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Andrew Yao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62888",
+   "wikidata": "Q62888",
+   "aliases": [
+    "姚期智",
+    "qizhi yao",
+    "qi zhi yao",
+    "yao qizhi",
+    "Andrew Chi-Chih Yao"
+   ],
+   "dblp": "y/AndrewChiChihYao"
+  },
+  {
+   "name": "Chen-ning Yang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q181369",
+   "wikidata": "Q181369",
+   "aliases": [
+    "杨振宁",
+    "zhenning yang",
+    "zhen ning yang",
+    "yang zhenning",
+    "Chen Ning Yang",
+    "C. N. Yang",
+    "C.N. Yang",
+    "Chen-Ning Franklin Yang"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Yu Why Chen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102206860",
+   "wikidata": "Q102206860",
+   "aliases": [
+    "Chen Yu-Shon",
+    "Yü-shon Chen"
+   ]
+  },
+  {
+   "name": "Antonina Łuszczykiewicz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q113161632",
+   "wikidata": "Q113161632",
+   "aliases": [
+    "陆安宁",
+    "anning lu",
+    "an ning lu",
+    "lu anning",
+    "anning lv",
+    "an ning lv",
+    "lv anning",
+    "Antonina Karena Łuszczykiewicz"
+   ],
+   "orcid": "0000-0002-4758-3632"
+  },
+  {
+   "name": "Carl K. Y. Shaw",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q133138060",
+   "wikidata": "Q133138060",
+   "aliases": [
+    "蕭高彥",
+    "gaoyan xiao",
+    "gao yan xiao",
+    "xiao gaoyan",
+    "Hsiao Kao-yen"
+   ]
+  },
+  {
+   "name": "Tsung-Dao Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q183679",
+   "wikidata": "Q183679",
+   "aliases": [
+    "李政道",
+    "zhengdao li",
+    "zheng dao li",
+    "li zhengdao",
+    "Li Zhengdao",
+    "T. D. Lee",
+    "Tsung Dao Lee"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Samuel C. C. Ting",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q192715",
+   "wikidata": "Q192715",
+   "aliases": [
+    "丁肇中",
+    "zhaozhong ding",
+    "zhao zhong ding",
+    "ding zhaozhong",
+    "Samuel Chao Chung Ting",
+    "Samuel Chao-chung Ting",
+    "Samuel Ting"
+   ]
+  },
+  {
+   "name": "Daniel C. Tsui",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q202138",
+   "wikidata": "Q202138",
+   "aliases": [
+    "崔琦",
+    "qi cui",
+    "cui qi",
+    "Daniel Chee Tsui"
+   ]
+  },
+  {
+   "name": "Yuan T. Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q243190",
+   "wikidata": "Q243190",
+   "aliases": [
+    "李远哲",
+    "yuanzhe li",
+    "yuan zhe li",
+    "li yuanzhe",
+    "Lee YT",
+    "Lee Yuan-tseh",
+    "Li Yuanzhe",
+    "Yuan Tseh Lee"
+   ]
+  },
+  {
+   "name": "Su Buqing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q323594",
+   "wikidata": "Q323594",
+   "aliases": [
+    "苏步青",
+    "buqing su",
+    "bu qing su",
+    "su buqing",
+    "Su Buchin",
+    "Su Pu-ch'ing"
+   ],
+   "dblp": "26/1973",
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Shiing-Shen Chern",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q328131",
+   "wikidata": "Q328131",
+   "aliases": [
+    "陈省身",
+    "shengshen chen",
+    "sheng shen chen",
+    "chen shengshen",
+    "S.S. Chern",
+    "Chen Shengshen"
+   ],
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Shing-Tung Yau",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q334760",
+   "wikidata": "Q334760",
+   "aliases": [
+    "丘成桐",
+    "chengtong qiu",
+    "cheng tong qiu",
+    "qiu chengtong",
+    "S.-T. Yau"
+   ],
+   "orcid": "0000-0003-3394-2187",
+   "dblp": "16/896"
+  },
+  {
+   "name": "David Ho",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q378003",
+   "wikidata": "Q378003",
+   "aliases": [
+    "何大一",
+    "dayi he",
+    "da yi he",
+    "he dayi",
+    "Da-i Ho",
+    "David Da-i Ho",
+    "David Da-i Hoe",
+    "Doctor David Ho"
+   ]
+  },
+  {
+   "name": "Huang Jiqing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q379407",
+   "wikidata": "Q379407",
+   "aliases": [
+    "黄汲清",
+    "jiqing huang",
+    "ji qing huang",
+    "huang jiqing",
+    "Huang, Chi-chʿing",
+    "Te-Kan Huang"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Chien-Shiung Wu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q450317",
+   "wikidata": "Q450317",
+   "aliases": [
+    "吴健雄",
+    "jianxiong wu",
+    "jian xiong wu",
+    "wu jianxiong",
+    "Chieng-Shiung Wu",
+    "Wu Chien Shiung",
+    "Wu Jianxiong"
+   ],
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Kwo-Ray Chu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9094327",
+   "wikidata": "Q9094327",
+   "aliases": [
+    "朱國瑞",
+    "guorui zhu",
+    "guo rui zhu",
+    "zhu guorui",
+    "Chu Kwo-ray"
+   ],
+   "orcid": "0000-0002-6495-0203"
+  },
+  {
+   "name": "Chu Yun-han",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9193872",
+   "wikidata": "Q9193872",
+   "aliases": [
+    "朱云汉",
+    "yunhan zhu",
+    "yun han zhu",
+    "zhu yunhan",
+    "Chu, Yun-han",
+    "Yun-han Chu",
+    "Yunhan Zhu",
+    "Zhu Yunhan"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Lin Yusheng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9292876",
+   "wikidata": "Q9292876",
+   "aliases": [
+    "林毓生",
+    "yusheng lin",
+    "yu sheng lin",
+    "lin yusheng",
+    "Yu-sheng Lin",
+    "Yusheng Lin"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Lo Tung-bin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9327485",
+   "wikidata": "Q9327485",
+   "aliases": [
+    "羅銅壁",
+    "tongbi luo",
+    "tong bi luo",
+    "luo tongbi",
+    "Luo Tongbi",
+    "T. B. Lo"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Norden E. Huang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9460765",
+   "wikidata": "Q9460765",
+   "aliases": [
+    "黃鍔",
+    "e huang",
+    "huang e",
+    "Norden Eh Huang",
+    "Norden Huang"
+   ],
+   "dblp": "26/458"
+  },
+  {
+   "name": "Shan-fu Shen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q10779983",
+   "wikidata": "Q10779983",
+   "aliases": [
+    "沈申甫",
+    "shenfu shen",
+    "shen fu shen",
+    "shen shenfu",
+    "Shen Shenfu"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Leroy Chang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11067528",
+   "wikidata": "Q11067528",
+   "aliases": [
+    "张立纲",
+    "ligang zhang",
+    "li gang zhang",
+    "zhang ligang",
+    "Leroy L. Chang",
+    "Zhang Ligang"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Yang Lien-sheng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11119082",
+   "wikidata": "Q11119082",
+   "aliases": [
+    "杨联陞",
+    "liansheng yang",
+    "lian sheng yang",
+    "yang liansheng",
+    "Liansheng Yang"
+   ],
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Chang-Lin Tien",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q12116293",
+   "wikidata": "Q12116293",
+   "aliases": [
+    "田长霖",
+    "zhanglin tian",
+    "zhang lin tian",
+    "tian zhanglin",
+    "Tian Changlin",
+    "Tien Chang-Lin"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Ju-Chin Chu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15484220",
+   "wikidata": "Q15484220",
+   "aliases": [
+    "朱汝瑾",
+    "rujin zhu",
+    "ru jin zhu",
+    "zhu rujin",
+    "Ju Chin Chu"
+   ],
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Chang C. Tsuei",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15793889",
+   "wikidata": "Q15793889",
+   "aliases": [
+    "崔章琪",
+    "zhangqi cui",
+    "zhang qi cui",
+    "cui zhangqi",
+    "Chang-Chyi Tsuei"
+   ],
+   "dblp": "06/6969"
+  },
+  {
+   "name": "Sung Wen-hsun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16904877",
+   "wikidata": "Q16904877",
+   "aliases": [
+    "宋文薰",
+    "wenxun song",
+    "wen xun song",
+    "song wenxun",
+    "Song Wenxun"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Chau-Nan Chen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24838608",
+   "wikidata": "Q24838608",
+   "aliases": [
+    "陈昭南",
+    "zhaonan chen",
+    "zhao nan chen",
+    "chen zhaonan",
+    "Chen Zhaonan"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Ching-Shih Chen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q51754725",
+   "wikidata": "Q51754725",
+   "aliases": [
+    "ching-Shih Chen"
+   ]
+  },
+  {
+   "name": "Burn-Jeng Lin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q59360145",
+   "wikidata": "Q59360145",
+   "aliases": [
+    "林本坚",
+    "benjian lin",
+    "ben jian lin",
+    "lin benjian",
+    "Burn J. Lin",
+    "Burn Lin",
+    "Lin Burn-Jeng"
+   ]
+  },
+  {
+   "name": "Che-Kun James Shen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88102991",
+   "wikidata": "Q88102991",
+   "aliases": [
+    "C.-K. Shen"
+   ],
+   "orcid": "0000-0001-6515-5837"
+  },
+  {
+   "name": "Hao Yan-ping",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q97197044",
+   "wikidata": "Q97197044",
+   "aliases": [
+    "郝延平",
+    "yanping hao",
+    "yan ping hao",
+    "hao yanping",
+    "Yen-pʻing Hao"
+   ]
+  },
+  {
+   "name": "Wang Gungwu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q696748",
+   "wikidata": "Q696748",
+   "aliases": [
+    "王赓武",
+    "gengwu wang",
+    "geng wu wang",
+    "wang gengwu",
+    "Gungwu Wang"
+   ]
+  },
+  {
+   "name": "George M. Whitesides",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q701501",
+   "wikidata": "Q701501",
+   "aliases": [
+    "George Whitesides",
+    "George M Whitesides",
+    "George McClelland Whitesides"
+   ],
+   "orcid": "0000-0001-9451-2442",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Kenneth Hsu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q707230",
+   "wikidata": "Q707230",
+   "aliases": [
+    "许靖华",
+    "jinghua xu",
+    "jing hua xu",
+    "xu jinghua",
+    "Hsu K J",
+    "Hsu, Kenneth",
+    "K. J. Hsu",
+    "Kenneth J. Hsu"
+   ]
+  },
+  {
+   "name": "Ch'ien Mu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q707313",
+   "wikidata": "Q707313",
+   "aliases": [
+    "钱穆",
+    "mu qian",
+    "qian mu",
+    "Qian Mu"
+   ],
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Chu Ching-wu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q709875",
+   "wikidata": "Q709875",
+   "aliases": [
+    "朱经武",
+    "jingwu zhu",
+    "jing wu zhu",
+    "zhu jingwu",
+    "Paul Chu",
+    "Chu Chingwu",
+    "Paul Ching Wu Chu",
+    "Zhu Jingwu"
+   ]
+  },
+  {
+   "name": "Frank Shu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q716516",
+   "wikidata": "Q716516",
+   "aliases": [
+    "徐遐生",
+    "xiasheng xu",
+    "xia sheng xu",
+    "xu xiasheng",
+    "Frank Hsia-San Shu"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Chia-Chiao Lin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q717421",
+   "wikidata": "Q717421",
+   "aliases": [
+    "林家翘",
+    "jiaqiao lin",
+    "jia qiao lin",
+    "lin jiaqiao",
+    "C.-C. Lin"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Chi-Huey Wong",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q906334",
+   "wikidata": "Q906334",
+   "aliases": [
+    "翁启惠",
+    "qihui weng",
+    "qi hui weng",
+    "weng qihui",
+    "Wong Chi-Huey"
+   ],
+   "orcid": "0000-0001-8225-6808"
+  },
+  {
+   "name": "Te-Tzu Chang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1028738",
+   "wikidata": "Q1028738",
+   "aliases": [
+    "张德慈",
+    "deci zhang",
+    "de ci zhang",
+    "zhang deci",
+    "Chang Te-tzu",
+    "T. T. Chang",
+    "T.T. Chang",
+    "Zhang Deci"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Mien-Chie Hung",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1532952",
+   "wikidata": "Q1532952",
+   "aliases": [
+    "洪明奇",
+    "mingqi hong",
+    "ming qi hong",
+    "hong mingqi",
+    "Hung Mien-Chie",
+    "Hung, Mien-Chie"
+   ],
+   "orcid": "0000-0003-4317-4740"
+  },
+  {
+   "name": "Lily Jan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1825284",
+   "wikidata": "Q1825284",
+   "aliases": [
+    "葉公杼",
+    "gongzhu ye",
+    "gong zhu ye",
+    "ye gongzhu",
+    "Lily Yeh Jan"
+   ],
+   "orcid": "0000-0003-3938-8498"
+  },
+  {
+   "name": "Wu Maw-kuen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1911971",
+   "wikidata": "Q1911971",
+   "aliases": [
+    "吳茂昆",
+    "maokun wu",
+    "mao kun wu",
+    "wu maokun",
+    "Maw-Kuen Wu",
+    "Wu Maokun"
+   ]
+  },
+  {
+   "name": "Ray Wu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2134012",
+   "wikidata": "Q2134012",
+   "aliases": [
+    "吴瑞",
+    "rui wu",
+    "wu rui",
+    "Wu Rui",
+    "Ray J Wu",
+    "Ray Jui Wu"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Richard Tsien",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3248932",
+   "wikidata": "Q3248932",
+   "aliases": [
+    "钱永佑",
+    "yongyou qian",
+    "yong you qian",
+    "qian yongyou",
+    "Richard W Tsien",
+    "Richard W. Tsien",
+    "Richard Winyu Tsien"
+   ]
+  },
+  {
+   "name": "Y.H. Ku",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8045725",
+   "wikidata": "Q8045725",
+   "aliases": [
+    "顾毓琇",
+    "yuxiu gu",
+    "yu xiu gu",
+    "gu yuxiu",
+    "Gu Yiqiao",
+    "Gu Yuxiu",
+    "Y. H. Ku",
+    "Yiqiao Gu"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Yuan-Cheng Fung",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8060008",
+   "wikidata": "Q8060008",
+   "aliases": [
+    "冯元桢",
+    "yuanzhen feng",
+    "yuan zhen feng",
+    "feng yuanzhen",
+    "Bert Fung",
+    "Y. C. Fung",
+    "Yuan-Cheng B. Fung"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Ambrose King",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4741806",
+   "wikidata": "Q4741806",
+   "aliases": [
+    "金耀基",
+    "yaoji jin",
+    "yao ji jin",
+    "jin yaoji",
+    "Ambrose King Yeo-chi"
+   ]
+  },
+  {
+   "name": "Anthony C. Yu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4772202",
+   "wikidata": "Q4772202",
+   "aliases": [
+    "余国藩",
+    "guofan yu",
+    "guo fan yu",
+    "yu guofan",
+    "Anthony Christopher Yu"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Wang Der-wei",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4817612",
+   "wikidata": "Q4817612",
+   "aliases": [
+    "王德威",
+    "dewei wang",
+    "de wei wang",
+    "wang dewei",
+    "David Wang",
+    "D. D. W. Wang",
+    "David Der-wei Wang",
+    "Dewei Wang"
+   ]
+  },
+  {
+   "name": "C. C. Li",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5006329",
+   "wikidata": "Q5006329",
+   "aliases": [
+    "李景均",
+    "jingjun li",
+    "jing jun li",
+    "li jingjun",
+    "Ching Chun Li",
+    "Ching-Chun Li",
+    "Li, Ching Chun"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Wu Cheng-wen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5091198",
+   "wikidata": "Q5091198",
+   "aliases": [
+    "吳成文",
+    "chengwen wu",
+    "cheng wen wu",
+    "wu chengwen",
+    "Cheng-Wen Wu",
+    "Wu C.-W.",
+    "Wu Chengwen"
+   ]
+  },
+  {
+   "name": "Chia-Shun Yih",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5095135",
+   "wikidata": "Q5095135",
+   "aliases": [
+    "易家训",
+    "jiaxun yi",
+    "jia xun yi",
+    "yi jiaxun",
+    "Chiashun Yih"
+   ],
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Chih-Kung Jen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5097255",
+   "wikidata": "Q5097255",
+   "aliases": [
+    "任之恭",
+    "zhigong ren",
+    "zhi gong ren",
+    "ren zhigong",
+    "Jen, Chih-Kung"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Chung Laung Liu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5116323",
+   "wikidata": "Q5116323",
+   "aliases": [
+    "劉炯朗",
+    "jionglang liu",
+    "jiong lang liu",
+    "liu jionglang",
+    "C. L. Liu",
+    "C.L. Liu",
+    "Dave Liu",
+    "C. L. Dave Liu"
+   ],
+   "dblp": "l/CLLiu",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Der-Tsai Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5261122",
+   "wikidata": "Q5261122",
+   "aliases": [
+    "李德財",
+    "decai li",
+    "de cai li",
+    "li decai",
+    "D. T. Lee"
+   ],
+   "orcid": "0000-0003-3894-5192",
+   "dblp": "l/DTLee"
+  },
+  {
+   "name": "H. T. Kung",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5628592",
+   "wikidata": "Q5628592",
+   "aliases": [
+    "孔祥重",
+    "xiangzhong kong",
+    "xiang zhong kong",
+    "kong xiangzhong",
+    "Hsiang-Tsung Kung",
+    "Kung, Hsiang-Tsung"
+   ],
+   "dblp": "k/HTKung"
+  },
+  {
+   "name": "Hsia Chih-tsing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5924192",
+   "wikidata": "Q5924192",
+   "aliases": [
+    "夏志清",
+    "zhiqing xia",
+    "zhi qing xia",
+    "xia zhiqing",
+    "C. T. Hsia",
+    "Chih-tsing Hsia"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Lawrence Lau",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6504308",
+   "wikidata": "Q6504308",
+   "aliases": [
+    "刘遵义",
+    "zunyi liu",
+    "zun yi liu",
+    "liu zunyi",
+    "Lawrence J. Lau",
+    "Lawrence Juen-yee Lau",
+    "Lawrence Lau Juen-yee"
+   ],
+   "orcid": "0000-0002-1637-7625"
+  },
+  {
+   "name": "Robert C. T. Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6580885",
+   "wikidata": "Q6580885",
+   "aliases": [
+    "李崇道",
+    "chongdao li",
+    "chong dao li",
+    "li chongdao",
+    "Robert Chung-tao Lee"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Luke Chia-Liu Yuan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6701881",
+   "wikidata": "Q6701881",
+   "aliases": [
+    "袁家骝",
+    "jialiu yuan",
+    "jia liu yuan",
+    "yuan jialiu",
+    "Yuan Jialiu"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Quan Hansheng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7268824",
+   "wikidata": "Q7268824",
+   "aliases": [
+    "全漢昇",
+    "hansheng quan",
+    "han sheng quan",
+    "quan hansheng",
+    "Han-Sheng Chuan"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Shu Chien",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7504410",
+   "wikidata": "Q7504410",
+   "aliases": [
+    "钱煦",
+    "xu qian",
+    "qian xu",
+    "Chien Shu"
+   ],
+   "orcid": "0000-0003-0332-285X",
+   "dblp": "51/8323"
+  },
+  {
+   "name": "Ts'ao Yung-ho",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7849275",
+   "wikidata": "Q7849275",
+   "aliases": [
+    "曹永和",
+    "yonghe cao",
+    "yong he cao",
+    "cao yonghe",
+    "Cao Yonghe",
+    "Tso Ing-ho"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Tu Cheng-sheng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7850510",
+   "wikidata": "Q7850510",
+   "aliases": [
+    "杜正勝",
+    "zhengsheng du",
+    "zheng sheng du",
+    "du zhengsheng",
+    "Du Zhengsheng"
+   ]
+  },
+  {
+   "name": "Steven Chu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q172466",
+   "wikidata": "Q172466",
+   "aliases": [
+    "朱棣文",
+    "diwen zhu",
+    "di wen zhu",
+    "zhu diwen"
+   ],
+   "orcid": "0000-0002-4572-0154"
+  },
+  {
+   "name": "Ky Fan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q330103",
+   "wikidata": "Q330103",
+   "aliases": [
+    "樊土畿",
+    "tuji fan",
+    "tu ji fan",
+    "fan tuji"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Chih-Tang Sah",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q472913",
+   "wikidata": "Q472913",
+   "aliases": [
+    "萨支唐",
+    "zhitang sa",
+    "zhi tang sa",
+    "sa zhitang"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Ho-Kwang Mao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q554488",
+   "wikidata": "Q554488",
+   "aliases": [
+    "毛河光",
+    "heguang mao",
+    "he guang mao",
+    "mao heguang"
+   ]
+  },
+  {
+   "name": "Bei Shizhang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q717950",
+   "wikidata": "Q717950",
+   "aliases": [
+    "贝时璋",
+    "shizhang bei",
+    "shi zhang bei",
+    "bei shizhang"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Tingye Li",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1427817",
+   "wikidata": "Q1427817",
+   "aliases": [
+    "厉鼎毅",
+    "dingyi li",
+    "ding yi li",
+    "li dingyi"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Wu-Chung Hsiang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2594597",
+   "wikidata": "Q2594597",
+   "aliases": [
+    "項武忠",
+    "wuzhong xiang",
+    "wu zhong xiang",
+    "xiang wuzhong"
+   ]
+  },
+  {
+   "name": "Chung Tao Yang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3710516",
+   "wikidata": "Q3710516",
+   "aliases": [
+    "杨忠道",
+    "zhongdao yang",
+    "zhong dao yang",
+    "yang zhongdao"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Shang Fa Yang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3959116",
+   "wikidata": "Q3959116",
+   "aliases": [
+    "楊祥發",
+    "xiangfa yang",
+    "xiang fa yang",
+    "yang xiangfa"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Chen-Yuan Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5090698",
+   "wikidata": "Q5090698",
+   "aliases": [
+    "李鎮源",
+    "zhenyuan li",
+    "zhen yuan li",
+    "li zhenyuan"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Hsiao-Lan Kuo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5926501",
+   "wikidata": "Q5926501",
+   "aliases": [
+    "郭晓岚",
+    "xiaolan guo",
+    "xiao lan guo",
+    "guo xiaolan"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "James C. Wang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6130824",
+   "wikidata": "Q6130824",
+   "aliases": [
+    "王倬",
+    "zhuo wang",
+    "wang zhuo"
+   ]
+  },
+  {
+   "name": "Kwang-chih Chang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6450162",
+   "wikidata": "Q6450162",
+   "aliases": [
+    "張光直",
+    "guangzhi zhang",
+    "guang zhi zhang",
+    "zhang guangzhi"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Ping-ti Ho",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7195654",
+   "wikidata": "Q7195654",
+   "aliases": [
+    "何炳棣",
+    "bingdi he",
+    "bing di he",
+    "he bingdi"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Sho-Chieh Tsiang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7499687",
+   "wikidata": "Q7499687",
+   "aliases": [
+    "蔣碩傑",
+    "shuojie jiang",
+    "shuo jie jiang",
+    "jiang shuojie"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Shu Shien-Siu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7504417",
+   "wikidata": "Q7504417",
+   "aliases": [
+    "徐贤修",
+    "xianxiu xu",
+    "xian xiu xu",
+    "xu xianxiu"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Sow-Hsin Chen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7571838",
+   "wikidata": "Q7571838",
+   "orcid": "0000-0001-6588-2428",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Ta-You Wu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7672738",
+   "wikidata": "Q7672738",
+   "aliases": [
+    "吴大猷",
+    "dayou wu",
+    "da you wu",
+    "wu dayou"
+   ],
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Wing-tsit Chan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8025072",
+   "wikidata": "Q8025072",
+   "aliases": [
+    "陳榮捷",
+    "rongjie chen",
+    "rong jie chen",
+    "chen rongjie"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Wu Jin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8038923",
+   "wikidata": "Q8038923",
+   "aliases": [
+    "吳京",
+    "jing wu",
+    "wu jing"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Jianqing Fan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8954138",
+   "wikidata": "Q8954138",
+   "aliases": [
+    "范剑青",
+    "jianqing fan",
+    "jian qing fan",
+    "fan jianqing"
+   ],
+   "orcid": "0000-0003-3250-7677",
+   "dblp": "33/2768"
+  },
+  {
+   "name": "Way Kuo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8979628",
+   "wikidata": "Q8979628",
+   "aliases": [
+    "郭位",
+    "wei guo",
+    "guo wei"
+   ],
+   "orcid": "0000-0002-8845-1708"
+  },
+  {
+   "name": "Norman N. Li",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8988636",
+   "wikidata": "Q8988636",
+   "aliases": [
+    "黎念之",
+    "nianzhi li",
+    "nian zhi li",
+    "li nianzhi"
+   ]
+  },
+  {
+   "name": "Liu Chao-Han",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8990897",
+   "wikidata": "Q8990897",
+   "aliases": [
+    "劉兆漢",
+    "zhaohan liu",
+    "zhao han liu",
+    "liu zhaohan"
+   ]
+  },
+  {
+   "name": "Tso-Ping Ma",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9006057",
+   "wikidata": "Q9006057",
+   "aliases": [
+    "马佐平",
+    "zuoping ma",
+    "zuo ping ma",
+    "ma zuoping"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Ping King Tien",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9049080",
+   "wikidata": "Q9049080",
+   "aliases": [
+    "田炳耕",
+    "binggeng tian",
+    "bing geng tian",
+    "tian binggeng"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Yu Ying-shih",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9079071",
+   "wikidata": "Q9079071",
+   "aliases": [
+    "余英時",
+    "yingshi yu",
+    "ying shi yu",
+    "yu yingshi"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Chang-Chien Hwang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11176329",
+   "wikidata": "Q11176329",
+   "aliases": [
+    "黃彰健",
+    "zhangjian huang",
+    "zhang jian huang",
+    "huang zhangjian"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Bede Liu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24207148",
+   "wikidata": "Q24207148",
+   "aliases": [
+    "劉必治",
+    "bizhi liu",
+    "bi zhi liu",
+    "liu bizhi"
+   ],
+   "dblp": "15/5622",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Jing-shen Tao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24839468",
+   "wikidata": "Q24839468",
+   "aliases": [
+    "陶晉生",
+    "jinsheng tao",
+    "jin sheng tao",
+    "tao jinsheng"
+   ]
+  },
+  {
+   "name": "John E. Hearst",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28805420",
+   "wikidata": "Q28805420",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Jane-Ling Wang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q42160270",
+   "wikidata": "Q42160270",
+   "aliases": [
+    "王建玲",
+    "jianling wang",
+    "jian ling wang",
+    "wang jianling"
+   ],
+   "orcid": "0000-0003-3731-5391"
+  },
+  {
+   "name": "Vigor Yang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q63323220",
+   "wikidata": "Q63323220",
+   "aliases": [
+    "杨威迦",
+    "weijia yang",
+    "wei jia yang",
+    "yang weijia"
+   ]
+  },
+  {
+   "name": "Yi-Fang Tsay",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q70211067",
+   "wikidata": "Q70211067",
+   "aliases": [
+    "蔡宜芳",
+    "yifang cai",
+    "yi fang cai",
+    "cai yifang"
+   ],
+   "orcid": "0000-0003-4271-0687"
+  },
+  {
+   "name": "Jaung-Geng Lin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q87833303",
+   "wikidata": "Q87833303",
+   "aliases": [
+    "林昭庚",
+    "zhaogeng lin",
+    "zhao geng lin",
+    "lin zhaogeng"
+   ],
+   "orcid": "0000-0002-3642-8047",
+   "dblp": "120/4742"
+  },
+  {
+   "name": "Sheng Hsien Lin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110911219",
+   "wikidata": "Q110911219",
+   "aliases": [
+    "林聖賢",
+    "shengxian lin",
+    "sheng xian lin",
+    "lin shengxian"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Shin-Kun Peng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q133673257",
+   "wikidata": "Q133673257",
+   "aliases": [
+    "彭信坤",
+    "xinkun peng",
+    "xin kun peng",
+    "peng xinkun"
+   ]
+  },
+  {
+   "name": "Chen Chia-Ming",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q133897659",
+   "wikidata": "Q133897659",
+   "aliases": [
+    "陳嘉銘",
+    "jiaming chen",
+    "jia ming chen",
+    "chen jiaming"
+   ]
+  }
+ ]
+}

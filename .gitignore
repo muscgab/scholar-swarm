@@ -24,3 +24,7 @@ handoff/
 runs/*
 !runs/chenlu3-1216-115102/
 !runs/chenlu3-1216-115102/**
+
+# 用户手动下载的官方名录原始文件（64 MB），只在本地保留；整理后的名单在 data/lists/
+data/lists_manual/
+data/lists_raw/

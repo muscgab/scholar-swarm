@@ -1,0 +1,4166 @@
+{
+ "title": "SIAM Fellow",
+ "source": "https://www.siam.org/programs-initiatives/prizes-awards/fellows-program/fellows-directory/",
+ "fetched": "2026-12-19",
+ "origin": "用户手动下载的官方名录（data/lists_manual/SIAM_Fellows.csv）",
+ "entries": [
+  {
+   "name": "Kenneth L. Clarkson",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Patrick Farrell",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Anne Gelb",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Stefan Güttel",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Heather A. Harrington",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Fred J. Hickernell",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Sebastian Jaimungal",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Omar Knio",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Doron Levy",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Fengyan Li",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Lin Lin",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "John Lowengrub",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Paul A. Martin",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Sonia Martinez",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Peter David Miller",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Jiawang Nie",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Kui Ren",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Erkki Somersalo",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Xue-Cheng Tai",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Jean-Luc Thiffeault",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Cornelis Vuik",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Xiaoping Wang",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Guowei Wei",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Wotao Yin",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Tao Zhou",
+   "affiliation": "",
+   "year": 2026,
+   "citation": ""
+  },
+  {
+   "name": "Amir Beck",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Luis Chacon",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Jennifer Chayes",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Elizabeth M. Cherry",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Eric Chung",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "David F. Gleich",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Ivan Graham",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Lars Grüne",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Serkan Güğercin",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Thomas Hagstrom",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Matthias Heinkenschloss",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Lior Horesh",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Lili Ju",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Wei Kang",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Steven Lee",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Chun Liu",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Youssef Marzouk",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Jonathan C. Mattingly",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Gianluigi Rozza",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Katya Scheinberg",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Otmar Scherzer",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Frank Sottile",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Andrea Walther",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Stefan M. Wild",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Mohammed J. Zaki",
+   "affiliation": "",
+   "year": 2025,
+   "citation": ""
+  },
+  {
+   "name": "Peter Ashwin",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Heinz Bauschke",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "David Samuel Bindel",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Jie Chen",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Patrick L. Combettes",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Hans De Sterck",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Aaron L. Fogelson",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Hélène Frankowska",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Michael P. Friedlander",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Daniel Kráľ",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Richard B. Lehoucq",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "José Mario Martínez",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Deanna Needell",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Cornelis W. Oosterlee",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Art B. Owen",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Fred S. Roberts",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Joachim Rosenthal",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Claudia Sagastizábal",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Carola-Bibiane Schönlieb",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Mark S. Squillante",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Luis Nunes Vicente",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Layne Terry Watson",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Nathaniel Whitaker",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Chao Yang",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Ulrike Meier Yang",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Lexing Ying",
+   "affiliation": "",
+   "year": 2024,
+   "citation": ""
+  },
+  {
+   "name": "Rodrigo Bañuelos",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "George Biros",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Ron Buckmire",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Fioralba Cakoni",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Daniela Calvetti",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Coralia Cartis",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Alina Chertock",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Lenore Jennifer Cowen",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Petros Drineas",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Aric Hagberg",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Chandrika Kamath",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Angela Kunoth",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "James Donald Meiss",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Andrew M. Odlyzko",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Ali Pinar",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Edward B. Saff",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "David James Silvester",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Barry Simon",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Catherine Sulem",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Sivan Toledo",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Konstantina Trivisa",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Caroline Uhler",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "John S. Wettlaufer",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Dongbin Xiu",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Laurent Younes",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Yongjie Jessica Zhang",
+   "affiliation": "",
+   "year": 2023,
+   "citation": ""
+  },
+  {
+   "name": "Remi Abgrall",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Sharon F. Arroyo",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Weizhu Bao",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Bonnie Berger",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Zhiming Chen",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "James Michael Crowley",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "James H. Curry",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Zlatko Drmač",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Chen Greif",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Abba B. Gumel",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Eldad Haber",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "John Robert King",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Daniel Kressner",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Jose Nathan Kutz",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Lek-Heng Lim",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Fang-Hua Lin",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Peter B. Monk",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Houman Owhadi",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Keith Promislow",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Rosemary Anne Renaut",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Wil Schilders",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Leonard J. Schulman",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Amit Singer",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Gabriele Steidl",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Raymond Tuminaro",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Hongkai Zhao",
+   "affiliation": "",
+   "year": 2022,
+   "citation": ""
+  },
+  {
+   "name": "Alejandro Aceves",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "James V. Burke",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Robert Calderbank",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Xiaojun Chen",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Edmond Chow",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Robert D. Falgout",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Martín Farach-Colton",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Shmuel Friedland",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Gary Froyland",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Tryphon T. Georgiou",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Jean-Luc Guermond",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Trachette L. Jackson",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Jeremy V. Kepner",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Denise Kirschner",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Rachel Levy",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Per-Gunnar Martinsson",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Anna L. Mazzucato",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Kirsten A. Morris",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Habib N. Najm",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Qing Nie",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Beatrice M. Riviere",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Jonathan E. Rubin",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Jennifer Scott",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Eitan Tadmor",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Shang-Hua Teng",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Rebecca M. Willett",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Andreas Wächter",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Jack Xin",
+   "affiliation": "",
+   "year": 2021,
+   "citation": ""
+  },
+  {
+   "name": "Srinivas Aluru",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Steven Ashby",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "John P. Boyd",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Richard Byrd",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "David Colton",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Jorge Cortes",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "George Cybenko",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Alicia Dickenstein",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Yalchin Efendiev",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Martin J. Gander",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "David M. Gay",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Laura Grigori",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "George Haller",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Alfred Hero",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Kristin E. Lauter",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Knut-Andreas Lie",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Robert Lipton",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Yi Ma",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Kavita Ramanan",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Olaf Schenk",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Jie Shen",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Ronnie Sircar",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Aravind Srinivasan",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Defeng Sun",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Ruth J. Williams",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Barbara Wohlmuth",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Pingwen Zhang",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Ümit V. Çatalyürek",
+   "affiliation": "",
+   "year": 2020,
+   "citation": ""
+  },
+  {
+   "name": "Mihai Anitescu",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "David A. Bader",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Francesco Bullo",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "José Antonio Carrillo de la Plata",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Stephen Jonathan Chapman",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Pierre Comon",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Wolfgang A. Dahmen",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Jesus Antonio De Loera",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Froilán Dopico",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Ernesto Estrada",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Fariba Fahroo",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Andreas Frommer",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Roger G. Ghanem",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Sigal Gottlieb",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Michael Allen Heroux",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Misha Kilmer",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Ron Kimmel",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Gitta Kutyniok",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Irena Lasiecka",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Juan C. Meza",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Jill C. Pipher",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Mason A. Porter",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Sebastian Reich",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Carla D. Savage",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Zuowei Shen",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Joel A. Tropp",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Yin Zhang",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Jun Zou",
+   "affiliation": "",
+   "year": 2019,
+   "citation": ""
+  },
+  {
+   "name": "Todd James Arbogast",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Liliana Borcea",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Luis Angel Caffarelli",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Ronald A. DeVore",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Stanley C. Eisenstat",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Michael Elad",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "David A. Field",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Margot Gerritsen",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Michael B. Giles",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Alain Goriely",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Peter Kuchment",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Madhav V. Marathe",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Alison Lesley Marsden",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Bojan Mohar",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Helen Moore",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Pablo A. Parrilo",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Alex Pothen",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Helmut Pottmann",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Juan M. Restrepo",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "John N. Shadid",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Arthur S. Sherman",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Ralph C. Smith",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Tamas Terlaky",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Robin Thomas",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Kim-Chuan Toh",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Panayot S. Vassilevski",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Homer F. Walker",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Karen E. Willcox",
+   "affiliation": "",
+   "year": 2018,
+   "citation": ""
+  },
+  {
+   "name": "Zhaojun Bai",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Peter Benner",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Angelika Bunse-Gerstner",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Emmanuel Candès",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Rama Cont",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Ricardo Cortez",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Lieven De Lathauwer",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Bart De Moor",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Andreas Griewank",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Helge Holden",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Panayotis Kevrekidis",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Vipin Kumar",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Karl Kunisch",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Monique Laurent",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Mark A. Lewis",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Lois Curfman McInnes",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Igor Mezic",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Michael Kwok-Po Ng",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "James Renegar",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Andrew J. Sommese",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Joel H. Spencer",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Gabor Stepan",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Daniel B. Szyld",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Jean E. Taylor",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Marc Teboulle",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "J. A.C. Weideman",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Carol S. Woodward",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Kevin Zumbrun",
+   "affiliation": "",
+   "year": 2017,
+   "citation": ""
+  },
+  {
+   "name": "Linda J. S. Allen",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Chandrajit Bajaj",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Egon Balas",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Gang Bao",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Dwight Barkley",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "John J. Benedetto",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Gregory Beylkin",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Paul C. Bressloff",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Xiao-Chuan Cai",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Thomas F. Coleman",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Clint N. Dawson",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Maria J. Esteban",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Michael Hintermüller",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Michael Holst",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Andrew Knyazev",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Bo Kågström",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Alan J. Laub",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Xiaoye Sherry Li",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "William M. McEneaney",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "James G. Nagy",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Helena J. Nussenzveig Lopes",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Cynthia A. Phillips",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Michael C. Reed",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Arnd Scheel",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Christoph Schwab",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Endre Süli",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Françoise Tisseur",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Sabine Van Huffel",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "David P. Williamson",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Xunyu Zhou",
+   "affiliation": "",
+   "year": 2016,
+   "citation": ""
+  },
+  {
+   "name": "Charu C. Aggarwal",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Ann S. Almgren",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Aharon Ben-Tal",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Vincent D. Blondel",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Stephen P. Boyd",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Fred Brauer",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Franco Brezzi",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Fan Chung Graham",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Tyrone E. Duncan",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Charles M. Elliott",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Anne Greenbaum",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "William W. Hager",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Per Christian Hansen",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Tamara G. Kolda",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Petros Koumoutsakos",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Miroslav Krstic",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Rachel Kuske",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Charles E. Leiserson",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Qun Lin",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Esmond G. Ng",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Hinke M. Osinga",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Christopher C. Paige",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Rodolphe Sepulchre",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Halil Mete Soner",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Panagiotis E. Souganidis",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Ping Tak Peter Tang",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Moshe Y. Vardi",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Charles W. Wampler",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Clarence Eugene Wayne",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Henry Wolkowicz",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Gang George Yin",
+   "affiliation": "",
+   "year": 2015,
+   "citation": ""
+  },
+  {
+   "name": "Mark Ainsworth",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "John S. Baras",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Lorenz T. Biegler",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Ake Bjorck",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Alfred M. Bruckstein",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Suncica Canic",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Vladimir L. Druskin",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Leah Edelstein-Keshet",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Donald Estep",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Bengt Fornberg",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Omar Ghattas",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Philip E. Gill",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Solomon W. Golomb",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Jan S. Hesthaven",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Dorit S. Hochbaum",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Masakazu Kojima",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Jeffrey C. Lagarias",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Jean B. Lasserre",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Tai-Ping Liu",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Mitchell B. Luskin",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Nancy K. Nichols",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Peter J. Olver",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Yuriko Yamamuro Renardy",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "L. Ridgway Scott",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Mikhail Shashkov",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Christine A. Shoemaker",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Valeria Simoncini",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Zdenek Strakos",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Bernd Sturmfels",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Inderjit S. Dhillon",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Jorge X. Velasco-Hernandez",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Michael S. Vogelius",
+   "affiliation": "",
+   "year": 2014,
+   "citation": ""
+  },
+  {
+   "name": "Randolph E. Bank",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Kaushik Bhattacharya",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Jerry L. Bona",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Oscar P. Bruno",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "John A. Burns",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Raymond Honfu Chan",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Andrew R. Conn",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Benoit Couet",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Timothy A. Davis",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Qiang Du",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Michael C. Ferris",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Christodoulos A. Floudas",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Michel X. Goemans",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Andrew V. Goldberg",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Alan Hastings",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Sze-Bi Hsu",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Shi Jin",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "David Kinderlehrer",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Edgar Knobloch",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "C. David Levermore",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Marc Mangel",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Hans G. Othmer",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Haesun Park",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Robert J. Plemmons",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "John Rinzel",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Björn Sandstede",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Guillermo Sapiro",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Michael A. Saunders",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Larry L. Schumaker",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Horst D. Simon",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Peter R. Turner",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "James A. Yorke",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Pauline van den Driessche",
+   "affiliation": "",
+   "year": 2013,
+   "citation": ""
+  },
+  {
+   "name": "Tamer Basar",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Michele Benzi",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Anthony M. Bloch",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Pavel B. Bochev",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Richard A. Brualdi",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Gui-Qiang G. Chen",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "G. Bard Ermentrout",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Richard S. Falk",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Lisa J. Fauci",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "David R. Ferguson",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "M. Gregory Forest",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Susan Friedlander",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Irene M. Gamba",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Walter Gautschi",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Donald Goldfarb",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Sven Hammarling",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Pavol Hell",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Bruce Hendrickson",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Kirk E. Jordan",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Michael I. Jordan",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "James P. Keener",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Naomi Ehrich Leonard",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Philip Kumar Maini",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Geoffrey B. McFadden",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Edward Ott",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Tamar Schlick",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "David B. Shmoys",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Mary Silber",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Barry F. Smith",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Tao Tang",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Edriss S. Titi",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Robert J. Vanderbei",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Richard S. Varga",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Jan C. Willems",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Thaleia Zariphopoulou",
+   "affiliation": "",
+   "year": 2012,
+   "citation": ""
+  },
+  {
+   "name": "Mark J. Ablowitz",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Kendall E. Atkinson",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Claude W. Bardos",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "John T. Betts",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Charles R. Doering",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Jim Douglas Jr.",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "",
+   "aliases": [
+    "Jim Douglas"
+   ]
+  },
+  {
+   "name": "Alan S. Edelman",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Charbel Farhat",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Jean-Pierre Fouque",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Alan M. Frieze",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Kenneth M. Golden",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Thomas A. Grandine",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "William D. Gropp",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Philip Holmes",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Ilse C. F. Ipsen",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Christopher K. R. T. Jones",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "David E. Keyes",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Suzanne M. Lenhart",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "John G. Lewis",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Zhi-Quan Luo",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Olvi L. Mangasarian",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Bernard J. Matkowsky",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "James McKenna",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Volker Mehrmann",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Boris Mordukhovich",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Bill Morton",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Ricardo H. Nochetto",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Beresford N. Parlett",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Ahmed H. Sameh",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Robert D. Skeel",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Craig A. Tracy",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Stephen J. Wright",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Jinchao Xu",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Ya-xiang Yuan",
+   "affiliation": "",
+   "year": 2011,
+   "citation": ""
+  },
+  {
+   "name": "Uri M. Ascher",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Andrea L. Bertozzi",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Susanne C. Brenner",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "John C. Butcher",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Stephen L. Campbell",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Carlos Castillo-Chavez",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Tony F. Chan",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Peter Constantin",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "John E. Dennis Jr.",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "",
+   "aliases": [
+    "John E. Dennis"
+   ]
+  },
+  {
+   "name": "Iain S. Duff",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Paul Dupuis",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Bjorn E. Engquist",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Donald Geman",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "John R. Gilbert",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Michael T. Heath",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "T. C. Hu",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "George Karniadakis",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "William L. Kath",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Ioannis G. Kevrekidis",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Barbara Lee Keyfitz",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Randall J. LeVeque",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Anders G. Lindquist",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Steve McCormick",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Carl D. Meyer",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Jorge Nocedal",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Yousef Saad",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Fadil Santosa",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Robert Schreiber",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Mitchell D. Smooke",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Danny C. Sorensen",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Gunther Uhlmann",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Frederic Y. M. Wan",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Michael I. Weinstein",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "Olof B. Widlund",
+   "affiliation": "",
+   "year": 2010,
+   "citation": ""
+  },
+  {
+   "name": "George E. Andrews",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Stuart S. Antman",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Douglas N. Arnold",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael Artin",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Richard A. Askey",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ivo M. Babuska",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "John Baillieul",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Andre D. Bandrauk",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "H. Thomas Banks",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael N. Barber",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "John B. Bell",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alain Bensoussan",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Marsha J. Berger",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Peter J. Bickel",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Edward J. Bissett",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "I. Edward Block",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Carl de Boor",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Achi E. Brandt",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Richard P. Brent",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Roger Ware Brockett",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Donald L. Burkholder",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Christopher I. Byrnes",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Russel E. Caflisch",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Peter E. Caines",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Rene A. Carmona",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Margaret Cheney",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alexandre J. Chorin",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Philippe G. Ciarlet",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Hirsh Cohen",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Phillip Colella",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "L. Pamela Cook (-Ioannidis)",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "William J. Cook",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Constantine M. Dafermos",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ingrid Daubechies",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michel C. Delfour",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "James W. Demmel",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Peter Deuflhard",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Hendrik A. Dijkstra",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Jack J. Dongarra",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "David Leigh Donoho",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Elizabeth B. Dussan V.",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Weinan E",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Howard C. Elman",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Heinz W. Engl",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Wendell H. Fleming",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Roger Fletcher",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Irene Fonseca",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Avner Friedman",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Paul R. Garabedian",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "C. William Gear",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alan George",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Graham M. L. Gladwell",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "George J. Gleghorn",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "James G. Glimm",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Roland Glowinski",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Israel Gohberg",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Martin Golubitsky",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Clóvis Caesar Gonzaga",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Nicholas I. M. Gould",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ronald L. Graham",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Leslie F. Greengard",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Jerrold R. Griggs",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Martin Groetschel",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "John Guckenheimer",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Max D. Gunzburger",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Anthony J. Guttmann",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ernst Hairer",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Desmond J. Higham",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Nicholas J. Higham",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "David J. Hill",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "John E. Hopcroft",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Thomas Yizhao Hou",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Norden E. Huang",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Thomas J. R. Hughes",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "James M. Hyman",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alfredo Noel Iusem",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Arthur Jaffe",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Christopher R. Johnson",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "David S. Johnson",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ellis L. Johnson",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Thomas Kailath",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Hans G. Kaper",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Tasso J. Kaper",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Richard M. Karp",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Joseph B. Keller",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "C. T. Kelley",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Peter Eris Kloeden",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Donald E. Knuth",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Robert V. Kohn",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Nancy J. Kopell",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Arthur J. Krener",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Gregory A. Kriegsmann",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Harold W. Kuhn",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Harold J. Kushner",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Peter Lancaster",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Peter D. Lax",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Frank Thomson Leighton",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Leon Glass",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Simon A. Levin",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Adrian S. Lewis",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Sven Leyffer",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael C. Mackey",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Andrew J. Majda",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Thomas A. Manteuffel",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Dan Marchesin",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Steven I. Marcus",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Jerrold E. Marsden",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "David W. McLaughlin",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Joyce R. McLaughlin",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael J. Miksis",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Graeme W. Milton",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Robert M. Miura",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Cleve B. Moler",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Cathleen S. Morawetz",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Jorge J. Moré",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "David B. Mumford",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "George L. Nemhauser",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Helmut Neunzert",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alan C. Newell",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Dianne P. O'Leary",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Robert E. O'Malley Jr.",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "",
+   "aliases": [
+    "Robert E. O'Malley"
+   ]
+  },
+  {
+   "name": "John R. Ockendon",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "J. Tinsley Oden",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Elaine S. Oran",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael R. Osborne",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Stanley J. Osher",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael L. Overton",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Jong-Shi Pang",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "George C. Papanicolaou",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Seymour V. Parter",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Donald W. Peaceman",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Robert L. Pego",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Lambertus A. Peletier",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alan S. Perelson",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Charles S. Peskin",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Linda R. Petzold",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Renzo Piva",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Stephen B. Pope",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alfio M. Quarteroni",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Paul H. Rabinowitz",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Henry H. Rachford Jr",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "",
+   "aliases": [
+    "Henry H. Rachford"
+   ]
+  },
+  {
+   "name": "Michael B. Ray",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Werner C. Rheinboldt",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Stephen M. Robinson",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Vladimir Rokhlin",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Murray Rosenblatt",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ulrich J. Ruede",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Robert D. Russell",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Donald G. Saari",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "J. M. Sanz-Serna",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Robert B. Schnabel",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Alexander Schrijver",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Suresh P. Sethi",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "James A. Sethian",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "David H. Sharp",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael J. Shelley",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Chi-Wang Shu",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "William A. Sirignano",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ian H. Sloan",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Eduardo D. Sontag",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Ivar Stakgold",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "G. W. Stewart",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Gilbert Strang",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Walter A. Strauss",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Steven H. Strogatz",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Andrew M. Stuart",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Trevor Stuart",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Hector J. Sussmann",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Harry Swinney",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "William W. Symes",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Richard A. Tapia",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Eva Tardos",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Robert E. Tarjan",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Roger M. Temam",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Prasad V. Tetali",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael J. Todd",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Philippe L. Toint",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Carlos Tomei",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Philippe Tondeur",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Salvatore Torquato",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Joseph F. Traub",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Lloyd N. Trefethen",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Henk A. Van Der Vorst",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Paul M. Van Dooren",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Charles Van Loan",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Srinivasa R. S. Varadhan",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Grace Wahba",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Michael S. Waterman",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Burton Wendroff",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Mary F. Wheeler",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Forman A. Williams",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Walter Willinger",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Shmuel Winograd",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  },
+  {
+   "name": "Margaret H. Wright",
+   "affiliation": "",
+   "year": 2009,
+   "citation": ""
+  }
+ ]
+}

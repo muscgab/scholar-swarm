@@ -1,0 +1,91 @@
+{
+ "title": "IEEE Kilby 信号处理奖章",
+ "source": "https://www.wikidata.org/wiki/Q5970391",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q5970391；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "David Donoho",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1114742",
+   "wikidata": "Q1114742",
+   "aliases": [
+    "戴维·多诺霍",
+    "weiduonuohuo dai",
+    "wei duo nuo huo dai",
+    "dai weiduonuohuo"
+   ],
+   "orcid": "0000-0003-1830-710X",
+   "dblp": "d/DavidLDonoho"
+  },
+  {
+   "name": "Thomas Kailath",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3353479",
+   "wikidata": "Q3353479",
+   "dblp": "k/ThomasKailath"
+  },
+  {
+   "name": "Bede Liu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24207148",
+   "wikidata": "Q24207148",
+   "aliases": [
+    "劉必治",
+    "bizhi liu",
+    "bi zhi liu",
+    "liu bizhi"
+   ],
+   "dblp": "15/5622",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Ingrid Daubechies",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q275604",
+   "wikidata": "Q275604",
+   "aliases": [
+    "Baroness Ingrid Daubechies"
+   ],
+   "orcid": "0000-0002-6472-1056",
+   "dblp": "d/IngridDaubechies"
+  },
+  {
+   "name": "Terence Tao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q295981",
+   "wikidata": "Q295981",
+   "aliases": [
+    "陶哲轩",
+    "zhexuan tao",
+    "zhe xuan tao",
+    "tao zhexuan",
+    "T. Tao",
+    "Tao Zhexuan",
+    "Terence \"Terry\" Chi-Shen Tao",
+    "Terence C. Tao"
+   ],
+   "orcid": "0000-0002-0140-7641",
+   "dblp": "t/TerenceTao"
+  },
+  {
+   "name": "Lawrence Rabiner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4386702",
+   "wikidata": "Q4386702",
+   "aliases": [
+    "L. R. Rabiner",
+    "L. Rabiner",
+    "R. Rabiner"
+   ],
+   "dblp": "07/1540"
+  }
+ ]
+}

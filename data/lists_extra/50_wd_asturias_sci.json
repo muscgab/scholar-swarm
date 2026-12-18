@@ -1,0 +1,1431 @@
+{
+ "title": "阿斯图里亚斯公主奖（科技）",
+ "source": "https://www.wikidata.org/wiki/Q3320352",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q3320352；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Manuel Cardona Castro",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q67765",
+   "wikidata": "Q67765",
+   "aliases": [
+    "Manuel Cardona"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Raymond Tomlinson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92631",
+   "wikidata": "Q92631",
+   "aliases": [
+    "雷·湯姆林森",
+    "tangmulinsen lei",
+    "tang mu lin sen lei",
+    "lei tangmulinsen",
+    "Ray Tomlinson",
+    "Raymond S. Tomlinson",
+    "Raymond Samuel Tomlinson"
+   ],
+   "dblp": "75/3402",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Vint Cerf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92743",
+   "wikidata": "Q92743",
+   "aliases": [
+    "文顿·瑟夫",
+    "dunsefu wen",
+    "dun se fu wen",
+    "wen dunsefu",
+    "Vinton G. Cerf",
+    "Cerf V",
+    "Cerf V.",
+    "Cerf V. G."
+   ],
+   "dblp": "c/VintonGCerf"
+  },
+  {
+   "name": "Geoffrey Hinton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92894",
+   "wikidata": "Q92894",
+   "aliases": [
+    "杰弗里·欣顿",
+    "fulixindun jie",
+    "fu li xin dun jie",
+    "jie fulixindun",
+    "G. E. Hinton",
+    "Geoff Hinton"
+   ],
+   "dblp": "10/3248"
+  },
+  {
+   "name": "Lawrence Roberts",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92935",
+   "wikidata": "Q92935",
+   "aliases": [
+    "Larry Roberts",
+    "Lawrence G. Roberts",
+    "Lawrence GIlman Roberts"
+   ],
+   "dblp": "95/5395",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Jane Goodall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q184746",
+   "wikidata": "Q184746",
+   "aliases": [
+    "珍·古德",
+    "gude zhen",
+    "gu de zhen",
+    "zhen gude",
+    "Baroness Jane van Lawick-Goodall",
+    "Dame Jane Goodall",
+    "Dame Jane Morris Goodall",
+    "Valerie Jane Morris-Goodall"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Luc Montagnier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q103598",
+   "wikidata": "Q103598",
+   "aliases": [
+    "Luc Antoine Montagnier"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Hamilton Smith",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q108896",
+   "wikidata": "Q108896",
+   "aliases": [
+    "H. O. Smith",
+    "H O Smith",
+    "Hamilton O Smith",
+    "Hamilton O. Smith",
+    "Hamilton Othanel Smith",
+    "Smith, Hamilton Othanel"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Kip S. Thorne",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q323320",
+   "wikidata": "Q323320",
+   "aliases": [
+    "基普·索恩",
+    "pusuoen ji",
+    "pu suo en ji",
+    "ji pusuoen",
+    "Dr. Kip Thorne",
+    "K.S. Thorne",
+    "Kip Stephen Thorne",
+    "Kip Thorne"
+   ],
+   "orcid": "0000-0002-9475-4318",
+   "dblp": "165/9924"
+  },
+  {
+   "name": "Luis Santaló",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q304910",
+   "wikidata": "Q304910",
+   "aliases": [
+    "Luis Antonio Santaló",
+    "Luis Santalo"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Tim Berners-Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q80",
+   "wikidata": "Q80",
+   "aliases": [
+    "Timothy John Berners-Lee",
+    "Sir Timothy John Berners-Lee"
+   ],
+   "orcid": "0000-0003-1279-3709",
+   "dblp": "b/TimBernersLee"
+  },
+  {
+   "name": "Jennifer Doudna",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56068",
+   "wikidata": "Q56068",
+   "aliases": [
+    "Doudna J",
+    "Doudna J.",
+    "Doudna J. A.",
+    "Doudna JA",
+    "J A Doudna",
+    "J Doudna",
+    "J. A. Doudna",
+    "J. Doudna"
+   ],
+   "orcid": "0000-0001-9161-999X",
+   "dblp": "196/4010"
+  },
+  {
+   "name": "Peter Higgs",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q192112",
+   "wikidata": "Q192112",
+   "aliases": [
+    "彼得·希格斯",
+    "dexigesi bi",
+    "de xi ge si bi",
+    "bi dexigesi",
+    "Higgs P",
+    "P Higgs",
+    "Peter W. Higgs"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Francis Collins",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q336658",
+   "wikidata": "Q336658",
+   "aliases": [
+    "F. S. Collins",
+    "F S Collins",
+    "Francis S Collins",
+    "Francis S. Collins"
+   ],
+   "orcid": "0000-0002-1023-7410"
+  },
+  {
+   "name": "José María Bermúdez de Castro y Risueño",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q367933",
+   "wikidata": "Q367933",
+   "aliases": [
+    "José María Bermúdez de Castro",
+    "Bermúdez de Castro, J. M.",
+    "Jose Maria Bermudez de Castro"
+   ],
+   "orcid": "0000-0003-1314-3273"
+  },
+  {
+   "name": "António Damásio",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q380207",
+   "wikidata": "Q380207",
+   "aliases": [
+    "Antonio Damasio",
+    "Antonio Rosa Damasio",
+    "António Rosa Damásio"
+   ]
+  },
+  {
+   "name": "Giacomo Rizzolatti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q562048",
+   "wikidata": "Q562048",
+   "aliases": [
+    "G Rizzolatti",
+    "G. Rizzolatti",
+    "Rizzolatti G"
+   ]
+  },
+  {
+   "name": "Marcos Moshinsky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q571605",
+   "wikidata": "Q571605",
+   "aliases": [
+    "Marcos Moshinsky Borodiansky"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Yves Meyer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q574597",
+   "wikidata": "Q574597",
+   "aliases": [
+    "伊夫·梅耶爾",
+    "fumeiyeer yi",
+    "fu mei ye er yi",
+    "yi fumeiyeer",
+    "Yves François Meyer"
+   ],
+   "orcid": "0000-0003-2540-1719",
+   "dblp": "36/9233"
+  },
+  {
+   "name": "Bob Kahn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62843",
+   "wikidata": "Q62843",
+   "aliases": [
+    "罗伯特·卡恩",
+    "botekaen luo",
+    "bo te ka en luo",
+    "luo botekaen",
+    "Robert Kahn",
+    "R.E. Kahn",
+    "Robert E. Kahn",
+    "Robert Elliot Kahn"
+   ],
+   "dblp": "85/2295"
+  },
+  {
+   "name": "Juan Ignacio Cirac Sasturáin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q650171",
+   "wikidata": "Q650171",
+   "aliases": [
+    "Cirac JI",
+    "Ignacio Cirac",
+    "J. Ignacio Cirac",
+    "Juan Ignacio Cirac"
+   ],
+   "orcid": "0000-0003-3359-1743",
+   "dblp": "07/526"
+  },
+  {
+   "name": "Robert S. Langer, Jr.",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q669597",
+   "wikidata": "Q669597",
+   "aliases": [
+    "Robert Langer",
+    "Dr. Robert Langer",
+    "Langer R.",
+    "Langer R. S.",
+    "Langer RS",
+    "R. Langer",
+    "R. S. Langer",
+    "Robert S. Langer"
+   ],
+   "orcid": "0000-0003-4255-0492"
+  },
+  {
+   "name": "Mark E. Davis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11723038",
+   "wikidata": "Q11723038",
+   "aliases": [
+    "Mark Davis",
+    "M E Davis",
+    "M. E. Davis",
+    "M.E. Davis",
+    "Mark E Davis"
+   ],
+   "orcid": "0000-0001-8294-1477"
+  },
+  {
+   "name": "Sandra M. Díaz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15062339",
+   "wikidata": "Q15062339",
+   "aliases": [
+    "S Diaz",
+    "Sandra Diaz",
+    "Sandra Díaz"
+   ],
+   "orcid": "0000-0003-0012-4612"
+  },
+  {
+   "name": "Barry C. Barish",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15900993",
+   "wikidata": "Q15900993",
+   "aliases": [
+    "巴里·巴里什",
+    "libalishen ba",
+    "li ba li shen ba",
+    "ba libalishen",
+    "B.C. Barish",
+    "Barry Barish",
+    "Barry C Barish",
+    "Barry Clark Barish"
+   ],
+   "orcid": "0000-0001-6386-7371"
+  },
+  {
+   "name": "George M. Whitesides",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q701501",
+   "wikidata": "Q701501",
+   "aliases": [
+    "George Whitesides",
+    "George M Whitesides",
+    "George McClelland Whitesides"
+   ],
+   "orcid": "0000-0001-9451-2442",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Robert Weinberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q701506",
+   "wikidata": "Q701506",
+   "aliases": [
+    "R A Weinberg",
+    "R Weinberg",
+    "R. A. Weinberg",
+    "R. Weinberg",
+    "Robert A Weinberg",
+    "Robert A. Weinberg",
+    "Robert Allan Weinberg"
+   ],
+   "orcid": "0000-0002-0895-3557"
+  },
+  {
+   "name": "Judah Folkman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q710619",
+   "wikidata": "Q710619",
+   "aliases": [
+    "犹大·福克曼",
+    "dafukeman you",
+    "da fu ke man you",
+    "you dafukeman",
+    "J. Folkman",
+    "M. Judah Folkman",
+    "Moses Judah Folkman"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Ignacio Doadrio",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21393617",
+   "wikidata": "Q21393617",
+   "aliases": [
+    "I. Doadrio",
+    "Ignacio Doadrio Villarejo"
+   ],
+   "orcid": "0000-0003-4863-9711"
+  },
+  {
+   "name": "Jens Juul Holst",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28373106",
+   "wikidata": "Q28373106",
+   "aliases": [
+    "J. J. Holst",
+    "Jens J. Holst"
+   ],
+   "orcid": "0000-0001-6853-3805"
+  },
+  {
+   "name": "Antonio Rosas González",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30504174",
+   "wikidata": "Q30504174",
+   "aliases": [
+    "A. Rosas",
+    "Antonio Rosas",
+    "Rosas, A"
+   ],
+   "orcid": "0000-0002-5829-9952"
+  },
+  {
+   "name": "Sarah Gilbert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30513802",
+   "wikidata": "Q30513802",
+   "aliases": [
+    "Dame Sarah Catherine Gilbert",
+    "Gilbert S",
+    "Gilbert S.",
+    "Gilbert S. C.",
+    "Gilbert SC",
+    "S C Gilbert",
+    "S Gilbert",
+    "S. C. Gilbert"
+   ],
+   "orcid": "0000-0002-6823-9750"
+  },
+  {
+   "name": "Derrick Rossi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q50173077",
+   "wikidata": "Q50173077",
+   "aliases": [
+    "德里克·罗西",
+    "likeluoxi de",
+    "li ke luo xi de",
+    "de likeluoxi",
+    "Derrick J Rossi",
+    "Derrick J. Rossi",
+    "DJ Rossi"
+   ],
+   "orcid": "0000-0003-0029-1293"
+  },
+  {
+   "name": "John Sulston",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q271532",
+   "wikidata": "Q271532",
+   "aliases": [
+    "J.E. Sulston",
+    "John E. Sulston",
+    "John Edward Sulston",
+    "Sir John Edward Sulston"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Ingrid Daubechies",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q275604",
+   "wikidata": "Q275604",
+   "aliases": [
+    "Baroness Ingrid Daubechies"
+   ],
+   "orcid": "0000-0002-6472-1056",
+   "dblp": "d/IngridDaubechies"
+  },
+  {
+   "name": "Terence Tao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q295981",
+   "wikidata": "Q295981",
+   "aliases": [
+    "陶哲轩",
+    "zhexuan tao",
+    "zhe xuan tao",
+    "tao zhexuan",
+    "T. Tao",
+    "Tao Zhexuan",
+    "Terence \"Terry\" Chi-Shen Tao",
+    "Terence C. Tao"
+   ],
+   "orcid": "0000-0002-0140-7641",
+   "dblp": "t/TerenceTao"
+  },
+  {
+   "name": "Salvador Moncada",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q901998",
+   "wikidata": "Q901998",
+   "aliases": [
+    "Salvador Enrique Moncada",
+    "Sir Salvador Moncada"
+   ]
+  },
+  {
+   "name": "Anthony R. Hunter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q902432",
+   "wikidata": "Q902432",
+   "aliases": [
+    "Tony Hunter"
+   ]
+  },
+  {
+   "name": "Valentín Fuster Carulla",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q977751",
+   "wikidata": "Q977751",
+   "aliases": [
+    "Valentin Fuster, MD, PhD"
+   ],
+   "orcid": "0000-0002-9043-9986"
+  },
+  {
+   "name": "Manuel Elkin Patarroyo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q977933",
+   "wikidata": "Q977933",
+   "aliases": [
+    "Manuel E. Patarroyo",
+    "Manuel-Elkin Patarroyo",
+    "Patarroyo Manuel Elkin",
+    "Patarroyo ME"
+   ],
+   "orcid": "0000-0002-1119-6040",
+   "dblp": "21/3676",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Emmanuelle Charpentier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17280087",
+   "wikidata": "Q17280087",
+   "aliases": [
+    "Charpentier E",
+    "E. Charpentier",
+    "E. M. Charpentier",
+    "Emmanuelle M. Charpentier",
+    "Emmanuelle Marie Charpentier",
+    "Emmanuelle Petitfrère",
+    "Charpentier, Emmanuelle Marie",
+    "E. M. Petitfrère"
+   ],
+   "orcid": "0000-0002-0254-0778"
+  },
+  {
+   "name": "Daniel J. Drucker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19966099",
+   "wikidata": "Q19966099",
+   "aliases": [
+    "Daniel Drucker",
+    "Daniel J Drucker",
+    "Daniel Joshua Drucker"
+   ],
+   "orcid": "0000-0001-6688-8127"
+  },
+  {
+   "name": "David Klenerman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21165838",
+   "wikidata": "Q21165838",
+   "aliases": [
+    "D Klenerman",
+    "Klenerman D",
+    "Sir David Klenerman"
+   ],
+   "orcid": "0000-0001-7116-6954"
+  },
+  {
+   "name": "Joel Habener",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q96637578",
+   "wikidata": "Q96637578",
+   "aliases": [
+    "喬爾·哈比納",
+    "erhabina qiao",
+    "er ha bi na qiao",
+    "qiao erhabina",
+    "J. F. Habener",
+    "J.F. Habener",
+    "Joel F Habener",
+    "Joel F. Habener"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Yolanda Fernández Jalvo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q96950699",
+   "wikidata": "Q96950699",
+   "aliases": [
+    "Fernández-Jalvo, Y.",
+    "Y Fernández-Jalvo",
+    "Y. Fernández-Jalvo"
+   ],
+   "orcid": "0000-0002-1089-7136"
+  },
+  {
+   "name": "Bonnie L. Bassler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q60545293",
+   "wikidata": "Q60545293",
+   "aliases": [
+    "邦尼·巴斯勒",
+    "nibasilei bang",
+    "ni ba si lei bang",
+    "bang nibasilei",
+    "B L Bassler",
+    "B. L. Bassler",
+    "B.L. Bassler",
+    "BL Bassler"
+   ],
+   "orcid": "0000-0002-0043-746X"
+  },
+  {
+   "name": "Katalin Karikó",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88608397",
+   "wikidata": "Q88608397",
+   "aliases": [
+    "K. Karikó",
+    "Karikó Katalin"
+   ],
+   "orcid": "0000-0002-1864-3851"
+  },
+  {
+   "name": "Philip L. Felgner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90974131",
+   "wikidata": "Q90974131",
+   "aliases": [
+    "P. L. Felgner",
+    "Phil Felgner",
+    "Philip Felgner",
+    "Philip Louis Felgner",
+    "Phillip L Felgner"
+   ],
+   "orcid": "0000-0002-4117-8505",
+   "dblp": "06/3825"
+  },
+  {
+   "name": "Özlem Türeci",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92379963",
+   "wikidata": "Q92379963",
+   "aliases": [
+    "O Tureci",
+    "Ö Türeci",
+    "O. Tureci",
+    "Ö. Türeci",
+    "Ozlem Tureci",
+    "Özlem Tureci",
+    "Tureci O",
+    "Türeci Ö"
+   ],
+   "orcid": "0000-0002-0623-1497",
+   "dblp": "32/9936"
+  },
+  {
+   "name": "Mary-Claire King",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q437741",
+   "wikidata": "Q437741",
+   "aliases": [
+    "King MC"
+   ],
+   "orcid": "0000-0001-9426-1743"
+  },
+  {
+   "name": "Hanna Damasio",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q459068",
+   "wikidata": "Q459068",
+   "aliases": [
+    "Hanna Damásio",
+    "Hanna B. C. Damasio"
+   ]
+  },
+  {
+   "name": "Joan Massagué Solé",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q462775",
+   "wikidata": "Q462775",
+   "aliases": [
+    "乔安·马萨格",
+    "anmasage qiao",
+    "an ma sa ge qiao",
+    "qiao anmasage",
+    "Joan Massague",
+    "Joan Massagué",
+    "Joan Massague Sole",
+    "Massagué, Joan"
+   ],
+   "orcid": "0000-0001-9324-8408"
+  },
+  {
+   "name": "Robert Gallo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q469904",
+   "wikidata": "Q469904",
+   "aliases": [
+    "Gallo R",
+    "Gallo R.",
+    "Gallo R. C.",
+    "Gallo RC",
+    "R C Gallo",
+    "R Gallo",
+    "R. C. Gallo",
+    "R. Gallo"
+   ],
+   "orcid": "0000-0002-3797-7910"
+  },
+  {
+   "name": "Jeffrey M. Friedman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q505055",
+   "wikidata": "Q505055",
+   "aliases": [
+    "Jeffrey Friedman"
+   ],
+   "orcid": "0000-0003-2152-0868"
+  },
+  {
+   "name": "Richard Lerner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q509844",
+   "wikidata": "Q509844",
+   "aliases": [
+    "理查德·勒纳",
+    "chadeleina li",
+    "cha de lei na li",
+    "li chadeleina",
+    "Richard A. Lerner",
+    "Richard Alan Lerner"
+   ],
+   "orcid": "0000-0003-4399-874X",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "David Julius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1174906",
+   "wikidata": "Q1174906",
+   "aliases": [
+    "D J Julius",
+    "D Julius",
+    "D. J. Julius",
+    "D. Julius",
+    "David J Julius",
+    "David J. Julius",
+    "David Jay Julius",
+    "Julius D"
+   ],
+   "orcid": "0000-0002-6365-4867"
+  },
+  {
+   "name": "Sumio Iijima",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1349968",
+   "wikidata": "Q1349968",
+   "aliases": [
+    "饭岛澄男",
+    "daochengnan fan",
+    "dao cheng nan fan",
+    "fan daochengnan",
+    "Iijima S",
+    "Iijima S.",
+    "Iijima Sumio",
+    "S Iijima"
+   ]
+  },
+  {
+   "name": "Peter Andrews",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1519424",
+   "wikidata": "Q1519424",
+   "aliases": [
+    "Peter John Andrews",
+    "Andrews P",
+    "Peter J. Andrews"
+   ],
+   "orcid": "0000-0001-5731-3276"
+  },
+  {
+   "name": "Greg Winter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1545000",
+   "wikidata": "Q1545000",
+   "aliases": [
+    "格雷格·温特",
+    "leigewente ge",
+    "lei ge wen te ge",
+    "ge leigewente",
+    "Sir Gregory Paul Winter"
+   ],
+   "orcid": "0000-0003-0183-3859"
+  },
+  {
+   "name": "Jean Weissenbach",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1685910",
+   "wikidata": "Q1685910",
+   "aliases": [
+    "让·魏森巴赫",
+    "weisenbahe rang",
+    "wei sen ba he rang",
+    "rang weisenbahe",
+    "J Weissenbach",
+    "J. Weissenbach",
+    "Weissenbach J",
+    "Weissenbach J."
+   ],
+   "orcid": "0000-0001-6564-0840"
+  },
+  {
+   "name": "Pablo Rudomín Zevnovaty",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2878565",
+   "wikidata": "Q2878565",
+   "aliases": [
+    "Pablo Rudomin",
+    "Pablo Rudomin Zevnovaty"
+   ]
+  },
+  {
+   "name": "Demis Hassabis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3022141",
+   "wikidata": "Q3022141",
+   "aliases": [
+    "Sir Demis Hassabis"
+   ],
+   "orcid": "0000-0003-2812-9917",
+   "dblp": "86/10732"
+  },
+  {
+   "name": "Juan Luis Arsuaga",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3087831",
+   "wikidata": "Q3087831",
+   "aliases": [
+    "Arsuaga Ferreras, J. L.",
+    "Arsuaga, J. L.",
+    "J. L. Arsuaga",
+    "Juan Luis Arsuaga Ferreras"
+   ],
+   "orcid": "0000-0001-5361-2295"
+  },
+  {
+   "name": "Emilio Rosenblueth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3305837",
+   "wikidata": "Q3305837",
+   "aliases": [
+    "Emilio Rosenblueth Deutsch"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Antonio González González",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3323103",
+   "wikidata": "Q3323103",
+   "aliases": [
+    "Antonio Gonzalez Gonzalez"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Manuel Ballester",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3503534",
+   "wikidata": "Q3503534",
+   "aliases": [
+    "Manuel Ballester Boix"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Yann LeCun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3571662",
+   "wikidata": "Q3571662",
+   "aliases": [
+    "扬·勒丘恩",
+    "leiqiuen yang",
+    "lei qiu en yang",
+    "yang leiqiuen",
+    "Y LeCun",
+    "Y. Le Cun",
+    "Y. LeCun",
+    "Yann A. LeCun"
+   ],
+   "orcid": "0000-0002-1992-2684",
+   "dblp": "l/YannLeCun"
+  },
+  {
+   "name": "Arturo Álvarez-Buylla",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3602617",
+   "wikidata": "Q3602617",
+   "aliases": [
+    "Arturo Alvarez-Buylla"
+   ],
+   "orcid": "0000-0003-4426-8925"
+  },
+  {
+   "name": "Hugh Herr",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3738041",
+   "wikidata": "Q3738041",
+   "aliases": [
+    "休·赫尔",
+    "heer xiu",
+    "he er xiu",
+    "xiu heer",
+    "Hugh M Herr",
+    "Hugh Miller Herr"
+   ],
+   "orcid": "0000-0003-3169-1011",
+   "dblp": "97/953"
+  },
+  {
+   "name": "Federico García Moliner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3753427",
+   "wikidata": "Q3753427",
+   "aliases": [
+    "Federico Garcia Moliner"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Linda R. Watkins",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4291013",
+   "wikidata": "Q4291013",
+   "aliases": [
+    "Linda Watkins",
+    "Linda R Watkins"
+   ],
+   "orcid": "0000-0002-5870-388X"
+  },
+  {
+   "name": "Peter A. Lawrence",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4893533",
+   "wikidata": "Q4893533",
+   "aliases": [
+    "彼得·劳伦斯",
+    "delaolunsi bi",
+    "de lao lun si bi",
+    "bi delaolunsi",
+    "P. A. Lawrence",
+    "Peter Lawrence",
+    "Lawrence PA",
+    "P A Lawrence"
+   ],
+   "orcid": "0000-0002-9554-8268"
+  },
+  {
+   "name": "Emiliano Aguirre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5371678",
+   "wikidata": "Q5371678",
+   "aliases": [
+    "Aguirre, E.",
+    "E. Aguirre",
+    "Emiliano Aguirre Enríquez"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Francisco Bolívar Zapata",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5483203",
+   "wikidata": "Q5483203",
+   "aliases": [
+    "Francisco Bolivar Zapata"
+   ]
+  },
+  {
+   "name": "Santiago Grisolía García",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5657052",
+   "wikidata": "Q5657052",
+   "aliases": [
+    "Santiago Grisolia Garcia"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Enrique Moreno González",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5690506",
+   "wikidata": "Q5690506",
+   "aliases": [
+    "Enrique Moreno Gonzalez"
+   ]
+  },
+  {
+   "name": "Ginés Morata",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5841397",
+   "wikidata": "Q5841397",
+   "aliases": [
+    "Gines Morata",
+    "Gines Morata Perez",
+    "Ginés Morata Pérez"
+   ],
+   "orcid": "0000-0003-3274-5173"
+  },
+  {
+   "name": "Ignacio Martínez Mendizábal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5913402",
+   "wikidata": "Q5913402",
+   "aliases": [
+    "I. Martínez",
+    "Ignacio Martínez",
+    "Ignacio Martínez-Mendizábal",
+    "Martínez, I."
+   ],
+   "orcid": "0000-0002-1835-9199"
+  },
+  {
+   "name": "Amable Liñán",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5961654",
+   "wikidata": "Q5961654",
+   "aliases": [
+    "Amable Liñan Martínez"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Pedro Miguel Echenique Landiríbar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6743109",
+   "wikidata": "Q6743109",
+   "aliases": [
+    "Pedro Miguel Echenique",
+    "Pedro Miguel Echenique Landiribar",
+    "Pedro Miguel Etxenike Landiribar",
+    "Pedro Echenique"
+   ]
+  },
+  {
+   "name": "Shankar Balasubramanian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7488670",
+   "wikidata": "Q7488670",
+   "aliases": [
+    "Sir Shankar Balasubramanian"
+   ],
+   "orcid": "0000-0002-0281-5815"
+  },
+  {
+   "name": "Avel·lí Corma Canós",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8210183",
+   "wikidata": "Q8210183",
+   "aliases": [
+    "Avelino Corma",
+    "Avel·lí Corma",
+    "Avel·lí Corma i Canós"
+   ],
+   "orcid": "0000-0002-2232-3527"
+  },
+  {
+   "name": "Emilio Méndez Pérez",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8775565",
+   "wikidata": "Q8775565",
+   "aliases": [
+    "Emilio Mendez",
+    "EE Mendez",
+    "Emilio Perez Mendez",
+    "Emilio Pérez Méndez"
+   ]
+  },
+  {
+   "name": "Joseph Altman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q41802",
+   "wikidata": "Q41802",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Svante Pääbo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q170342",
+   "wikidata": "Q170342",
+   "aliases": [
+    "斯万特·帕博",
+    "wantepabo si",
+    "wan te pa bo si",
+    "si wantepabo"
+   ],
+   "orcid": "0000-0002-4670-6311",
+   "dblp": "61/525"
+  },
+  {
+   "name": "Craig Venter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q311003",
+   "wikidata": "Q311003",
+   "aliases": [
+    "克莱格·凡特",
+    "laigefante ke",
+    "lai ge fan te ke",
+    "ke laigefante"
+   ],
+   "orcid": "0000-0002-7086-765X",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Martin Cooper",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q319383",
+   "wikidata": "Q319383",
+   "aliases": [
+    "马丁·库帕",
+    "dingkupa ma",
+    "ding ku pa ma",
+    "ma dingkupa"
+   ]
+  },
+  {
+   "name": "Guido Münch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q517271",
+   "wikidata": "Q517271",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Shuji Nakamura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q730065",
+   "wikidata": "Q730065",
+   "aliases": [
+    "中村修二",
+    "cunxiuer zhong",
+    "cun xiu er zhong",
+    "zhong cunxiuer"
+   ]
+  },
+  {
+   "name": "Bert Vogelstein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q827502",
+   "wikidata": "Q827502",
+   "orcid": "0000-0003-0766-3854"
+  },
+  {
+   "name": "Tobin J. Marks",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q899214",
+   "wikidata": "Q899214",
+   "aliases": [
+    "托宾·马克斯",
+    "binmakesi tuo",
+    "bin ma ke si tuo",
+    "tuo binmakesi"
+   ],
+   "orcid": "0000-0001-8771-0141"
+  },
+  {
+   "name": "Manuel Losada Villasante",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q941018",
+   "wikidata": "Q941018"
+  },
+  {
+   "name": "Ricardo Miledi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q975033",
+   "wikidata": "Q975033",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Jacinto Convit",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1371228",
+   "wikidata": "Q1371228",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Galen D. Stucky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1491809",
+   "wikidata": "Q1491809"
+  },
+  {
+   "name": "Uğur Şahin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2505089",
+   "wikidata": "Q2505089",
+   "aliases": [
+    "乌尔·萨欣",
+    "ersaxin wu",
+    "er sa xin wu",
+    "wu ersaxin"
+   ],
+   "orcid": "0000-0003-0363-1564",
+   "dblp": "14/9938"
+  },
+  {
+   "name": "Yoshua Bengio",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3572699",
+   "wikidata": "Q3572699",
+   "orcid": "0000-0002-9322-3515",
+   "dblp": "56/953"
+  },
+  {
+   "name": "Antonio García-Bellido",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3751014",
+   "wikidata": "Q3751014",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Baruch Minke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8243200",
+   "wikidata": "Q8243200",
+   "aliases": [
+    "巴鲁赫·明凯",
+    "luhemingkai ba",
+    "lu he ming kai ba",
+    "ba luhemingkai"
+   ],
+   "orcid": "0000-0001-7583-6556"
+  },
+  {
+   "name": "Joanne Chory",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15994359",
+   "wikidata": "Q15994359",
+   "aliases": [
+    "乔安妮·裘利",
+    "anniqiuli qiao",
+    "an ni qiu li qiao",
+    "qiao anniqiuli"
+   ],
+   "orcid": "0000-0002-3664-8525",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Drew Weissman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88608402",
+   "wikidata": "Q88608402",
+   "aliases": [
+    "德鲁·魏斯曼",
+    "luweisiman de",
+    "lu wei si man de",
+    "de luweisiman"
+   ],
+   "orcid": "0000-0002-1501-6510"
+  },
+  {
+   "name": "Pascal Mayer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q100310865",
+   "wikidata": "Q100310865",
+   "orcid": "0000-0003-3348-9036"
+  }
+ ]
+}

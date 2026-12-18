@@ -1,0 +1,144 @@
+{
+ "title": "千禧技术奖",
+ "source": "https://www.wikidata.org/wiki/Q1853663",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q1853663；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Tim Berners-Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q80",
+   "wikidata": "Q80",
+   "aliases": [
+    "Timothy John Berners-Lee",
+    "Sir Timothy John Berners-Lee"
+   ],
+   "orcid": "0000-0003-1279-3709",
+   "dblp": "b/TimBernersLee"
+  },
+  {
+   "name": "Shinya Yamanaka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q80917",
+   "wikidata": "Q80917",
+   "aliases": [
+    "山中伸弥",
+    "zhongshenmi shan",
+    "zhong shen mi shan",
+    "shan zhongshenmi",
+    "Shin’ya Yamanaka"
+   ]
+  },
+  {
+   "name": "Michael Grätzel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q117008",
+   "wikidata": "Q117008",
+   "aliases": [
+    "Michael Graetzel",
+    "Michael Gratzel"
+   ],
+   "orcid": "0000-0002-0068-0195"
+  },
+  {
+   "name": "Robert S. Langer, Jr.",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q669597",
+   "wikidata": "Q669597",
+   "aliases": [
+    "Robert Langer",
+    "Dr. Robert Langer",
+    "Langer R.",
+    "Langer R. S.",
+    "Langer RS",
+    "R. Langer",
+    "R. S. Langer",
+    "Robert S. Langer"
+   ],
+   "orcid": "0000-0003-4255-0492"
+  },
+  {
+   "name": "Linus Torvalds",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q34253",
+   "wikidata": "Q34253",
+   "dblp": "t/LinusTorvalds"
+  },
+  {
+   "name": "Shuji Nakamura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q730065",
+   "wikidata": "Q730065",
+   "aliases": [
+    "中村修二",
+    "cunxiuer zhong",
+    "cun xiu er zhong",
+    "zhong cunxiuer"
+   ]
+  },
+  {
+   "name": "Stuart Parkin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2357941",
+   "wikidata": "Q2357941",
+   "aliases": [
+    "Stuart Stephen Papworth Parkin"
+   ],
+   "orcid": "0000-0003-4702-6139"
+  },
+  {
+   "name": "Tuomo Suntola",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3433756",
+   "wikidata": "Q3433756",
+   "aliases": [
+    "Suntola, T.",
+    "Tuomo suntola"
+   ]
+  },
+  {
+   "name": "Frances Arnold",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4273363",
+   "wikidata": "Q4273363",
+   "aliases": [
+    "Frances H. Arnold"
+   ],
+   "orcid": "0000-0002-4027-364X",
+   "dblp": "121/9118"
+  },
+  {
+   "name": "Shankar Balasubramanian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7488670",
+   "wikidata": "Q7488670",
+   "aliases": [
+    "Sir Shankar Balasubramanian"
+   ],
+   "orcid": "0000-0002-0281-5815"
+  },
+  {
+   "name": "David Klenerman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21165838",
+   "wikidata": "Q21165838",
+   "aliases": [
+    "D Klenerman",
+    "Klenerman D",
+    "Sir David Klenerman"
+   ],
+   "orcid": "0000-0001-7116-6954"
+  }
+ ]
+}

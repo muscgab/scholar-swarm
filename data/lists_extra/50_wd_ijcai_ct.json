@@ -1,0 +1,246 @@
+{
+ "title": "IJCAI Computers and Thought 奖",
+ "source": "https://www.wikidata.org/wiki/Q5971529",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q5971529；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Daphne Koller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11755",
+   "wikidata": "Q11755",
+   "aliases": [
+    "达芙妮·科勒",
+    "funikelei da",
+    "fu ni ke lei da",
+    "da funikelei"
+   ],
+   "dblp": "k/DaphneKoller"
+  },
+  {
+   "name": "Sarit Kraus",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q14234",
+   "wikidata": "Q14234",
+   "orcid": "0000-0003-4672-623X",
+   "dblp": "k/SaritKraus"
+  },
+  {
+   "name": "Hiroaki Kitano",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3915986",
+   "wikidata": "Q3915986",
+   "aliases": [
+    "北野宏明",
+    "yehongming bei",
+    "ye hong ming bei",
+    "bei yehongming"
+   ],
+   "orcid": "0000-0002-3589-1953",
+   "dblp": "71/1622"
+  },
+  {
+   "name": "Stuart J. Russell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3656334",
+   "wikidata": "Q3656334",
+   "aliases": [
+    "Stuart Jonathan Russell",
+    "Stuart Russell"
+   ],
+   "orcid": "0000-0001-5252-4306",
+   "dblp": "r/SJRussell"
+  },
+  {
+   "name": "Hector Levesque",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5696759",
+   "wikidata": "Q5696759",
+   "aliases": [
+    "Hector J. Levesque"
+   ],
+   "dblp": "l/HJLevesque"
+  },
+  {
+   "name": "Leslie P. Kaelbling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6531057",
+   "wikidata": "Q6531057",
+   "aliases": [
+    "Leslie Kaelbling",
+    "Leslie Pack Kaelbling"
+   ],
+   "dblp": "k/LesliePackKaelbling"
+  },
+  {
+   "name": "Tom M. Mitchell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7816669",
+   "wikidata": "Q7816669",
+   "aliases": [
+    "Tom Mitchell",
+    "Tom Michael Mitchell"
+   ],
+   "dblp": "81/1460"
+  },
+  {
+   "name": "Nick Jennings",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15994542",
+   "wikidata": "Q15994542",
+   "aliases": [
+    "Nicholas Jennings",
+    "Nicholas R. Jennings",
+    "Nicholas Robert Jennings",
+    "Nick R. Jennings"
+   ],
+   "orcid": "0000-0003-0166-248X",
+   "dblp": "j/NicholasRJennings"
+  },
+  {
+   "name": "Peter Stone",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19364605",
+   "wikidata": "Q19364605",
+   "aliases": [
+    "Peter H Stone",
+    "Peter H. Stone"
+   ],
+   "orcid": "0000-0002-6795-420X",
+   "dblp": "s/PeterStone"
+  },
+  {
+   "name": "Henry Kautz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19879460",
+   "wikidata": "Q19879460",
+   "aliases": [
+    "Henry A. Kautz"
+   ],
+   "orcid": "0000-0001-5219-2970",
+   "dblp": "k/HenryAKautz"
+  },
+  {
+   "name": "Martha Pollack",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20111482",
+   "wikidata": "Q20111482",
+   "aliases": [
+    "Martha E. Pollack",
+    "Martha Elizabeth Pollack"
+   ],
+   "orcid": "0000-0001-8486-5017",
+   "dblp": "p/MEPollack"
+  },
+  {
+   "name": "Ariel D. Procaccia",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20675644",
+   "wikidata": "Q20675644",
+   "aliases": [
+    "Ariel D Procaccia"
+   ],
+   "orcid": "0000-0002-8774-5827",
+   "dblp": "p/ArielDProcaccia"
+  },
+  {
+   "name": "Rodney Brooks",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92809",
+   "wikidata": "Q92809",
+   "aliases": [
+    "Rodney A Brooks",
+    "Rodney A. Brooks",
+    "Rodney Allen Brooks"
+   ],
+   "dblp": "b/RodneyABrooks"
+  },
+  {
+   "name": "Terry Winograd",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92826",
+   "wikidata": "Q92826",
+   "aliases": [
+    "Terry Allen Winograd"
+   ],
+   "orcid": "0000-0003-4435-7215",
+   "dblp": "w/TerryWinograd"
+  },
+  {
+   "name": "Gerald Jay Sussman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92981",
+   "wikidata": "Q92981",
+   "aliases": [
+    "Gerald J. Sussman"
+   ],
+   "dblp": "s/GeraldJSussman"
+  },
+  {
+   "name": "Patrick Winston",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93020",
+   "wikidata": "Q93020",
+   "aliases": [
+    "Patrick Henry Winston",
+    "Patrick H. Winston"
+   ],
+   "dblp": "w/PatrickHenryWinston",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Douglas B. Lenat",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q559334",
+   "wikidata": "Q559334",
+   "aliases": [
+    "D B Lenat",
+    "D Lenat",
+    "D. B. Lenat",
+    "D. Lenat",
+    "Doug B Lenat",
+    "Doug B. Lenat",
+    "Doug Lenat",
+    "Douglas B Lenat"
+   ],
+   "orcid": "0000-0001-9637-0046",
+   "dblp": "68/5550",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Andrew Y. Ng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2846695",
+   "wikidata": "Q2846695",
+   "aliases": [
+    "吴恩达",
+    "enda wu",
+    "en da wu",
+    "wu enda",
+    "Andrew Ng",
+    "Andrew Y Ng"
+   ],
+   "dblp": "n/AndrewYNg"
+  }
+ ]
+}

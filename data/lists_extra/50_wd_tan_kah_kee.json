@@ -1,0 +1,50 @@
+{
+ "title": "陈嘉庚科学奖",
+ "source": "https://www.wikidata.org/wiki/Q15908310",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q15908310；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Wang Xiaoyun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16478",
+   "wikidata": "Q16478",
+   "aliases": [
+    "王小云",
+    "xiaoyun wang",
+    "xiao yun wang",
+    "wang xiaoyun"
+   ],
+   "dblp": "w/XiaoyunWang"
+  },
+  {
+   "name": "Yang Xuejun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8292892",
+   "wikidata": "Q8292892",
+   "aliases": [
+    "杨学军",
+    "xuejun yang",
+    "xue jun yang",
+    "yang xuejun"
+   ]
+  },
+  {
+   "name": "Wu Baozhen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66825167",
+   "wikidata": "Q66825167",
+   "aliases": [
+    "吴葆桢",
+    "baozhen wu",
+    "bao zhen wu",
+    "wu baozhen"
+   ],
+   "deceased": true,
+   "death_year": 1992
+  }
+ ]
+}

@@ -1,0 +1,654 @@
+{
+ "title": "美国声学学会 Fellow",
+ "source": "https://www.wikidata.org/wiki/Q59766010",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q59766010；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Gerhard M. Sessler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77235",
+   "wikidata": "Q77235",
+   "aliases": [
+    "Gerhard Martin Sessler"
+   ]
+  },
+  {
+   "name": "Raj Reddy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92820",
+   "wikidata": "Q92820",
+   "aliases": [
+    "拉吉·瑞迪",
+    "jiruidi la",
+    "ji rui di la",
+    "la jiruidi",
+    "Dabbala Rajagopal \"Raj\" Reddy",
+    "Dabbala Rajagopal Reddy"
+   ],
+   "dblp": "r/RajReddy"
+  },
+  {
+   "name": "Jens Blauert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q95671",
+   "wikidata": "Q95671",
+   "aliases": [
+    "Jens Peter Blauert"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Manfred R. Schroeder",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q108262",
+   "wikidata": "Q108262",
+   "aliases": [
+    "M. R. Schroeder",
+    "Manfred Robert Schroeder"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Leo Beranek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1344028",
+   "wikidata": "Q1344028",
+   "aliases": [
+    "Leo L. Beranek",
+    "Leo Leroy Beranek"
+   ],
+   "dblp": "37/1316",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "James West",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1507196",
+   "wikidata": "Q1507196",
+   "aliases": [
+    "James E. West"
+   ]
+  },
+  {
+   "name": "Kenneth N. Stevens",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1888794",
+   "wikidata": "Q1888794",
+   "aliases": [
+    "Kenneth Noble Stevens"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Michael S. Longuet-Higgins",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2241033",
+   "wikidata": "Q2241033",
+   "aliases": [
+    "Michael  Longuet-Higgins",
+    "Michael Selwyn Longuet-Higgins"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Victor Zue",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2522623",
+   "wikidata": "Q2522623",
+   "aliases": [
+    "Victor Waito Zue"
+   ],
+   "dblp": "90/628"
+  },
+  {
+   "name": "Ann Syrdal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q98536287",
+   "wikidata": "Q98536287",
+   "aliases": [
+    "Ann K. Syrdal",
+    "Ann Kristen Syrdal"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Barry Joseph Uscinski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102314033",
+   "wikidata": "Q102314033",
+   "aliases": [
+    "B.J. Uscinski",
+    "Barry J. Uscinski",
+    "Barry Usckinski"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "William C. Cummings",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107353270",
+   "wikidata": "Q107353270",
+   "aliases": [
+    "Bill Cummings",
+    "W. C. Cummings"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Lynne A. Werner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q108064926",
+   "wikidata": "Q108064926",
+   "aliases": [
+    "Lynne Ann Werner",
+    "Lynne Werner"
+   ]
+  },
+  {
+   "name": "Larry J. Argiro",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q140213617",
+   "wikidata": "Q140213617",
+   "aliases": [
+    "Larry Argiro",
+    "Larry J. Argiro Sr.",
+    "Larry Joseph Argiro",
+    "Larry Joseph Argiro, Sr."
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Robert Koch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q140235408",
+   "wikidata": "Q140235408",
+   "aliases": [
+    "Robert M. Koch"
+   ]
+  },
+  {
+   "name": "Jan D. Achenbach",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q10305137",
+   "wikidata": "Q10305137",
+   "aliases": [
+    "Jan Drewes Achenbach"
+   ],
+   "dblp": "88/10900",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Józef Zwisłocki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11731704",
+   "wikidata": "Q11731704",
+   "aliases": [
+    "Josef Zwislocki",
+    "Jozef John Zwislocki"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Harold Marshall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15477137",
+   "wikidata": "Q15477137",
+   "aliases": [
+    "Arthur Harold Marshall",
+    "Emeritus Professor Sir Arthur Harold Marshall",
+    "Sir Arthur Harold Marshall",
+    "Sir Harold Marshall"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Robert T. Beyer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18926881",
+   "wikidata": "Q18926881",
+   "aliases": [
+    "Robert Thomas Beyer"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Stanley Martin Flatté",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23751632",
+   "wikidata": "Q23751632",
+   "aliases": [
+    "Stanley Flatté"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Shrikanth Narayanan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24534647",
+   "wikidata": "Q24534647",
+   "aliases": [
+    "Shri Narayanan"
+   ],
+   "orcid": "0000-0002-1052-6204",
+   "dblp": "19/3899"
+  },
+  {
+   "name": "Arto Nurmikko",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28823337",
+   "wikidata": "Q28823337",
+   "aliases": [
+    "Arto Veikko Nurmikko"
+   ]
+  },
+  {
+   "name": "Deniz Başkent",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q54861059",
+   "wikidata": "Q54861059",
+   "aliases": [
+    "D. Baskent",
+    "D. Başkent"
+   ],
+   "orcid": "0000-0002-6560-1451",
+   "dblp": "34/2320"
+  },
+  {
+   "name": "Lawrence Rabiner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4386702",
+   "wikidata": "Q4386702",
+   "aliases": [
+    "L. R. Rabiner",
+    "L. Rabiner",
+    "R. Rabiner"
+   ],
+   "dblp": "07/1540"
+  },
+  {
+   "name": "Alvin Liberman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4738166",
+   "wikidata": "Q4738166",
+   "aliases": [
+    "Alvin M. Liberman",
+    "Alvin Meyer Liberman"
+   ],
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Bishnu S. Atal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4917370",
+   "wikidata": "Q4917370",
+   "aliases": [
+    "B. S. Atal"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "C. Daniel Mote, Jr.",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5006379",
+   "wikidata": "Q5006379",
+   "aliases": [
+    "C. Dan Mote, Jr.",
+    "Clayton Daniel Mote Jr.",
+    "Clayton Daniel Mote, Jr.",
+    "Daniel Mote"
+   ]
+  },
+  {
+   "name": "Cyril M. Harris",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5200804",
+   "wikidata": "Q5200804",
+   "aliases": [
+    "Cyril Manton Harris"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Ilene J. Busch-Vishniac",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5997564",
+   "wikidata": "Q5997564",
+   "aliases": [
+    "Ilene Busch-Vishniac",
+    "Ilene Joy Busch",
+    "Ilene Joy Busch-Vishniac"
+   ]
+  },
+  {
+   "name": "James A Simmons",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6128272",
+   "wikidata": "Q6128272",
+   "aliases": [
+    "James Simmons"
+   ],
+   "orcid": "0000-0003-2052-0217"
+  },
+  {
+   "name": "John M. Eargle",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6245790",
+   "wikidata": "Q6245790",
+   "aliases": [
+    "John Eargle",
+    "John Morgan Eargle"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Mack A. Breazeale",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6724178",
+   "wikidata": "Q6724178",
+   "aliases": [
+    "Mack Alfred Breazeale"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Patricia K. Kuhl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7145662",
+   "wikidata": "Q7145662",
+   "aliases": [
+    "Kuhl P",
+    "Kuhl P.",
+    "Kuhl P. K.",
+    "Kuhl PK",
+    "P K Kuhl",
+    "P Kuhl",
+    "P. K. Kuhl",
+    "P. Kuhl"
+   ],
+   "orcid": "0000-0002-1651-9742"
+  },
+  {
+   "name": "Peter Westervelt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7177664",
+   "wikidata": "Q7177664",
+   "aliases": [
+    "Peter Jocelyn Westervelt"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Philip Rubin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7184316",
+   "wikidata": "Q7184316",
+   "aliases": [
+    "Philip E. Rubin"
+   ]
+  },
+  {
+   "name": "Robert Remez",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7349236",
+   "wikidata": "Q7349236",
+   "aliases": [
+    "Robert E. Remez"
+   ]
+  },
+  {
+   "name": "Sheila Blumstein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7493011",
+   "wikidata": "Q7493011",
+   "aliases": [
+    "Sheila E. Blumstein",
+    "Sheila Ellen Blumstein"
+   ]
+  },
+  {
+   "name": "Diana Deutsch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q220234",
+   "wikidata": "Q220234"
+  },
+  {
+   "name": "George Zweig",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q547674",
+   "wikidata": "Q547674",
+   "aliases": [
+    "乔治·茨威格",
+    "zhiciweige qiao",
+    "zhi ci wei ge qiao",
+    "qiao zhiciweige"
+   ],
+   "orcid": "0000-0001-8690-7890"
+  },
+  {
+   "name": "Andrea Prosperetti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4755239",
+   "wikidata": "Q4755239",
+   "orcid": "0000-0003-4129-7130",
+   "dblp": "06/10753"
+  },
+  {
+   "name": "Floyd Dunn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5462421",
+   "wikidata": "Q5462421",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Frank H. Guenther",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5487005",
+   "wikidata": "Q5487005",
+   "aliases": [
+    "法蘭克·岡瑟",
+    "lankegangse fa",
+    "lan ke gang se fa",
+    "fa lankegangse"
+   ]
+  },
+  {
+   "name": "Frederick Nelson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5498449",
+   "wikidata": "Q5498449",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Ingo Titze",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6032893",
+   "wikidata": "Q6032893"
+  },
+  {
+   "name": "Katherine Safford Harris",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6376538",
+   "wikidata": "Q6376538"
+  },
+  {
+   "name": "Leon Sibul",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6524892",
+   "wikidata": "Q6524892",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Ronald W. Schafer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7365364",
+   "wikidata": "Q7365364",
+   "dblp": "00/5258"
+  },
+  {
+   "name": "Martin Lowson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q12326285",
+   "wikidata": "Q12326285",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Michael Owren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18926779",
+   "wikidata": "Q18926779",
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Ning Xiang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19840489",
+   "wikidata": "Q19840489"
+  },
+  {
+   "name": "Monita Chatterjee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23771368",
+   "wikidata": "Q23771368",
+   "orcid": "0000-0002-8286-2557"
+  },
+  {
+   "name": "Darlene R. Ketten",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q25345730",
+   "wikidata": "Q25345730"
+  },
+  {
+   "name": "Judy Brown",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q33668405",
+   "wikidata": "Q33668405"
+  },
+  {
+   "name": "Christian Lorenzi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q42889173",
+   "wikidata": "Q42889173",
+   "orcid": "0000-0001-7240-1653"
+  },
+  {
+   "name": "Robert V. Shannon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q55138324",
+   "wikidata": "Q55138324"
+  },
+  {
+   "name": "Roy D. Patterson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q59781948",
+   "wikidata": "Q59781948"
+  },
+  {
+   "name": "Richard H. Lyon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q61017600",
+   "wikidata": "Q61017600",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Gordon Raisbeck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102191137",
+   "wikidata": "Q102191137",
+   "dblp": "133/8089",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Edwin Lewis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q124249682",
+   "wikidata": "Q124249682"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "title": "加拿大工程院院士",
+ "source": "https://www.wikidata.org/wiki/Q2822264",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q2822264；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Evert Hoek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1382162",
+   "wikidata": "Q1382162",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Azzedine Boukerche",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29452850",
+   "wikidata": "Q29452850",
+   "orcid": "0000-0002-3851-9938",
+   "dblp": "b/AzzedineBoukerche"
+  },
+  {
+   "name": "Sophie D'Amours",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q43777150",
+   "wikidata": "Q43777150",
+   "aliases": [
+    "索菲·达穆尔",
+    "feidamuer suo",
+    "fei da mu er suo",
+    "suo feidamuer"
+   ],
+   "orcid": "0000-0003-3278-4949",
+   "dblp": "64/2657"
+  },
+  {
+   "name": "Sonia Aïssa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q61304644",
+   "wikidata": "Q61304644",
+   "orcid": "0000-0002-6880-4772",
+   "dblp": "77/1439"
+  },
+  {
+   "name": "Karim Zaghib",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q87687855",
+   "wikidata": "Q87687855",
+   "orcid": "0000-0002-4201-7746",
+   "dblp": "246/3976"
+  },
+  {
+   "name": "Qiu Xueqing",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q120696821",
+   "wikidata": "Q120696821",
+   "aliases": [
+    "邱学青",
+    "xueqing qiu",
+    "xue qing qiu",
+    "qiu xueqing"
+   ]
+  },
+  {
+   "name": "John Jonas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q373943",
+   "wikidata": "Q373943",
+   "aliases": [
+    "John J. Jonas",
+    "John Joseph Jonas"
+   ],
+   "orcid": "0000-0001-7291-6673",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Bruno-Marie Béchard Marinier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2926602",
+   "wikidata": "Q2926602",
+   "aliases": [
+    "Bruno-Marie Bechard Marinier"
+   ]
+  },
+  {
+   "name": "Larkin Kerwin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3217951",
+   "wikidata": "Q3217951",
+   "aliases": [
+    "John Larkin Kerwin"
+   ],
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Mohamad Sawan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28872472",
+   "wikidata": "Q28872472",
+   "aliases": [
+    "Sawan, Mohamad"
+   ],
+   "orcid": "0000-0002-4137-7272"
+  },
+  {
+   "name": "Kim Sturgess",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q58881084",
+   "wikidata": "Q58881084",
+   "aliases": [
+    "P. Kim Sturgess"
+   ]
+  },
+  {
+   "name": "Martha Salcudean",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q84598971",
+   "wikidata": "Q84598971",
+   "aliases": [
+    "Martha E. Salcudean",
+    "Martha Eva Salcudean"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Charles H. Smith",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q89754523",
+   "wikidata": "Q89754523",
+   "aliases": [
+    "Charles Smith",
+    "Charles Haddon Smith"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  }
+ ]
+}

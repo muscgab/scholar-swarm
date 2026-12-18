@@ -1,0 +1,63 @@
+{
+ "title": "印度工程院院士",
+ "source": "https://www.wikidata.org/wiki/Q6021009",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q6021009；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Ram Narain Agarwal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7288535",
+   "wikidata": "Q7288535",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Tessy Thomas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3521524",
+   "wikidata": "Q3521524",
+   "aliases": [
+    "Agni Putri",
+    "The Missile Woman"
+   ]
+  },
+  {
+   "name": "Raghunath Anant Mashelkar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7283012",
+   "wikidata": "Q7283012",
+   "aliases": [
+    "R. A. Mashelkar",
+    "Raghunath Mashelkar",
+    "Ramesh Mashelkar"
+   ]
+  },
+  {
+   "name": "Sanghamitra Bandyopadhyay",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18354700",
+   "wikidata": "Q18354700",
+   "aliases": [
+    "Sanghamitra Bandopadhyay",
+    "Dr. Sanghamitra Bandopadhyay"
+   ],
+   "orcid": "0000-0001-6370-2083",
+   "dblp": "b/SanghamitraBandyopadhyay"
+  },
+  {
+   "name": "Jayathi Murthy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q100701029",
+   "wikidata": "Q100701029",
+   "aliases": [
+    "Jayathi Y. Murthy"
+   ]
+  }
+ ]
+}

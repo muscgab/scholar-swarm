@@ -1,0 +1,254 @@
+{
+ "title": "EATCS 奖",
+ "source": "https://www.wikidata.org/wiki/Q1273865",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q1273865；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Leslie Valiant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93154",
+   "wikidata": "Q93154",
+   "aliases": [
+    "L. G. Valiant",
+    "Leslie G. Valiant",
+    "Leslie Gabriel Valiant"
+   ],
+   "dblp": "v/LeslieGValiant"
+  },
+  {
+   "name": "Arto Salomaa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q578300",
+   "wikidata": "Q578300",
+   "aliases": [
+    "A. Salomaa",
+    "Arto K. Salomaa",
+    "Arto Kustaa Salomaa"
+   ],
+   "dblp": "s/ArtoSalomaa",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Dana Scott",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q49823",
+   "wikidata": "Q49823",
+   "aliases": [
+    "达纳·斯科特",
+    "nasikete da",
+    "na si ke te da",
+    "da nasikete",
+    "Dana S. Scott",
+    "Dana Stewart Scott"
+   ],
+   "dblp": "s/DanaSScott"
+  },
+  {
+   "name": "Richard M. Karp",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92612",
+   "wikidata": "Q92612",
+   "aliases": [
+    "理查德·卡普",
+    "chadekapu li",
+    "cha de ka pu li",
+    "li chadekapu",
+    "Richard Karp",
+    "Dick Karp",
+    "Dick M. Karp",
+    "Dick Manning Karp"
+   ],
+   "dblp": "k/RichardMKarp"
+  },
+  {
+   "name": "Christos Papadimitriou",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92639",
+   "wikidata": "Q92639",
+   "aliases": [
+    "Christos Charilaos Papadimitriou",
+    "Christos H. Papadimitriou",
+    "Christos Harilaos Papadimitriou"
+   ],
+   "dblp": "p/CHPapadimitriou"
+  },
+  {
+   "name": "Robin Milner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92643",
+   "wikidata": "Q92643",
+   "aliases": [
+    "罗宾·米尔纳",
+    "binmierna luo",
+    "bin mi er na luo",
+    "luo binmierna",
+    "A. J. R. G. Milner",
+    "Arthur John Robin Gorell Milner"
+   ],
+   "dblp": "m/RobinMilner",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Kurt Mehlhorn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90313",
+   "wikidata": "Q90313",
+   "orcid": "0000-0003-4020-4334",
+   "dblp": "m/KurtMehlhorn"
+  },
+  {
+   "name": "Corrado Böhm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q943361",
+   "wikidata": "Q943361",
+   "aliases": [
+    "科拉多·伯姆",
+    "laduobomu ke",
+    "la duo bo mu ke",
+    "ke laduobomu"
+   ],
+   "dblp": "66/1582",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Gordon Plotkin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q967536",
+   "wikidata": "Q967536",
+   "aliases": [
+    "Gordon D. Plotkin",
+    "Gordon David Plotkin"
+   ],
+   "orcid": "0000-0001-8496-6096",
+   "dblp": "p/GordonDPlotkin"
+  },
+  {
+   "name": "Gérard Huet",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q974366",
+   "wikidata": "Q974366",
+   "aliases": [
+    "Gerard Huet"
+   ],
+   "dblp": "h/GPHuet"
+  },
+  {
+   "name": "Moshe Vardi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1585964",
+   "wikidata": "Q1585964",
+   "aliases": [
+    "摩西·瓦迪",
+    "xiwadi mo",
+    "xi wa di mo",
+    "mo xiwadi",
+    "Moshe Y Vardi",
+    "Moshe Y. Vardi",
+    "Moshe Ya'akov Vardi"
+   ],
+   "orcid": "0000-0002-0661-5773",
+   "dblp": "v/MosheYVardi"
+  },
+  {
+   "name": "Boris Trakhtenbrot",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1617489",
+   "wikidata": "Q1617489",
+   "aliases": [
+    "Boaz Trakhtenbrot",
+    "Boris A. Trakhtenbrot",
+    "Boris Avraamovič Trachtenbrot",
+    "Boris Avraamovich Trakhtenbrot"
+   ],
+   "dblp": "44/280",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Mike Paterson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1659753",
+   "wikidata": "Q1659753",
+   "aliases": [
+    "邁克·帕特森",
+    "kepatesen mai",
+    "ke pa te sen mai",
+    "mai kepatesen",
+    "Michael S. Paterson",
+    "Michael Stewart Paterson"
+   ],
+   "dblp": "p/MikePaterson"
+  },
+  {
+   "name": "Maurice Nivat",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3301202",
+   "wikidata": "Q3301202",
+   "aliases": [
+    "Maurice Paul Nivat"
+   ],
+   "dblp": "05/6795",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Dexter Kozen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5268410",
+   "wikidata": "Q5268410",
+   "aliases": [
+    "Dexter C. Kozen",
+    "Dexter Campbell Kozen"
+   ],
+   "orcid": "0000-0002-8007-4725",
+   "dblp": "k/DexterKozen"
+  },
+  {
+   "name": "Grzegorz Rozenberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5612543",
+   "wikidata": "Q5612543",
+   "aliases": [
+    "G. Rozenberg"
+   ],
+   "dblp": "r/GrzegorzRozenberg"
+  },
+  {
+   "name": "Martin Dyer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6775362",
+   "wikidata": "Q6775362",
+   "aliases": [
+    "馬丁·戴爾",
+    "dingdaier ma",
+    "ding dai er ma",
+    "ma dingdaier",
+    "Martin E. Dyer",
+    "Martin Edward Dyer"
+   ],
+   "orcid": "0000-0002-2018-0374",
+   "dblp": "82/6798"
+  }
+ ]
+}

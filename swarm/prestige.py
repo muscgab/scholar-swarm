@@ -12,6 +12,8 @@ from .net import Net
 
 ROOT = Path(__file__).resolve().parent.parent
 LIST_DIR = ROOT / "data" / "lists"
+MANUAL_DIR = ROOT / "data" / "lists_manual"  # 用户手动下载的官方名录原始文件（本地保留，不进仓库）
+EXTRA_DIR = ROOT / "data" / "lists_extra"  # 由 scripts/lists/ 生成的补充名单（官网全量、Wikidata、维基列表页）
 
 # 每个来源：(抓取 URL, 报告中给人点击核对的页面 URL, 抓取类型 text/json)
 SOURCES: dict[str, tuple[str, str, str]] = {
@@ -105,7 +107,21 @@ SOURCES: dict[str, tuple[str, str, str]] = {
         "https://en.wikipedia.org/wiki/IMU_Abacus_Medal",
         "json",
     ),
+    # 以下来自 data/lists_manual/（用户手动下载的官方名录，2026-12-19；kind=manual 时第一项是本地文件名）
+    "美国 NAE 院士": ("NAE_MemberDirectory.csv", "https://www.nae.edu/MemberDirectory.aspx", "manual"),
+    "美国 NAS 院士": ("NAS_MemberDirectory.csv", "https://www.nasonline.org/membership/member-directory/", "manual"),
+    "SPIE Fellow": ("SPIE_Fellows.csv", "https://spie.org/membership/member-recognition/spie-fellows/complete-list-of-spie-fellows", "manual"),
+    "SIAM Fellow": ("SIAM_Fellows.csv", "https://www.siam.org/programs-initiatives/prizes-awards/fellows-program/fellows-directory/", "manual"),
+    "AMS Fellow": ("AMS_Fellows.csv", "https://www.ams.org/cgi-bin/fellows/fellows.cgi", "manual"),
+    "印度科学院院士": ("IAS_Fellows.csv", "https://fellows.ias.ac.in/", "manual"),
+    "ACL 终身成就奖": ("ACL_LifetimeAchievementAward.html", "https://www.aclweb.org/adminwiki/index.php?title=ACL_Lifetime_Achievement_Award_Recipients", "manual"),
 }
+
+# 全量名录覆盖旧的分学科子名单：同一人只保留全量名录那条，避免一个人显示两个“NAE 院士”
+SUPERSEDES = {"美国 NAE 院士": "美国 NAE 院士（CS）", "美国 NAS 院士": "美国 NAS 院士（CS）",
+              "中国科学院院士": "中科院信息学部院士", "中国工程院院士": "工程院信息学部院士"}
+# 手动接入的全学科大名录只按全名比对：“C. Wu / Y. Lee”这类缩写对到几千人的名录上几乎全是撞名（2026-12-19 用户决定）
+NO_ABBREV_LISTS = {t for t, (_f, _u, kind) in SOURCES.items() if kind == "manual"}
 
 # 常见复姓与多音姓氏校正（仅用于把中文院士/会士姓名转论文常见英文拼音键）
 _COMPOUND_SURNAMES = {
@@ -900,6 +916,105 @@ def _parse_source(title: str, data) -> list[dict]:
     return []
 
 
+_HONORIFIC_RX = re.compile(r"^(?:(?:Dr|Prof|Professor|Mr|Ms|Mrs|Sir|Dame|Rev|The Honorable|The Hon|Hon|ADM|VADM|RADM|Gen|LTG|MG|BG|Col|Capt)\.?,?\s+(?:\(Ret\.?\)\s+)?)+", re.I)
+_SUFFIX_RX = r"(?:Jr|Sr|II|III|IV)\.?"
+
+
+def _clean_person(n: str) -> str:
+    n = (n or "").replace("*", "").strip()
+    n = _HONORIFIC_RX.sub("", n).strip()
+    n = re.sub(r",\s*(?:USN|USA|USAF|USMC|Ret\.?)\b\.?", "", n)      # 军衔后缀
+    n = re.sub(r",\s*(" + _SUFFIX_RX + r")$", r" \1", n)                 # “X, Jr.” → “X Jr.”
+    n = n.strip().rstrip(",").strip()
+    if n.count(",") == 1 and not re.search(r",\s*" + _SUFFIX_RX + r"$", n):
+        n = _flip_comma(n)                                                   # 仍是“姓, 名”就翻过来
+    return re.sub(r"\s+", " ", n)
+
+
+def _flip_comma(n: str) -> str:
+    """“Last, First M.” → “First M. Last”（保留 Jr./III 之类后缀）。"""
+    if "," not in n:
+        return n
+    last, rest = n.split(",", 1)
+    rest = rest.strip()
+    suf = ""
+    m = re.match(r"^(" + _SUFFIX_RX + r"),\s*(.+)$", rest)                 # “Burns, Jr., Daniel M.”
+    if m:
+        suf, rest = " " + m.group(1), m.group(2)
+    else:
+        m = re.match(r"^(.*?),?\s+(" + _SUFFIX_RX + r")$", rest)         # “Douglas, Jim, Jr.”
+        if m and m.group(1).strip():
+            rest, suf = m.group(1).strip().rstrip(","), " " + m.group(2)
+    return f"{rest} {last.strip()}{suf}".strip()
+
+
+def _year(v) -> int | None:
+    m = re.search(r"(18|19|20)\d\d", str(v or ""))
+    return int(m.group(0)) if m else None
+
+
+def _parse_manual(title: str, path: Path) -> list[dict]:
+    import csv
+    out: list[dict] = []
+
+    def add(name, aff="", year=None, citation="", deceased=False):
+        name = _clean_person(name)
+        if not name or len(name) < 3 or re.search(r"\bQA\b|test", name, re.I):  # 名录里混入的测试条目
+            return
+        if len(name.split()) < 2:  # 单字名（如 “Rama”）按姓名比对极易误撞，不收
+            return
+        e = {"name": name, "affiliation": (aff or "").strip(), "year": year, "citation": (citation or "").strip()}
+        base = re.sub(r"\s+" + _SUFFIX_RX + r"$", "", name)
+        if base != name:
+            e["aliases"] = [base]  # 论文署名通常不带 Jr. / III
+        if deceased:
+            e["deceased"] = True
+        out.append(e)
+
+    if path.suffix == ".csv":
+        rows = list(csv.DictReader(path.open(encoding="utf-8-sig", errors="replace")))
+        for r in rows:
+            if title == "美国 NAE 院士":
+                add(r.get("name"), r.get("organization"), _year(r.get("election_year")),
+                    "; ".join(x for x in (r.get("member_type"), r.get("section")) if x))
+            elif title == "美国 NAS 院士":
+                if (r.get("membership_type") or "") in ("resigned", "rescinded", "public-welfare-medalist"):
+                    continue
+                add(r.get("name"), r.get("primary_institution"), _year(r.get("election_year")),
+                    "; ".join(x for x in (r.get("membership_type"), r.get("primary_section")) if x),
+                    deceased=(r.get("living_deceased") == "deceased"))
+            elif title == "SPIE Fellow":
+                add(_flip_comma(r.get("name") or ""), r.get("institution"), _year(r.get("year")), "", deceased=(r.get("deceased") == "yes"))
+            elif title == "SIAM Fellow":
+                add(r.get("title"), "", _year(r.get("year")))
+            elif title == "AMS Fellow":
+                raw = r.get("name") or ""
+                add(_flip_comma(raw.replace("*", "")), r.get("institution"), _year(r.get("year_text")), "", deceased=("*" in raw))
+            elif title == "印度科学院院士":
+                cat = r.get("category") or ""
+                if cat.startswith("Past"):
+                    continue
+                add(r.get("name"), "", _year(r.get("year_elected")), "; ".join(x for x in (cat, r.get("section")) if x),
+                    deceased=("Deceased" in cat))
+    elif title == "ACL 终身成就奖":
+        txt = path.read_text(encoding="utf-8", errors="ignore")
+        txt = htmllib.unescape(re.sub(r"<[^>]+>", "\n", re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", "", txt)))
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in txt.split("\n")]
+        start = next((i for i, ln in enumerate(lines) if ln.startswith("Recipients")), 0)
+        stop = next((i for i, ln in enumerate(lines) if ln.startswith("Of related interest")), len(lines))
+        for ln in lines[start:stop]:
+            m = re.fullmatch(r"([A-Z][\w.\-' ]{2,40}?) \(((?:19|20)\d\d)\)\s*-?", ln)
+            if m:
+                add(m.group(1), "", int(m.group(2)))
+    seen, uniq = set(), []
+    for e in out:
+        k = (norm_name(e["name"]), e.get("year"))
+        if k not in seen:
+            seen.add(k)
+            uniq.append(e)
+    return uniq
+
+
 async def build_lists(net: Net, refresh: bool = False) -> dict:
     LIST_DIR.mkdir(parents=True, exist_ok=True)
     res = {}
@@ -913,7 +1028,12 @@ async def build_lists(net: Net, refresh: bool = False) -> dict:
                     continue
             except (json.JSONDecodeError, OSError):
                 pass
-        if kind == "ieee_combo":
+        if kind == "manual":
+            src = MANUAL_DIR / fetch_url
+            entries = _parse_manual(title, src) if src.exists() else []
+            res[title] = {"title": title, "source": display_url, "fetched": time.strftime("%Y-%m-%d"),
+                          "origin": "用户手动下载的官方名录（data/lists_manual/" + fetch_url + "）", "entries": entries}
+        elif kind == "ieee_combo":
             entries = await _fetch_ieee_combo(net)
             res[title] = {"title": title, "source": display_url, "fetched": time.strftime("%Y-%m-%d"), "entries": entries}
         elif kind == "wiki_cat":
@@ -929,7 +1049,56 @@ async def build_lists(net: Net, refresh: bool = False) -> dict:
             res[title] = {"title": title, "source": display_url, "fetched": time.strftime("%Y-%m-%d"), "entries": entries}
         if res[title].get("entries"):
             f.write_text(json.dumps(res[title], ensure_ascii=False, indent=1), encoding="utf-8")
+    _merge_extras(res)
     return res
+
+
+def _merge_extras(res: dict) -> None:
+    """并入 data/lists_extra/*.json：按文件名顺序（官网 10_ 在前、Wikidata 50_、维基 60_ 在后）；
+    与已有同名头衔合并时只补充按姓名键查不到的人。补充条目一律只按全名比对（不参与缩写比对）。"""
+    if not EXTRA_DIR.exists():
+        return
+    for f in sorted(EXTRA_DIR.glob("*.json")):
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        title, ents = doc.get("title"), doc.get("entries") or []
+        if not title or not ents:
+            continue
+        for e in ents:
+            e["full_name_only"] = True
+        cur = res.get(title)
+        if not cur or not cur.get("entries"):
+            res[title] = {"title": title, "source": doc.get("source", ""), "fetched": doc.get("fetched"),
+                          "origin": doc.get("origin", ""), "entries": list(ents)}
+            continue
+        have: dict[str, list[dict]] = {}
+        for e in cur["entries"]:
+            for k in name_keys(e["name"], e.get("aliases")):
+                have.setdefault(k, []).append(e)
+        add = []
+        for e in ents:
+            ks = name_keys(e["name"], e.get("aliases"))
+            ov = ks & have.keys()
+            if not ov:
+                add.append(e)
+                continue
+            # 汉字姓名完全相同、且已有名单里只有一人叫这个名字时，把补充来源的英文名/别名并到那人身上
+            # （如官网“姚期智”+ Wikidata “Andrew Chi-Chih Yao”）；靠拼音撞上的不合并，防止把同名不同人连在一起
+            zh = [k for k in ov if _is_cjk_name(k)]
+            if zh and len(have[zh[0]]) == 1:
+                tgt = have[zh[0]][0]
+                extra = [x for x in [e["name"]] + list(e.get("aliases") or [])
+                         if x and not _is_cjk_name(x) and len(x.split()) >= 2]
+                if extra:
+                    tgt["aliases"] = list(dict.fromkeys(list(tgt.get("aliases") or []) + extra))
+                    for fld in ("wikidata", "orcid", "dblp"):
+                        if e.get(fld) and not tgt.get(fld):
+                            tgt[fld] = e[fld]
+        cur["entries"].extend(add)
+        cur.setdefault("supplements", []).append({"source": doc.get("source", ""), "origin": doc.get("origin", ""),
+                                                  "added": len(add)})
 
 
 class PrestigeIndex:
@@ -937,11 +1106,25 @@ class PrestigeIndex:
         self.lists = lists
         self.idx: dict[str, list[dict]] = {}
         self.abbrev_idx: dict[str, list[dict]] = {}
+        covered: dict[str, set[str]] = {}
+        for full, sub in SUPERSEDES.items():
+            if full in lists and sub in lists:
+                covered[sub] = {k for e in lists[full].get("entries", []) for k in name_keys(e["name"], e.get("aliases"))}
         for title, L in lists.items():
             for e in L.get("entries", []):
                 rec = e | {"list": title, "source": L["source"]}
+                if title in covered and name_keys(e["name"], e.get("aliases")) & covered[title]:
+                    # 全量名录已收此人：全名键不重复建，但保留旧子名单的缩写键（全量补充名单只按全名比对）
+                    for ak in abbrev_keys(e["name"], e.get("aliases")):
+                        self.abbrev_idx.setdefault(ak, []).append(rec)
+                    continue
+                full_only = title in NO_ABBREV_LISTS or bool(e.get("full_name_only"))
                 for k in name_keys(e["name"], e.get("aliases")):
+                    if full_only and len(k.split()[0]) == 1:
+                        continue  # 名录里本身写成缩写的（如 “C. S. Wu” 生成的 “c wu”）也不参与比对
                     self.idx.setdefault(k, []).append(rec)
+                if full_only:
+                    continue
                 for ak in abbrev_keys(e["name"], e.get("aliases")):
                     self.abbrev_idx.setdefault(ak, []).append(rec)
 

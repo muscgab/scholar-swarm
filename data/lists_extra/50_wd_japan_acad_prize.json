@@ -1,0 +1,1274 @@
+{
+ "title": "日本学士院奖",
+ "source": "https://www.wikidata.org/wiki/Q3276057",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q3276057；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Teruo Sano",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88854016",
+   "wikidata": "Q88854016"
+  },
+  {
+   "name": "Kohei Miyazono",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90591297",
+   "wikidata": "Q90591297",
+   "aliases": [
+    "Kōhei Miyazono"
+   ],
+   "orcid": "0000-0001-7341-0172"
+  },
+  {
+   "name": "Shigeo Kusuoka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102121613",
+   "wikidata": "Q102121613"
+  },
+  {
+   "name": "Tokichi Noda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q108780141",
+   "wikidata": "Q108780141",
+   "aliases": [
+    "Tokiti Noda"
+   ],
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Hisayuki Matsuo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q113129122",
+   "wikidata": "Q113129122",
+   "aliases": [
+    "Matsuo Hisayuki"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Okada Yoshimi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q113566359",
+   "wikidata": "Q113566359",
+   "aliases": [
+    "Yoshimi Okada"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Kōichirō Tsunewaki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q113645345",
+   "wikidata": "Q113645345",
+   "aliases": [
+    "Koichiro Tsunewaki"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Yoshiaki Ishizuka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q136530112",
+   "wikidata": "Q136530112",
+   "aliases": [
+    "Ishizuka Yoshiaki"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Hidesato Itō",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q136677679",
+   "wikidata": "Q136677679",
+   "aliases": [
+    "Itō Hidesato"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Hiroshi Tsuji",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q136682145",
+   "wikidata": "Q136682145",
+   "aliases": [
+    "Tsuji Hiroshi"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Yoshimasa Nishikawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q136698391",
+   "wikidata": "Q136698391",
+   "aliases": [
+    "Nishikawa Yoshimasa"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Masahiro Okada",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q136706275",
+   "wikidata": "Q136706275",
+   "aliases": [
+    "Okada Masahiro"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Shutaro Yamamoto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q136716141",
+   "wikidata": "Q136716141",
+   "aliases": [
+    "Yamamoto Shutaro"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Hideo Ōno",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1617366",
+   "wikidata": "Q1617366",
+   "aliases": [
+    "大野英男",
+    "yeyingnan da",
+    "ye ying nan da",
+    "da yeyingnan",
+    "Hideo Ohno",
+    "Hideo Ono",
+    "Ono Hideo",
+    "Ōno Hideo"
+   ],
+   "orcid": "0000-0001-9688-8259"
+  },
+  {
+   "name": "Saburō Nagakura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6002075",
+   "wikidata": "Q6002075",
+   "aliases": [
+    "長倉三郎",
+    "cangsanlang zhang",
+    "cang san lang zhang",
+    "zhang cangsanlang",
+    "Saburo Nagakura"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Takeshi Nagata",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7678140",
+   "wikidata": "Q7678140",
+   "aliases": [
+    "永田武",
+    "tianwu yong",
+    "tian wu yong",
+    "yong tianwu",
+    "Takesi Nagata"
+   ],
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Ichiro Tani",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24868684",
+   "wikidata": "Q24868684",
+   "aliases": [
+    "谷一郎",
+    "yilang gu",
+    "yi lang gu",
+    "gu yilang",
+    "Itiro Tani"
+   ],
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Yōzō Fujino",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27151060",
+   "wikidata": "Q27151060",
+   "aliases": [
+    "Yozo Fujino"
+   ],
+   "orcid": "0000-0001-8993-3779",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Mikio Sato",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q556143",
+   "wikidata": "Q556143",
+   "aliases": [
+    "佐藤干夫",
+    "tengganfu zuo",
+    "teng gan fu zuo",
+    "zuo tengganfu",
+    "Mikio Satō"
+   ],
+   "dblp": "181/3043",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Leo Esaki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q179852",
+   "wikidata": "Q179852",
+   "aliases": [
+    "江崎玲于奈",
+    "qilingyunai jiang",
+    "qi ling yu nai jiang",
+    "jiang qilingyunai",
+    "Reona Esaki"
+   ],
+   "dblp": "182/9542"
+  },
+  {
+   "name": "Akabori Shirō",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q413759",
+   "wikidata": "Q413759",
+   "aliases": [
+    "赤堀四郎",
+    "kusilang chi",
+    "ku si lang chi",
+    "chi kusilang",
+    "Akabori Shiro",
+    "Akabori Shirou",
+    "Shirō Akabori"
+   ],
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Akira Hayami",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11639712",
+   "wikidata": "Q11639712",
+   "aliases": [
+    "速水融",
+    "shuirong su",
+    "shui rong su",
+    "su shuirong",
+    "Hayami Akira"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Akiho Miyashiro",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11643551",
+   "wikidata": "Q11643551",
+   "aliases": [
+    "Miyashiro, A."
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Gajin Nagao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11651908",
+   "wikidata": "Q11651908",
+   "aliases": [
+    "Gadjin Nagao",
+    "Gajin Masato Nagao"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Shūzō Seki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11656495",
+   "wikidata": "Q11656495",
+   "aliases": [
+    "Shuuzou Seki",
+    "Shuzo Seki",
+    "Syûzô Seki"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Man'emon Takahashi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11671610",
+   "wikidata": "Q11671610",
+   "aliases": [
+    "Manemon Takahashi",
+    "Takahashi Man'emon",
+    "Takahashi Manemon"
+   ],
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Eimei Satō",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17158982",
+   "wikidata": "Q17158982",
+   "aliases": [
+    "Eimei Sato",
+    "Eimei Satou"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Shūzō Shiga",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17211325",
+   "wikidata": "Q17211325",
+   "aliases": [
+    "滋贺秀三",
+    "hexiusan zi",
+    "he xiu san zi",
+    "zi hexiusan",
+    "Shuuzou Shiga",
+    "Shuzo Shiga"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Satoshi Ōmura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21061207",
+   "wikidata": "Q21061207",
+   "aliases": [
+    "大村智",
+    "cunzhi da",
+    "cun zhi da",
+    "da cunzhi",
+    "Omura S",
+    "Ōmura S",
+    "Omura S.",
+    "Ōmura S."
+   ]
+  },
+  {
+   "name": "Naohide Hiratsuka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21391508",
+   "wikidata": "Q21391508",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Kōji Wada",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11417919",
+   "wikidata": "Q11417919",
+   "aliases": [
+    "和田光史",
+    "tianguangshi he",
+    "tian guang shi he",
+    "he tianguangshi",
+    "Koji Wada",
+    "Kouji Wada"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Takurō Mochizuki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11517092",
+   "wikidata": "Q11517092",
+   "aliases": [
+    "望月拓郎",
+    "yuetuolang wang",
+    "yue tuo lang wang",
+    "wang yuetuolang",
+    "Takuro Mochizuki"
+   ],
+   "orcid": "0000-0001-8066-8075"
+  },
+  {
+   "name": "Ken'ichi Honda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11519983",
+   "wikidata": "Q11519983",
+   "aliases": [
+    "本多健一",
+    "duojianyi ben",
+    "duo jian yi ben",
+    "ben duojianyi",
+    "Kenichi Honda"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Tarō Matsuno",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11532314",
+   "wikidata": "Q11532314",
+   "aliases": [
+    "松野太郎",
+    "yetailang song",
+    "ye tai lang song",
+    "song yetailang",
+    "Taro Matsuno",
+    "Tarou Matsuno",
+    "Taroh Matsuno"
+   ]
+  },
+  {
+   "name": "Yonezō Morino",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11540405",
+   "wikidata": "Q11540405",
+   "aliases": [
+    "Yonezo Morino",
+    "Yonezou Morino"
+   ],
+   "deceased": true,
+   "death_year": 1995
+  },
+  {
+   "name": "Ryūkichi Hashiguchi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11543763",
+   "wikidata": "Q11543763",
+   "aliases": [
+    "Hashiguchi Ryukichi",
+    "Hashiguchi Ryūkichi",
+    "Hashiguchi Ryuukichi",
+    "Ryukichi Hashiguchi",
+    "Ryuukichi Hashiguchi",
+    "Ryukiti Hasiguti"
+   ],
+   "deceased": true,
+   "death_year": 1996
+  },
+  {
+   "name": "Kyōsuke Tsuda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11556287",
+   "wikidata": "Q11556287",
+   "aliases": [
+    "Kyosuke Tsuda",
+    "Kyousuke Tsuda"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Noburō Kamiya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11590859",
+   "wikidata": "Q11590859",
+   "aliases": [
+    "Noburo Kamiya",
+    "Noburou Kamiya"
+   ],
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Matsuo Ara",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11618762",
+   "wikidata": "Q11618762",
+   "aliases": [
+    "荒松雄",
+    "songxiong huang",
+    "song xiong huang",
+    "huang songxiong",
+    "Shiki Shintani"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Akira Suzuki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q105949",
+   "wikidata": "Q105949",
+   "aliases": [
+    "铃木章",
+    "muzhang ling",
+    "mu zhang ling",
+    "ling muzhang"
+   ]
+  },
+  {
+   "name": "Heisuke Hironaka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q183373",
+   "wikidata": "Q183373",
+   "aliases": [
+    "广中平祐",
+    "zhongpingyou guang",
+    "zhong ping you guang",
+    "guang zhongpingyou"
+   ],
+   "dblp": "57/6929",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Kunihiko Kodaira",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q333918",
+   "wikidata": "Q333918",
+   "aliases": [
+    "小平邦彦",
+    "pingbangyan xiao",
+    "ping bang yan xiao",
+    "xiao pingbangyan"
+   ],
+   "deceased": true,
+   "death_year": 1997
+  },
+  {
+   "name": "Akihisa Inoue",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q418129",
+   "wikidata": "Q418129",
+   "aliases": [
+    "井上明久",
+    "shangmingjiu jing",
+    "shang ming jiu jing",
+    "jing shangmingjiu"
+   ],
+   "orcid": "0000-0002-1054-8649"
+  },
+  {
+   "name": "Akito Arima",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q419369",
+   "wikidata": "Q419369",
+   "aliases": [
+    "有馬朗人",
+    "malangren you",
+    "ma lang ren you",
+    "you malangren"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Chushiro Hayashi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q511395",
+   "wikidata": "Q511395",
+   "aliases": [
+    "林忠四郎",
+    "zhongsilang lin",
+    "zhong si lang lin",
+    "lin zhongsilang"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Michio Suzuki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q672257",
+   "wikidata": "Q672257",
+   "aliases": [
+    "鈴木通夫",
+    "mutongfu ling",
+    "mu tong fu ling",
+    "ling mutongfu"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Osamu Hayaishi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q904598",
+   "wikidata": "Q904598",
+   "aliases": [
+    "早石修",
+    "shixiu zao",
+    "shi xiu zao",
+    "zao shixiu"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Kenkichi Iwasawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q933692",
+   "wikidata": "Q933692",
+   "aliases": [
+    "岩泽健吉",
+    "zejianji yan",
+    "ze jian ji yan",
+    "yan zejianji"
+   ],
+   "deceased": true,
+   "death_year": 1998
+  },
+  {
+   "name": "Takashi Negishi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q984432",
+   "wikidata": "Q984432",
+   "aliases": [
+    "根岸隆",
+    "anlong gen",
+    "an long gen",
+    "gen anlong"
+   ]
+  },
+  {
+   "name": "Masayoshi Nagata",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1381102",
+   "wikidata": "Q1381102",
+   "aliases": [
+    "永田雅宜",
+    "tianyayi yong",
+    "tian ya yi yong",
+    "yong tianyayi"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Michio Ui",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1717139",
+   "wikidata": "Q1717139",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Masataka Nakazawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1906767",
+   "wikidata": "Q1906767",
+   "aliases": [
+    "中澤正隆",
+    "zezhenglong zhong",
+    "ze zheng long zhong",
+    "zhong zezhenglong"
+   ],
+   "orcid": "0000-0001-6323-1445"
+  },
+  {
+   "name": "Yoshiaki Arata",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2552373",
+   "wikidata": "Q2552373",
+   "aliases": [
+    "荒田吉明",
+    "tianjiming huang",
+    "tian ji ming huang",
+    "huang tianjiming"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Kenji Fukaya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3182153",
+   "wikidata": "Q3182153",
+   "aliases": [
+    "深谷賢治",
+    "guxianzhi shen",
+    "gu xian zhi shen",
+    "shen guxianzhi"
+   ],
+   "orcid": "0000-0003-2058-5782"
+  },
+  {
+   "name": "Noboru Karashima",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3192956",
+   "wikidata": "Q3192956",
+   "aliases": [
+    "辛島昇",
+    "daosheng xin",
+    "dao sheng xin",
+    "xin daosheng"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Jun-ichi Nishizawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6311413",
+   "wikidata": "Q6311413",
+   "aliases": [
+    "西沢潤一",
+    "zerunyi xi",
+    "ze run yi xi",
+    "xi zerunyi"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Kotaro Suzumura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6433884",
+   "wikidata": "Q6433884",
+   "aliases": [
+    "铃村兴太郎",
+    "cunxingtailang ling",
+    "cun xing tai lang ling",
+    "ling cunxingtailang"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Sasagu Arai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7424973",
+   "wikidata": "Q7424973",
+   "aliases": [
+    "荒井献",
+    "jingxian huang",
+    "jing xian huang",
+    "huang jingxian"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Norio Kaifu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9306955",
+   "wikidata": "Q9306955",
+   "aliases": [
+    "海部宣男",
+    "buxuannan hai",
+    "bu xuan nan hai",
+    "hai buxuannan"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Masao Kotani",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11180759",
+   "wikidata": "Q11180759",
+   "aliases": [
+    "小谷正雄",
+    "guzhengxiong xiao",
+    "gu zheng xiong xiao",
+    "xiao guzhengxiong"
+   ],
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Takao Inui",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11370626",
+   "wikidata": "Q11370626",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Masao Yoshiki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11414310",
+   "wikidata": "Q11414310",
+   "deceased": true,
+   "death_year": 1993
+  },
+  {
+   "name": "Reiji Natori",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11414782",
+   "wikidata": "Q11414782",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Hiroshi Kida",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11419219",
+   "wikidata": "Q11419219"
+  },
+  {
+   "name": "Kiyoshi Horikawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11427441",
+   "wikidata": "Q11427441",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Tetsuya Shiokawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11428726",
+   "wikidata": "Q11428726"
+  },
+  {
+   "name": "Masanori Ōtsuka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11434066",
+   "wikidata": "Q11434066"
+  },
+  {
+   "name": "Masasumi Miyakawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11454710",
+   "wikidata": "Q11454710",
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Michio Kobayashi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11461906",
+   "wikidata": "Q11461906",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Atsushi Kobata",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11463543",
+   "wikidata": "Q11463543",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Akira Hirakawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11482735",
+   "wikidata": "Q11482735",
+   "aliases": [
+    "平川彰",
+    "chuanzhang ping",
+    "chuan zhang ping",
+    "ping chuanzhang"
+   ],
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Nobutaka Hirokawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11486351",
+   "wikidata": "Q11486351",
+   "aliases": [
+    "廣川信隆",
+    "chuanxinlong guang",
+    "chuan xin long guang",
+    "guang chuanxinlong"
+   ],
+   "orcid": "0000-0002-0081-5264"
+  },
+  {
+   "name": "Minao Hayashi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11533018",
+   "wikidata": "Q11533018",
+   "aliases": [
+    "林巳奈夫",
+    "sinaifu lin",
+    "si nai fu lin",
+    "lin sinaifu"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Kenji Mori",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11540325",
+   "wikidata": "Q11540325",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Toshio Sawada",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11553253",
+   "wikidata": "Q11553253",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Hisateru Mitsuda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11563925",
+   "wikidata": "Q11563925",
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Kiyoshi Hama",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11566194",
+   "wikidata": "Q11566194",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Nakao Ishida",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11586942",
+   "wikidata": "Q11586942",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Shinji Fukui",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11591250",
+   "wikidata": "Q11591250",
+   "deceased": true,
+   "death_year": 1990
+  },
+  {
+   "name": "Hiroshi Fujita",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11624781",
+   "wikidata": "Q11624781",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Kumao Toyoshima",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11633502",
+   "wikidata": "Q11633502",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Ken'ichi Nomoto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11645513",
+   "wikidata": "Q11645513",
+   "aliases": [
+    "野本宪一",
+    "benxianyi ye",
+    "ben xian yi ye",
+    "ye benxianyi"
+   ],
+   "orcid": "0000-0001-9553-0685"
+  },
+  {
+   "name": "Kei Suzuki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11648883",
+   "wikidata": "Q11648883",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Ren Kimura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22107934",
+   "wikidata": "Q22107934"
+  },
+  {
+   "name": "Ryo Kambayashi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22118474",
+   "wikidata": "Q22118474",
+   "orcid": "0000-0002-4904-3760"
+  },
+  {
+   "name": "Tamio Yamakawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29841160",
+   "wikidata": "Q29841160",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Teikichi Fukushi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q36687700",
+   "wikidata": "Q36687700",
+   "deceased": true,
+   "death_year": 1991
+  },
+  {
+   "name": "Haruo Kasai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q37383293",
+   "wikidata": "Q37383293",
+   "orcid": "0000-0003-2327-9027"
+  },
+  {
+   "name": "Yoshio Katō",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q40036691",
+   "wikidata": "Q40036691",
+   "deceased": true,
+   "death_year": 1992
+  },
+  {
+   "name": "Tsutomu Miyasaka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q41222044",
+   "wikidata": "Q41222044",
+   "aliases": [
+    "宮坂力",
+    "banli gong",
+    "ban li gong",
+    "gong banli"
+   ],
+   "orcid": "0000-0001-8535-7911"
+  },
+  {
+   "name": "Tadashi Inagami",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56221387",
+   "wikidata": "Q56221387",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Sakae Yamamura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q59530516",
+   "wikidata": "Q59530516",
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Masanao Matsui",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77810868",
+   "wikidata": "Q77810868",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Tsuneyoshi Kuroiwa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90416358",
+   "wikidata": "Q90416358",
+   "orcid": "0000-0003-3182-921X"
+  },
+  {
+   "name": "Takashi Nakada",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q94659269",
+   "wikidata": "Q94659269",
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Hiromu Suzuki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q98611169",
+   "wikidata": "Q98611169",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Hideji Suzuki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109605188",
+   "wikidata": "Q109605188",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Hajime Yamamoto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110403405",
+   "wikidata": "Q110403405",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Minoru Ozima",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q111082458",
+   "wikidata": "Q111082458"
+  },
+  {
+   "name": "Seijirō Morohoshi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q112239920",
+   "wikidata": "Q112239920",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Toshio Wagai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q116937483",
+   "wikidata": "Q116937483",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Yoshibumi Tomoda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q117385022",
+   "wikidata": "Q117385022",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Takeo Yokobori",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q117462887",
+   "wikidata": "Q117462887",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Junzō Udaka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q121355370",
+   "wikidata": "Q121355370",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Shukuo Kinoshita",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q121355395",
+   "wikidata": "Q121355395",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Katuzi Ono",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q137367618",
+   "wikidata": "Q137367618",
+   "deceased": true,
+   "death_year": 2001
+  }
+ ]
+}

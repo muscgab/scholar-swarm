@@ -653,6 +653,7 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                 f"随机抽查 {n_rand_actual}；{len(out_scope)} 篇不在分析范围（无来源 {oos['no_source']}、下载失败 {oos['download_failed']}、定位不到 {oos['not_located']}）。")
 
     auditor = A.Auditor(pc)
+    arbiter = A.Arbiter(pc)
     drafts = []
     work_cap = max(4, int(A.cfg_num(cfg, "work_pool_cap", max(24, int(cfg.get("concurrency") or 20))) or 30))
     # 工作池在整次运行内共用（三篇代表作并行时合计不超过 work_cap，而不是每篇各 work_cap）
@@ -733,21 +734,16 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                 draft["authors_detail"] = detail
                 drafts[draft_idx] = draft
                 final = draft["finding"]["label"]
+                esc = None
                 if not rv["agreed"]:
-                    b.status("commander", "thinking", f"处理 {an.id} 的复核分歧")
-                    b.msg(rv["case"], "commander", "escalate", f"{an.id} 仍有分歧：分析员={A.LABELS[rv['analyst_label']]}，复核员={A.LABELS[rv['auditor_label']]}")
-                    esc = await A.commander_escalate(llm, {"paper": draft["title"], "analyst_label": rv["analyst_label"],
-                                                           "auditor_label": rv["auditor_label"], "history": rv["history"]}, board=b)
-                    b.decision_trace("commander", "分歧处理", esc.get("rationale", ""), {"analyst": an.id, "decision": esc["decision"]})
-                    b.msg("commander", an.id, "decision", ("采用较保守结论" if esc["decision"] == "adopt_conservative" else "标为有分歧") + f"：{esc.get('rationale', '')}")
-                    b.status(rv["case"], "done", "已决定")
-                    b.status("commander", "working", "")
+                    # 复核分歧交给独立的 Arbiter 终裁（每桩一个，挂在 Red Team 下）；Commander 不再判断单篇证据
+                    esc = await arbiter.judge(an, draft, rv, an.id.split("-")[1])
                     if esc["decision"] == "mark_uncertain":
-                        S.uncertain.append(draft | {"audit": rv["history"], "escalation": esc, "target": tpaper["short"]})
-                        b.bump("uncertain", "commander", f"有分歧：{A._short(draft['title'], 40)}")
-                        fin[:] = ["filtered", "复核有分歧，标为不确定"]
+                        S.uncertain.append(draft | {"audit": rv["history"], "arbitration": esc, "target": tpaper["short"]})
+                        b.bump("uncertain", esc["arbiter"], f"有分歧：{A._short(draft['title'], 40)}")
+                        fin[:] = ["filtered", "复核有分歧，仲裁标为存疑"]
                         return
-                    final = A.weaker(rv["analyst_label"], rv["auditor_label"])
+                    final = esc["label"]
                 if final not in A.ISSUABLE:
                     S.filtered.append(draft | {"audit": rv["history"], "final_label": final, "target": tpaper["short"]})
                     b.bump("filtered", rv["case"], f"复核后未收录：{A.LABELS[final]}")
@@ -786,7 +782,8 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                               "paragraph": loc.get("paragraph"), "rationale": draft["finding"].get("rationale"), "audit": rv["history"],
                               "prestige": prestige, "authors_detail": detail, "non_independent": it.get("_self"), "pick_reason": it.get("_pick_reason"),
                               "analyst": an.id, "auditor_case": rv["case"], "n_occurrences": draft["n_occurrences"],
-                              "occ_sections": draft["occ_sections"], "merged_versions": it.get("_merged_versions") or []}
+                              "occ_sections": draft["occ_sections"], "merged_versions": it.get("_merged_versions") or [],
+                              "arbitration": esc}
                         S.issued.append(ev)
                         b.evidence.append(ev)
                 if dup_of is not None:

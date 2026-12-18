@@ -1,0 +1,568 @@
+{
+ "title": "Grace Murray Hopper 奖",
+ "source": "https://www.wikidata.org/wiki/Q1541081",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q1541081；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Shafrira Goldwasser",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11609",
+   "wikidata": "Q11609",
+   "aliases": [
+    "Shafi Goldwasser"
+   ],
+   "orcid": "0000-0003-4728-1535",
+   "dblp": "g/ShafiGoldwasser"
+  },
+  {
+   "name": "Lydia E. Kavraki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11749",
+   "wikidata": "Q11749",
+   "aliases": [
+    "Lydia Evangelos Kavraki"
+   ],
+   "orcid": "0000-0003-0699-8038",
+   "dblp": "k/LydiaEKavraki"
+  },
+  {
+   "name": "Donald Knuth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17457",
+   "wikidata": "Q17457",
+   "aliases": [
+    "高德納",
+    "dena gao",
+    "de na gao",
+    "gao dena",
+    "Don Knuth",
+    "Donald E. Knuth",
+    "Donald Ervin Knuth"
+   ],
+   "orcid": "0009-0000-8366-9524",
+   "dblp": "k/DonaldEKnuth"
+  },
+  {
+   "name": "Steve Wozniak",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q483382",
+   "wikidata": "Q483382",
+   "aliases": [
+    "Mr. Steve Wozniak",
+    "Stephan Gary Wozniak",
+    "Stephen Gary Wozniak",
+    "Stephen Wozniak",
+    "The Woz"
+   ],
+   "dblp": "189/4223"
+  },
+  {
+   "name": "Feng-hsiung Hsu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q712155",
+   "wikidata": "Q712155",
+   "aliases": [
+    "许峰雄",
+    "fengxiong xu",
+    "feng xiong xu",
+    "xu fengxiong",
+    "Behind Deep Blue: Building the Computer that Defeated the World Chess Champion",
+    "Deep Thought Chess Machine",
+    "Feng-Hsiung Hsu",
+    "Xu Fengxiong"
+   ],
+   "dblp": "70/1291"
+  },
+  {
+   "name": "Brian Reid",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4965115",
+   "wikidata": "Q4965115",
+   "aliases": [
+    "Brian Keith Reid",
+    "Brian K. Reid"
+   ],
+   "dblp": "87/2309"
+  },
+  {
+   "name": "Dan Klein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5213816",
+   "wikidata": "Q5213816",
+   "aliases": [
+    "Daniel Klein"
+   ]
+  },
+  {
+   "name": "Edward H. Shortliffe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5343251",
+   "wikidata": "Q5343251",
+   "aliases": [
+    "Edward Shortliffe",
+    "Edward H Shortliffe",
+    "Edward Hance Shortliffe"
+   ],
+   "orcid": "0000-0001-5201-6176",
+   "dblp": "46/5323"
+  },
+  {
+   "name": "Dan Bricklin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92624",
+   "wikidata": "Q92624",
+   "aliases": [
+    "Daniel Bricklin",
+    "Daniel S. Bricklin",
+    "Daniel Singer Bricklin"
+   ],
+   "dblp": "91/4250"
+  },
+  {
+   "name": "John Ousterhout",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92636",
+   "wikidata": "Q92636",
+   "aliases": [
+    "John K. Ousterhout",
+    "John Kenneth Ousterhout"
+   ],
+   "dblp": "o/JohnKOusterhout"
+  },
+  {
+   "name": "Robert Metcalfe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92766",
+   "wikidata": "Q92766",
+   "aliases": [
+    "Robert Melancton Metcalfe",
+    "Bob Metcalfe",
+    "Robert Melancton Metcalf",
+    "Robert M. Metcalfe"
+   ],
+   "orcid": "0009-0007-8785-9625",
+   "dblp": "69/829"
+  },
+  {
+   "name": "Dan Ingalls",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92772",
+   "wikidata": "Q92772",
+   "aliases": [
+    "Daniel Henry Holmes Ingalls Jr."
+   ],
+   "dblp": "65/3115"
+  },
+  {
+   "name": "William Daniel Hillis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92942",
+   "wikidata": "Q92942",
+   "aliases": [
+    "Danny Hillis",
+    "W. Daniel Hillis",
+    "W. Danny Hillis"
+   ],
+   "dblp": "19/28"
+  },
+  {
+   "name": "Guy L. Steele Jr.",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92991",
+   "wikidata": "Q92991",
+   "aliases": [
+    "G. L. Steele",
+    "G. Steele",
+    "Guy Steele",
+    "The Great Quux"
+   ],
+   "orcid": "0000-0002-1421-3811",
+   "dblp": "s/GuyLSteeleJr"
+  },
+  {
+   "name": "Raymond Kurzweil",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q298341",
+   "wikidata": "Q298341",
+   "aliases": [
+    "Edison's rightful heir",
+    "Ray Kurzweil",
+    "restless genius",
+    "the ultimate thinking machine"
+   ],
+   "dblp": "67/6969"
+  },
+  {
+   "name": "George Necula",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5542805",
+   "wikidata": "Q5542805",
+   "aliases": [
+    "George C. Necula",
+    "George Ciprian Necula"
+   ],
+   "dblp": "n/GeorgeCNecula"
+  },
+  {
+   "name": "Lawrence M. Breed",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6504346",
+   "wikidata": "Q6504346",
+   "aliases": [
+    "Larry Breed",
+    "Lawrence Moser Breed"
+   ],
+   "dblp": "74/2668",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Richard H. Lathwell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7326160",
+   "wikidata": "Q7326160",
+   "aliases": [
+    "Dick Lathwell",
+    "Richard Henry Lathwell"
+   ],
+   "dblp": "76/4640"
+  },
+  {
+   "name": "Roger Moore",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7358675",
+   "wikidata": "Q7358675",
+   "aliases": [
+    "罗杰·摩尔",
+    "jiemoer luo",
+    "jie mo er luo",
+    "luo jiemoer",
+    "Roger D. Moore"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Tim Roughgarden",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7804199",
+   "wikidata": "Q7804199",
+   "aliases": [
+    "提姆·羅加登",
+    "muluojiadeng ti",
+    "mu luo jia deng ti",
+    "ti muluojiadeng",
+    "Timothy Avelin Roughgarden"
+   ],
+   "orcid": "0000-0002-7163-8306",
+   "dblp": "r/TimRoughgarden"
+  },
+  {
+   "name": "Wen-mei Hwu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7982221",
+   "wikidata": "Q7982221",
+   "aliases": [
+    "胡文美",
+    "wenmei hu",
+    "wen mei hu",
+    "hu wenmei",
+    "Wen-Mei Hwu",
+    "Wen-mei W. Hwu"
+   ],
+   "orcid": "0000-0003-2532-5349",
+   "dblp": "03/4630"
+  },
+  {
+   "name": "Ramakrishnan Srikant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18154510",
+   "wikidata": "Q18154510",
+   "aliases": [
+    "Ramakrishnan Sikrant",
+    "Srikant Ramakrishnan"
+   ],
+   "dblp": "s/RamSrikant"
+  },
+  {
+   "name": "Craig Gentry",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19597281",
+   "wikidata": "Q19597281",
+   "aliases": [
+    "Craig B. Gentry"
+   ],
+   "orcid": "0009-0000-6651-7262",
+   "dblp": "28/2376"
+  },
+  {
+   "name": "Sylvia Ratnasamy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22915109",
+   "wikidata": "Q22915109",
+   "aliases": [
+    "S. Ratnasamy",
+    "Sylvia Paul Ratnasamy"
+   ],
+   "dblp": "68/5579"
+  },
+  {
+   "name": "Martín Casado",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23808716",
+   "wikidata": "Q23808716",
+   "aliases": [
+    "Martin Casado"
+   ],
+   "dblp": "79/5605"
+  },
+  {
+   "name": "Jeffrey Heer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24238961",
+   "wikidata": "Q24238961",
+   "aliases": [
+    "Jeffrey Michael Heer"
+   ],
+   "orcid": "0000-0002-6175-1655",
+   "dblp": "27/4508"
+  },
+  {
+   "name": "Cordell Green",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q31271080",
+   "wikidata": "Q31271080",
+   "aliases": [
+    "C. Cordell Green",
+    "Claude Cordell Green"
+   ],
+   "dblp": "69/2492",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Allan L. Scherr",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q64735353",
+   "wikidata": "Q64735353",
+   "aliases": [
+    "Allan Lee Scherr"
+   ],
+   "dblp": "49/5091"
+  },
+  {
+   "name": "Shyamnath Gollakota",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90969913",
+   "wikidata": "Q90969913",
+   "aliases": [
+    "Shyam Gollakota",
+    "Shyamnath Venkata Satyasrisai Gollakota"
+   ],
+   "orcid": "0000-0002-9863-3054",
+   "dblp": "63/3113"
+  },
+  {
+   "name": "Maria-Florina Balcan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q95280352",
+   "wikidata": "Q95280352",
+   "aliases": [
+    "Nina Balcan"
+   ],
+   "orcid": "0000-0002-9525-0103",
+   "dblp": "b/MariaFlorinaBalcan"
+  },
+  {
+   "name": "Mohammad Alizadeh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102683354",
+   "wikidata": "Q102683354",
+   "aliases": [
+    "Mohammadreza Alizadeh Attar"
+   ],
+   "dblp": "37/8397"
+  },
+  {
+   "name": "Raluca Ada Popa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102961583",
+   "wikidata": "Q102961583",
+   "aliases": [
+    "Raluca Popa"
+   ],
+   "orcid": "0000-0001-8899-801X",
+   "dblp": "91/275"
+  },
+  {
+   "name": "Bjarne Stroustrup",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92620",
+   "wikidata": "Q92620",
+   "dblp": "s/BjarneStroustrup"
+  },
+  {
+   "name": "Luis von Ahn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92984",
+   "wikidata": "Q92984",
+   "dblp": "78/391"
+  },
+  {
+   "name": "Bill Joy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q335047",
+   "wikidata": "Q335047",
+   "aliases": [
+    "比尔·乔伊",
+    "erqiaoyi bi",
+    "er qiao yi bi",
+    "bi erqiaoyi"
+   ],
+   "dblp": "52/6819"
+  },
+  {
+   "name": "Omer Reingold",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2896355",
+   "wikidata": "Q2896355",
+   "dblp": "r/OmerReingold"
+  },
+  {
+   "name": "Constantinos Daskalakis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5163886",
+   "wikidata": "Q5163886",
+   "orcid": "0000-0002-5451-0490",
+   "dblp": "d/ConstantinosDaskalakis"
+  },
+  {
+   "name": "Paul H. Cress",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7151069",
+   "wikidata": "Q7151069",
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Vern Paxson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7921876",
+   "wikidata": "Q7921876",
+   "orcid": "0009-0005-2673-543X",
+   "dblp": "p/VernPaxson"
+  },
+  {
+   "name": "Dina Katabi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15995234",
+   "wikidata": "Q15995234",
+   "orcid": "0000-0003-4854-4157",
+   "dblp": "k/DinaKatabi"
+  },
+  {
+   "name": "Jennifer Rexford",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15995429",
+   "wikidata": "Q15995429",
+   "orcid": "0000-0002-0231-8165",
+   "dblp": "r/JenniferRexford"
+  },
+  {
+   "name": "Stephen W. Keckler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29918731",
+   "wikidata": "Q29918731",
+   "dblp": "k/StephenWKeckler"
+  },
+  {
+   "name": "Dawson Engler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q32772993",
+   "wikidata": "Q32772993"
+  },
+  {
+   "name": "Amanda Randles",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q63244115",
+   "wikidata": "Q63244115",
+   "orcid": "0000-0001-6318-3885",
+   "dblp": "128/1814"
+  },
+  {
+   "name": "Brent Waters",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q63346755",
+   "wikidata": "Q63346755"
+  },
+  {
+   "name": "George N. Baird",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q64009949",
+   "wikidata": "Q64009949"
+  },
+  {
+   "name": "Michael J. Freedman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q64746228",
+   "wikidata": "Q64746228",
+   "dblp": "65/1370"
+  },
+  {
+   "name": "Prateek Mittal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102427780",
+   "wikidata": "Q102427780",
+   "orcid": "0000-0002-4057-0118"
+  }
+ ]
+}

@@ -1,0 +1,1479 @@
+{
+ "title": "日本国际奖",
+ "source": "https://www.wikidata.org/wiki/Q908745",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q908745；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Jennifer Doudna",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56068",
+   "wikidata": "Q56068",
+   "aliases": [
+    "Doudna J",
+    "Doudna J.",
+    "Doudna J. A.",
+    "Doudna JA",
+    "J A Doudna",
+    "J Doudna",
+    "J. A. Doudna",
+    "J. Doudna"
+   ],
+   "orcid": "0000-0001-9161-999X",
+   "dblp": "196/4010"
+  },
+  {
+   "name": "Luc Montagnier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q103598",
+   "wikidata": "Q103598",
+   "aliases": [
+    "Luc Antoine Montagnier"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Ephraim Katzir",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110330",
+   "wikidata": "Q110330",
+   "aliases": [
+    "Efraim Katchalski",
+    "Efraim Katchalski-Katzir"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Tim Berners-Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q80",
+   "wikidata": "Q80",
+   "aliases": [
+    "Timothy John Berners-Lee",
+    "Sir Timothy John Berners-Lee"
+   ],
+   "orcid": "0000-0003-1279-3709",
+   "dblp": "b/TimBernersLee"
+  },
+  {
+   "name": "Dennis M. Ritchie",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q45575",
+   "wikidata": "Q45575",
+   "aliases": [
+    "丹尼斯·里奇",
+    "nisiliqi dan",
+    "ni si li qi dan",
+    "dan nisiliqi",
+    "A. Ritči",
+    "Dennis MacAlistair Ritchie",
+    "Dennis Ritchie"
+   ],
+   "dblp": "r/DennisRitchie",
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Cynthia Dwork",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11580",
+   "wikidata": "Q11580",
+   "aliases": [
+    "C Dwork",
+    "C. Dwork",
+    "Dwork C",
+    "Dwork C."
+   ],
+   "orcid": "0000-0001-7177-3738",
+   "dblp": "83/6616"
+  },
+  {
+   "name": "Charles K. Kao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16389",
+   "wikidata": "Q16389",
+   "aliases": [
+    "高锟",
+    "kun gao",
+    "gao kun",
+    "Gao Kun",
+    "Charles Kao",
+    "Charles Kuen Kao",
+    "Kao Kuen",
+    "Kuen Kao"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Vint Cerf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92743",
+   "wikidata": "Q92743",
+   "aliases": [
+    "文顿·瑟夫",
+    "dunsefu wen",
+    "dun se fu wen",
+    "wen dunsefu",
+    "Vinton G. Cerf",
+    "Cerf V",
+    "Cerf V.",
+    "Cerf V. G."
+   ],
+   "dblp": "c/VintonGCerf"
+  },
+  {
+   "name": "Benoit Mandelbrot",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q101740",
+   "wikidata": "Q101740",
+   "aliases": [
+    "本华·曼德博",
+    "huamandebo ben",
+    "hua man de bo ben",
+    "ben huamandebo",
+    "Benoit B. Mandelbrot",
+    "Benoît Mandelbrot",
+    "Mandelbrot, B. B."
+   ],
+   "dblp": "04/2558",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Gerhard Ertl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q60066",
+   "wikidata": "Q60066",
+   "aliases": [
+    "Ertl G",
+    "Ertl G.",
+    "Ertl G. L.",
+    "Ertl GL",
+    "G Ertl",
+    "G L Ertl",
+    "G. Ertl",
+    "G. L. Ertl"
+   ]
+  },
+  {
+   "name": "Frank Fenner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q714609",
+   "wikidata": "Q714609",
+   "aliases": [
+    "弗兰克·芬纳",
+    "lankefenna fu",
+    "lan ke fen na fu",
+    "fu lankefenna",
+    "Frank John Fenner"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "James A. Yorke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q897961",
+   "wikidata": "Q897961",
+   "aliases": [
+    "詹姆士·约克",
+    "mushiyueke zhan",
+    "mu shi yue ke zhan",
+    "zhan mushiyueke",
+    "James A Yorke",
+    "James Alan Yorke"
+   ],
+   "orcid": "0000-0002-9599-0136",
+   "dblp": "y/JamesAYorke"
+  },
+  {
+   "name": "Bruce N. Ames",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q904168",
+   "wikidata": "Q904168",
+   "aliases": [
+    "Bruce Ames",
+    "Bruce N Ames",
+    "Bruce Nathan Ames"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "John B. Goodenough",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q906529",
+   "wikidata": "Q906529",
+   "aliases": [
+    "John Goodenough",
+    "Goodenough J",
+    "Goodenough J.",
+    "Goodenough J. B.",
+    "Goodenough JB",
+    "J B Goodenough",
+    "J Goodenough",
+    "J. B. Goodenough"
+   ],
+   "orcid": "0000-0001-9350-3034",
+   "dblp": "84/1640",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "F. Sherwood Rowland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q111190",
+   "wikidata": "Q111190",
+   "aliases": [
+    "Sherry Rowland",
+    "Sherwood Rowland"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Elias James Corey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q135171",
+   "wikidata": "Q135171",
+   "aliases": [
+    "E. J. Corey",
+    "Elias Corey",
+    "Elias J. Corey"
+   ],
+   "orcid": "0000-0002-1196-7896"
+  },
+  {
+   "name": "Kary Mullis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q157224",
+   "wikidata": "Q157224",
+   "aliases": [
+    "凯利·穆利斯",
+    "limulisi kai",
+    "li mu li si kai",
+    "kai limulisi",
+    "Kary B. Mullis",
+    "Kary Banks Mullis"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Leo Esaki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q179852",
+   "wikidata": "Q179852",
+   "aliases": [
+    "江崎玲于奈",
+    "qilingyunai jiang",
+    "qi ling yu nai jiang",
+    "jiang qilingyunai",
+    "Reona Esaki"
+   ],
+   "dblp": "182/9542"
+  },
+  {
+   "name": "Marvin Minsky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q204815",
+   "wikidata": "Q204815",
+   "aliases": [
+    "马文·闵斯基",
+    "wenminsiji ma",
+    "wen min si ji ma",
+    "ma wenminsiji",
+    "Marvin L. Minsky",
+    "Marvin Lee Minsky"
+   ],
+   "dblp": "m/MarvinMinsky",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Jacques Miller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q253133",
+   "wikidata": "Q253133",
+   "aliases": [
+    "雅克·米勒",
+    "kemilei ya",
+    "ke mi lei ya",
+    "ya kemilei",
+    "Jacques Francis Albert Pierre Meunier",
+    "Jacques Francis Albert Pierre Miller"
+   ]
+  },
+  {
+   "name": "Theodore Maiman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q315399",
+   "wikidata": "Q315399",
+   "aliases": [
+    "西奥多·梅曼",
+    "aoduomeiman xi",
+    "ao duo mei man xi",
+    "xi aoduomeiman",
+    "Theodore Harold \"Ted\" Maiman",
+    "Theodore Harold Maiman"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Nick Holonyak",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q360445",
+   "wikidata": "Q360445",
+   "aliases": [
+    "Nick Holonyak Jr.",
+    "Nick Holonyak, Jr."
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Brian Druker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q373427",
+   "wikidata": "Q373427",
+   "aliases": [
+    "Brian J. Druker"
+   ],
+   "orcid": "0000-0001-8331-8206"
+  },
+  {
+   "name": "Don Craig Wiley",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q375709",
+   "wikidata": "Q375709",
+   "aliases": [
+    "唐·怀利",
+    "huaili tang",
+    "huai li tang",
+    "tang huaili",
+    "Donald C. Wiley",
+    "Donald Wiley"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Akira Endō",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q418693",
+   "wikidata": "Q418693",
+   "aliases": [
+    "远藤章",
+    "tengzhang yuan",
+    "teng zhang yuan",
+    "yuan tengzhang",
+    "Akira Endo",
+    "Endo Akira",
+    "Endō Akira"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Janet Rowley",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q436109",
+   "wikidata": "Q436109",
+   "aliases": [
+    "珍妮特·罗利",
+    "niteluoli zhen",
+    "ni te luo li zhen",
+    "zhen niteluoli",
+    "Janet D. Rowley",
+    "Janet Davison Rowley"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Bob Kahn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62843",
+   "wikidata": "Q62843",
+   "aliases": [
+    "罗伯特·卡恩",
+    "botekaen luo",
+    "bo te ka en luo",
+    "luo botekaen",
+    "Robert Kahn",
+    "R.E. Kahn",
+    "Robert E. Kahn",
+    "Robert Elliot Kahn"
+   ],
+   "dblp": "85/2295"
+  },
+  {
+   "name": "Peter Shaw Ashton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2078318",
+   "wikidata": "Q2078318",
+   "aliases": [
+    "Peter S Ashton",
+    "Peter S. Ashton",
+    "P.S. Ashton"
+   ]
+  },
+  {
+   "name": "Bill Pickering",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2447874",
+   "wikidata": "Q2447874",
+   "aliases": [
+    "William Pickering",
+    "Sir William Pickering",
+    "Dr William Hayward Pickering",
+    "Sir William Hayward Pickering",
+    "William Hayward Pickering"
+   ],
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Ian McHarg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3089963",
+   "wikidata": "Q3089963",
+   "aliases": [
+    "英·瑪哈",
+    "maha ying",
+    "ma ha ying",
+    "ying maha",
+    "Ian L. McHarg"
+   ],
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Jean Fréchet",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3172150",
+   "wikidata": "Q3172150",
+   "aliases": [
+    "让·弗雷谢",
+    "fuleixie rang",
+    "fu lei xie rang",
+    "rang fuleixie",
+    "Jean Frechet",
+    "Jean M. J. Fréchet"
+   ],
+   "orcid": "0000-0001-6419-0163"
+  },
+  {
+   "name": "W. Wesley Peterson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3709618",
+   "wikidata": "Q3709618",
+   "aliases": [
+    "William Wesley Peterson"
+   ],
+   "dblp": "67/6784",
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Akira Yoshino",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4701206",
+   "wikidata": "Q4701206",
+   "aliases": [
+    "吉野彰",
+    "yezhang ji",
+    "ye zhang ji",
+    "ji yezhang",
+    "A Yoshino",
+    "A. Yoshino",
+    "Yoshino A",
+    "Yoshino A."
+   ]
+  },
+  {
+   "name": "Brian Hoskins",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4964102",
+   "wikidata": "Q4964102",
+   "aliases": [
+    "Brian J. Hoskins",
+    "Brian John Hoskins",
+    "Professor Sir Brian John Hoskins"
+   ],
+   "orcid": "0000-0003-2994-1106"
+  },
+  {
+   "name": "Christopher Polge",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5113077",
+   "wikidata": "Q5113077",
+   "aliases": [
+    "Ernest John Christopher Polge"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Gurdev Khush",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5619925",
+   "wikidata": "Q5619925",
+   "aliases": [
+    "库什",
+    "shen ku",
+    "ku shen",
+    "G. S. Khush",
+    "Gurdev S Khush",
+    "Gurdev Singh Khush"
+   ],
+   "orcid": "0000-0002-7668-7705"
+  },
+  {
+   "name": "Robert G. Gallager",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q461687",
+   "wikidata": "Q461687",
+   "aliases": [
+    "R. G. Gallager",
+    "Robert Gray Gallager"
+   ],
+   "dblp": "26/5879"
+  },
+  {
+   "name": "Jozef Schell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q462051",
+   "wikidata": "Q462051",
+   "aliases": [
+    "茹澤夫·謝爾",
+    "zefuxieer ru",
+    "ze fu xie er ru",
+    "ru zefuxieer",
+    "Jozef Stefaan Schell"
+   ],
+   "deceased": true,
+   "death_year": 2003
+  },
+  {
+   "name": "Robert Gallo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q469904",
+   "wikidata": "Q469904",
+   "aliases": [
+    "Gallo R",
+    "Gallo R.",
+    "Gallo R. C.",
+    "Gallo RC",
+    "R C Gallo",
+    "R Gallo",
+    "R. C. Gallo",
+    "R. Gallo"
+   ],
+   "orcid": "0000-0002-3797-7910"
+  },
+  {
+   "name": "Andrzej Tarkowski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q515695",
+   "wikidata": "Q515695",
+   "aliases": [
+    "Andrzej K Tarkowski",
+    "Andrzej K. Tarkowski",
+    "Andrzej Krzysztof Tarkowski"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Anne McLaren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q542428",
+   "wikidata": "Q542428",
+   "aliases": [
+    "Anne Laura Dorinthea McLaren",
+    "Dame Anne Laura Dorinthea McLaren",
+    "Dr. Hon. Anne Laura Dorinthea McLaren"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Erkki Ruoslahti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q543772",
+   "wikidata": "Q543772",
+   "aliases": [
+    "Erkki I Ruoslahti",
+    "Erkki I. Ruoslahti"
+   ],
+   "orcid": "0000-0001-6588-1249"
+  },
+  {
+   "name": "Willem Johan Kolff",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q700136",
+   "wikidata": "Q700136",
+   "aliases": [
+    "W. J. Kolff",
+    "Willem J. Kolff",
+    "Willem Kolff"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Victor A. McKusick",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q926001",
+   "wikidata": "Q926001",
+   "aliases": [
+    "McKusick, V. A.",
+    "V. A. McKusick",
+    "Victor Almon McKusick"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Ronald M. Evans",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q969420",
+   "wikidata": "Q969420",
+   "aliases": [
+    "Ron Evans",
+    "Ronald Evans",
+    "R. M. Evans",
+    "R. Evans",
+    "R Evans",
+    "R M Evans",
+    "Ronald M Evans",
+    "Ronald Mark Evans"
+   ],
+   "orcid": "0000-0002-9986-5965"
+  },
+  {
+   "name": "J. Frederick Grassle",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q55518316",
+   "wikidata": "Q55518316",
+   "aliases": [
+    "Fred Grassle",
+    "John Frederick Grassle"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Rattan Lal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62712764",
+   "wikidata": "Q62712764",
+   "aliases": [
+    "拉坦·拉尔",
+    "tanlaer la",
+    "tan la er la",
+    "la tanlaer",
+    "R. Lal",
+    "Lal R",
+    "Lal R.",
+    "R Lal"
+   ],
+   "orcid": "0000-0002-9016-2972"
+  },
+  {
+   "name": "W. Jason Morgan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1351267",
+   "wikidata": "Q1351267",
+   "aliases": [
+    "William Jason Morgan"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Jack L. Strominger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1398103",
+   "wikidata": "Q1398103",
+   "aliases": [
+    "J L Strominger",
+    "J Strominger",
+    "J. L. Strominger",
+    "J. Strominger",
+    "Jack Leonard Strominger",
+    "Jack Strominger",
+    "Strominger J",
+    "Strominger J."
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Joseph Frederick Engelberger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1398876",
+   "wikidata": "Q1398876",
+   "aliases": [
+    "Joseph F. Engelberger"
+   ],
+   "dblp": "153/7050",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Edward F. Knipling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1534254",
+   "wikidata": "Q1534254",
+   "aliases": [
+    "E. F. Knipling",
+    "Edward Fred Knipling",
+    "Edward Knipling"
+   ],
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "Masao Itō",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1660659",
+   "wikidata": "Q1660659",
+   "aliases": [
+    "伊藤正男",
+    "tengzhengnan yi",
+    "teng zheng nan yi",
+    "yi tengzhengnan",
+    "Masao Ito"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Shun'ichi Iwasaki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1673179",
+   "wikidata": "Q1673179",
+   "aliases": [
+    "岩崎俊一",
+    "qijunyi yan",
+    "qi jun yi yan",
+    "yan qijunyi",
+    "Shun-ichi Iwasaki"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Max Dale Cooper",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1912385",
+   "wikidata": "Q1912385",
+   "aliases": [
+    "Max Cooper",
+    "Max D. Cooper",
+    "Max D Cooper"
+   ],
+   "orcid": "0000-0003-0887-8785"
+  },
+  {
+   "name": "John J. Wild",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6241327",
+   "wikidata": "Q6241327",
+   "aliases": [
+    "John Julian Cuttance Wild"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "John H. Lawton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6244237",
+   "wikidata": "Q6244237",
+   "aliases": [
+    "John Lawton",
+    "John H Lawton",
+    "John Hartley Lawton",
+    "Sir John Hartley Lawton"
+   ]
+  },
+  {
+   "name": "John Michael Wallace",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6248666",
+   "wikidata": "Q6248666",
+   "aliases": [
+    "約翰·瓦拉斯",
+    "hanwalasi yue",
+    "han wa la si yue",
+    "yue hanwalasi",
+    "John Wallace",
+    "John M Wallace"
+   ]
+  },
+  {
+   "name": "Peter Vitousek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7177503",
+   "wikidata": "Q7177503",
+   "aliases": [
+    "Peter M Vitousek",
+    "Peter Morrison Vitousek"
+   ],
+   "orcid": "0000-0003-4933-2666"
+  },
+  {
+   "name": "Russell D. Dupuis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7381274",
+   "wikidata": "Q7381274",
+   "aliases": [
+    "Russell Dean Dupuis",
+    "Russell Dupuis"
+   ]
+  },
+  {
+   "name": "Steven D. Tanksley",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7614611",
+   "wikidata": "Q7614611",
+   "aliases": [
+    "Steven Dale Tanksley"
+   ]
+  },
+  {
+   "name": "Timothy R. Parsons",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7807476",
+   "wikidata": "Q7807476",
+   "aliases": [
+    "Timothy Parsons",
+    "Timothy R Parsons",
+    "Timothy Richard Parsons"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Ken'ichi Honda",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11519983",
+   "wikidata": "Q11519983",
+   "aliases": [
+    "本多健一",
+    "duojianyi ben",
+    "duo jian yi ben",
+    "ben duojianyi",
+    "Kenichi Honda"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Isao Arita",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11625898",
+   "wikidata": "Q11625898",
+   "aliases": [
+    "Arita I",
+    "Arita I.",
+    "I Arita",
+    "I. Arita"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Yutaka Takahashi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11671615",
+   "wikidata": "Q11671615",
+   "aliases": [
+    "Takahashi Yutaka",
+    "Yutaka Takahasi"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Grant Willson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15120961",
+   "wikidata": "Q15120961",
+   "aliases": [
+    "C. Grant Willson",
+    "C Grant Willson",
+    "Carlton G. Willson",
+    "Carlton Grant Willson"
+   ],
+   "orcid": "0000-0002-2072-3981"
+  },
+  {
+   "name": "Emmanuelle Charpentier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17280087",
+   "wikidata": "Q17280087",
+   "aliases": [
+    "Charpentier E",
+    "E. Charpentier",
+    "E. M. Charpentier",
+    "Emmanuelle M. Charpentier",
+    "Emmanuelle Marie Charpentier",
+    "Emmanuelle Petitfrère",
+    "Charpentier, Emmanuelle Marie",
+    "E. M. Petitfrère"
+   ],
+   "orcid": "0000-0002-0254-0778"
+  },
+  {
+   "name": "Georges Vendryès",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q38707114",
+   "wikidata": "Q38707114",
+   "aliases": [
+    "乔治·旺德里",
+    "zhiwangdeli qiao",
+    "zhi wang de li qiao",
+    "qiao zhiwangdeli",
+    "Georges Vendryes"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Jacques-Louis Lions",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q982534",
+   "wikidata": "Q982534",
+   "aliases": [
+    "Jacques Lions",
+    "Jacques Louis Lions"
+   ],
+   "dblp": "29/1004",
+   "deceased": true,
+   "death_year": 2001
+  },
+  {
+   "name": "Charles David Allis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1064064",
+   "wikidata": "Q1064064",
+   "aliases": [
+    "Allis C",
+    "Allis C D",
+    "Allis C.",
+    "Allis C. D.",
+    "Allis CD",
+    "C D Allis",
+    "C. D. Allis",
+    "C. David Allis"
+   ],
+   "orcid": "0000-0001-7589-713X",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Akira Fujishima",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1140092",
+   "wikidata": "Q1140092",
+   "aliases": [
+    "藤嶋昭",
+    "daozhao teng",
+    "dao zhao teng",
+    "teng daozhao",
+    "Fujishima Akira"
+   ]
+  },
+  {
+   "name": "Dan McKenzie",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1159121",
+   "wikidata": "Q1159121",
+   "aliases": [
+    "丹·麥克肯澤",
+    "maikekenze dan",
+    "mai ke ken ze dan",
+    "dan maikekenze",
+    "D. P. McKenzie",
+    "D.P. McKenzie",
+    "Dan P McKenzie",
+    "Dan P. McKenzie"
+   ]
+  },
+  {
+   "name": "David E. Kuhl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1174286",
+   "wikidata": "Q1174286",
+   "aliases": [
+    "David Edmund Kuhl"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Dennis Meadows",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1189291",
+   "wikidata": "Q1189291",
+   "aliases": [
+    "Dennis L. Meadows",
+    "Dennis Lynn Meadows"
+   ]
+  },
+  {
+   "name": "John Houghton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1193243",
+   "wikidata": "Q1193243",
+   "aliases": [
+    "John T. Houghton",
+    "John Theodore Houghton",
+    "Sir John Theodore Houghton"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Donald A. Henderson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1239660",
+   "wikidata": "Q1239660",
+   "aliases": [
+    "Donald Henderson",
+    "D A Henderson",
+    "D. A. Henderson",
+    "Donald Ainslie Henderson",
+    "Donald A Henderson"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Henry Beachell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1246299",
+   "wikidata": "Q1246299",
+   "aliases": [
+    "亨利·毕彻",
+    "libiche heng",
+    "li bi che heng",
+    "heng libiche",
+    "Henry Monroe Beachell"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Peter Grünberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q57120",
+   "wikidata": "Q57120",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Albert Fert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q153219",
+   "wikidata": "Q153219",
+   "aliases": [
+    "阿尔贝·费尔",
+    "erbeifeier a",
+    "er bei fei er a",
+    "a erbeifeier"
+   ],
+   "orcid": "0000-0003-0670-8539",
+   "dblp": "62/9579"
+  },
+  {
+   "name": "Svante Pääbo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q170342",
+   "wikidata": "Q170342",
+   "aliases": [
+    "斯万特·帕博",
+    "wantepabo si",
+    "wan te pa bo si",
+    "si wantepabo"
+   ],
+   "orcid": "0000-0002-4670-6311",
+   "dblp": "61/525"
+  },
+  {
+   "name": "Arvid Carlsson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q298045",
+   "wikidata": "Q298045",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Adi Shamir",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q320624",
+   "wikidata": "Q320624",
+   "aliases": [
+    "阿迪·萨莫尔",
+    "disamoer a",
+    "di sa mo er a",
+    "a disamoer"
+   ],
+   "dblp": "s/AdiShamir"
+  },
+  {
+   "name": "Kimishige Ishizaka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q544711",
+   "wikidata": "Q544711",
+   "aliases": [
+    "石坂公成",
+    "bangongcheng shi",
+    "ban gong cheng shi",
+    "shi bangongcheng"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Nicholas Lydon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q547551",
+   "wikidata": "Q547551",
+   "orcid": "0000-0001-6252-8095"
+  },
+  {
+   "name": "Frank Press",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q638644",
+   "wikidata": "Q638644",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "David Turnbull",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q907738",
+   "wikidata": "Q907738",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Marc Van Montagu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q972958",
+   "wikidata": "Q972958",
+   "orcid": "0000-0003-4711-5131"
+  },
+  {
+   "name": "Ken Thompson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1107006",
+   "wikidata": "Q1107006",
+   "aliases": [
+    "肯·汤普森",
+    "tangpusen ken",
+    "tang pu sen ken",
+    "ken tangpusen"
+   ],
+   "dblp": "t/KenThompson"
+  },
+  {
+   "name": "Seiji Ogawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1247924",
+   "wikidata": "Q1247924",
+   "aliases": [
+    "小川诚二",
+    "chuanchenger xiao",
+    "chuan cheng er xiao",
+    "xiao chuanchenger"
+   ],
+   "orcid": "0000-0002-0742-192X"
+  },
+  {
+   "name": "John R. Pierce",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1340677",
+   "wikidata": "Q1340677",
+   "dblp": "42/3290",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Hideo Hosono",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1346341",
+   "wikidata": "Q1346341",
+   "aliases": [
+    "細野秀雄",
+    "yexiuxiong xi",
+    "ye xiu xiong xi",
+    "xi yexiuxiong"
+   ],
+   "orcid": "0000-0001-9260-6728"
+  },
+  {
+   "name": "Xavier Le Pichon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1366463",
+   "wikidata": "Q1366463",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Tadamitsu Kishimoto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1496846",
+   "wikidata": "Q1496846",
+   "aliases": [
+    "岸本忠三",
+    "benzhongsan an",
+    "ben zhong san an",
+    "an benzhongsan"
+   ],
+   "orcid": "0000-0002-7862-154X"
+  },
+  {
+   "name": "Masataka Nakazawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1906767",
+   "wikidata": "Q1906767",
+   "aliases": [
+    "中澤正隆",
+    "zezhenglong zhong",
+    "ze zheng long zhong",
+    "zhong zezhenglong"
+   ],
+   "orcid": "0000-0001-6323-1445"
+  },
+  {
+   "name": "Takashi Sugimura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2389239",
+   "wikidata": "Q2389239",
+   "aliases": [
+    "杉村崇",
+    "cunchong shan",
+    "cun chong shan",
+    "shan cunchong"
+   ],
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Alain Fischer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2636403",
+   "wikidata": "Q2636403",
+   "orcid": "0000-0003-4025-5983"
+  },
+  {
+   "name": "Masatoshi Takeichi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6144808",
+   "wikidata": "Q6144808",
+   "aliases": [
+    "竹市雅俊",
+    "shiyajun zhu",
+    "shi ya jun zhu",
+    "zhu shiyajun"
+   ],
+   "orcid": "0000-0002-9931-3378"
+  },
+  {
+   "name": "Makoto Nagao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6739954",
+   "wikidata": "Q6739954",
+   "aliases": [
+    "长尾真",
+    "weizhen zhang",
+    "wei zhen zhang",
+    "zhang weizhen"
+   ],
+   "dblp": "45/2172",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Toshio Hirano",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7486453",
+   "wikidata": "Q7486453",
+   "aliases": [
+    "平野俊夫",
+    "yejunfu ping",
+    "ye jun fu ping",
+    "ping yejunfu"
+   ]
+  },
+  {
+   "name": "Hiroyuki Yoshikawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11412988",
+   "wikidata": "Q11412988"
+  },
+  {
+   "name": "Yoshio Okamoto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11473062",
+   "wikidata": "Q11473062",
+   "aliases": [
+    "岡本佳男",
+    "benjianan gang",
+    "ben jia nan gang",
+    "gang benjianan"
+   ]
+  },
+  {
+   "name": "Yasuharu Suematsu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11519742",
+   "wikidata": "Q11519742"
+  },
+  {
+   "name": "Masato Sagawa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22006713",
+   "wikidata": "Q22006713",
+   "aliases": [
+    "佐川眞人",
+    "chuanzhenren zuo",
+    "chuan zhen ren zuo",
+    "zuo chuanzhenren"
+   ]
+  },
+  {
+   "name": "Theodore Friedmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q55103620",
+   "wikidata": "Q55103620"
+  },
+  {
+   "name": "Kazuo Hagimoto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q101200553",
+   "wikidata": "Q101200553"
+  },
+  {
+   "name": "Keith J. Sainsbury",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q127599643",
+   "wikidata": "Q127599643"
+  }
+ ]
+}

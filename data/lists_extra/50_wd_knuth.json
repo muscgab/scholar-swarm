@@ -1,0 +1,298 @@
+{
+ "title": "Knuth 奖",
+ "source": "https://www.wikidata.org/wiki/Q1165991",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q1165991；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "László Lovász",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q357918",
+   "wikidata": "Q357918",
+   "aliases": [
+    "L. Lovász",
+    "Laszlo Lovasz"
+   ],
+   "orcid": "0000-0001-6596-0465",
+   "dblp": "l/LaszloLovasz"
+  },
+  {
+   "name": "Richard J. Lipton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7326742",
+   "wikidata": "Q7326742",
+   "aliases": [
+    "Dick Lipton",
+    "Richard Jay Lipton"
+   ],
+   "dblp": "l/RichardJLipton"
+  },
+  {
+   "name": "Leslie Valiant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93154",
+   "wikidata": "Q93154",
+   "aliases": [
+    "L. G. Valiant",
+    "Leslie G. Valiant",
+    "Leslie Gabriel Valiant"
+   ],
+   "dblp": "v/LeslieGValiant"
+  },
+  {
+   "name": "Oded Goldreich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q253354",
+   "wikidata": "Q253354",
+   "aliases": [
+    "O. Goldreich"
+   ],
+   "orcid": "0000-0002-4329-135X",
+   "dblp": "g/OdedGoldreich"
+  },
+  {
+   "name": "David S. Johnson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92801",
+   "wikidata": "Q92801",
+   "aliases": [
+    "David Stifler Johnson"
+   ],
+   "dblp": "j/DavidSJohnson",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Miklós Ajtai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92843",
+   "wikidata": "Q92843",
+   "aliases": [
+    "Miklos Ajtai"
+   ],
+   "dblp": "90/6947"
+  },
+  {
+   "name": "László Babai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92845",
+   "wikidata": "Q92845",
+   "aliases": [
+    "拔拜·拉斯洛",
+    "bailasiluo ba",
+    "bai la si luo ba",
+    "ba bailasiluo",
+    "Laszlo Babai"
+   ],
+   "dblp": "b/LaszloBabai"
+  },
+  {
+   "name": "Leonid Levin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92966",
+   "wikidata": "Q92966",
+   "aliases": [
+    "Leonid A. Levin",
+    "Leonid Anatolievich Levin"
+   ],
+   "dblp": "l/LeonidALevin"
+  },
+  {
+   "name": "Ravindran Kannan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93034",
+   "wikidata": "Q93034",
+   "aliases": [
+    "Ravi Kannan"
+   ],
+   "dblp": "k/RaviKannan"
+  },
+  {
+   "name": "Gary Miller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93074",
+   "wikidata": "Q93074",
+   "aliases": [
+    "Gary L. Miller",
+    "Gary Lee Miller"
+   ],
+   "dblp": "m/GaryLMiller"
+  },
+  {
+   "name": "Volker Strassen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q65212",
+   "wikidata": "Q65212",
+   "dblp": "92/1417"
+  },
+  {
+   "name": "Mihalis Yannakakis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92825",
+   "wikidata": "Q92825",
+   "orcid": "0000-0003-2857-1860",
+   "dblp": "y/MihalisYannakakis"
+  },
+  {
+   "name": "Avi Wigderson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92957",
+   "wikidata": "Q92957",
+   "orcid": "0000-0002-1539-1417",
+   "dblp": "w/AviWigderson"
+  },
+  {
+   "name": "Micha Sharir",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6827992",
+   "wikidata": "Q6827992",
+   "aliases": [
+    "米卡·夏尔",
+    "kaxiaer mi",
+    "ka xia er mi",
+    "mi kaxiaer"
+   ],
+   "dblp": "s/MichaSharir"
+  },
+  {
+   "name": "Moni Naor",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6899861",
+   "wikidata": "Q6899861",
+   "aliases": [
+    "莫尼·納奧爾",
+    "ninaaoer mo",
+    "ni na ao er mo",
+    "mo ninaaoer"
+   ],
+   "dblp": "n/MoniNaor"
+  },
+  {
+   "name": "Noam Nisan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7045525",
+   "wikidata": "Q7045525",
+   "aliases": [
+    "诺姆·尼散",
+    "munisan nuo",
+    "mu ni san nuo",
+    "nuo munisan"
+   ],
+   "orcid": "0000-0003-3106-6304",
+   "dblp": "n/NoamNisan"
+  },
+  {
+   "name": "Rajeev Alur",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7285926",
+   "wikidata": "Q7285926",
+   "dblp": "a/RAlur"
+  },
+  {
+   "name": "Cynthia Dwork",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11580",
+   "wikidata": "Q11580",
+   "aliases": [
+    "C Dwork",
+    "C. Dwork",
+    "Dwork C",
+    "Dwork C."
+   ],
+   "orcid": "0000-0001-7177-3738",
+   "dblp": "83/6616"
+  },
+  {
+   "name": "Nancy Lynch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11779",
+   "wikidata": "Q11779",
+   "aliases": [
+    "南希·林奇",
+    "xilinqi nan",
+    "xi lin qi nan",
+    "nan xilinqi",
+    "Nancy A. Lynch",
+    "Nancy Ann Lynch"
+   ],
+   "orcid": "0000-0003-3045-265X",
+   "dblp": "l/NancyALynch"
+  },
+  {
+   "name": "Andrew Yao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62888",
+   "wikidata": "Q62888",
+   "aliases": [
+    "姚期智",
+    "qizhi yao",
+    "qi zhi yao",
+    "yao qizhi",
+    "Andrew Chi-Chih Yao"
+   ],
+   "dblp": "y/AndrewChiChihYao"
+  },
+  {
+   "name": "Christos Papadimitriou",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92639",
+   "wikidata": "Q92639",
+   "aliases": [
+    "Christos Charilaos Papadimitriou",
+    "Christos H. Papadimitriou",
+    "Christos Harilaos Papadimitriou"
+   ],
+   "dblp": "p/CHPapadimitriou"
+  },
+  {
+   "name": "Johan Håstad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92756",
+   "wikidata": "Q92756",
+   "aliases": [
+    "Johan Torkel Håstad"
+   ],
+   "orcid": "0000-0002-5379-345X",
+   "dblp": "47/3155"
+  },
+  {
+   "name": "Jeffrey David Ullman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92794",
+   "wikidata": "Q92794",
+   "aliases": [
+    "厄尔曼",
+    "erman e",
+    "er man e",
+    "e erman",
+    "Jeff Ullman",
+    "Jeffrey D. Ullman",
+    "Jeffrey Ullman"
+   ],
+   "dblp": "u/JeffreyDUllman"
+  }
+ ]
+}

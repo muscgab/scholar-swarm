@@ -1,0 +1,390 @@
+{
+ "title": "Dijkstra 奖",
+ "source": "https://www.wikidata.org/wiki/Q1225254",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q1225254；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Cynthia Dwork",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11580",
+   "wikidata": "Q11580",
+   "aliases": [
+    "C Dwork",
+    "C. Dwork",
+    "Dwork C",
+    "Dwork C."
+   ],
+   "orcid": "0000-0001-7177-3738",
+   "dblp": "83/6616"
+  },
+  {
+   "name": "Nancy Lynch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11779",
+   "wikidata": "Q11779",
+   "aliases": [
+    "南希·林奇",
+    "xilinqi nan",
+    "xi lin qi nan",
+    "nan xilinqi",
+    "Nancy A. Lynch",
+    "Nancy Ann Lynch"
+   ],
+   "orcid": "0000-0003-3045-265X",
+   "dblp": "l/NancyALynch"
+  },
+  {
+   "name": "Leslie Lamport",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92613",
+   "wikidata": "Q92613",
+   "aliases": [
+    "Leslie B. Lamport",
+    "Leslie Barry Lamport"
+   ],
+   "dblp": "l/LeslieLamport"
+  },
+  {
+   "name": "László Babai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92845",
+   "wikidata": "Q92845",
+   "aliases": [
+    "拔拜·拉斯洛",
+    "bailasiluo ba",
+    "bai la si luo ba",
+    "ba bailasiluo",
+    "Laszlo Babai"
+   ],
+   "dblp": "b/LaszloBabai"
+  },
+  {
+   "name": "Robert G. Gallager",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q461687",
+   "wikidata": "Q461687",
+   "aliases": [
+    "R. G. Gallager",
+    "Robert Gray Gallager"
+   ],
+   "dblp": "26/5879"
+  },
+  {
+   "name": "Mike Paterson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1659753",
+   "wikidata": "Q1659753",
+   "aliases": [
+    "邁克·帕特森",
+    "kepatesen mai",
+    "ke pa te sen mai",
+    "mai kepatesen",
+    "Michael S. Paterson",
+    "Michael Stewart Paterson"
+   ],
+   "dblp": "p/MikePaterson"
+  },
+  {
+   "name": "Yoram Moses",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2897783",
+   "wikidata": "Q2897783",
+   "aliases": [
+    "Yoram Ofer Moses"
+   ],
+   "dblp": "81/49"
+  },
+  {
+   "name": "J. Eliot B. Moss",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6105585",
+   "wikidata": "Q6105585",
+   "aliases": [
+    "J. Eliot (John) Blakeslee Moss"
+   ],
+   "dblp": "m/JEliotBMoss"
+  },
+  {
+   "name": "Joseph Halpern",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6283747",
+   "wikidata": "Q6283747",
+   "aliases": [
+    "Joe Halpern",
+    "Joseph Y. Halpern",
+    "Joseph Yehuda Halpern"
+   ],
+   "dblp": "h/JosephYHalpern",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Kanianthra Mani Chandy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6323607",
+   "wikidata": "Q6323607",
+   "aliases": [
+    "曼尼·錢迪",
+    "niqiandi man",
+    "ni qian di man",
+    "man niqiandi",
+    "K Mani Chandy",
+    "K. M. Chandy",
+    "K. Mani Chandy"
+   ],
+   "orcid": "0000-0001-9190-1290",
+   "dblp": "c/KManiChandy"
+  },
+  {
+   "name": "Larry Stockmeyer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6491172",
+   "wikidata": "Q6491172",
+   "aliases": [
+    "Larry J. Stockmeyer",
+    "Larry Joseph Stockmeyer"
+   ],
+   "dblp": "40/805",
+   "deceased": true,
+   "death_year": 2004
+  },
+  {
+   "name": "Maurice Herlihy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6793194",
+   "wikidata": "Q6793194",
+   "aliases": [
+    "Maurice Peter Herlihy"
+   ],
+   "orcid": "0000-0002-3059-8926",
+   "dblp": "h/MauriceHerlihy"
+  },
+  {
+   "name": "Michael J. Fischer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6831406",
+   "wikidata": "Q6831406",
+   "aliases": [
+    "Michael John Fischer"
+   ],
+   "dblp": "f/MichaelJFischer"
+  },
+  {
+   "name": "Michael L. Scott",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6832040",
+   "wikidata": "Q6832040",
+   "aliases": [
+    "Michael Scott",
+    "Michael Lee Scott"
+   ],
+   "orcid": "0000-0001-8652-7644",
+   "dblp": "s/MichaelLScott"
+  },
+  {
+   "name": "Nati Linial",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6969990",
+   "wikidata": "Q6969990",
+   "aliases": [
+    "Nathan Linial"
+   ],
+   "dblp": "l/NathanLinial"
+  },
+  {
+   "name": "Sam Toueg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30789634",
+   "wikidata": "Q30789634",
+   "aliases": [
+    "Toueg Sam"
+   ],
+   "dblp": "t/SamToueg"
+  },
+  {
+   "name": "Michael Ben-Or",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30871348",
+   "wikidata": "Q30871348",
+   "aliases": [
+    "M. Ben-Or"
+   ],
+   "dblp": "22/6416"
+  },
+  {
+   "name": "Edsger W. Dijkstra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8556",
+   "wikidata": "Q8556",
+   "dblp": "d/WEDijkstra",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Noga Alon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92927",
+   "wikidata": "Q92927",
+   "aliases": [
+    "諾加·阿隆",
+    "jiaalong nuo",
+    "jia a long nuo",
+    "nuo jiaalong"
+   ],
+   "orcid": "0000-0003-1332-4883",
+   "dblp": "a/NAlon"
+  },
+  {
+   "name": "Avi Wigderson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92957",
+   "wikidata": "Q92957",
+   "orcid": "0000-0002-1539-1417",
+   "dblp": "w/AviWigderson"
+  },
+  {
+   "name": "Nir Shavit",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2896304",
+   "wikidata": "Q2896304",
+   "aliases": [
+    "尼爾·沙維特",
+    "ershaweite ni",
+    "er sha wei te ni",
+    "ni ershaweite"
+   ],
+   "dblp": "s/NirShavit"
+  },
+  {
+   "name": "Dana Angluin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4815229",
+   "wikidata": "Q4815229",
+   "dblp": "14/267"
+  },
+  {
+   "name": "Baruch Awerbuch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4865843",
+   "wikidata": "Q4865843",
+   "dblp": "a/BaruchAwerbuch"
+  },
+  {
+   "name": "David Peleg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5238487",
+   "wikidata": "Q5238487",
+   "dblp": "p/DavidPeleg"
+  },
+  {
+   "name": "Moni Naor",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6899861",
+   "wikidata": "Q6899861",
+   "aliases": [
+    "莫尼·納奧爾",
+    "ninaaoer mo",
+    "ni na ao er mo",
+    "mo ninaaoer"
+   ],
+   "dblp": "n/MoniNaor"
+  },
+  {
+   "name": "Hagit Attiya",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17505324",
+   "wikidata": "Q17505324",
+   "orcid": "0000-0002-8017-6457",
+   "dblp": "a/HagitAttiya"
+  },
+  {
+   "name": "Danny Dolev",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21079206",
+   "wikidata": "Q21079206",
+   "orcid": "0000-0001-8853-0644",
+   "dblp": "d/DannyDolev"
+  },
+  {
+   "name": "Pierre A. Humblet",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30735698",
+   "wikidata": "Q30735698"
+  },
+  {
+   "name": "Tushar D. Chandra",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30747827",
+   "wikidata": "Q30747827"
+  },
+  {
+   "name": "Vassos Hadzilacos",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30789523",
+   "wikidata": "Q30789523",
+   "dblp": "h/VassosHadzilacos"
+  },
+  {
+   "name": "Amotz Bar-Noy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30789898",
+   "wikidata": "Q30789898",
+   "dblp": "b/AmotzBarNoy"
+  },
+  {
+   "name": "Dan Touitou",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30871075",
+   "wikidata": "Q30871075"
+  },
+  {
+   "name": "Alon Itai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30871506",
+   "wikidata": "Q30871506"
+  },
+  {
+   "name": "Amos Korman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q89010253",
+   "wikidata": "Q89010253",
+   "orcid": "0000-0001-8652-9228",
+   "dblp": "48/4888"
+  }
+ ]
+}

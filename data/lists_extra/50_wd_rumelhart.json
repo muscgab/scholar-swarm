@@ -1,0 +1,300 @@
+{
+ "title": "Rumelhart 奖",
+ "source": "https://www.wikidata.org/wiki/Q2175611",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q2175611；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Jeffrey Elman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6175965",
+   "wikidata": "Q6175965",
+   "aliases": [
+    "Jeffrey Locke Elman",
+    "Jeffrey L. Elman"
+   ],
+   "orcid": "0000-0002-8072-2294",
+   "dblp": "69/6234",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Lila R. Gleitman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6547487",
+   "wikidata": "Q6547487",
+   "aliases": [
+    "Lila Gleitman",
+    "Lila Ruth Gleitman"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Linda B. Smith",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6551386",
+   "wikidata": "Q6551386",
+   "aliases": [
+    "Linda B Smith",
+    "Linda Brawn Smith"
+   ],
+   "orcid": "0000-0001-7163-8181"
+  },
+  {
+   "name": "Michael K. Tanenhaus",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6834785",
+   "wikidata": "Q6834785",
+   "aliases": [
+    "Michael Tanenhaus"
+   ]
+  },
+  {
+   "name": "Peter Dayan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7173587",
+   "wikidata": "Q7173587",
+   "aliases": [
+    "彼得·達揚",
+    "dedayang bi",
+    "de da yang bi",
+    "bi dedayang",
+    "P Dayan",
+    "P. Dayan",
+    "Peter S. Dayan",
+    "Peter Samuel Dayan"
+   ],
+   "orcid": "0000-0003-3476-1839",
+   "dblp": "22/522"
+  },
+  {
+   "name": "Richard Shiffrin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7329020",
+   "wikidata": "Q7329020",
+   "aliases": [
+    "Richard M. Shiffrin",
+    "Richard Martin Shiffrin"
+   ],
+   "orcid": "0000-0002-3708-3212",
+   "dblp": "93/6989"
+  },
+  {
+   "name": "Shimon Ullman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7496998",
+   "wikidata": "Q7496998",
+   "aliases": [
+    "西蒙·厄尔曼",
+    "mengeerman xi",
+    "meng e er man xi",
+    "xi mengeerman",
+    "S Ullman",
+    "S. Ullman",
+    "Ullman S",
+    "Ullman S."
+   ],
+   "dblp": "93/2158"
+  },
+  {
+   "name": "Susan Carey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7647651",
+   "wikidata": "Q7647651",
+   "aliases": [
+    "Susan E. Carey"
+   ]
+  },
+  {
+   "name": "Nick Chater",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22035664",
+   "wikidata": "Q22035664",
+   "aliases": [
+    "Nicholas Chater",
+    "Nicholas John Chater"
+   ],
+   "orcid": "0000-0002-9745-0686",
+   "dblp": "33/1664"
+  },
+  {
+   "name": "Judea Pearl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92824",
+   "wikidata": "Q92824",
+   "aliases": [
+    "朱迪亚·珀尔",
+    "diyapoer zhu",
+    "di ya po er zhu",
+    "zhu diyapoer"
+   ],
+   "dblp": "p/JudeaPearl"
+  },
+  {
+   "name": "Ray Jackendoff",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1392229",
+   "wikidata": "Q1392229",
+   "aliases": [
+    "雷·杰肯道夫",
+    "jiekendaofu lei",
+    "jie ken dao fu lei",
+    "lei jiekendaofu"
+   ]
+  },
+  {
+   "name": "Susan Goldin-Meadow",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7647881",
+   "wikidata": "Q7647881",
+   "orcid": "0000-0001-8536-2673"
+  },
+  {
+   "name": "Michelene T. H. Chi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q55786137",
+   "wikidata": "Q55786137"
+  },
+  {
+   "name": "Geoffrey Hinton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92894",
+   "wikidata": "Q92894",
+   "aliases": [
+    "杰弗里·欣顿",
+    "fulixindun jie",
+    "fu li xin dun jie",
+    "jie fulixindun",
+    "G. E. Hinton",
+    "Geoff Hinton"
+   ],
+   "dblp": "10/3248"
+  },
+  {
+   "name": "Aravind Joshi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92965",
+   "wikidata": "Q92965",
+   "aliases": [
+    "Aravind K. Joshi",
+    "Aravind Krishna Joshi"
+   ],
+   "dblp": "j/AravindKJoshi",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "James McClelland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93125",
+   "wikidata": "Q93125",
+   "aliases": [
+    "J L McClelland",
+    "James L McClelland",
+    "James L. McClelland",
+    "Jay McClelland"
+   ],
+   "orcid": "0000-0002-8217-405X",
+   "dblp": "49/5831"
+  },
+  {
+   "name": "Paul Smolensky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q325231",
+   "wikidata": "Q325231",
+   "aliases": [
+    "P. Smolensky"
+   ]
+  },
+  {
+   "name": "Stanislas Dehaene",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q543380",
+   "wikidata": "Q543380",
+   "aliases": [
+    "S. Dehaene"
+   ],
+   "orcid": "0000-0002-7418-8275",
+   "dblp": "29/5458"
+  },
+  {
+   "name": "Roger Shepard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q932756",
+   "wikidata": "Q932756",
+   "aliases": [
+    "罗杰·谢泼德",
+    "jiexiepode luo",
+    "jie xie po de luo",
+    "luo jiexiepode",
+    "Roger N. Shepard",
+    "Roger Newland Shepard"
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "John R. Anderson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1395071",
+   "wikidata": "Q1395071",
+   "aliases": [
+    "John Anderson",
+    "John R Anderson",
+    "John Robert Anderson"
+   ],
+   "orcid": "0000-0002-4977-6630",
+   "dblp": "69/2407"
+  },
+  {
+   "name": "Michael I. Jordan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3308285",
+   "wikidata": "Q3308285",
+   "aliases": [
+    "Michael Jordan",
+    "Michael Irwin Jordan"
+   ],
+   "orcid": "0000-0001-8935-817X",
+   "dblp": "j/MichaelIJordan"
+  },
+  {
+   "name": "Dedre Gentner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5249842",
+   "wikidata": "Q5249842",
+   "aliases": [
+    "德德·根特纳",
+    "degentena de",
+    "de gen te na de",
+    "de degentena",
+    "Dedre Dariel Anne Cooke Gentner"
+   ],
+   "orcid": "0000-0002-5120-6688",
+   "dblp": "63/6209"
+  }
+ ]
+}

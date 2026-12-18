@@ -1,0 +1,4355 @@
+{
+ "title": "莱布尼茨奖",
+ "source": "https://www.wikidata.org/wiki/Q703205",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q703205；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Reinhard Genzel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q65807",
+   "wikidata": "Q65807",
+   "aliases": [
+    "Genzel R",
+    "Genzel R.",
+    "R Genzel",
+    "R. Genzel"
+   ],
+   "orcid": "0000-0002-2767-9653"
+  },
+  {
+   "name": "Günter M. Ziegler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q72382",
+   "wikidata": "Q72382",
+   "aliases": [
+    "根特·齐格勒",
+    "teqigelei gen",
+    "te qi ge lei gen",
+    "gen teqigelei",
+    "Günter Ziegler",
+    "Ziegler, Gunter M."
+   ],
+   "orcid": "0000-0003-1502-1915",
+   "dblp": "14/4808"
+  },
+  {
+   "name": "Erwin Neher",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77126",
+   "wikidata": "Q77126",
+   "aliases": [
+    "厄溫·內爾",
+    "wenneier e",
+    "wen nei er e",
+    "e wenneier",
+    "E Neher",
+    "E. Neher",
+    "Neher E",
+    "Neher E."
+   ],
+   "orcid": "0000-0002-9758-7922"
+  },
+  {
+   "name": "Gisela Anton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q114944",
+   "wikidata": "Q114944",
+   "aliases": [
+    "Gisela Glasmachers"
+   ],
+   "orcid": "0000-0003-2039-4724",
+   "dblp": "09/10072"
+  },
+  {
+   "name": "Frank Neese",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q120427",
+   "wikidata": "Q120427",
+   "aliases": [
+    "Frank Günther Neese"
+   ],
+   "orcid": "0000-0003-4691-0547",
+   "dblp": "10/4407"
+  },
+  {
+   "name": "Rainer Forst",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q122087",
+   "wikidata": "Q122087",
+   "aliases": [
+    "Forst, Rainer"
+   ]
+  },
+  {
+   "name": "Dieter Enders",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q122859",
+   "wikidata": "Q122859",
+   "aliases": [
+    "迪特·恩德斯",
+    "teendesi di",
+    "te en de si di",
+    "di teendesi",
+    "D Enders",
+    "D. Enders",
+    "Enders D",
+    "Enders D."
+   ],
+   "orcid": "0000-0001-6956-7222",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Glenn W. Most",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q328969",
+   "wikidata": "Q328969",
+   "aliases": [
+    "格倫·莫斯特",
+    "lunmosite ge",
+    "lun mo si te ge",
+    "ge lunmosite",
+    "Glenn Most"
+   ]
+  },
+  {
+   "name": "Christiane Nüsslein-Volhard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77174",
+   "wikidata": "Q77174",
+   "aliases": [
+    "C Nuesslein Volhard",
+    "C Nuesslein-Volhard",
+    "C. Nuesslein Volhard",
+    "C. Nüesslein Volhard",
+    "C. Nuesslein-Volhard",
+    "C. Nüesslein-Volhard",
+    "Christiane Nuesslein Volhard",
+    "Christiane Nüesslein Volhard"
+   ],
+   "orcid": "0000-0002-7688-1401",
+   "dblp": "03/3952"
+  },
+  {
+   "name": "Herbert W. Roesky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q78056",
+   "wikidata": "Q78056",
+   "aliases": [
+    "Herbert W Roesky"
+   ],
+   "orcid": "0000-0003-4454-1434",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Julius Wess",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q78700",
+   "wikidata": "Q78700",
+   "aliases": [
+    "朱利斯·外斯",
+    "lisiwaisi zhu",
+    "li si wai si zhu",
+    "zhu lisiwaisi",
+    "J. Wess",
+    "Julius Erich Wess"
+   ],
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Erika von Mutius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6524522",
+   "wikidata": "Q6524522",
+   "aliases": [
+    "Erika Mutius"
+   ],
+   "orcid": "0000-0002-8893-4515"
+  },
+  {
+   "name": "Dieter Stöffler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15455295",
+   "wikidata": "Q15455295",
+   "aliases": [
+    "D. Stöffler"
+   ],
+   "orcid": "0000-0002-2497-3021",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Hans-Ulrich Schmincke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15457446",
+   "wikidata": "Q15457446",
+   "aliases": [
+    "H. U. Schmincke",
+    "Hans U. Schmincke",
+    "Schmincke H U"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Emmanuelle Charpentier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17280087",
+   "wikidata": "Q17280087",
+   "aliases": [
+    "Charpentier E",
+    "E. Charpentier",
+    "E. M. Charpentier",
+    "Emmanuelle M. Charpentier",
+    "Emmanuelle Marie Charpentier",
+    "Emmanuelle Petitfrère",
+    "Charpentier, Emmanuelle Marie",
+    "E. M. Petitfrère"
+   ],
+   "orcid": "0000-0002-0254-0778"
+  },
+  {
+   "name": "Peter Schreiner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17590979",
+   "wikidata": "Q17590979",
+   "aliases": [
+    "Peter R. Schreiner",
+    "Peter Richard Schreiner"
+   ],
+   "orcid": "0000-0002-3608-5515",
+   "dblp": "19/6717"
+  },
+  {
+   "name": "Frank Glorius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18020215",
+   "wikidata": "Q18020215",
+   "aliases": [
+    "Frank Klaus Glorius"
+   ],
+   "orcid": "0000-0002-0648-956X"
+  },
+  {
+   "name": "Hans Wolfgang Spiess",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18020698",
+   "wikidata": "Q18020698",
+   "aliases": [
+    "Hans W Spiess"
+   ],
+   "orcid": "0000-0002-4779-654X"
+  },
+  {
+   "name": "Peter Fratzl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18412191",
+   "wikidata": "Q18412191",
+   "aliases": [
+    "P Fratzl",
+    "P. Fratzl"
+   ],
+   "orcid": "0000-0003-4437-7830"
+  },
+  {
+   "name": "Gyburg Uhlmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1557979",
+   "wikidata": "Q1557979",
+   "aliases": [
+    "Gyburg Uhlmann geb. Radke"
+   ]
+  },
+  {
+   "name": "Nils Claussen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1558466",
+   "wikidata": "Q1558466",
+   "aliases": [
+    "N. Claussen"
+   ]
+  },
+  {
+   "name": "Günther Hasinger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1561503",
+   "wikidata": "Q1561503",
+   "aliases": [
+    "G Hasinger",
+    "G. Hasinger",
+    "Guenther Hasinger"
+   ],
+   "orcid": "0000-0002-0797-0646"
+  },
+  {
+   "name": "Hans-Georg Rammensee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1577018",
+   "wikidata": "Q1577018",
+   "aliases": [
+    "H G Rammensee",
+    "H Rammensee",
+    "H-G Rammensee",
+    "H. G. Rammensee",
+    "H. Rammensee",
+    "H.-G. Rammensee",
+    "HG Rammensee",
+    "Rammensee H"
+   ],
+   "orcid": "0000-0003-1614-2647"
+  },
+  {
+   "name": "Hubert Schmidbaur",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1633394",
+   "wikidata": "Q1633394",
+   "aliases": [
+    "Hubert Schmidtbaur"
+   ]
+  },
+  {
+   "name": "Jens Claus Brüning",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1666930",
+   "wikidata": "Q1666930",
+   "aliases": [
+    "Jens C. Brüning",
+    "Jens C Brüning"
+   ],
+   "orcid": "0000-0002-6619-0092"
+  },
+  {
+   "name": "Johannes Buchmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1697321",
+   "wikidata": "Q1697321",
+   "aliases": [
+    "Johannes Alfred Buchmann"
+   ],
+   "dblp": "b/JohannesBuchmann"
+  },
+  {
+   "name": "Niels Birbaumer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1720694",
+   "wikidata": "Q1720694",
+   "aliases": [
+    "Birbaumer N",
+    "Birbaumer N.",
+    "N Birbaumer",
+    "N. Birbaumer"
+   ],
+   "orcid": "0000-0002-6786-5127",
+   "dblp": "36/991"
+  },
+  {
+   "name": "Sigrid D. Peyerimhoff",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56179",
+   "wikidata": "Q56179",
+   "aliases": [
+    "Sigrid Doris Peyerimhoff"
+   ],
+   "orcid": "0009-0007-4786-8172"
+  },
+  {
+   "name": "Gerhard Ertl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q60066",
+   "wikidata": "Q60066",
+   "aliases": [
+    "Ertl G",
+    "Ertl G.",
+    "Ertl G. L.",
+    "Ertl GL",
+    "G Ertl",
+    "G L Ertl",
+    "G. Ertl",
+    "G. L. Ertl"
+   ]
+  },
+  {
+   "name": "Bert Hölldobler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q63754",
+   "wikidata": "Q63754",
+   "aliases": [
+    "B Hölldobler",
+    "Bert Hoelldobler",
+    "Bert Holldobler",
+    "Berthold Hoelldobler",
+    "Berthold Holldobler",
+    "Berthold Hölldobler",
+    "Berthold Karl Hölldobler",
+    "Hölldobler B"
+   ]
+  },
+  {
+   "name": "Eileen E. M. Furlong",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q47350782",
+   "wikidata": "Q47350782",
+   "aliases": [
+    "E E Furlong",
+    "E E M Furlong",
+    "E Furlong",
+    "E. E. Furlong",
+    "E. E. M. Furlong",
+    "E. Furlong",
+    "Eileen E Furlong",
+    "Eileen E M Furlong"
+   ],
+   "orcid": "0000-0002-9544-8339",
+   "dblp": "42/1369"
+  },
+  {
+   "name": "Largus T. Angenent",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q47361143",
+   "wikidata": "Q47361143",
+   "aliases": [
+    "Largus Angenent",
+    "Largus Theodora Angenent",
+    "Lars Angenent"
+   ],
+   "orcid": "0000-0003-0180-1865"
+  },
+  {
+   "name": "Wolfgang Stremmel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q50772068",
+   "wikidata": "Q50772068",
+   "aliases": [
+    "Stremmel W.",
+    "W Stremmel",
+    "W. Stremmel"
+   ],
+   "orcid": "0000-0002-8545-1753"
+  },
+  {
+   "name": "Adrienne Héritier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q55624929",
+   "wikidata": "Q55624929",
+   "aliases": [
+    "Adrienne Windhoff-Héritier"
+   ],
+   "orcid": "0000-0003-3629-6280"
+  },
+  {
+   "name": "Daniel J. Frost",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q57899417",
+   "wikidata": "Q57899417",
+   "aliases": [
+    "Daniel Frost",
+    "D J Frost",
+    "D. Frost",
+    "D. J. Frost",
+    "D.J. Frost",
+    "Daniel J Frost",
+    "Daniel James Frost",
+    "DJ Frost"
+   ],
+   "orcid": "0000-0002-4443-8149"
+  },
+  {
+   "name": "Géza Alföldy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q80258",
+   "wikidata": "Q80258",
+   "aliases": [
+    "Geza Alföldy"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Fritz Peter Schäfer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q84752",
+   "wikidata": "Q84752",
+   "aliases": [
+    "F. P. Schäfer"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Karl Stetter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88763",
+   "wikidata": "Q88763",
+   "aliases": [
+    "Karl Otto Stetter"
+   ]
+  },
+  {
+   "name": "Michael Rapoport",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90246",
+   "wikidata": "Q90246",
+   "aliases": [
+    "Rapoport, Michael"
+   ]
+  },
+  {
+   "name": "Thomas Weiland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1361143",
+   "wikidata": "Q1361143",
+   "aliases": [
+    "Thomas Rainer Maria Weiland"
+   ]
+  },
+  {
+   "name": "Michael Sarnthein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1404404",
+   "wikidata": "Q1404404",
+   "aliases": [
+    "M. Sarnthein",
+    "Michael Sarnthein-Lotichius"
+   ],
+   "orcid": "0000-0002-8106-000X"
+  },
+  {
+   "name": "George M. Sheldrick",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1507819",
+   "wikidata": "Q1507819",
+   "aliases": [
+    "George M Sheldrick",
+    "George Michael Sheldrick",
+    "Sheldrick G M"
+   ],
+   "orcid": "0000-0001-6956-4822",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Gerald H. Haug",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1509907",
+   "wikidata": "Q1509907",
+   "aliases": [
+    "Gerald H Haug",
+    "Gerald Haug"
+   ],
+   "orcid": "0000-0001-7534-4420"
+  },
+  {
+   "name": "Gerhard Abstreiter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1511222",
+   "wikidata": "Q1511222",
+   "aliases": [
+    "Abstreiter G.",
+    "G. Abstreiter"
+   ]
+  },
+  {
+   "name": "Jörg Wrachtrup",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1544298",
+   "wikidata": "Q1544298",
+   "aliases": [
+    "Jorg Wrachtrup",
+    "Professor Wrachtrup"
+   ],
+   "orcid": "0000-0003-3328-9093"
+  },
+  {
+   "name": "Ulf Eysel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1550081",
+   "wikidata": "Q1550081",
+   "aliases": [
+    "Ulf T Eysel"
+   ],
+   "orcid": "0000-0001-6087-957X"
+  },
+  {
+   "name": "Stefan Grimme",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18963743",
+   "wikidata": "Q18963743",
+   "aliases": [
+    "Grimme, Stefan"
+   ],
+   "orcid": "0000-0002-5844-4371"
+  },
+  {
+   "name": "Bernd Bukau",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20742605",
+   "wikidata": "Q20742605",
+   "aliases": [
+    "B Bukau"
+   ],
+   "orcid": "0000-0003-0521-7199"
+  },
+  {
+   "name": "Joachim P. Spatz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q20742670",
+   "wikidata": "Q20742670",
+   "aliases": [
+    "Joachim Spatz",
+    "Joachim P Spatz",
+    "Joachim Pius Spatz"
+   ],
+   "orcid": "0000-0003-3419-9807"
+  },
+  {
+   "name": "Almut Arneth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21253019",
+   "wikidata": "Q21253019",
+   "aliases": [
+    "A Arneth",
+    "A. Arneth"
+   ],
+   "orcid": "0000-0001-6616-0822"
+  },
+  {
+   "name": "Bettina V. Lotsch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21255648",
+   "wikidata": "Q21255648",
+   "aliases": [
+    "Bettina Lotsch",
+    "Bettina V Lotsch",
+    "Bettina Valeska Lotsch"
+   ],
+   "orcid": "0000-0002-3094-303X"
+  },
+  {
+   "name": "Eva Viehmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21259548",
+   "wikidata": "Q21259548",
+   "aliases": [
+    "E. Viehmann"
+   ],
+   "orcid": "0000-0002-2005-6664"
+  },
+  {
+   "name": "Katerina Harvati",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21264123",
+   "wikidata": "Q21264123",
+   "aliases": [
+    "Harvati K",
+    "Harvati K.",
+    "K Harvati",
+    "K. Harvati",
+    "Katerina Harvati Papatheodorou",
+    "Katerina Harvati-Papatheodorou"
+   ],
+   "orcid": "0000-0001-5998-4794"
+  },
+  {
+   "name": "Marina Rodnina",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21264368",
+   "wikidata": "Q21264368",
+   "aliases": [
+    "M Rodnina",
+    "M V Rodnina",
+    "M. Rodnina",
+    "M. V. Rodnina",
+    "Marina V Rodnina",
+    "Marina V. Rodnina",
+    "Marina Volodimirivna Rodnina",
+    "Marina Volodimirovna Rodnina"
+   ],
+   "orcid": "0000-0003-0105-3879"
+  },
+  {
+   "name": "Regine Hengge",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21264553",
+   "wikidata": "Q21264553",
+   "aliases": [
+    "Regine Hengge-Aronis"
+   ],
+   "orcid": "0000-0002-3969-8018"
+  },
+  {
+   "name": "Veronika Eyring",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21264850",
+   "wikidata": "Q21264850",
+   "aliases": [
+    "V. Eyring"
+   ],
+   "orcid": "0000-0002-6887-4885",
+   "dblp": "251/6029"
+  },
+  {
+   "name": "Karl Lenhard Rudolph",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21491023",
+   "wikidata": "Q21491023",
+   "aliases": [
+    "K. Lenhard Rudolph",
+    "K.L. Rudolph",
+    "Rudolph KL"
+   ],
+   "orcid": "0000-0002-4839-2862"
+  },
+  {
+   "name": "Hans-Werner Diehl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q74373418",
+   "wikidata": "Q74373418",
+   "aliases": [
+    "Diehl HW"
+   ],
+   "orcid": "0000-0002-6283-8947"
+  },
+  {
+   "name": "Erika L. Pearce",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q76541365",
+   "wikidata": "Q76541365",
+   "aliases": [
+    "Erika L Pearce"
+   ],
+   "orcid": "0000-0001-5592-5439"
+  },
+  {
+   "name": "Juliane Vogel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q80831240",
+   "wikidata": "Q80831240",
+   "aliases": [
+    "Elisabeth Vogel",
+    "Elisabeth Juliane Vogel"
+   ]
+  },
+  {
+   "name": "Christian F Lehner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q87949641",
+   "wikidata": "Q87949641",
+   "aliases": [
+    "Christian Lehner"
+   ],
+   "orcid": "0000-0003-0185-6049"
+  },
+  {
+   "name": "Nikolaus P Ernsting",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q89067580",
+   "wikidata": "Q89067580",
+   "aliases": [
+    "Nikolaus Ernsting"
+   ],
+   "orcid": "0000-0002-0731-8244"
+  },
+  {
+   "name": "Georg-Wilhelm Bornkamm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q94069890",
+   "wikidata": "Q94069890",
+   "aliases": [
+    "G. W. Bornkamm",
+    "Georg Bornkamm",
+    "Georg W Bornkamm",
+    "Georg W. Bornkamm",
+    "GW Bornkamm"
+   ]
+  },
+  {
+   "name": "Ulrich Christensen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102234648",
+   "wikidata": "Q102234648",
+   "aliases": [
+    "Ulrich R. Christensen",
+    "UR Christensen"
+   ],
+   "orcid": "0000-0002-4503-4162"
+  },
+  {
+   "name": "Carmen Birchmeier-Kohler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q128317532",
+   "wikidata": "Q128317532",
+   "aliases": [
+    "Carmen Birchmeier-Kohler (married name)",
+    "Carmen Kohler (birth name)"
+   ],
+   "orcid": "0000-0002-2041-8872"
+  },
+  {
+   "name": "Britta Nestler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q920782",
+   "wikidata": "Q920782",
+   "orcid": "0000-0002-3768-3277",
+   "dblp": "60/1348"
+  },
+  {
+   "name": "Wolfgang A. Herrmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q968543",
+   "wikidata": "Q968543",
+   "aliases": [
+    "Wolfgang Anton Herrmann"
+   ]
+  },
+  {
+   "name": "Christian Büchel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1079130",
+   "wikidata": "Q1079130",
+   "aliases": [
+    "Büchel C",
+    "Buechel C",
+    "C. Buchel",
+    "Christian Buchel"
+   ],
+   "orcid": "0000-0003-1965-906X"
+  },
+  {
+   "name": "Christoph Markschies",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1085485",
+   "wikidata": "Q1085485",
+   "aliases": [
+    "Chr. Markschies",
+    "Christoph Johannes Markschies"
+   ],
+   "orcid": "0000-0002-4587-3425"
+  },
+  {
+   "name": "Claus-Wilhelm Canaris",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1098402",
+   "wikidata": "Q1098402",
+   "aliases": [
+    "Claus Wilhelm Canaris"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Frank Allgöwer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1238632",
+   "wikidata": "Q1238632",
+   "orcid": "0000-0002-3702-3658",
+   "dblp": "39/189"
+  },
+  {
+   "name": "Stefan Maul",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1261167",
+   "wikidata": "Q1261167",
+   "aliases": [
+    "Stefan Mario Maul"
+   ]
+  },
+  {
+   "name": "Guinevere Kauffmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1264226",
+   "wikidata": "Q1264226",
+   "aliases": [
+    "Dr Guinevere Alice Mei-Ing Kauffmann",
+    "Guinevere Alice Mei-Ing Kauffmann"
+   ]
+  },
+  {
+   "name": "Ulman Lindenberger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1285087",
+   "wikidata": "Q1285087",
+   "aliases": [
+    "Ulman E R Lindenberger",
+    "Ulman E. R. Lindenberger"
+   ],
+   "orcid": "0000-0001-8428-6453",
+   "dblp": "14/6810"
+  },
+  {
+   "name": "Reinhard Georg Lührmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1317944",
+   "wikidata": "Q1317944",
+   "aliases": [
+    "Reinhard Lührmann"
+   ],
+   "orcid": "0000-0002-6403-4432"
+  },
+  {
+   "name": "Elisa Izaurralde",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1329654",
+   "wikidata": "Q1329654",
+   "aliases": [
+    "E Izaurralde",
+    "E. Izaurralde",
+    "Izaurralde E",
+    "Izaurralde E."
+   ],
+   "orcid": "0000-0001-7365-2649",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Elmar Weiler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1332868",
+   "wikidata": "Q1332868",
+   "aliases": [
+    "Elmar Wilhelm Weiler"
+   ]
+  },
+  {
+   "name": "Ernst-Rüdiger Olderog",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1357194",
+   "wikidata": "Q1357194",
+   "aliases": [
+    "Ernst Olderog",
+    "Ernst-Rudiger Olderog"
+   ],
+   "orcid": "0000-0002-3600-2046",
+   "dblp": "o/ErnstRudigerOlderog"
+  },
+  {
+   "name": "Ernst Mayr",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1359461",
+   "wikidata": "Q1359461",
+   "aliases": [
+    "Ernst Wilhelm Mayr"
+   ],
+   "dblp": "m/EWMayr"
+  },
+  {
+   "name": "Peter Becker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110032",
+   "wikidata": "Q110032",
+   "aliases": [
+    "Peter B Becker",
+    "Peter Burkhard Becker"
+   ],
+   "orcid": "0000-0001-7186-0372",
+   "dblp": "21/721"
+  },
+  {
+   "name": "Jürgen Gauß",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110717",
+   "wikidata": "Q110717",
+   "aliases": [
+    "Jürgen Gauss"
+   ],
+   "orcid": "0000-0002-6432-9345"
+  },
+  {
+   "name": "Anthony A. Hyman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q573389",
+   "wikidata": "Q573389",
+   "aliases": [
+    "Anthony Hyman",
+    "Anthony A Hyman",
+    "Anthony Arie Hyman",
+    "Hyman AA",
+    "Tony Hyman"
+   ],
+   "orcid": "0000-0003-0851-704X"
+  },
+  {
+   "name": "Ivan Đikić",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q832302",
+   "wikidata": "Q832302",
+   "aliases": [
+    "Ivan Dikic"
+   ],
+   "orcid": "0000-0001-8156-9511"
+  },
+  {
+   "name": "Angela D. Friederici",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q103660",
+   "wikidata": "Q103660",
+   "aliases": [
+    "A D Friederici",
+    "A Friederici",
+    "A. D. Friederici",
+    "A. Friederici",
+    "Angela D Friederici",
+    "Angela Dorkas Friederici",
+    "Angela Friederici"
+   ],
+   "orcid": "0000-0002-6328-865X",
+   "dblp": "23/6530"
+  },
+  {
+   "name": "Hélène Esnault",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q104173",
+   "wikidata": "Q104173",
+   "aliases": [
+    "Helene Esnault"
+   ],
+   "orcid": "0000-0003-0064-5127"
+  },
+  {
+   "name": "Winfried Denk",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q104223",
+   "wikidata": "Q104223",
+   "aliases": [
+    "Denk W",
+    "Denk W.",
+    "W Denk",
+    "W. Denk"
+   ],
+   "orcid": "0000-0002-0704-6998",
+   "dblp": "84/5831"
+  },
+  {
+   "name": "Rudolf K. Thauer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q104817",
+   "wikidata": "Q104817",
+   "aliases": [
+    "Rudolf K Thauer",
+    "Rudolf Kurt Thauer",
+    "Rudolf Thauer"
+   ],
+   "orcid": "0000-0003-0714-0148"
+  },
+  {
+   "name": "Benjamin List",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q105572",
+   "wikidata": "Q105572",
+   "aliases": [
+    "B List",
+    "B. List",
+    "Ben List",
+    "List B",
+    "List B."
+   ],
+   "orcid": "0000-0002-9804-599X"
+  },
+  {
+   "name": "Klaus Kern",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107747",
+   "wikidata": "Q107747",
+   "aliases": [
+    "K Kern"
+   ],
+   "orcid": "0000-0002-1785-7874"
+  },
+  {
+   "name": "Wolfgang Dahmen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q108451",
+   "wikidata": "Q108451",
+   "aliases": [
+    "Wolfgang Anton Dahmen"
+   ],
+   "orcid": "0000-0002-9618-4099",
+   "dblp": "d/WolfgangDahmen"
+  },
+  {
+   "name": "Laurens W. Molenkamp",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1808047",
+   "wikidata": "Q1808047",
+   "aliases": [
+    "Laurens Molenkamp",
+    "Laurens W Molenkamp"
+   ],
+   "orcid": "0000-0003-4833-5179"
+  },
+  {
+   "name": "László Székelyhidi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1879075",
+   "wikidata": "Q1879075",
+   "aliases": [
+    "Laszlo Szekelyhidi"
+   ],
+   "orcid": "0000-0002-6307-9225"
+  },
+  {
+   "name": "Manfred Strecker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1889997",
+   "wikidata": "Q1889997",
+   "aliases": [
+    "M R Strecker",
+    "M. R. Strecker",
+    "M.R. Strecker",
+    "Manfred R Strecker",
+    "Manfred R. Strecker",
+    "MR Strecker"
+   ],
+   "orcid": "0000-0002-5952-0057"
+  },
+  {
+   "name": "Oliver G. Schmidt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2020549",
+   "wikidata": "Q2020549",
+   "aliases": [
+    "Oliver Schmidt"
+   ],
+   "orcid": "0000-0001-9503-8367",
+   "dblp": "69/167"
+  },
+  {
+   "name": "Otto L. Lange",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2039824",
+   "wikidata": "Q2039824",
+   "aliases": [
+    "O. L.Lange",
+    "Otto L Lange",
+    "Otto Ludwig Lange"
+   ],
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "彼得·黑格曼",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2075526",
+   "wikidata": "Q2075526",
+   "aliases": [
+    "P Hegemann",
+    "P. Hegemann"
+   ],
+   "orcid": "0000-0003-3589-6452"
+  },
+  {
+   "name": "Peter Schneider",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2078161",
+   "wikidata": "Q2078161",
+   "aliases": [
+    "Peter Bernd Schneider"
+   ]
+  },
+  {
+   "name": "Petra Schwille",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2080329",
+   "wikidata": "Q2080329",
+   "aliases": [
+    "Schwille P"
+   ],
+   "orcid": "0000-0002-6106-4847"
+  },
+  {
+   "name": "Randolf Menzel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2130708",
+   "wikidata": "Q2130708",
+   "aliases": [
+    "Menzel R",
+    "Menzel R.",
+    "R Menzel",
+    "R. Menzel"
+   ]
+  },
+  {
+   "name": "Siegfried Bethke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2283225",
+   "wikidata": "Q2283225",
+   "aliases": [
+    "Bethke S",
+    "S. Bethke",
+    "Sigfried Bethke"
+   ],
+   "orcid": "0000-0003-0073-3821"
+  },
+  {
+   "name": "Stephan W. Koch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2343953",
+   "wikidata": "Q2343953",
+   "aliases": [
+    "S W Koch"
+   ],
+   "orcid": "0000-0001-5473-0170",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Thomas Jentsch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2425089",
+   "wikidata": "Q2425089",
+   "aliases": [
+    "Thomas J. Jentsch"
+   ],
+   "orcid": "0000-0002-3509-2553"
+  },
+  {
+   "name": "Thomas Mußweiler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2426210",
+   "wikidata": "Q2426210",
+   "aliases": [
+    "Thomas Mussweiler"
+   ]
+  },
+  {
+   "name": "Ulrich Konrad",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2476202",
+   "wikidata": "Q2476202",
+   "aliases": [
+    "Ulrich Aloysius Konrad"
+   ],
+   "orcid": "0009-0002-7349-6185"
+  },
+  {
+   "name": "Volker Erdmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2530978",
+   "wikidata": "Q2530978",
+   "aliases": [
+    "Volker A. Erdmann"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Wolfgang Paul",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2590792",
+   "wikidata": "Q2590792",
+   "aliases": [
+    "Wolfgang Jakob Paul"
+   ],
+   "dblp": "15/1572"
+  },
+  {
+   "name": "Franz-Ulrich Hartl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91435",
+   "wikidata": "Q91435",
+   "aliases": [
+    "F. U. Hartl",
+    "F. Ulrich Hartl",
+    "Ulrich Hartl"
+   ],
+   "orcid": "0000-0002-7941-135X"
+  },
+  {
+   "name": "Claus P. Schnorr",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92891",
+   "wikidata": "Q92891",
+   "aliases": [
+    "克劳斯·施诺",
+    "laosishinuo ke",
+    "lao si shi nuo ke",
+    "ke laosishinuo",
+    "Claus Peter Schnorr",
+    "Claus Schnorr",
+    "Claus-Peter Schnorr"
+   ],
+   "dblp": "s/ClausPeterSchnorr",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Manfred Broy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92920",
+   "wikidata": "Q92920",
+   "aliases": [
+    "Manfred H. B. Broy",
+    "Manfred Hans Bertold Broy"
+   ],
+   "orcid": "0000-0003-2649-1752",
+   "dblp": "b/ManfredBroy"
+  },
+  {
+   "name": "Wolfgang P. Schleich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q98732",
+   "wikidata": "Q98732",
+   "aliases": [
+    "Schleich W",
+    "Schleich W P",
+    "W. P. Schleich",
+    "Wolfgang P Schleich",
+    "Wolfgang Peter Schleich",
+    "Wolfgang Schleich",
+    "WP Schleich"
+   ],
+   "orcid": "0000-0002-9693-8882"
+  },
+  {
+   "name": "Matthias Hentze",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q99354",
+   "wikidata": "Q99354",
+   "aliases": [
+    "Matthias W. Hentze",
+    "Matthias Werner Hentze"
+   ],
+   "orcid": "0000-0002-4023-7876",
+   "dblp": "58/8248"
+  },
+  {
+   "name": "Immanuel Bloch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q100694",
+   "wikidata": "Q100694",
+   "aliases": [
+    "I Bloch",
+    "I. Bloch"
+   ],
+   "orcid": "0000-0002-0679-4759"
+  },
+  {
+   "name": "Gerd Hirzinger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q101005",
+   "wikidata": "Q101005",
+   "aliases": [
+    "Gerhard Hirzinger"
+   ],
+   "dblp": "h/GerdHirzinger"
+  },
+  {
+   "name": "Martin J. Lohse",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102058",
+   "wikidata": "Q102058",
+   "aliases": [
+    "馬丁·洛熱",
+    "dingluore ma",
+    "ding luo re ma",
+    "ma dingluore",
+    "Martin J Lohse",
+    "Martin Lohse"
+   ],
+   "orcid": "0000-0002-0599-3510",
+   "dblp": "63/7101"
+  },
+  {
+   "name": "Ulf-Ingo Flügge",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22582857",
+   "wikidata": "Q22582857",
+   "aliases": [
+    "U I Flugge",
+    "U I Flügge",
+    "U. I. Flugge",
+    "U. I. Flügge",
+    "U.I. Flugge",
+    "U.I. Flügge"
+   ]
+  },
+  {
+   "name": "Christian Hertweck",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23379758",
+   "wikidata": "Q23379758",
+   "aliases": [
+    "C Hertweck",
+    "C. Hertweck",
+    "Hertweck C",
+    "Hertweck C."
+   ],
+   "orcid": "0000-0002-0367-337X"
+  },
+  {
+   "name": "Iain Couzin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q24993873",
+   "wikidata": "Q24993873",
+   "aliases": [
+    "Iain D. Couzin",
+    "Iain Douglas Couzin"
+   ],
+   "orcid": "0000-0001-8556-4558",
+   "dblp": "88/8138"
+  },
+  {
+   "name": "Klaus-Robert Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26709023",
+   "wikidata": "Q26709023",
+   "aliases": [
+    "K. Müller",
+    "K Müller",
+    "K R Müller",
+    "K-R Müller",
+    "K. R. Müller",
+    "K.-R. Müller",
+    "Klaus-R Müller",
+    "Klaus-R. Müller"
+   ],
+   "orcid": "0000-0002-3861-7685",
+   "dblp": "m/KRMuller"
+  },
+  {
+   "name": "Peter M. Herzig",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28038696",
+   "wikidata": "Q28038696",
+   "aliases": [
+    "Peter Michael Herzig"
+   ]
+  },
+  {
+   "name": "Ed Hurt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28833227",
+   "wikidata": "Q28833227",
+   "aliases": [
+    "Eduard C. Hurt",
+    "Eduard Christian Hurt"
+   ],
+   "orcid": "0000-0002-4535-8255"
+  },
+  {
+   "name": "Michèle Tertilt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28942564",
+   "wikidata": "Q28942564",
+   "aliases": [
+    "Michele Tertilt"
+   ],
+   "orcid": "0000-0003-0605-4141",
+   "dblp": "142/8943"
+  },
+  {
+   "name": "Daniel Rueckert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29342316",
+   "wikidata": "Q29342316",
+   "aliases": [
+    "Daniel Rückert"
+   ],
+   "orcid": "0000-0002-5683-5889",
+   "dblp": "69/2478"
+  },
+  {
+   "name": "Ulrike Herzschuh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30088748",
+   "wikidata": "Q30088748",
+   "aliases": [
+    "U. Herzschuh"
+   ],
+   "orcid": "0000-0003-0999-1261"
+  },
+  {
+   "name": "Wolf-Bernd Frommer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q31211288",
+   "wikidata": "Q31211288",
+   "aliases": [
+    "W Frommer",
+    "W.B. Frommer",
+    "Wolf B Frommer",
+    "Wolf B. Frommer",
+    "Wolf Frommer"
+   ],
+   "orcid": "0000-0001-6465-0115"
+  },
+  {
+   "name": "Bernhard Schölkopf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4894234",
+   "wikidata": "Q4894234",
+   "aliases": [
+    "B. Schölkopf"
+   ],
+   "orcid": "0000-0002-8177-0925",
+   "dblp": "97/119"
+  },
+  {
+   "name": "Emo Welzl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5373649",
+   "wikidata": "Q5373649",
+   "aliases": [
+    "Emmerich Welzl"
+   ],
+   "dblp": "w/EmoWelzl"
+  },
+  {
+   "name": "Gerd Jürgens",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5550444",
+   "wikidata": "Q5550444",
+   "aliases": [
+    "G Juergens",
+    "G Jurgens",
+    "G Jürgens",
+    "G. Juergens",
+    "G. Jurgens",
+    "G. Jürgens",
+    "Gerd Juergens",
+    "Gerd Jurgens"
+   ],
+   "orcid": "0000-0003-4666-8308"
+  },
+  {
+   "name": "Rolf Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q38320177",
+   "wikidata": "Q38320177",
+   "aliases": [
+    "Müller R"
+   ],
+   "orcid": "0000-0002-1042-5665",
+   "dblp": "55/3529-2"
+  },
+  {
+   "name": "Fabian J. Theis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q39049575",
+   "wikidata": "Q39049575",
+   "aliases": [
+    "Fabian Joachim Theis",
+    "Fabian Theis"
+   ],
+   "orcid": "0000-0002-2419-1943",
+   "dblp": "t/FabianJTheis"
+  },
+  {
+   "name": "Stefan M. Pfister",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q39183179",
+   "wikidata": "Q39183179",
+   "aliases": [
+    "Stefan Pfister",
+    "Stefan Michael Pfister"
+   ],
+   "orcid": "0000-0002-5447-5322"
+  },
+  {
+   "name": "Brenda Schulman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q41068788",
+   "wikidata": "Q41068788",
+   "aliases": [
+    "Brenda A Schulman",
+    "Brenda A. Schulman",
+    "Brenda Arlene Schulman"
+   ],
+   "orcid": "0000-0002-3083-1126"
+  },
+  {
+   "name": "Markus Reichstein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q42792019",
+   "wikidata": "Q42792019",
+   "aliases": [
+    "M Reichstein",
+    "M. Reichstein"
+   ],
+   "orcid": "0000-0001-5736-1112",
+   "dblp": "09/9619"
+  },
+  {
+   "name": "Tobias J. Erb",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q43287119",
+   "wikidata": "Q43287119",
+   "aliases": [
+    "T J Erb",
+    "T. J. Erb",
+    "T.J. Erb",
+    "Tobi Erb",
+    "Tobi J. Erb",
+    "Tobias Erb",
+    "Tobias J Erb",
+    "Tobias Jürgen Erb"
+   ],
+   "orcid": "0000-0003-3685-0894"
+  },
+  {
+   "name": "Hans-Joachim Werner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q46219796",
+   "wikidata": "Q46219796",
+   "aliases": [
+    "H.-J. Werner"
+   ],
+   "orcid": "0000-0002-0435-539X"
+  },
+  {
+   "name": "Arndt Simon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q692084",
+   "wikidata": "Q692084"
+  },
+  {
+   "name": "Artemis Alexiadou",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q706703",
+   "wikidata": "Q706703",
+   "orcid": "0000-0002-6790-232X"
+  },
+  {
+   "name": "Axel Haverich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q792179",
+   "wikidata": "Q792179",
+   "orcid": "0000-0002-0991-2650"
+  },
+  {
+   "name": "Susanne Albers",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9599",
+   "wikidata": "Q9599",
+   "orcid": "0000-0001-5848-5360",
+   "dblp": "a/SusanneAlbers"
+  },
+  {
+   "name": "Jürgen Ruland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q57773701",
+   "wikidata": "Q57773701",
+   "orcid": "0000-0002-8381-3597"
+  },
+  {
+   "name": "Vasilis Ntziachristos",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q59193800",
+   "wikidata": "Q59193800",
+   "orcid": "0000-0002-9988-0233",
+   "dblp": "26/6344"
+  },
+  {
+   "name": "Dmitri Efetov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q59491808",
+   "wikidata": "Q59491808",
+   "orcid": "0000-0001-5862-0462"
+  },
+  {
+   "name": "Rupert Huber",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q59652502",
+   "wikidata": "Q59652502",
+   "orcid": "0000-0001-6617-9283"
+  },
+  {
+   "name": "Gabriel Martínez-Pinedo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q60061313",
+   "wikidata": "Q60061313",
+   "orcid": "0000-0002-3825-0131"
+  },
+  {
+   "name": "Daniel Cremers",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q60240812",
+   "wikidata": "Q60240812",
+   "orcid": "0000-0002-3079-7984",
+   "dblp": "c/DanielCremers"
+  },
+  {
+   "name": "Steffen Mau",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q61465396",
+   "wikidata": "Q61465396",
+   "orcid": "0000-0002-4771-1673"
+  },
+  {
+   "name": "Anita Traninger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q61896309",
+   "wikidata": "Q61896309",
+   "orcid": "0000-0002-3964-8467"
+  },
+  {
+   "name": "Ayelet Shachar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q63075301",
+   "wikidata": "Q63075301"
+  },
+  {
+   "name": "Thomas Schweizer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q63676366",
+   "wikidata": "Q63676366",
+   "deceased": true,
+   "death_year": 1999
+  },
+  {
+   "name": "Thomas Neumann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q64361221",
+   "wikidata": "Q64361221",
+   "orcid": "0000-0001-5787-142X",
+   "dblp": "n/ThomasNeumann"
+  },
+  {
+   "name": "Wolfram Pernice",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q66370890",
+   "wikidata": "Q66370890",
+   "orcid": "0000-0003-4569-4213"
+  },
+  {
+   "name": "Moritz Helmstaedter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q67226309",
+   "wikidata": "Q67226309",
+   "orcid": "0000-0001-7973-0767"
+  },
+  {
+   "name": "Georg Schett",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q73565915",
+   "wikidata": "Q73565915",
+   "orcid": "0000-0001-8740-9615"
+  },
+  {
+   "name": "Andreas Dreizler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q76893953",
+   "wikidata": "Q76893953",
+   "orcid": "0000-0001-5803-7947"
+  },
+  {
+   "name": "Maria-Elena Torres-Padilla",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q87222534",
+   "wikidata": "Q87222534",
+   "orcid": "0000-0002-1020-2074"
+  },
+  {
+   "name": "Robert Zeiser",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q87673602",
+   "wikidata": "Q87673602",
+   "orcid": "0000-0001-6565-3393"
+  },
+  {
+   "name": "Heinz Breer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88437204",
+   "wikidata": "Q88437204"
+  },
+  {
+   "name": "Achim Menges",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q89487579",
+   "wikidata": "Q89487579",
+   "orcid": "0000-0001-9055-4039"
+  },
+  {
+   "name": "Martin Krönke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91137784",
+   "wikidata": "Q91137784",
+   "orcid": "0000-0003-0566-0692"
+  },
+  {
+   "name": "Rohini Kuner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91996042",
+   "wikidata": "Q91996042",
+   "orcid": "0000-0002-3333-9129"
+  },
+  {
+   "name": "Heike Paul",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92401858",
+   "wikidata": "Q92401858"
+  },
+  {
+   "name": "Richard Wagner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q95277528",
+   "wikidata": "Q95277528"
+  },
+  {
+   "name": "Wolfgang Kowalsky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q95338320",
+   "wikidata": "Q95338320",
+   "orcid": "0000-0001-9382-3353"
+  },
+  {
+   "name": "Hans-Jürgen Glander",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q100415824",
+   "wikidata": "Q100415824",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Angkana Rüland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102429549",
+   "wikidata": "Q102429549",
+   "orcid": "0000-0003-1169-344X",
+   "dblp": "239/2279"
+  },
+  {
+   "name": "Klaus Petermann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107305371",
+   "wikidata": "Q107305371",
+   "orcid": "0000-0003-0721-977X",
+   "dblp": "06/8080"
+  },
+  {
+   "name": "Hans-Jorg Fecht",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q108428583",
+   "wikidata": "Q108428583"
+  },
+  {
+   "name": "Peter Hommelhoff",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q111702409",
+   "wikidata": "Q111702409",
+   "orcid": "0000-0003-4757-5410"
+  },
+  {
+   "name": "Joachim Menz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q111722637",
+   "wikidata": "Q111722637"
+  },
+  {
+   "name": "Hermann Riedel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q111724175",
+   "wikidata": "Q111724175"
+  },
+  {
+   "name": "Jean Karen Gregory",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q111730389",
+   "wikidata": "Q111730389"
+  },
+  {
+   "name": "Barbara Vetter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q130797732",
+   "wikidata": "Q130797732",
+   "orcid": "0000-0001-6547-6657"
+  },
+  {
+   "name": "Jürgen Kocka",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q65770",
+   "wikidata": "Q65770",
+   "aliases": [
+    "于尔根·科卡",
+    "ergenkeka yu",
+    "er gen ke ka yu",
+    "yu ergenkeka"
+   ]
+  },
+  {
+   "name": "Armin Falk",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q67357",
+   "wikidata": "Q67357",
+   "aliases": [
+    "阿明·法爾克",
+    "mingfaerke a",
+    "ming fa er ke a",
+    "a mingfaerke"
+   ],
+   "orcid": "0000-0002-7284-3002",
+   "dblp": "84/11312"
+  },
+  {
+   "name": "Theodor W. Hänsch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q71013",
+   "wikidata": "Q71013",
+   "orcid": "0000-0002-6476-9033"
+  },
+  {
+   "name": "Dietrich Dörner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q71291",
+   "wikidata": "Q71291"
+  },
+  {
+   "name": "Günter Hotz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q76308",
+   "wikidata": "Q76308",
+   "dblp": "h/GunterHotz"
+  },
+  {
+   "name": "Bert Sakmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77081",
+   "wikidata": "Q77081",
+   "aliases": [
+    "伯特·薩克曼",
+    "tesakeman bo",
+    "te sa ke man bo",
+    "bo tesakeman"
+   ],
+   "dblp": "75/8312"
+  },
+  {
+   "name": "Hartmut Michel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77086",
+   "wikidata": "Q77086",
+   "orcid": "0000-0003-4351-7846"
+  },
+  {
+   "name": "Gerd Faltings",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q77137",
+   "wikidata": "Q77137"
+  },
+  {
+   "name": "Eckart Viehweg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q78406",
+   "wikidata": "Q78406",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Ferenc Krausz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q86970",
+   "wikidata": "Q86970",
+   "orcid": "0000-0002-6525-9449"
+  },
+  {
+   "name": "Norbert Peters",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88388",
+   "wikidata": "Q88388",
+   "dblp": "22/7277",
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Hermann Parzinger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q89733",
+   "wikidata": "Q89733"
+  },
+  {
+   "name": "Kurt Mehlhorn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90313",
+   "wikidata": "Q90313",
+   "orcid": "0000-0003-4020-4334",
+   "dblp": "m/KurtMehlhorn"
+  },
+  {
+   "name": "Martin Zirnbauer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90580",
+   "wikidata": "Q90580"
+  },
+  {
+   "name": "Wolfgang Krätschmer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90757",
+   "wikidata": "Q90757"
+  },
+  {
+   "name": "Bernd Giese",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91409",
+   "wikidata": "Q91409",
+   "aliases": [
+    "贝恩德·吉泽",
+    "endejize bei",
+    "en de ji ze bei",
+    "bei endejize"
+   ],
+   "orcid": "0000-0002-5088-7573"
+  },
+  {
+   "name": "Dieter Lüst",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91412",
+   "wikidata": "Q91412",
+   "aliases": [
+    "迪特·吕斯特",
+    "telvsite di",
+    "te lv si te di",
+    "di telvsite",
+    "telusite di",
+    "te lu si te di"
+   ]
+  },
+  {
+   "name": "Rudolf G. Wagner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91431",
+   "wikidata": "Q91431",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Werner Hildenbrand",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91640",
+   "wikidata": "Q91640"
+  },
+  {
+   "name": "Felix Otto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91659",
+   "wikidata": "Q91659",
+   "dblp": "64/9163"
+  },
+  {
+   "name": "Heinrich Detering",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q91990",
+   "wikidata": "Q91990"
+  },
+  {
+   "name": "Jürgen Osterhammel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92287",
+   "wikidata": "Q92287"
+  },
+  {
+   "name": "Hans-Peter Seidel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92728",
+   "wikidata": "Q92728",
+   "dblp": "s/HansPeterSeidel"
+  },
+  {
+   "name": "Wolfram Burgard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92896",
+   "wikidata": "Q92896",
+   "orcid": "0000-0002-5680-6500",
+   "dblp": "b/WolframBurgard"
+  },
+  {
+   "name": "Anja Feldmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92913",
+   "wikidata": "Q92913",
+   "orcid": "0000-0002-5530-6993",
+   "dblp": "f/AnjaFeldmann"
+  },
+  {
+   "name": "Jürgen Mittelstraß",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q95189",
+   "wikidata": "Q95189",
+   "orcid": "0009-0004-2442-9490",
+   "dblp": "29/1246"
+  },
+  {
+   "name": "Hubert Wolf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q95838",
+   "wikidata": "Q95838",
+   "orcid": "0000-0003-2419-9408"
+  },
+  {
+   "name": "Hartmut Rosa",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q96413",
+   "wikidata": "Q96413",
+   "orcid": "0000-0001-8030-7405"
+  },
+  {
+   "name": "Wolfgang Lück",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q96672",
+   "wikidata": "Q96672",
+   "dblp": "40/2769"
+  },
+  {
+   "name": "Peter Schäfer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q97091",
+   "wikidata": "Q97091"
+  },
+  {
+   "name": "Karl Leo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q97424",
+   "wikidata": "Q97424",
+   "orcid": "0000-0003-3313-1843"
+  },
+  {
+   "name": "Jürgen Warnatz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q97623",
+   "wikidata": "Q97623",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Walter Haug",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q97957",
+   "wikidata": "Q97957",
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Peter Scholze",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q98034",
+   "wikidata": "Q98034",
+   "aliases": [
+    "皮特·舒尔策",
+    "teshuerce pi",
+    "te shu er ce pi",
+    "pi teshuerce"
+   ],
+   "dblp": "333/6314"
+  },
+  {
+   "name": "Dietmar Vestweber",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q98408",
+   "wikidata": "Q98408",
+   "orcid": "0000-0002-3517-732X"
+  },
+  {
+   "name": "Barbara Stollberg-Rilinger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q98533",
+   "wikidata": "Q98533"
+  },
+  {
+   "name": "Thomas Zink",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q98660",
+   "wikidata": "Q98660"
+  },
+  {
+   "name": "Peter Gruss",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q99383",
+   "wikidata": "Q99383"
+  },
+  {
+   "name": "Gertrude Lübbe-Wolff",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q99414",
+   "wikidata": "Q99414"
+  },
+  {
+   "name": "Ulf Riebesell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q99487",
+   "wikidata": "Q99487",
+   "orcid": "0000-0002-9442-452X"
+  },
+  {
+   "name": "Joachim Milberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q99634",
+   "wikidata": "Q99634",
+   "dblp": "09/5799"
+  },
+  {
+   "name": "Wolfram Saenger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q100392",
+   "wikidata": "Q100392",
+   "orcid": "0000-0002-2627-5323",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Antje Boetius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q101405",
+   "wikidata": "Q101405",
+   "orcid": "0000-0003-2117-4176"
+  },
+  {
+   "name": "Axel Ockenfels",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q101604",
+   "wikidata": "Q101604",
+   "orcid": "0000-0003-1456-0191"
+  },
+  {
+   "name": "Reinhard Zimmermann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q103112",
+   "wikidata": "Q103112"
+  },
+  {
+   "name": "Manfred G. Schmidt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q103735",
+   "wikidata": "Q103735"
+  },
+  {
+   "name": "Armin von Bogdandy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q104175",
+   "wikidata": "Q104175",
+   "orcid": "0000-0001-6637-7271"
+  },
+  {
+   "name": "Wolfgang Peukert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q105894",
+   "wikidata": "Q105894",
+   "orcid": "0000-0002-2847-107X"
+  },
+  {
+   "name": "Martin Beneke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107475",
+   "wikidata": "Q107475"
+  },
+  {
+   "name": "Christian Haass",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107652",
+   "wikidata": "Q107652",
+   "orcid": "0000-0002-4869-1627"
+  },
+  {
+   "name": "Patrick Cramer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q107959",
+   "wikidata": "Q107959",
+   "orcid": "0000-0001-5454-7755"
+  },
+  {
+   "name": "Albert H. Walenta",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q108282",
+   "wikidata": "Q108282"
+  },
+  {
+   "name": "Jürgen Jost",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q108439",
+   "wikidata": "Q108439",
+   "orcid": "0000-0001-5258-6590",
+   "dblp": "04/4166"
+  },
+  {
+   "name": "Ute Frevert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109014",
+   "wikidata": "Q109014",
+   "orcid": "0000-0001-9556-7330"
+  },
+  {
+   "name": "Jörn Leonhard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109363",
+   "wikidata": "Q109363",
+   "orcid": "0000-0002-7213-1611"
+  },
+  {
+   "name": "Johann Mulzer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109369",
+   "wikidata": "Q109369"
+  },
+  {
+   "name": "Herbert Gleiter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109372",
+   "wikidata": "Q109372"
+  },
+  {
+   "name": "Lothar Gall",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109395",
+   "wikidata": "Q109395",
+   "aliases": [
+    "洛塔尔·加尔",
+    "taerjiaer luo",
+    "ta er jia er luo",
+    "luo taerjiaer"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Dieter Fenske",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109591",
+   "wikidata": "Q109591",
+   "orcid": "0000-0002-2812-7279"
+  },
+  {
+   "name": "Detlef Weigel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109599",
+   "wikidata": "Q109599",
+   "orcid": "0000-0002-2114-7963",
+   "dblp": "00/2896"
+  },
+  {
+   "name": "Thomas Carell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109816",
+   "wikidata": "Q109816",
+   "orcid": "0000-0001-7898-2831"
+  },
+  {
+   "name": "Helmut Schwarz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109832",
+   "wikidata": "Q109832",
+   "orcid": "0000-0002-3369-7997"
+  },
+  {
+   "name": "Ulrich Herbert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110135",
+   "wikidata": "Q110135"
+  },
+  {
+   "name": "Friederike Pannewick",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110469",
+   "wikidata": "Q110469"
+  },
+  {
+   "name": "Wolfgang Prinz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110682",
+   "wikidata": "Q110682"
+  },
+  {
+   "name": "Matthias Mann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110686",
+   "wikidata": "Q110686",
+   "aliases": [
+    "马蒂亚斯·曼",
+    "diyasiman ma",
+    "di ya si man ma",
+    "ma diyasiman"
+   ],
+   "orcid": "0000-0003-1292-4799",
+   "dblp": "77/64-2"
+  },
+  {
+   "name": "Wolfgang Hackbusch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110842",
+   "wikidata": "Q110842",
+   "orcid": "0000-0002-4801-6189",
+   "dblp": "23/3434"
+  },
+  {
+   "name": "Stefanie Dimmeler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q110856",
+   "wikidata": "Q110856",
+   "orcid": "0000-0002-1045-2436"
+  },
+  {
+   "name": "Dieter Langewiesche",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q111847",
+   "wikidata": "Q111847"
+  },
+  {
+   "name": "Irmela Hijiya-Kirschnereit",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q112265",
+   "wikidata": "Q112265"
+  },
+  {
+   "name": "Ferdi Schüth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q115004",
+   "wikidata": "Q115004",
+   "orcid": "0000-0003-3765-9848"
+  },
+  {
+   "name": "Frank Steglich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q118330",
+   "wikidata": "Q118330"
+  },
+  {
+   "name": "Roman Inderst",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q119535",
+   "wikidata": "Q119535",
+   "orcid": "0000-0002-1076-9927"
+  },
+  {
+   "name": "Dominik Perler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q119777",
+   "wikidata": "Q119777"
+  },
+  {
+   "name": "Christopher Deninger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q120413",
+   "wikidata": "Q120413"
+  },
+  {
+   "name": "Martin Wegener",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q121110",
+   "wikidata": "Q121110",
+   "orcid": "0000-0002-9770-2441"
+  },
+  {
+   "name": "Joachim Weickert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q121165",
+   "wikidata": "Q121165",
+   "orcid": "0000-0002-8494-0045",
+   "dblp": "w/JoachimWeickert"
+  },
+  {
+   "name": "Helmut Willke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q121222",
+   "wikidata": "Q121222",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Theo Geisel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q121361",
+   "wikidata": "Q121361",
+   "orcid": "0000-0002-5681-2708"
+  },
+  {
+   "name": "Karl-Heinz Hoffmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q123136",
+   "wikidata": "Q123136"
+  },
+  {
+   "name": "Svante Pääbo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q170342",
+   "wikidata": "Q170342",
+   "aliases": [
+    "斯万特·帕博",
+    "wantepabo si",
+    "wan te pa bo si",
+    "si wantepabo"
+   ],
+   "orcid": "0000-0002-4670-6311",
+   "dblp": "61/525"
+  },
+  {
+   "name": "Hannah Monyer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q280176",
+   "wikidata": "Q280176",
+   "orcid": "0000-0002-9332-5749"
+  },
+  {
+   "name": "Aditi Lahiri",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q357592",
+   "wikidata": "Q357592"
+  },
+  {
+   "name": "Andreas Reckwitz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q500160",
+   "wikidata": "Q500160"
+  },
+  {
+   "name": "Andreas Tünnermann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q501010",
+   "wikidata": "Q501010"
+  },
+  {
+   "name": "Annette Zippelius",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q566727",
+   "wikidata": "Q566727"
+  },
+  {
+   "name": "Bernhard Jussen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q825376",
+   "wikidata": "Q825376"
+  },
+  {
+   "name": "Jan Born",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q992378",
+   "wikidata": "Q992378",
+   "orcid": "0000-0002-1847-6248",
+   "dblp": "01/7228"
+  },
+  {
+   "name": "Bruno Eckhardt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q993217",
+   "wikidata": "Q993217",
+   "orcid": "0000-0003-4050-3254",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Burghart Wachinger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1015032",
+   "wikidata": "Q1015032",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Burkhard Monien",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1016479",
+   "wikidata": "Q1016479",
+   "orcid": "0000-0003-2334-6795",
+   "dblp": "m/BurkhardMonien"
+  },
+  {
+   "name": "Burkhard Wilking",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1016512",
+   "wikidata": "Q1016512"
+  },
+  {
+   "name": "Christian Griesinger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1080032",
+   "wikidata": "Q1080032",
+   "orcid": "0000-0002-1266-4344"
+  },
+  {
+   "name": "Christian Jung",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1080507",
+   "wikidata": "Q1080507",
+   "orcid": "0000-0001-8149-7976"
+  },
+  {
+   "name": "Christian Kurts",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1080712",
+   "wikidata": "Q1080712",
+   "orcid": "0000-0002-6620-2401"
+  },
+  {
+   "name": "Christian von Bar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1082473",
+   "wikidata": "Q1082473"
+  },
+  {
+   "name": "Christine Silberhorn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1083789",
+   "wikidata": "Q1083789",
+   "orcid": "0000-0002-2349-5443"
+  },
+  {
+   "name": "Christof Niehrs",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1084319",
+   "wikidata": "Q1084319",
+   "orcid": "0000-0002-9561-9302"
+  },
+  {
+   "name": "Christoph Klein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1085303",
+   "wikidata": "Q1085303",
+   "orcid": "0000-0001-7128-1725"
+  },
+  {
+   "name": "Christoph Möllers",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1085562",
+   "wikidata": "Q1085562"
+  },
+  {
+   "name": "Jörg Vogel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1107809",
+   "wikidata": "Q1107809",
+   "aliases": [
+    "约格·伯德",
+    "gebode yue",
+    "ge bo de yue",
+    "yue gebode"
+   ],
+   "orcid": "0000-0003-2220-1404",
+   "dblp": "v/JorgVogel2"
+  },
+  {
+   "name": "Dierk Raabe",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1221290",
+   "wikidata": "Q1221290",
+   "orcid": "0000-0003-0194-6124",
+   "dblp": "186/2007"
+  },
+  {
+   "name": "Wolfgang Marquardt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1228730",
+   "wikidata": "Q1228730",
+   "orcid": "0000-0002-4455-8378",
+   "dblp": "76/881"
+  },
+  {
+   "name": "Marino Zerial",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1247834",
+   "wikidata": "Q1247834",
+   "orcid": "0000-0002-7490-4235"
+  },
+  {
+   "name": "Eduard Arzt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1287932",
+   "wikidata": "Q1287932",
+   "orcid": "0000-0002-0834-4540",
+   "dblp": "180/2345"
+  },
+  {
+   "name": "Hans-Peter Zenner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1292789",
+   "wikidata": "Q1292789"
+  },
+  {
+   "name": "Reinhold Kliegl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1300738",
+   "wikidata": "Q1300738",
+   "orcid": "0000-0002-0180-8488",
+   "dblp": "72/2586"
+  },
+  {
+   "name": "Eike Kiltz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1303757",
+   "wikidata": "Q1303757",
+   "orcid": "0000-0003-1178-048X",
+   "dblp": "k/EikeKiltz"
+  },
+  {
+   "name": "Ernst O. Göbel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1308102",
+   "wikidata": "Q1308102"
+  },
+  {
+   "name": "Wolf-Christian Dullo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1321806",
+   "wikidata": "Q1321806",
+   "orcid": "0000-0002-8313-7701"
+  },
+  {
+   "name": "Ekkard Brinksmeier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1322634",
+   "wikidata": "Q1322634",
+   "orcid": "0000-0001-6223-0651",
+   "dblp": "65/1614"
+  },
+  {
+   "name": "Rolf Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1331402",
+   "wikidata": "Q1331402"
+  },
+  {
+   "name": "Regine Kahmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1333312",
+   "wikidata": "Q1333312",
+   "orcid": "0000-0001-7779-7837"
+  },
+  {
+   "name": "Hans-Joachim Freund",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1357195",
+   "wikidata": "Q1357195"
+  },
+  {
+   "name": "Onur Güntürkün",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1368298",
+   "wikidata": "Q1368298",
+   "orcid": "0000-0003-4173-5233",
+   "dblp": "75/4883"
+  },
+  {
+   "name": "Klaus Rademann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1378818",
+   "wikidata": "Q1378818",
+   "orcid": "0000-0003-3084-3917"
+  },
+  {
+   "name": "Falko Langenhorst",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1394382",
+   "wikidata": "Q1394382",
+   "orcid": "0000-0003-4892-7713"
+  },
+  {
+   "name": "Joachim Friedrich Quack",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1396207",
+   "wikidata": "Q1396207",
+   "orcid": "0000-0003-4845-5111"
+  },
+  {
+   "name": "Achim Rosch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1404464",
+   "wikidata": "Q1404464",
+   "orcid": "0000-0002-6586-5721"
+  },
+  {
+   "name": "Joachim Cuntz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1423921",
+   "wikidata": "Q1423921"
+  },
+  {
+   "name": "Roland Lill",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1429147",
+   "wikidata": "Q1429147",
+   "orcid": "0000-0002-8345-6518"
+  },
+  {
+   "name": "Jochen Feldmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1433354",
+   "wikidata": "Q1433354"
+  },
+  {
+   "name": "Thomas Hengartner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1443170",
+   "wikidata": "Q1443170",
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Frank Jülicher",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1443519",
+   "wikidata": "Q1443519",
+   "orcid": "0000-0003-4731-9185",
+   "dblp": "160/9622"
+  },
+  {
+   "name": "Franz Pfeiffer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1448534",
+   "wikidata": "Q1448534"
+  },
+  {
+   "name": "Wolfgang Ertmer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1449670",
+   "wikidata": "Q1449670",
+   "orcid": "0000-0001-7912-5495"
+  },
+  {
+   "name": "Friedhelm Meyer auf der Heide",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1457235",
+   "wikidata": "Q1457235",
+   "dblp": "h/FMaufderHeide"
+  },
+  {
+   "name": "Friedrich Lenger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1460724",
+   "wikidata": "Q1460724"
+  },
+  {
+   "name": "Friedrich Wilhelm Graf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1462971",
+   "wikidata": "Q1462971"
+  },
+  {
+   "name": "Peter R. Sahm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1468824",
+   "wikidata": "Q1468824",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Holger Boche",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1479971",
+   "wikidata": "Q1479971",
+   "orcid": "0000-0002-8375-8946",
+   "dblp": "39/3615"
+  },
+  {
+   "name": "Gabriele Brandstetter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1490165",
+   "wikidata": "Q1490165"
+  },
+  {
+   "name": "Gabriele Sadowski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1490555",
+   "wikidata": "Q1490555",
+   "orcid": "0000-0002-5038-9152"
+  },
+  {
+   "name": "Alois Fürstner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1495077",
+   "wikidata": "Q1495077",
+   "orcid": "0000-0003-0098-3417"
+  },
+  {
+   "name": "Michael Stolleis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1501879",
+   "wikidata": "Q1501879",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Georg Fuchs",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1504394",
+   "wikidata": "Q1504394"
+  },
+  {
+   "name": "Thomas Kaufmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1535021",
+   "wikidata": "Q1535021",
+   "orcid": "0000-0002-5003-8731"
+  },
+  {
+   "name": "Martin Carrier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1543817",
+   "wikidata": "Q1543817",
+   "orcid": "0000-0002-2884-4526"
+  },
+  {
+   "name": "Heinrich Betz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1558372",
+   "wikidata": "Q1558372",
+   "orcid": "0000-0001-6623-3198"
+  },
+  {
+   "name": "Günter Harder",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1560538",
+   "wikidata": "Q1560538",
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Oliver Primavesi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1571065",
+   "wikidata": "Q1571065",
+   "orcid": "0009-0002-2565-2796"
+  },
+  {
+   "name": "Hannes Leitgeb",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1576033",
+   "wikidata": "Q1576033",
+   "dblp": "61/6266"
+  },
+  {
+   "name": "Hans-Christian Pape",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1576786",
+   "wikidata": "Q1576786"
+  },
+  {
+   "name": "Winfried Schulze",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1583064",
+   "wikidata": "Q1583064"
+  },
+  {
+   "name": "Hartmut Leppin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1587492",
+   "wikidata": "Q1587492",
+   "orcid": "0009-0007-7436-7672"
+  },
+  {
+   "name": "Helge Ritter",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1602394",
+   "wikidata": "Q1602394"
+  },
+  {
+   "name": "Herbert Jäckle",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1608555",
+   "wikidata": "Q1608555"
+  },
+  {
+   "name": "Ulla Bonas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1612297",
+   "wikidata": "Q1612297",
+   "orcid": "0000-0002-3951-2738"
+  },
+  {
+   "name": "Holger Fleischer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1624503",
+   "wikidata": "Q1624503"
+  },
+  {
+   "name": "Michael Veith",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1647044",
+   "wikidata": "Q1647044"
+  },
+  {
+   "name": "Peter Jonas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1648518",
+   "wikidata": "Q1648518",
+   "aliases": [
+    "彼德·尤納思",
+    "deyounasi bi",
+    "de you na si bi",
+    "bi deyounasi"
+   ],
+   "orcid": "0000-0001-5001-4804"
+  },
+  {
+   "name": "Ilme Schlichting",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1658972",
+   "wikidata": "Q1658972",
+   "orcid": "0000-0002-0936-7496"
+  },
+  {
+   "name": "Ingo Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1663169",
+   "wikidata": "Q1663169"
+  },
+  {
+   "name": "Ingo Rehberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1663186",
+   "wikidata": "Q1663186"
+  },
+  {
+   "name": "Ján Veizer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1682310",
+   "wikidata": "Q1682310",
+   "orcid": "0000-0001-6241-1372"
+  },
+  {
+   "name": "Jens Beckert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1687120",
+   "wikidata": "Q1687120",
+   "orcid": "0000-0002-0892-9506"
+  },
+  {
+   "name": "Joachim Küpper",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1690264",
+   "wikidata": "Q1690264",
+   "orcid": "0009-0008-8344-9079"
+  },
+  {
+   "name": "Joachim Reitner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1690396",
+   "wikidata": "Q1690396",
+   "orcid": "0000-0002-6361-3555"
+  },
+  {
+   "name": "Joachim Ullrich",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1690529",
+   "wikidata": "Q1690529"
+  },
+  {
+   "name": "Jochen Mannhart",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1691127",
+   "wikidata": "Q1691127",
+   "orcid": "0000-0001-6331-2640"
+  },
+  {
+   "name": "Albrecht Koschorke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1699229",
+   "wikidata": "Q1699229"
+  },
+  {
+   "name": "Jonas Grethlein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1702951",
+   "wikidata": "Q1702951"
+  },
+  {
+   "name": "Jörn Thiede",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1715658",
+   "wikidata": "Q1715658",
+   "orcid": "0000-0002-3452-2208",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Jürgen Mlynek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1717493",
+   "wikidata": "Q1717493"
+  },
+  {
+   "name": "Jürgen Soll",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1717722",
+   "wikidata": "Q1717722"
+  },
+  {
+   "name": "Stefan Treue",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1728228",
+   "wikidata": "Q1728228",
+   "dblp": "158/2526"
+  },
+  {
+   "name": "Karl Christoph Klauer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1730657",
+   "wikidata": "Q1730657",
+   "orcid": "0000-0003-4004-035X"
+  },
+  {
+   "name": "Karl Joachim Ebeling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1731800",
+   "wikidata": "Q1731800"
+  },
+  {
+   "name": "Klaus Dieter Pfeffer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1744990",
+   "wikidata": "Q1744990",
+   "orcid": "0000-0002-5652-6330"
+  },
+  {
+   "name": "Klaus Fiedler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1745077",
+   "wikidata": "Q1745077",
+   "orcid": "0000-0002-3475-0868",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Klaus Mezger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1745446",
+   "wikidata": "Q1745446",
+   "orcid": "0000-0002-2443-8539"
+  },
+  {
+   "name": "Michael Reth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1746304",
+   "wikidata": "Q1746304",
+   "orcid": "0000-0002-1025-7198"
+  },
+  {
+   "name": "Rupert Klein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1768486",
+   "wikidata": "Q1768486",
+   "dblp": "87/3414"
+  },
+  {
+   "name": "Knut Borchardt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1777627",
+   "wikidata": "Q1777627",
+   "orcid": "0000-0002-4976-5712",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Konrad Kleinknecht",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1782155",
+   "wikidata": "Q1782155"
+  },
+  {
+   "name": "Konrad Samwer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1782290",
+   "wikidata": "Q1782290",
+   "orcid": "0000-0003-4266-449X"
+  },
+  {
+   "name": "Lutz Raphael",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1878181",
+   "wikidata": "Q1878181"
+  },
+  {
+   "name": "Magdalena Götz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1883780",
+   "wikidata": "Q1883780",
+   "orcid": "0000-0003-1551-9203"
+  },
+  {
+   "name": "Manfred T. Reetz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1890016",
+   "wikidata": "Q1890016",
+   "orcid": "0000-0001-6246-647X",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Martin Grötschel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1903911",
+   "wikidata": "Q1903911",
+   "orcid": "0000-0001-8759-6377",
+   "dblp": "g/MGrotschel"
+  },
+  {
+   "name": "Martin Jansen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1904138",
+   "wikidata": "Q1904138",
+   "orcid": "0000-0003-0762-0985"
+  },
+  {
+   "name": "Martin Warnke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1905199",
+   "wikidata": "Q1905199",
+   "aliases": [
+    "马丁·沃纳克",
+    "dingwonake ma",
+    "ding wo na ke ma",
+    "ma dingwonake"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Matthias Beller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1909714",
+   "wikidata": "Q1909714",
+   "orcid": "0000-0001-5709-0965"
+  },
+  {
+   "name": "Matthias Kleiner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1910045",
+   "wikidata": "Q1910045",
+   "dblp": "98/8287"
+  },
+  {
+   "name": "Michael Brecht",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1927042",
+   "wikidata": "Q1927042",
+   "orcid": "0000-0002-5387-0953"
+  },
+  {
+   "name": "Michael Famulok",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1927392",
+   "wikidata": "Q1927392"
+  },
+  {
+   "name": "Michael Frotscher",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1927477",
+   "wikidata": "Q1927477",
+   "orcid": "0000-0002-7367-9187",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Mischa Meier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1938620",
+   "wikidata": "Q1938620"
+  },
+  {
+   "name": "Nikolaus Pfanner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1991633",
+   "wikidata": "Q1991633",
+   "orcid": "0000-0003-2136-2046"
+  },
+  {
+   "name": "Nikolaus Rajewsky",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1991647",
+   "wikidata": "Q1991647",
+   "orcid": "0000-0002-4785-4332"
+  },
+  {
+   "name": "Onno Oncken",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2024531",
+   "wikidata": "Q2024531",
+   "orcid": "0000-0002-2894-480X"
+  },
+  {
+   "name": "Patrick Bruno",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2057455",
+   "wikidata": "Q2057455",
+   "orcid": "0000-0002-2574-1943"
+  },
+  {
+   "name": "Paul Knochel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2060658",
+   "wikidata": "Q2060658",
+   "orcid": "0000-0001-7913-4332"
+  },
+  {
+   "name": "Peter Gumbsch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2075335",
+   "wikidata": "Q2075335",
+   "orcid": "0000-0001-7995-228X"
+  },
+  {
+   "name": "Peter Sanders",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2078004",
+   "wikidata": "Q2078004",
+   "orcid": "0000-0003-3330-9349",
+   "dblp": "s/PeterSanders"
+  },
+  {
+   "name": "Rainer Greger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2128114",
+   "wikidata": "Q2128114",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Reinhard Jahn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2140756",
+   "wikidata": "Q2140756",
+   "orcid": "0000-0003-1542-3498"
+  },
+  {
+   "name": "Reinhard Stock",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2141044",
+   "wikidata": "Q2141044"
+  },
+  {
+   "name": "Stefan Jentsch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2336615",
+   "wikidata": "Q2336615",
+   "orcid": "0000-0003-4033-9714",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Stefan Müller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2337200",
+   "wikidata": "Q2337200",
+   "dblp": "26/4817-7"
+  },
+  {
+   "name": "Steffen Martus",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2338696",
+   "wikidata": "Q2338696",
+   "orcid": "0000-0001-9624-033X"
+  },
+  {
+   "name": "Thomas Bauer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2422262",
+   "wikidata": "Q2422262",
+   "orcid": "0009-0009-6369-4998"
+  },
+  {
+   "name": "Ulrich Heber",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2475933",
+   "wikidata": "Q2475933",
+   "orcid": "0000-0001-7798-6769",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Volker Mosbrugger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2531164",
+   "wikidata": "Q2531164"
+  },
+  {
+   "name": "Volker Springel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2531319",
+   "wikidata": "Q2531319",
+   "orcid": "0000-0001-5976-4599",
+   "dblp": "47/1609"
+  },
+  {
+   "name": "Wolfgang Klein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2590237",
+   "wikidata": "Q2590237"
+  },
+  {
+   "name": "Wolfgang Raible",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2590922",
+   "wikidata": "Q2590922",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Wolfgang Schnick",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2591273",
+   "wikidata": "Q2591273",
+   "orcid": "0000-0003-4571-8035"
+  },
+  {
+   "name": "Alessandra Buonanno",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4716267",
+   "wikidata": "Q4716267",
+   "orcid": "0000-0002-5433-1409"
+  },
+  {
+   "name": "Frank Vollertsen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5490134",
+   "wikidata": "Q5490134",
+   "orcid": "0000-0002-6628-6393"
+  },
+  {
+   "name": "Catharina Stroppel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6568683",
+   "wikidata": "Q6568683",
+   "orcid": "0000-0003-3451-2314"
+  },
+  {
+   "name": "Peter Greil",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7174377",
+   "wikidata": "Q7174377"
+  },
+  {
+   "name": "Roderich Moessner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7356578",
+   "wikidata": "Q7356578"
+  },
+  {
+   "name": "Barbara Wohlmuth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9648304",
+   "wikidata": "Q9648304",
+   "dblp": "48/580"
+  },
+  {
+   "name": "Gerhard Huisken",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q13522555",
+   "wikidata": "Q13522555"
+  },
+  {
+   "name": "Gunther Hartmann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q14467203",
+   "wikidata": "Q14467203",
+   "orcid": "0000-0003-1021-2018"
+  },
+  {
+   "name": "Ralph Hertwig",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15124777",
+   "wikidata": "Q15124777",
+   "orcid": "0000-0002-9908-9556",
+   "dblp": "71/3174"
+  },
+  {
+   "name": "Johannes Grave",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15428070",
+   "wikidata": "Q15428070",
+   "orcid": "0000-0003-0106-6522"
+  },
+  {
+   "name": "Brigitte Röder",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15428664",
+   "wikidata": "Q15428664",
+   "orcid": "0000-0003-3088-8023",
+   "dblp": "71/7492"
+  },
+  {
+   "name": "Gunter Fischer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15435914",
+   "wikidata": "Q15435914"
+  },
+  {
+   "name": "Günther Schütz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15451507",
+   "wikidata": "Q15451507",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Frank Kirchhoff",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15451512",
+   "wikidata": "Q15451512",
+   "orcid": "0000-0002-7052-2360"
+  },
+  {
+   "name": "Arthur Konnerth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15452516",
+   "wikidata": "Q15452516"
+  },
+  {
+   "name": "Bernhard Keimer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15745711",
+   "wikidata": "Q15745711",
+   "orcid": "0000-0001-5220-9023"
+  },
+  {
+   "name": "Friedrich Temps",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15810669",
+   "wikidata": "Q15810669",
+   "orcid": "0000-0002-8395-7275"
+  },
+  {
+   "name": "Leif Kobbelt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15825543",
+   "wikidata": "Q15825543",
+   "orcid": "0000-0002-7880-9470",
+   "dblp": "k/LeifKobbelt"
+  },
+  {
+   "name": "Thomas Boehm",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15850719",
+   "wikidata": "Q15850719",
+   "orcid": "0000-0001-5172-7478"
+  },
+  {
+   "name": "Christof Schulz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16061203",
+   "wikidata": "Q16061203",
+   "orcid": "0000-0002-6879-4826"
+  },
+  {
+   "name": "Eicke Latz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16064079",
+   "wikidata": "Q16064079",
+   "orcid": "0000-0003-1488-5666"
+  },
+  {
+   "name": "Veit Hornung",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16295222",
+   "wikidata": "Q16295222",
+   "orcid": "0000-0002-4150-194X"
+  },
+  {
+   "name": "Elena Conti",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16787491",
+   "wikidata": "Q16787491",
+   "orcid": "0000-0003-1254-5588"
+  },
+  {
+   "name": "Jürgen Rödel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17322696",
+   "wikidata": "Q17322696",
+   "orcid": "0000-0002-8975-7741"
+  },
+  {
+   "name": "Moritz Schularick",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17353006",
+   "wikidata": "Q17353006",
+   "orcid": "0009-0007-0207-6059"
+  },
+  {
+   "name": "Andrea Musacchio",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17715087",
+   "wikidata": "Q17715087",
+   "orcid": "0000-0003-2362-8784"
+  },
+  {
+   "name": "Volker Haucke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18632468",
+   "wikidata": "Q18632468",
+   "orcid": "0000-0003-3119-6993"
+  },
+  {
+   "name": "Bénédicte Savoy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19276262",
+   "wikidata": "Q19276262",
+   "orcid": "0000-0002-8687-9508"
+  },
+  {
+   "name": "Henry N. Chapman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19285383",
+   "wikidata": "Q19285383",
+   "orcid": "0000-0002-4655-1743"
+  },
+  {
+   "name": "Tobias Moser",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19310084",
+   "wikidata": "Q19310084",
+   "orcid": "0000-0001-7145-0533"
+  },
+  {
+   "name": "Dagmar Schäfer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19502138",
+   "wikidata": "Q19502138",
+   "orcid": "0000-0002-0185-3609",
+   "dblp": "221/9823"
+  },
+  {
+   "name": "Hendrik Dietz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19502586",
+   "wikidata": "Q19502586",
+   "orcid": "0000-0003-1270-3662"
+  },
+  {
+   "name": "Rainer Waser",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19666065",
+   "wikidata": "Q19666065",
+   "aliases": [
+    "雷諾·瓦塞",
+    "nuowasai lei",
+    "nuo wa sai lei",
+    "lei nuowasai"
+   ],
+   "orcid": "0000-0002-9080-8980",
+   "dblp": "31/3874"
+  },
+  {
+   "name": "Thorsten Bach",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19958880",
+   "wikidata": "Q19958880",
+   "orcid": "0000-0002-1342-0202"
+  },
+  {
+   "name": "Dieter Häussinger",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q19959784",
+   "wikidata": "Q19959784",
+   "orcid": "0000-0002-5936-682X"
+  },
+  {
+   "name": "Dag Nikolaus Hasse",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21033583",
+   "wikidata": "Q21033583"
+  },
+  {
+   "name": "Elisabeth André",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21258901",
+   "wikidata": "Q21258901",
+   "dblp": "a/EAndre"
+  },
+  {
+   "name": "Elisabeth Knust",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21258944",
+   "wikidata": "Q21258944"
+  },
+  {
+   "name": "Ingrid Grummt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21262050",
+   "wikidata": "Q21262050",
+   "orcid": "0000-0002-0846-8498"
+  },
+  {
+   "name": "Irmgard Sinning",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21262403",
+   "wikidata": "Q21262403",
+   "orcid": "0000-0001-9127-4477"
+  },
+  {
+   "name": "Melina Schuh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21264400",
+   "wikidata": "Q21264400",
+   "orcid": "0000-0003-0025-8952"
+  },
+  {
+   "name": "Nicole Dubilier",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21264460",
+   "wikidata": "Q21264460",
+   "orcid": "0000-0002-9394-825X"
+  },
+  {
+   "name": "Stefanie Dehnen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21264717",
+   "wikidata": "Q21264717",
+   "orcid": "0000-0002-1325-9228"
+  },
+  {
+   "name": "Gerhard Wörner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22949203",
+   "wikidata": "Q22949203"
+  },
+  {
+   "name": "Jürgen Eckert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22999966",
+   "wikidata": "Q22999966"
+  },
+  {
+   "name": "Holger Braunschweig",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23009068",
+   "wikidata": "Q23009068",
+   "orcid": "0000-0001-9264-1726"
+  },
+  {
+   "name": "Frank Bradke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q23560249",
+   "wikidata": "Q23560249",
+   "orcid": "0000-0002-0345-3772"
+  },
+  {
+   "name": "Kai-Uwe Hinrichs",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26923527",
+   "wikidata": "Q26923527",
+   "orcid": "0000-0002-0739-9291"
+  },
+  {
+   "name": "Hans-Reimer Rodewald",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27646832",
+   "wikidata": "Q27646832",
+   "orcid": "0000-0002-1452-3828"
+  },
+  {
+   "name": "Marietta Auer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27925363",
+   "wikidata": "Q27925363",
+   "orcid": "0000-0002-3247-9066"
+  },
+  {
+   "name": "Anne Storch",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27978423",
+   "wikidata": "Q27978423",
+   "orcid": "0000-0002-0385-2968"
+  },
+  {
+   "name": "Karl-Peter Hopfner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28037305",
+   "wikidata": "Q28037305",
+   "orcid": "0000-0002-4528-8357"
+  },
+  {
+   "name": "Beatrice Gründler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28132813",
+   "wikidata": "Q28132813",
+   "orcid": "0009-0002-3742-1733"
+  },
+  {
+   "name": "Wolfgang Wernsdorfer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29168438",
+   "wikidata": "Q29168438",
+   "orcid": "0000-0003-4602-5257"
+  },
+  {
+   "name": "Sami Haddadin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29842115",
+   "wikidata": "Q29842115",
+   "orcid": "0000-0001-7696-4955",
+   "dblp": "01/3198"
+  },
+  {
+   "name": "Michael Seewald",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30015118",
+   "wikidata": "Q30015118",
+   "orcid": "0009-0001-8830-752X"
+  },
+  {
+   "name": "Marco Prinz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30055422",
+   "wikidata": "Q30055422",
+   "orcid": "0000-0002-0349-1955",
+   "dblp": "270/4763"
+  },
+  {
+   "name": "Claudia Höbartner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30106084",
+   "wikidata": "Q30106084",
+   "orcid": "0000-0002-4548-2299"
+  },
+  {
+   "name": "Andreas Kablitz",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30107381",
+   "wikidata": "Q30107381",
+   "orcid": "0000-0003-4205-5424"
+  },
+  {
+   "name": "Lutz Mädler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q37393794",
+   "wikidata": "Q37393794",
+   "orcid": "0000-0002-7073-0733"
+  },
+  {
+   "name": "Manfred Pinkal",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q38186453",
+   "wikidata": "Q38186453",
+   "dblp": "63/2723"
+  },
+  {
+   "name": "Ana Pombo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q38321553",
+   "wikidata": "Q38321553",
+   "orcid": "0000-0002-7493-6288"
+  },
+  {
+   "name": "Karen Radner",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q38588973",
+   "wikidata": "Q38588973",
+   "orcid": "0000-0003-4425-9447"
+  },
+  {
+   "name": "Lars Zender",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q38786403",
+   "wikidata": "Q38786403"
+  },
+  {
+   "name": "Sarah E. O'Connor",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q39859274",
+   "wikidata": "Q39859274",
+   "orcid": "0000-0003-0356-6213"
+  },
+  {
+   "name": "Claus Ropers",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q45608804",
+   "wikidata": "Q45608804",
+   "orcid": "0000-0002-9539-3817"
+  },
+  {
+   "name": "Nico Eisenhauer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q46245773",
+   "wikidata": "Q46245773",
+   "orcid": "0000-0002-0371-6720"
+  },
+  {
+   "name": "Baptiste Gault",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q47732518",
+   "wikidata": "Q47732518",
+   "orcid": "0000-0002-4934-0458"
+  },
+  {
+   "name": "Lutz Ackermann",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q48355832",
+   "wikidata": "Q48355832",
+   "orcid": "0000-0001-7034-8772"
+  },
+  {
+   "name": "Marion Merklein",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q50923878",
+   "wikidata": "Q50923878",
+   "orcid": "0000-0003-0609-7301"
+  },
+  {
+   "name": "Matthias Wessling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q51746884",
+   "wikidata": "Q51746884",
+   "orcid": "0000-0002-7874-5315"
+  },
+  {
+   "name": "Giuseppe Caire",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q55238685",
+   "wikidata": "Q55238685",
+   "orcid": "0000-0002-7749-1333",
+   "dblp": "19/2492"
+  },
+  {
+   "name": "Hans Keppler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56102002",
+   "wikidata": "Q56102002"
+  },
+  {
+   "name": "Asifa Akhtar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56386531",
+   "wikidata": "Q56386531",
+   "orcid": "0000-0001-8973-6193",
+   "dblp": "270/2581"
+  }
+ ]
+}

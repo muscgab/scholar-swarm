@@ -1,0 +1,223 @@
+{
+ "title": "IEEE Rosenblatt 奖",
+ "source": "https://www.wikidata.org/wiki/Q5970364",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q5970364；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Marco Dorigo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3290091",
+   "wikidata": "Q3290091",
+   "aliases": [
+    "馬可·杜利高",
+    "keduligao ma",
+    "ke du li gao ma",
+    "ma keduligao"
+   ],
+   "orcid": "0000-0002-3971-0507",
+   "dblp": "d/MarcoDorigo"
+  },
+  {
+   "name": "Hans-Paul Schwefel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5649661",
+   "wikidata": "Q5649661",
+   "dblp": "s/HansPaulSchwefel"
+  },
+  {
+   "name": "Lawrence J. Fogel",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6504196",
+   "wikidata": "Q6504196",
+   "dblp": "78/6587",
+   "deceased": true,
+   "death_year": 2007
+  },
+  {
+   "name": "Ronald R. Yager",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7365183",
+   "wikidata": "Q7365183",
+   "orcid": "0000-0003-2938-1858",
+   "dblp": "y/RonaldRYager"
+  },
+  {
+   "name": "Michio Sugeno",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q112397709",
+   "wikidata": "Q112397709",
+   "orcid": "0000-0003-1564-5349",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Terrence J. Sejnowski",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2405291",
+   "wikidata": "Q2405291",
+   "aliases": [
+    "Terrence Joseph Sejnowski",
+    "Terrence Sejnowski",
+    "Terry Sejnowski",
+    "Sejnowski TJ",
+    "T J Sejnowski",
+    "Terrence J Sejnowski"
+   ],
+   "orcid": "0000-0002-0622-7391",
+   "dblp": "26/2197"
+  },
+  {
+   "name": "Erkki Oja",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5389678",
+   "wikidata": "Q5389678",
+   "aliases": [
+    "E Oja",
+    "E. Oja",
+    "Oja, E.",
+    "Oja, Erkki"
+   ],
+   "dblp": "81/2178"
+  },
+  {
+   "name": "Paul Werbos",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7154300",
+   "wikidata": "Q7154300",
+   "aliases": [
+    "保罗·维波斯",
+    "luoweibosi bao",
+    "luo wei bo si bao",
+    "bao luoweibosi",
+    "Paul J. Werbos",
+    "Paul John Werbos"
+   ],
+   "orcid": "0000-0002-1288-3387"
+  },
+  {
+   "name": "Xin Yao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62088675",
+   "wikidata": "Q62088675",
+   "aliases": [
+    "姚新",
+    "xin yao",
+    "yao xin"
+   ],
+   "orcid": "0000-0001-8837-4442",
+   "dblp": "26/3646"
+  },
+  {
+   "name": "Marios M Polycarpou",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q63436647",
+   "wikidata": "Q63436647",
+   "aliases": [
+    "Marios Polycarpou"
+   ],
+   "orcid": "0000-0001-6495-9171",
+   "dblp": "56/3707"
+  },
+  {
+   "name": "James M. Keller",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90235867",
+   "wikidata": "Q90235867",
+   "aliases": [
+    "James Keller",
+    "Jim Keller",
+    "James Michael Keller"
+   ],
+   "orcid": "0000-0002-0306-7142",
+   "dblp": "19/6162"
+  },
+  {
+   "name": "James C. Bezdek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102303358",
+   "wikidata": "Q102303358",
+   "aliases": [
+    "James Bezdek",
+    "James Christian Bezdek"
+   ],
+   "dblp": "07/1057"
+  },
+  {
+   "name": "Geoffrey Hinton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92894",
+   "wikidata": "Q92894",
+   "aliases": [
+    "杰弗里·欣顿",
+    "fulixindun jie",
+    "fu li xin dun jie",
+    "jie fulixindun",
+    "G. E. Hinton",
+    "Geoff Hinton"
+   ],
+   "dblp": "10/3248"
+  },
+  {
+   "name": "John Hopfield",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q391237",
+   "wikidata": "Q391237",
+   "aliases": [
+    "John J. Hopfield",
+    "John Joseph Hopfield"
+   ],
+   "dblp": "51/3217"
+  },
+  {
+   "name": "Teuvo Kohonen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q517898",
+   "wikidata": "Q517898",
+   "aliases": [
+    "Teuvo Kalevi Kohonen"
+   ],
+   "dblp": "k/TeuvoKohonen",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Vladimir Vapnik",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q983367",
+   "wikidata": "Q983367",
+   "aliases": [
+    "Vladimir Naumovich Vapnik"
+   ],
+   "dblp": "31/6484"
+  },
+  {
+   "name": "Stephen Grossberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2344753",
+   "wikidata": "Q2344753",
+   "aliases": [
+    "Steve Grossberg"
+   ],
+   "orcid": "0000-0002-2839-7914",
+   "dblp": "29/435"
+  }
+ ]
+}

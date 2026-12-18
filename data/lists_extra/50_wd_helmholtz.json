@@ -1,0 +1,41 @@
+{
+ "title": "Helmholtz Prize",
+ "source": "https://www.wikidata.org/wiki/Q1603240",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q1603240；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Günter Werth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62565507",
+   "wikidata": "Q62565507"
+  },
+  {
+   "name": "Kristen Grauman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q56580712",
+   "wikidata": "Q56580712",
+   "aliases": [
+    "Kristen L. Grauman",
+    "Kristen Lorraine Grauman"
+   ],
+   "dblp": "57/4553"
+  },
+  {
+   "name": "Nathalie Picqué",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q59821756",
+   "wikidata": "Q59821756",
+   "aliases": [
+    "N Picqué",
+    "N. Picque",
+    "N. Picqué",
+    "Nathalie Picque"
+   ],
+   "orcid": "0000-0002-8540-7218"
+  }
+ ]
+}

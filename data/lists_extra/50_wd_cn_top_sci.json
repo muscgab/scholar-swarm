@@ -1,0 +1,573 @@
+{
+ "title": "国家最高科学技术奖",
+ "source": "https://www.wikidata.org/wiki/Q841695",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q841695；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Liu Dongsheng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6653493",
+   "wikidata": "Q6653493",
+   "aliases": [
+    "刘东生",
+    "dongsheng liu",
+    "dong sheng liu",
+    "liu dongsheng",
+    "Liu, Tung-sheng"
+   ],
+   "deceased": true,
+   "death_year": 2008
+  },
+  {
+   "name": "Wu Mengchao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8038938",
+   "wikidata": "Q8038938",
+   "aliases": [
+    "吴孟超",
+    "mengchao wu",
+    "meng chao wu",
+    "wu mengchao",
+    "Mengchao Wu"
+   ],
+   "orcid": "0000-0002-6319-0951",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Qingcun Zeng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8463964",
+   "wikidata": "Q8463964",
+   "aliases": [
+    "曾庆存",
+    "qingcun zeng",
+    "qing cun zeng",
+    "zeng qingcun",
+    "Qing-cun Zeng",
+    "Zeng Qingcun"
+   ]
+  },
+  {
+   "name": "Gu Songfen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8962305",
+   "wikidata": "Q8962305",
+   "aliases": [
+    "顾诵芬",
+    "songfen gu",
+    "song fen gu",
+    "gu songfen",
+    "Songfen Gu"
+   ],
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Li Deren",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8994852",
+   "wikidata": "Q8994852",
+   "aliases": [
+    "李德仁",
+    "deren li",
+    "de ren li",
+    "li deren",
+    "Deren Li"
+   ],
+   "dblp": "28/9934"
+  },
+  {
+   "name": "Ye Duzheng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9186222",
+   "wikidata": "Q9186222",
+   "aliases": [
+    "叶笃正",
+    "duzheng ye",
+    "du zheng ye",
+    "ye duzheng",
+    "T. C. (Duzheng) Ye",
+    "Tu-cheng Yeh"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Xue Qikun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9338842",
+   "wikidata": "Q9338842",
+   "aliases": [
+    "薛其坤",
+    "qikun xue",
+    "qi kun xue",
+    "xue qikun",
+    "Qi-Kun Xue",
+    "Qikun Xue",
+    "Xue, Qikun"
+   ],
+   "orcid": "0000-0002-4129-1284"
+  },
+  {
+   "name": "Artem Oganov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18406571",
+   "wikidata": "Q18406571",
+   "aliases": [
+    "A R Oganov",
+    "A. R. Oganov",
+    "A.R. Oganov",
+    "Artem R Oganov",
+    "Artem R. Oganov",
+    "Artem Romaevich Oganov",
+    "Oganov AR"
+   ],
+   "orcid": "0000-0001-7082-9728",
+   "dblp": "94/322"
+  },
+  {
+   "name": "Qian Qihu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28416904",
+   "wikidata": "Q28416904",
+   "aliases": [
+    "钱七虎",
+    "qihu qian",
+    "qi hu qian",
+    "qian qihu",
+    "Qihu Qian"
+   ]
+  },
+  {
+   "name": "Zheng Zhemin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q176894",
+   "wikidata": "Q176894",
+   "aliases": [
+    "郑哲敏",
+    "zhemin zheng",
+    "zhe min zheng",
+    "zheng zhemin",
+    "Che-Min Cheng"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Tu Youyou",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q462843",
+   "wikidata": "Q462843",
+   "aliases": [
+    "屠呦呦",
+    "youyou tu",
+    "you you tu",
+    "tu youyou",
+    "Tú Yōuyōu",
+    "Youyou Tu"
+   ]
+  },
+  {
+   "name": "Wu Zhengyi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q534717",
+   "wikidata": "Q534717",
+   "aliases": [
+    "吴征镒",
+    "zhengyi wu",
+    "zheng yi wu",
+    "wu zhengyi",
+    "Cheng Yih Wu"
+   ],
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "Gu Chaohao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q715444",
+   "wikidata": "Q715444",
+   "aliases": [
+    "谷超豪",
+    "chaohao gu",
+    "chao hao gu",
+    "gu chaohao",
+    "Chaohao Gu",
+    "Ku Ch'ao-hao"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Wu Wenjun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q926125",
+   "wikidata": "Q926125",
+   "aliases": [
+    "吴文俊",
+    "wenjun wu",
+    "wen jun wu",
+    "wu wenjun",
+    "Wen-Tsun Wu"
+   ],
+   "dblp": "06/241-3",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Yuan Longping",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3141326",
+   "wikidata": "Q3141326",
+   "aliases": [
+    "袁隆平",
+    "longping yuan",
+    "long ping yuan",
+    "yuan longping",
+    "Longping Yuan"
+   ],
+   "orcid": "0000-0003-4674-4323",
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Wang Xuan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92987",
+   "wikidata": "Q92987",
+   "aliases": [
+    "王选",
+    "xuan wang",
+    "wang xuan"
+   ],
+   "deceased": true,
+   "death_year": 2006
+  },
+  {
+   "name": "Wang Yongzhi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q711807",
+   "wikidata": "Q711807",
+   "aliases": [
+    "王永志",
+    "yongzhi wang",
+    "yong zhi wang",
+    "wang yongzhi"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Huang Kun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q713524",
+   "wikidata": "Q713524",
+   "aliases": [
+    "黄昆",
+    "kun huang",
+    "huang kun"
+   ],
+   "deceased": true,
+   "death_year": 2005
+  },
+  {
+   "name": "Sun Jiadong",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q986597",
+   "wikidata": "Q986597",
+   "aliases": [
+    "孙家栋",
+    "jiadong sun",
+    "jia dong sun",
+    "sun jiadong"
+   ]
+  },
+  {
+   "name": "Cheng Kaijia",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1069890",
+   "wikidata": "Q1069890",
+   "aliases": [
+    "程开甲",
+    "kaijia cheng",
+    "kai jia cheng",
+    "cheng kaijia"
+   ],
+   "deceased": true,
+   "death_year": 2018
+  },
+  {
+   "name": "Wu Liangyong",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2181682",
+   "wikidata": "Q2181682",
+   "aliases": [
+    "吴良镛",
+    "liangyong wu",
+    "liang yong wu",
+    "wu liangyong"
+   ]
+  },
+  {
+   "name": "Jin Yilian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5412470",
+   "wikidata": "Q5412470",
+   "aliases": [
+    "金怡濂",
+    "yilian jin",
+    "yi lian jin",
+    "jin yilian"
+   ]
+  },
+  {
+   "name": "Li Zhensheng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6539313",
+   "wikidata": "Q6539313",
+   "aliases": [
+    "李振声",
+    "zhensheng li",
+    "zhen sheng li",
+    "li zhensheng"
+   ]
+  },
+  {
+   "name": "Min Enze",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6862529",
+   "wikidata": "Q6862529",
+   "aliases": [
+    "闵恩泽",
+    "enze min",
+    "en ze min",
+    "min enze"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Wang Zhenyi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7967775",
+   "wikidata": "Q7967775",
+   "aliases": [
+    "王振义",
+    "zhenyi wang",
+    "zhen yi wang",
+    "wang zhenyi"
+   ]
+  },
+  {
+   "name": "Wang Zhongcheng",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7967779",
+   "wikidata": "Q7967779",
+   "aliases": [
+    "王忠诚",
+    "zhongcheng wang",
+    "zhong cheng wang",
+    "wang zhongcheng"
+   ],
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Xu Guangxian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8045095",
+   "wikidata": "Q8045095",
+   "aliases": [
+    "徐光宪",
+    "guangxian xu",
+    "guang xian xu",
+    "xu guangxian"
+   ],
+   "deceased": true,
+   "death_year": 2015
+  },
+  {
+   "name": "Yu Min",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8059948",
+   "wikidata": "Q8059948",
+   "aliases": [
+    "于敏",
+    "min yu",
+    "yu min"
+   ],
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Huang Xuhua",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q8972150",
+   "wikidata": "Q8972150",
+   "aliases": [
+    "黄旭华",
+    "xuhua huang",
+    "xu hua huang",
+    "huang xuhua"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Shi Changxu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9037523",
+   "wikidata": "Q9037523",
+   "aliases": [
+    "师昌绪",
+    "changxu shi",
+    "chang xu shi",
+    "shi changxu"
+   ],
+   "deceased": true,
+   "death_year": 2014
+  },
+  {
+   "name": "Wang Xiaomo",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9058490",
+   "wikidata": "Q9058490",
+   "aliases": [
+    "王小谟",
+    "xiaomo wang",
+    "xiao mo wang",
+    "wang xiaomo"
+   ],
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Zhao Zhongxian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9085012",
+   "wikidata": "Q9085012",
+   "aliases": [
+    "赵忠贤",
+    "zhongxian zhao",
+    "zhong xian zhao",
+    "zhao zhongxian"
+   ]
+  },
+  {
+   "name": "Liu Yongtan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9111353",
+   "wikidata": "Q9111353",
+   "aliases": [
+    "刘永坦",
+    "yongtan liu",
+    "yong tan liu",
+    "liu yongtan"
+   ]
+  },
+  {
+   "name": "Zhang Cunhao",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9135880",
+   "wikidata": "Q9135880",
+   "aliases": [
+    "张存浩",
+    "cunhao zhang",
+    "cun hao zhang",
+    "zhang cunhao"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Xie Jialin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9185875",
+   "wikidata": "Q9185875",
+   "aliases": [
+    "谢家麟",
+    "jialin xie",
+    "jia lin xie",
+    "xie jialin"
+   ],
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Wang Dazhong",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q9313620",
+   "wikidata": "Q9313620",
+   "aliases": [
+    "王大中",
+    "dazhong wang",
+    "da zhong wang",
+    "wang dazhong"
+   ]
+  },
+  {
+   "name": "Wang Zeshan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q47174169",
+   "wikidata": "Q47174169",
+   "aliases": [
+    "王泽山",
+    "zeshan wang",
+    "ze shan wang",
+    "wang zeshan"
+   ]
+  },
+  {
+   "name": "Hou Yunde",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q47176820",
+   "wikidata": "Q47176820",
+   "aliases": [
+    "侯云德",
+    "yunde hou",
+    "yun de hou",
+    "hou yunde"
+   ]
+  }
+ ]
+}

@@ -277,7 +277,8 @@ async def select_papers(ctx, person: dict, req: dict, k_max: int) -> list[dict]:
                      "venue": ((w.get("primary_location") or {}).get("source") or {}).get("display_name"),
                      "doi": (w.get("doi") or "").replace("https://doi.org/", ""), "arxiv": _arxiv_of(w)})
     b.write("commander", "works", f"发表 {len(works)} 篇（按标题去重），按被引取前 {len(pool)} 篇为候选")
-    k = max(1, min(k_max, req.get("max_papers") or k_max))
+    # 用户没说篇数时按配置默认（3 篇）；用户明确要求时最多 5 篇（2026-12-15 用户决定的代表作上限）
+    k = max(1, min(max(k_max, 5), req.get("max_papers") or k_max))
     b.status("commander", "thinking", f"挑选不超过 {k} 篇代表作")
     user = (f"学者：{person.get('label')}\n确认方向（来自用户指令或用户回答）：{person.get('direction') or '未指定'}\n"
             f"用户关注：{req.get('focus') or '未指定'}\n最多选 {k} 篇。\n候选：{json.dumps(pool, ensure_ascii=False)}")

@@ -1,0 +1,408 @@
+{
+ "title": "AIChE Fellow",
+ "source": "https://www.wikidata.org/wiki/Q61745623",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q61745623；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "John G Ekerdt",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q101059862",
+   "wikidata": "Q101059862",
+   "aliases": [
+    "John Ekerdt",
+    "John G. Ekerdt"
+   ],
+   "orcid": "0000-0002-1788-5330"
+  },
+  {
+   "name": "Robert F. Savinell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q104467494",
+   "wikidata": "Q104467494",
+   "aliases": [
+    "Robert F Savinell",
+    "Robert Savinell"
+   ],
+   "orcid": "0000-0001-9662-2901"
+  },
+  {
+   "name": "Charles A. Eckert",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q113127028",
+   "wikidata": "Q113127028",
+   "aliases": [
+    "Charles Eckert"
+   ]
+  },
+  {
+   "name": "Elmer L. Gaden",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5366604",
+   "wikidata": "Q5366604",
+   "deceased": true,
+   "death_year": 2012
+  },
+  {
+   "name": "Glenn Lipscomb",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5568958",
+   "wikidata": "Q5568958",
+   "orcid": "0000-0002-8886-1002"
+  },
+  {
+   "name": "Norman F. Carnahan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18685238",
+   "wikidata": "Q18685238"
+  },
+  {
+   "name": "Andrew Zydney",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29431859",
+   "wikidata": "Q29431859"
+  },
+  {
+   "name": "Christos Georgakis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29833787",
+   "wikidata": "Q29833787"
+  },
+  {
+   "name": "Maria Flytzani-Stephanopoulos",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29833812",
+   "wikidata": "Q29833812",
+   "deceased": true,
+   "death_year": 2019
+  },
+  {
+   "name": "Robert E. Cohen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30223718",
+   "wikidata": "Q30223718",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Venkat Venkatasubramanian",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q47571166",
+   "wikidata": "Q47571166",
+   "orcid": "0000-0002-4923-0582",
+   "dblp": "08/83"
+  },
+  {
+   "name": "Yun Hang Hu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88436905",
+   "wikidata": "Q88436905",
+   "orcid": "0000-0002-5358-8667"
+  },
+  {
+   "name": "Kalliat Valsaraj",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q98613443",
+   "wikidata": "Q98613443",
+   "orcid": "0000-0003-0251-1739"
+  },
+  {
+   "name": "Robert H. Davis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q109245486",
+   "wikidata": "Q109245486",
+   "orcid": "0000-0003-2143-1785"
+  },
+  {
+   "name": "Yong Wang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q133466449",
+   "wikidata": "Q133466449"
+  },
+  {
+   "name": "Margaret Hutchinson Rousseau",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q51702",
+   "wikidata": "Q51702",
+   "aliases": [
+    "Margaret Hutchinson",
+    "Margaret Hortense Hutchinson"
+   ],
+   "deceased": true,
+   "death_year": 2000
+  },
+  {
+   "name": "William-Henry Gauvin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3568652",
+   "wikidata": "Q3568652",
+   "aliases": [
+    "W. H. Gauvin",
+    "William H. Gauvin"
+   ],
+   "deceased": true,
+   "death_year": 1994
+  },
+  {
+   "name": "Henry R. Linden",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5727308",
+   "wikidata": "Q5727308",
+   "aliases": [
+    "Henry Robert Linden"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "James R. Fair",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6141608",
+   "wikidata": "Q6141608",
+   "aliases": [
+    "James Rutherford Fair",
+    "Jim Fair"
+   ],
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Nikolaos A. Peppas",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7024933",
+   "wikidata": "Q7024933",
+   "aliases": [
+    "N A Peppas",
+    "N. A. Peppas",
+    "N.A. Peppas",
+    "NA Peppas",
+    "Nicholas A Peppas",
+    "Nicholas Peppas"
+   ],
+   "orcid": "0000-0002-3522-9513"
+  },
+  {
+   "name": "Sharon Glotzer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7490074",
+   "wikidata": "Q7490074",
+   "aliases": [
+    "Sharon C. Glotzer"
+   ],
+   "orcid": "0000-0002-7197-0085"
+  },
+  {
+   "name": "W. Harmon Ray",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7945680",
+   "wikidata": "Q7945680",
+   "aliases": [
+    "Willis Harmon Ray"
+   ]
+  },
+  {
+   "name": "Babatunde Ogunnaike",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15995375",
+   "wikidata": "Q15995375",
+   "aliases": [
+    "B. A. Ogunnaike",
+    "Babatunde Ayodeji Ogunnaike"
+   ],
+   "orcid": "0000-0002-8246-070X",
+   "dblp": "42/6121",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Thomas F. Edgar",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16736702",
+   "wikidata": "Q16736702",
+   "aliases": [
+    "Thomas Flynn Edgar"
+   ]
+  },
+  {
+   "name": "Paul H. Steen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18331701",
+   "wikidata": "Q18331701",
+   "aliases": [
+    "Paul Steen",
+    "Paul H Steen",
+    "Paul Herman Steen"
+   ],
+   "orcid": "0000-0002-0507-9438",
+   "dblp": "99/2900"
+  },
+  {
+   "name": "Thomas Mensah",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21067533",
+   "wikidata": "Q21067533",
+   "aliases": [
+    "Thomas Owusu Mensah"
+   ],
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Athanassios Z. Panagiotopoulos",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q27916119",
+   "wikidata": "Q27916119",
+   "aliases": [
+    "Athanassios Panagiotopoulos",
+    "AZ Panagiotopoulos",
+    "Thanos Panagiotopoulos"
+   ],
+   "orcid": "0000-0002-8152-6615"
+  },
+  {
+   "name": "Danny Reible",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28033864",
+   "wikidata": "Q28033864",
+   "aliases": [
+    "Danny D Reible",
+    "Danny D. Reible"
+   ],
+   "orcid": "0000-0002-3188-9709"
+  },
+  {
+   "name": "David A. Kofke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q29447312",
+   "wikidata": "Q29447312",
+   "aliases": [
+    "David A Kofke",
+    "David Kofke"
+   ],
+   "orcid": "0000-0002-2530-8816"
+  },
+  {
+   "name": "S. George Bankoff",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q49170582",
+   "wikidata": "Q49170582",
+   "aliases": [
+    "Seymour George Bankoff",
+    "George Bankoff",
+    "S. G. Bankoff"
+   ],
+   "deceased": true,
+   "death_year": 2011
+  },
+  {
+   "name": "Gilda A Barabino",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q51062184",
+   "wikidata": "Q51062184",
+   "aliases": [
+    "Gilda A. Barabino",
+    "Gilda Barabino"
+   ],
+   "orcid": "0000-0001-7660-2807"
+  },
+  {
+   "name": "Rosemarie Wesson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q53865515",
+   "wikidata": "Q53865515",
+   "aliases": [
+    "Rosemarie D. Wesson"
+   ]
+  },
+  {
+   "name": "Ümit Özkan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q57165978",
+   "wikidata": "Q57165978",
+   "aliases": [
+    "Umit S. Ozkan"
+   ]
+  },
+  {
+   "name": "Guillermo Ameer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q58494718",
+   "wikidata": "Q58494718",
+   "aliases": [
+    "Guillermo A Ameer"
+   ],
+   "orcid": "0000-0001-6023-048X"
+  },
+  {
+   "name": "C. Allan Guymon",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q78170602",
+   "wikidata": "Q78170602",
+   "aliases": [
+    "Allan Guymon"
+   ],
+   "orcid": "0000-0002-3351-9621"
+  },
+  {
+   "name": "Surya Mallapragada",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q89829286",
+   "wikidata": "Q89829286",
+   "aliases": [
+    "S K Mallapragada",
+    "S. K. Mallapragada",
+    "SK Mallapragada",
+    "Surya K Mallapragada",
+    "Surya K. Mallapragada"
+   ],
+   "orcid": "0000-0002-9482-7273"
+  },
+  {
+   "name": "Dennis W. Hess",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q90005979",
+   "wikidata": "Q90005979",
+   "aliases": [
+    "Dennis Hess"
+   ],
+   "orcid": "0000-0003-4947-9844"
+  }
+ ]
+}

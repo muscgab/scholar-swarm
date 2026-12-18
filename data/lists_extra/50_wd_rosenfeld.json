@@ -1,0 +1,105 @@
+{
+ "title": "Azriel Rosenfeld 奖",
+ "source": "https://www.wikidata.org/wiki/Q4832915",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q4832915；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Takeo Kanade",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92675",
+   "wikidata": "Q92675",
+   "aliases": [
+    "金出武雄",
+    "chuwuxiong jin",
+    "chu wu xiong jin",
+    "jin chuwuxiong"
+   ],
+   "orcid": "0000-0002-6267-6853",
+   "dblp": "k/TakeoKanade"
+  },
+  {
+   "name": "Berthold K.P. Horn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q30306148",
+   "wikidata": "Q30306148"
+  },
+  {
+   "name": "Olivier Faugeras",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3351016",
+   "wikidata": "Q3351016",
+   "aliases": [
+    "Olivier Dominique Faugeras"
+   ],
+   "orcid": "0000-0001-8363-1550",
+   "dblp": "48/4143"
+  },
+  {
+   "name": "Tomaso Poggio",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3992579",
+   "wikidata": "Q3992579",
+   "aliases": [
+    "Tomaso A. Poggio",
+    "Tomaso Armando Poggio"
+   ],
+   "orcid": "0000-0002-3944-0455",
+   "dblp": "12/5544"
+  },
+  {
+   "name": "Shimon Ullman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7496998",
+   "wikidata": "Q7496998",
+   "aliases": [
+    "西蒙·厄尔曼",
+    "mengeerman xi",
+    "meng e er man xi",
+    "xi mengeerman",
+    "S Ullman",
+    "S. Ullman",
+    "Ullman S",
+    "Ullman S."
+   ],
+   "dblp": "93/2158"
+  },
+  {
+   "name": "Thomas Huang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7790863",
+   "wikidata": "Q7790863",
+   "aliases": [
+    "黄煦涛",
+    "xutao huang",
+    "xu tao huang",
+    "huang xutao",
+    "Thomas S. Huang",
+    "Thomas Shi-Tao Huang"
+   ],
+   "orcid": "0000-0001-8474-5859",
+   "dblp": "h/ThomasSHuang",
+   "deceased": true,
+   "death_year": 2020
+  },
+  {
+   "name": "Jan Koenderink",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q21594960",
+   "wikidata": "Q21594960",
+   "aliases": [
+    "Jan J. Koenderink",
+    "Jan Johan Koenderink"
+   ],
+   "orcid": "0000-0002-7623-8336",
+   "dblp": "48/5115"
+  }
+ ]
+}

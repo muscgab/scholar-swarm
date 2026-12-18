@@ -185,11 +185,11 @@ body.in-iframe #panel{padding-top:54px}
 .node .stk-back{fill:#fbfbfd;stroke:#e3e3e8;stroke-width:1}
 .node .stk-face{fill:#fff}
 .node .stk-num{font:600 11px/1 -apple-system,"SF Pro Text","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;fill:#1d1d1f}
-.edge-base.hl{stroke:var(--blue);stroke-width:2.1;stroke-opacity:1}
+.edge-base.hl{stroke:#8dbdf2;stroke-width:1.6;stroke-opacity:1}
 .edge-base.author.hl{stroke:var(--gold);stroke-width:2}
 
 .edge-flow{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:0 16;opacity:.62;pointer-events:none;animation:flow 1.8s linear infinite}
-.edge-flow.hl{opacity:.95;stroke-width:2.2;animation-duration:.95s}
+.edge-flow.hl{opacity:.6;stroke-width:1.8;animation-duration:.95s}
 @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-16}}
 /* 大图轻量模式：上千个元素同时跑无限动画会让每帧重绘几十到上百毫秒。代表作保留呼吸光晕，其余静止；流动光点只在选中节点的连线上播放 */
 .lite .node:not(.t-target) .halo{animation:none;opacity:.12}
@@ -376,6 +376,7 @@ let allNodes = [], allEdges = [];
 let sim = null;
 let selectedId = null;
 let zoomBehavior = null;
+let userZoomed = false;  // 用户手动拖动或缩放过，实时更新时就不再自动适配
 let lastLoadedSeq = 0;
 
 const svg = d3.select("#graph");
@@ -870,7 +871,7 @@ function render(resetZoom = false, opts = {}){
     }));
 
   let fittedOnce = false;
-  function fitView(animate = true){
+  function fitView(animate = true, onlyIfOff = false){
     if (!nodes.length || !zoomBehavior) return;
     const cw = wrap.clientWidth, ch = wrap.clientHeight;
     if (!cw || !ch || cw < 60 || ch < 60) return; // iframe 处于 display:none 时不做缩放过渡，避免 D3 zoom 除零出 NaN
@@ -897,7 +898,20 @@ function render(resetZoom = false, opts = {}){
     const tx = padL + availW / 2 - cx * k;
     const ty = padT + availH / 2 - cy * k;
     if (!Number.isFinite(tx) || !Number.isFinite(ty) || !Number.isFinite(k)) return;
-    const t = d3.zoomIdentity.translate(tx, ty).scale(k);
+    if (onlyIfOff) {
+      if (userZoomed) return;
+      const cur = d3.zoomTransform(svg.node());
+      const sx0 = minX * cur.k + cur.x, sx1 = maxX * cur.k + cur.x;
+      const sy0 = minY * cur.k + cur.y, sy1 = maxY * cur.k + cur.y;
+      const slack = 0.06;  // 内容明显出框（超出可视区 6% 以上）才重新适配
+      const overflow = sx0 < padL - availW * slack || sx1 > padL + availW * (1 + slack)
+                    || sy0 < padT - availH * slack || sy1 > padT + availH * (1 + slack);
+      const tooSmall = cur.k < k * 0.6;
+      if (!overflow && !tooSmall) return;
+    }
+    // 实时增长时多留约 12% 余量，后续新节点能先在框内长一阵，减少反复缩放
+    const kk = onlyIfOff ? k * 0.88 : k;
+    const t = d3.zoomIdentity.translate(padL + availW / 2 - cx * kk, padT + availH / 2 - cy * kk).scale(kk);
     if (animate) svg.transition().duration(240).call(zoomBehavior.transform, t);
     else svg.call(zoomBehavior.transform, t);
   }
@@ -919,11 +933,12 @@ function render(resetZoom = false, opts = {}){
   }).on("end", () => {
     if ((!live || grew > 0) && wrap.clientWidth >= 60 && wrap.clientHeight >= 60) {
       fittedOnce = true;
-      fitView(true);
+      fitView(true, live);
     }
   });
 
   zoomBehavior = d3.zoom().scaleExtent([0.2, 3.2]).on("zoom", ev => {
+    if (ev.sourceEvent) userZoomed = true;
     const tr = ev.transform;
     if (Number.isFinite(tr.x) && Number.isFinite(tr.y) && Number.isFinite(tr.k)) {
       rootG.attr("transform", tr);
@@ -1115,6 +1130,7 @@ function onToggleHi(){
   render(false);
 }
 function onResetView(){
+  userZoomed = false;
   focusTarget = null;
   syncControlsUI();
   if (zoomBehavior) svg.transition().duration(260).call(zoomBehavior.transform, d3.zoomIdentity);

@@ -1,0 +1,296 @@
+{
+ "title": "ACL Fellow",
+ "source": "https://www.wikidata.org/wiki/Q59765913",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q59765913、Q110454352；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Aravind Joshi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92965",
+   "wikidata": "Q92965",
+   "aliases": [
+    "Aravind K. Joshi",
+    "Aravind Krishna Joshi"
+   ],
+   "dblp": "j/AravindKJoshi",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "Mark Steedman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1900440",
+   "wikidata": "Q1900440",
+   "aliases": [
+    "Mark Jerome Steedman"
+   ],
+   "dblp": "s/MarkSteedman"
+  },
+  {
+   "name": "Eva Hajičová",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5415065",
+   "wikidata": "Q5415065",
+   "aliases": [
+    "Eva Hajicova",
+    "Eva Hajicová"
+   ],
+   "orcid": "0000-0002-8640-246X",
+   "dblp": "64/3543"
+  },
+  {
+   "name": "Joakim Nivre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6012925",
+   "wikidata": "Q6012925",
+   "aliases": [
+    "J. Nivre"
+   ],
+   "orcid": "0000-0002-7873-3971",
+   "dblp": "n/JoakimNivre"
+  },
+  {
+   "name": "Jun'ichi Tsujii",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6311399",
+   "wikidata": "Q6311399",
+   "aliases": [
+    "辻井潤一",
+    "jingrunyi shi",
+    "jing run yi shi",
+    "shi jingrunyi",
+    "Jun-ichi Tsujii",
+    "Junichi Tsujii"
+   ],
+   "dblp": "t/JunichiTsujii"
+  },
+  {
+   "name": "Ronald Kaplan",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q7365008",
+   "wikidata": "Q7365008",
+   "aliases": [
+    "Ron Kaplan",
+    "Ronald M. Kaplan"
+   ],
+   "dblp": "61/5768"
+  },
+  {
+   "name": "Robert Mercer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16732492",
+   "wikidata": "Q16732492",
+   "aliases": [
+    "罗伯特·默瑟",
+    "botemose luo",
+    "bo te mo se luo",
+    "luo botemose",
+    "Bob Mercer",
+    "R. Mercer",
+    "R.L. Mercer",
+    "Robert L. Mercer"
+   ]
+  },
+  {
+   "name": "Julia Hirschberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17306015",
+   "wikidata": "Q17306015",
+   "aliases": [
+    "Julia B Hirschberg",
+    "Julia B. Hirschberg"
+   ],
+   "dblp": "h/JuliaHirschberg"
+  },
+  {
+   "name": "Kathleen R. McKeown",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18619413",
+   "wikidata": "Q18619413",
+   "aliases": [
+    "Kathleen McKeown"
+   ],
+   "dblp": "m/KathleenMcKeown"
+  },
+  {
+   "name": "Lillian Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q36972358",
+   "wikidata": "Q36972358",
+   "aliases": [
+    "Lillian Jane Lee"
+   ],
+   "orcid": "0000-0003-4770-1712",
+   "dblp": "l/LillianLee"
+  },
+  {
+   "name": "Luke Zettlemoyer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q40444480",
+   "wikidata": "Q40444480",
+   "aliases": [
+    "Luke S. Zettlemoyer",
+    "Luke Sean Zettlemoyer"
+   ],
+   "dblp": "21/6793"
+  },
+  {
+   "name": "Joyce Y. Chai",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q64994997",
+   "wikidata": "Q64994997",
+   "aliases": [
+    "Joyce Chai",
+    "Joyce Yue Chai"
+   ],
+   "orcid": "0000-0002-9658-2230",
+   "dblp": "c/JoyceYChai"
+  },
+  {
+   "name": "Philip R. Cohen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q124100547",
+   "wikidata": "Q124100547",
+   "aliases": [
+    "Philip Cohen",
+    "Phil Cohen",
+    "Philip R Cohen",
+    "Phil R. Cohen",
+    "Philip Raymond Cohen"
+   ],
+   "orcid": "0000-0003-1303-064X",
+   "dblp": "69/1786"
+  },
+  {
+   "name": "Eugene Charniak",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5407117",
+   "wikidata": "Q5407117",
+   "dblp": "c/ECharniak",
+   "deceased": true,
+   "death_year": 2023
+  },
+  {
+   "name": "Michael Collins",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6829382",
+   "wikidata": "Q6829382",
+   "dblp": "29/1340-1"
+  },
+  {
+   "name": "Walter Daelemans",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q14947510",
+   "wikidata": "Q14947510",
+   "orcid": "0000-0002-9832-7890",
+   "dblp": "d/WalterDaelemans"
+  },
+  {
+   "name": "Yuji Matsumoto",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16732142",
+   "wikidata": "Q16732142",
+   "orcid": "0000-0003-4946-9574",
+   "dblp": "11/4619"
+  },
+  {
+   "name": "Dan Roth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q22096726",
+   "wikidata": "Q22096726",
+   "aliases": [
+    "丹·羅斯",
+    "luosi dan",
+    "luo si dan",
+    "dan luosi"
+   ],
+   "dblp": "r/DanRoth"
+  },
+  {
+   "name": "Eduard Hovy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q26924589",
+   "wikidata": "Q26924589",
+   "orcid": "0000-0002-3270-7903",
+   "dblp": "47/2454"
+  },
+  {
+   "name": "Roberto Navigli",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q36486151",
+   "wikidata": "Q36486151",
+   "orcid": "0000-0003-3831-9706",
+   "dblp": "n/RobertoNavigli"
+  },
+  {
+   "name": "Martha Palmer",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q39120048",
+   "wikidata": "Q39120048",
+   "orcid": "0000-0001-9864-6974",
+   "dblp": "p/MarthaStonePalmer"
+  },
+  {
+   "name": "Eneko Agirre",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q57400796",
+   "wikidata": "Q57400796",
+   "orcid": "0000-0002-0195-4899",
+   "dblp": "a/EnekoAgirre"
+  },
+  {
+   "name": "Amanda Stent",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q75697256",
+   "wikidata": "Q75697256"
+  },
+  {
+   "name": "Arash Abazari",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q84889485",
+   "wikidata": "Q84889485",
+   "orcid": "0000-0002-8633-7514"
+  },
+  {
+   "name": "Anette Frank",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93953842",
+   "wikidata": "Q93953842"
+  },
+  {
+   "name": "Qun Liu",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93953854",
+   "wikidata": "Q93953854",
+   "orcid": "0000-0002-7000-1792",
+   "dblp": "75/4402-1"
+  }
+ ]
+}

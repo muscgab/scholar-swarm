@@ -1,0 +1,322 @@
+{
+ "title": "伊丽莎白女王工程奖",
+ "source": "https://www.wikidata.org/wiki/Q4273323",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q4273323；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Vint Cerf",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92743",
+   "wikidata": "Q92743",
+   "aliases": [
+    "文顿·瑟夫",
+    "dunsefu wen",
+    "dun se fu wen",
+    "wen dunsefu",
+    "Vinton G Cerf",
+    "Vinton Gray Cerf",
+    "Vinton G. Cerf",
+    "Cerf V"
+   ],
+   "dblp": "c/VintonGCerf"
+  },
+  {
+   "name": "Geoffrey Hinton",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92894",
+   "wikidata": "Q92894",
+   "aliases": [
+    "杰弗里·欣顿",
+    "fulixindun jie",
+    "fu li xin dun jie",
+    "jie fulixindun",
+    "G. E. Hinton",
+    "Geoff Hinton"
+   ],
+   "dblp": "10/3248"
+  },
+  {
+   "name": "Fei-Fei Li",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q18686107",
+   "wikidata": "Q18686107",
+   "aliases": [
+    "李飞飞",
+    "feifei li",
+    "fei fei li",
+    "li feifei",
+    "Fei Fei Li",
+    "L. Fei-Fei",
+    "Li Fei-Fei",
+    "Feifei Li"
+   ],
+   "orcid": "0000-0002-7481-0810",
+   "dblp": "79/2528"
+  },
+  {
+   "name": "Tim Berners-Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q80",
+   "wikidata": "Q80",
+   "aliases": [
+    "Timothy John Berners-Lee",
+    "Sir Timothy John Berners-Lee"
+   ],
+   "orcid": "0000-0003-1279-3709",
+   "dblp": "b/TimBernersLee"
+  },
+  {
+   "name": "Bob Kahn",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62843",
+   "wikidata": "Q62843",
+   "aliases": [
+    "罗伯特·卡恩",
+    "botekaen luo",
+    "bo te ka en luo",
+    "luo botekaen",
+    "Robert Kahn",
+    "R.E. Kahn",
+    "Robert E. Kahn",
+    "Robert Elliot Kahn"
+   ],
+   "dblp": "85/2295"
+  },
+  {
+   "name": "Marc Andreessen",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62882",
+   "wikidata": "Q62882",
+   "aliases": [
+    "馬克·安德生",
+    "keandesheng ma",
+    "ke an de sheng ma",
+    "ma keandesheng",
+    "Marc L. Andreessen",
+    "Marc Lowell Andreessen"
+   ],
+   "dblp": "68/8681"
+  },
+  {
+   "name": "George E. Smith",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q76373",
+   "wikidata": "Q76373",
+   "aliases": [
+    "乔治·史密斯",
+    "zhishimisi qiao",
+    "zhi shi mi si qiao",
+    "qiao zhishimisi",
+    "George Smith",
+    "George Elwood Smith"
+   ],
+   "deceased": true,
+   "death_year": 2025
+  },
+  {
+   "name": "Shuji Nakamura",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q730065",
+   "wikidata": "Q730065",
+   "aliases": [
+    "中村修二",
+    "cunxiuer zhong",
+    "cun xiu er zhong",
+    "zhong cunxiuer"
+   ]
+  },
+  {
+   "name": "Pierre Pollak",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3386644",
+   "wikidata": "Q3386644"
+  },
+  {
+   "name": "Yoshua Bengio",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3572699",
+   "wikidata": "Q3572699",
+   "orcid": "0000-0002-9322-3515",
+   "dblp": "56/953"
+  },
+  {
+   "name": "Nobukazu Teranishi",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q28608450",
+   "wikidata": "Q28608450"
+  },
+  {
+   "name": "Jensen Huang",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q305177",
+   "wikidata": "Q305177",
+   "aliases": [
+    "黄仁勋",
+    "renxun huang",
+    "ren xun huang",
+    "huang renxun",
+    "Jen-Hsun Huang",
+    "Jen-hsun Jensen Huang"
+   ]
+  },
+  {
+   "name": "Nick Holonyak",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q360445",
+   "wikidata": "Q360445",
+   "aliases": [
+    "Nick Holonyak Jr.",
+    "Nick Holonyak, Jr."
+   ],
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "John Hopfield",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q391237",
+   "wikidata": "Q391237",
+   "aliases": [
+    "John J. Hopfield",
+    "John Joseph Hopfield"
+   ],
+   "dblp": "51/3217"
+  },
+  {
+   "name": "Robert S. Langer, Jr.",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q669597",
+   "wikidata": "Q669597",
+   "aliases": [
+    "Robert Langer",
+    "Dr. Robert Langer",
+    "Langer R.",
+    "Langer R. S.",
+    "Langer RS",
+    "R. Langer",
+    "R. S. Langer",
+    "Robert S. Langer"
+   ],
+   "orcid": "0000-0003-4255-0492"
+  },
+  {
+   "name": "Isamu Akasaki",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q1673706",
+   "wikidata": "Q1673706",
+   "aliases": [
+    "赤崎勇",
+    "qiyong chi",
+    "qi yong chi",
+    "chi qiyong",
+    "Akasaki Isamu"
+   ],
+   "deceased": true,
+   "death_year": 2021
+  },
+  {
+   "name": "Alim-Louis Benabid",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2836923",
+   "wikidata": "Q2836923",
+   "aliases": [
+    "Alim Louis Benabid"
+   ]
+  },
+  {
+   "name": "Louis Pouzin",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3083180",
+   "wikidata": "Q3083180",
+   "aliases": [
+    "路易斯·普赞",
+    "yisipuzan lu",
+    "yi si pu zan lu",
+    "lu yisipuzan",
+    "yisipuzan lv",
+    "yi si pu zan lv",
+    "lv yisipuzan",
+    "Louis Henri Pouzin"
+   ],
+   "dblp": "70/2385"
+  },
+  {
+   "name": "Yann LeCun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3571662",
+   "wikidata": "Q3571662",
+   "aliases": [
+    "扬·勒丘恩",
+    "leiqiuen yang",
+    "lei qiu en yang",
+    "yang leiqiuen",
+    "Y LeCun",
+    "Y. Le Cun",
+    "Y. LeCun",
+    "Yann A. LeCun"
+   ],
+   "orcid": "0000-0002-1992-2684",
+   "dblp": "l/YannLeCun"
+  },
+  {
+   "name": "Bill Dally",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q4908661",
+   "wikidata": "Q4908661",
+   "aliases": [
+    "比爾·戴利",
+    "erdaili bi",
+    "er dai li bi",
+    "bi erdaili",
+    "William Dally",
+    "William J. Dally",
+    "William James Dally"
+   ],
+   "dblp": "d/WJDally"
+  },
+  {
+   "name": "Eric Fossum",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q5386504",
+   "wikidata": "Q5386504",
+   "aliases": [
+    "Eric R. Fossum"
+   ],
+   "orcid": "0000-0002-6232-0515",
+   "dblp": "58/3410"
+  },
+  {
+   "name": "Michael Francis Tompsett",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q6830404",
+   "wikidata": "Q6830404",
+   "aliases": [
+    "Michael F. Tompsett",
+    "Michael Tompsett"
+   ]
+  }
+ ]
+}

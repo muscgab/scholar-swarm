@@ -1,0 +1,439 @@
+{
+ "title": "IEEE 冯·诺依曼奖",
+ "source": "https://www.wikidata.org/wiki/Q727274",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q727274；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Carver Mead",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62910",
+   "wikidata": "Q62910",
+   "aliases": [
+    "Carver Andress Mead"
+   ],
+   "dblp": "m/CarverMead"
+  },
+  {
+   "name": "Tony Hoare",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92602",
+   "wikidata": "Q92602",
+   "aliases": [
+    "东尼·霍尔",
+    "nihuoer dong",
+    "ni huo er dong",
+    "dong nihuoer",
+    "C.A.R. Hoare",
+    "Sir Charles Antony Richard Hoare"
+   ],
+   "dblp": "h/CARHoare",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Douglas Engelbart",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92614",
+   "wikidata": "Q92614",
+   "aliases": [
+    "Doug C. Engelbart",
+    "Douglas Carl Engelbart",
+    "Douglas C. Engelbart",
+    "Doug Engelbart"
+   ],
+   "dblp": "e/DouglasCEngelbart",
+   "deceased": true,
+   "death_year": 2013
+  },
+  {
+   "name": "James Gosling",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92622",
+   "wikidata": "Q92622",
+   "aliases": [
+    "James Arthur Gosling"
+   ],
+   "dblp": "92/3710"
+  },
+  {
+   "name": "Christos Papadimitriou",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92639",
+   "wikidata": "Q92639",
+   "aliases": [
+    "Christos Charilaos Papadimitriou",
+    "Christos H. Papadimitriou",
+    "Christos Harilaos Papadimitriou"
+   ],
+   "dblp": "p/CHPapadimitriou"
+  },
+  {
+   "name": "Ivan Sutherland",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62866",
+   "wikidata": "Q62866",
+   "aliases": [
+    "伊万·萨瑟兰",
+    "wansaselan yi",
+    "wan sa se lan yi",
+    "yi wansaselan",
+    "Ivan E. Sutherland",
+    "Ivan Edward Sutherland"
+   ],
+   "dblp": "35/5713"
+  },
+  {
+   "name": "John Edward Hopcroft",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62874",
+   "wikidata": "Q62874",
+   "aliases": [
+    "John E. Hopcroft",
+    "John Hopcroft"
+   ],
+   "orcid": "0000-0001-8681-6075",
+   "dblp": "h/JohnEHopcroft"
+  },
+  {
+   "name": "Alfred Aho",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62898",
+   "wikidata": "Q62898",
+   "aliases": [
+    "Al Aho",
+    "Alfred V. Aho",
+    "Alfred Vaino Aho"
+   ],
+   "dblp": "a/AVAho"
+  },
+  {
+   "name": "Butler Lampson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92644",
+   "wikidata": "Q92644",
+   "aliases": [
+    "Butler W. Lampson",
+    "Butler Wright Lampson"
+   ],
+   "dblp": "l/ButlerWLampson"
+  },
+  {
+   "name": "Michael Stonebraker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92758",
+   "wikidata": "Q92758",
+   "aliases": [
+    "Michael Ralph Stonebraker",
+    "Mike Stonebraker"
+   ],
+   "orcid": "0000-0001-9184-9058",
+   "dblp": "s/MichaelStonebraker"
+  },
+  {
+   "name": "Jeffrey David Ullman",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92794",
+   "wikidata": "Q92794",
+   "aliases": [
+    "厄尔曼",
+    "erman e",
+    "er man e",
+    "e erman",
+    "Jeff Ullman",
+    "Jeffrey D. Ullman",
+    "Jeffrey Ullman"
+   ],
+   "dblp": "u/JeffreyDUllman"
+  },
+  {
+   "name": "Fred Brooks",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92609",
+   "wikidata": "Q92609",
+   "aliases": [
+    "Frederick Phillips",
+    "Frederick P. Brooks",
+    "Frederick P. Brooks Jr.",
+    "Frederick Phillips \"Fred\" Brooks, Jr",
+    "Frederick Phillips Brooks, Jr."
+   ],
+   "dblp": "b/FrederickPBrooksJr",
+   "deceased": true,
+   "death_year": 2022
+  },
+  {
+   "name": "Leslie Lamport",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92613",
+   "wikidata": "Q92613",
+   "aliases": [
+    "Leslie B. Lamport",
+    "Leslie Barry Lamport"
+   ],
+   "dblp": "l/LeslieLamport"
+  },
+  {
+   "name": "Charles P. Thacker",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92828",
+   "wikidata": "Q92828",
+   "aliases": [
+    "Chuck Thacker",
+    "Charles Patrick \"Chuck\" Thacker"
+   ],
+   "dblp": "58/4470",
+   "deceased": true,
+   "death_year": 2017
+  },
+  {
+   "name": "David A. Patterson",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92851",
+   "wikidata": "Q92851",
+   "aliases": [
+    "大卫·帕特森",
+    "weipatesen da",
+    "wei pa te sen da",
+    "da weipatesen",
+    "David Patterson",
+    "David A Patterson",
+    "David Andrew Patterson"
+   ],
+   "orcid": "0000-0003-0902-7093",
+   "dblp": "p/DAPatterson"
+  },
+  {
+   "name": "John L. Hennessy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92854",
+   "wikidata": "Q92854",
+   "aliases": [
+    "约翰·亨尼西",
+    "hanhengnixi yue",
+    "han heng ni xi yue",
+    "yue hanhengnixi",
+    "John Hennessy",
+    "John LeRoy Hennessy"
+   ],
+   "orcid": "0000-0003-0356-1041",
+   "dblp": "h/JohnLHennessy"
+  },
+  {
+   "name": "Cleve Moler",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92871",
+   "wikidata": "Q92871",
+   "aliases": [
+    "Cleve Barry Moler"
+   ],
+   "dblp": "72/5836",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Gordon Bell",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92875",
+   "wikidata": "Q92875",
+   "aliases": [
+    "戈登·贝尔",
+    "dengbeier ge",
+    "deng bei er ge",
+    "ge dengbeier",
+    "Chester Gordon Bell",
+    "C. Gordon Bell"
+   ],
+   "dblp": "b/GBell",
+   "deceased": true,
+   "death_year": 2024
+  },
+  {
+   "name": "Edward J. McCluskey",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93147",
+   "wikidata": "Q93147",
+   "aliases": [
+    "Edward Joseph McCluskey"
+   ],
+   "dblp": "m/EdwardJMcCluskey",
+   "deceased": true,
+   "death_year": 2016
+  },
+  {
+   "name": "Edwin Catmull",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q93161",
+   "wikidata": "Q93161",
+   "aliases": [
+    "Ed Catmull",
+    "Edwin E. Catmull",
+    "Edwin Earl Catmull"
+   ],
+   "dblp": "c/EdwinECatmull"
+  },
+  {
+   "name": "Jack Dennis",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q266386",
+   "wikidata": "Q266386",
+   "aliases": [
+    "傑克·丹尼斯",
+    "kedannisi jie",
+    "ke dan ni si jie",
+    "jie kedannisi",
+    "Jack B. Dennis",
+    "Jack Bonnell Dennis"
+   ],
+   "dblp": "58/1580",
+   "deceased": true,
+   "death_year": 2026
+  },
+  {
+   "name": "Vladimir Vapnik",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q983367",
+   "wikidata": "Q983367",
+   "aliases": [
+    "Vladimir Naumovich Vapnik"
+   ],
+   "dblp": "31/6484"
+  },
+  {
+   "name": "Barbara Liskov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q16080922",
+   "wikidata": "Q16080922",
+   "aliases": [
+    "Barbara Jane Huberman",
+    "Barbara Jane Huberman Liskov",
+    "Barbara Jane Liskov"
+   ],
+   "dblp": "l/BarbaraLiskov"
+  },
+  {
+   "name": "John Cocke",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92632",
+   "wikidata": "Q92632",
+   "aliases": [
+    "約翰·科克",
+    "hankeke yue",
+    "han ke ke yue",
+    "yue hankeke"
+   ],
+   "dblp": "c/JohnCocke",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Kristen Nygaard",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92744",
+   "wikidata": "Q92744",
+   "dblp": "98/892",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Ole-Johan Dahl",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92745",
+   "wikidata": "Q92745",
+   "dblp": "d/OleJohanDahl",
+   "deceased": true,
+   "death_year": 2002
+  },
+  {
+   "name": "Patrick Cousot",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2385483",
+   "wikidata": "Q2385483",
+   "orcid": "0000-0003-0101-9953",
+   "dblp": "c/PCousot"
+  },
+  {
+   "name": "Susan L. Graham",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q11612",
+   "wikidata": "Q11612",
+   "aliases": [
+    "Susan Lois Graham"
+   ],
+   "dblp": "31/6647"
+  },
+  {
+   "name": "Éva Tardos",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q15030",
+   "wikidata": "Q15030",
+   "aliases": [
+    "Eva Tardos"
+   ],
+   "orcid": "0000-0002-2978-1475",
+   "dblp": "t/EvaTardos"
+  },
+  {
+   "name": "Donald Knuth",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17457",
+   "wikidata": "Q17457",
+   "aliases": [
+    "高德納",
+    "dena gao",
+    "de na gao",
+    "gao dena",
+    "Don Knuth",
+    "Donald E. Knuth",
+    "Donald Ervin Knuth"
+   ],
+   "orcid": "0009-0000-8366-9524",
+   "dblp": "k/DonaldEKnuth"
+  },
+  {
+   "name": "Maurice Wilkes",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q62857",
+   "wikidata": "Q62857",
+   "aliases": [
+    "Maurice V. Wilkes",
+    "Maurice Vincent Wilkes",
+    "Sir Maurice Vincent Wilkes"
+   ],
+   "dblp": "w/MauriceVWilkes",
+   "deceased": true,
+   "death_year": 2010
+  }
+ ]
+}

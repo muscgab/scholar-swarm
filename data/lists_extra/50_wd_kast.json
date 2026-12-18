@@ -1,0 +1,72 @@
+{
+ "title": "韩国科学技术翰林院院士",
+ "source": "https://www.wikidata.org/wiki/Q6431765",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q6431765；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Efim Zelmanov",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q334054",
+   "wikidata": "Q334054",
+   "aliases": [
+    "Efim I. Zeľmanov",
+    "Efim Isaakovich Zelmanov",
+    "Zelmanov Efim"
+   ],
+   "dblp": "146/2360"
+  },
+  {
+   "name": "Yu-Kyoung Oh",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q89902367",
+   "wikidata": "Q89902367",
+   "aliases": [
+    "吳裕耕",
+    "yugeng wu",
+    "yu geng wu",
+    "wu yugeng",
+    "Oh Yoo-kyung"
+   ],
+   "orcid": "0000-0002-0969-3339"
+  },
+  {
+   "name": "Hyung Mok Lee",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q102399901",
+   "wikidata": "Q102399901",
+   "aliases": [
+    "H M Lee",
+    "H. M. Lee",
+    "H.M. Lee",
+    "HM Lee",
+    "Hyung M Lee",
+    "Hyung-Mok Lee"
+   ],
+   "orcid": "0000-0003-4412-7161"
+  },
+  {
+   "name": "Youngchul Sung",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q112576717",
+   "wikidata": "Q112576717",
+   "aliases": [
+    "Young-Chul Sung"
+   ],
+   "orcid": "0000-0003-2726-907X"
+  },
+  {
+   "name": "Chi-Hyuck Jun",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q88354398",
+   "wikidata": "Q88354398",
+   "orcid": "0000-0003-0911-7347",
+   "dblp": "37/5898"
+  }
+ ]
+}

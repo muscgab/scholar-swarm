@@ -1,0 +1,77 @@
+{
+ "title": "IEEE Flanagan 语音与音频处理奖",
+ "source": "https://www.wikidata.org/wiki/Q5970395",
+ "fetched": "2026-12-19",
+ "origin": "Wikidata（CC0）：获奖 P166 或成员 P463 = Q5970395；只收在世或 1990 年后去世者",
+ "entries": [
+  {
+   "name": "Raj Reddy",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q92820",
+   "wikidata": "Q92820",
+   "aliases": [
+    "拉吉·瑞迪",
+    "jiruidi la",
+    "ji rui di la",
+    "la jiruidi",
+    "Dabbala Rajagopal \"Raj\" Reddy",
+    "Dabbala Rajagopal Reddy"
+   ],
+   "dblp": "r/RajReddy"
+  },
+  {
+   "name": "Gunnar Fant",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q2560493",
+   "wikidata": "Q2560493",
+   "aliases": [
+    "Carl Gunnar Michael Fant"
+   ],
+   "deceased": true,
+   "death_year": 2009
+  },
+  {
+   "name": "Frederick Jelinek",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q3497144",
+   "wikidata": "Q3497144",
+   "aliases": [
+    "Fred Jelinek",
+    "Bedřich Jelínek"
+   ],
+   "dblp": "62/2123",
+   "deceased": true,
+   "death_year": 2010
+  },
+  {
+   "name": "Julia Hirschberg",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q17306015",
+   "wikidata": "Q17306015",
+   "aliases": [
+    "Julia B Hirschberg",
+    "Julia B. Hirschberg"
+   ],
+   "dblp": "h/JuliaHirschberg"
+  },
+  {
+   "name": "Hermann Ney",
+   "affiliation": "",
+   "year": null,
+   "citation": "Wikidata Q61037259",
+   "wikidata": "Q61037259",
+   "aliases": [
+    "H. J. Ney",
+    "H. Ney",
+    "Herman J. Ney",
+    "Ney, Hermann J."
+   ],
+   "orcid": "0000-0002-7694-8370",
+   "dblp": "n/HermannNey"
+  }
+ ]
+}
