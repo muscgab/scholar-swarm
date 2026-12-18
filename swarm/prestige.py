@@ -75,6 +75,36 @@ SOURCES: dict[str, tuple[str, str, str]] = {
         "https://sigir.org/awards/sigir-academy/",
         "text",
     ),
+    "IEEE Fellow": (
+        "https://en.wikipedia.org/wiki/Category:Fellows_of_the_IEEE",
+        "https://en.wikipedia.org/wiki/Category:Fellows_of_the_IEEE",
+        "ieee_combo",
+    ),
+    "IAPR Fellow": (
+        "https://iapr.org/fellows/chronological-list-of-iapr-fellows/",
+        "https://iapr.org/fellows/chronological-list-of-iapr-fellows/",
+        "text",
+    ),
+    "英国皇家工程院院士": (
+        "Category:Fellows_of_the_Royal_Academy_of_Engineering",
+        "https://en.wikipedia.org/wiki/Category:Fellows_of_the_Royal_Academy_of_Engineering",
+        "wiki_cat",
+    ),
+    "哥德尔奖": (
+        "https://en.wikipedia.org/w/api.php?action=parse&page=G%C3%B6del_Prize&prop=wikitext&format=json&formatversion=2",
+        "https://en.wikipedia.org/wiki/G%C3%B6del_Prize",
+        "json",
+    ),
+    "IEEE 冯·诺依曼奖": (
+        "https://en.wikipedia.org/w/api.php?action=parse&page=IEEE_John_von_Neumann_Medal&prop=wikitext&format=json&formatversion=2",
+        "https://en.wikipedia.org/wiki/IEEE_John_von_Neumann_Medal",
+        "json",
+    ),
+    "IMU 算盘奖": (
+        "https://en.wikipedia.org/w/api.php?action=parse&page=IMU_Abacus_Medal&prop=wikitext&format=json&formatversion=2",
+        "https://en.wikipedia.org/wiki/IMU_Abacus_Medal",
+        "json",
+    ),
 }
 
 # 常见复姓与多音姓氏校正（仅用于把中文院士/会士姓名转论文常见英文拼音键）
@@ -182,6 +212,72 @@ def name_keys(n: str, aliases: list[str] | None = None) -> set[str]:
             if k:
                 keys.add(k)
     return {k for k in keys if k}
+
+
+def is_abbrev_name(n: str) -> bool:
+    """判断姓名是否为首字母缩写形式，如 'M. Gales'、'S. J. Young'、'D. Cohen-Or'。"""
+    raw = (n or "").strip()
+    if not raw or _is_cjk_name(raw):
+        return False
+    toks = norm_name(raw).split()
+    return len(toks) >= 2 and len(toks[0]) == 1 and len(toks[-1]) >= 2
+
+
+def abbrev_keys(n: str, aliases: list[str] | None = None) -> set[str]:
+    """为任意全名或缩写生成 (首字母, 姓氏) 二级检索键，支持连字符复姓（如 Cohen-Or -> 'd cohen or' 与 'd or'）。"""
+    out: set[str] = set()
+    cands = [n] + list(aliases or [])
+    if _is_cjk_name(n):
+        cands.extend(zh_pinyin_aliases(n))
+    for s in cands:
+        if not s or _is_cjk_name(s):
+            continue
+        raw = re.sub(r"\(.*?\)", " ", s).strip()
+        raw_parts = raw.split()
+        toks = norm_name(raw).split()
+        if len(toks) < 2:
+            continue
+        ini = toks[0][0]
+        fam = toks[-1]
+        if len(fam) >= 3:
+            out.add(f"{ini} {fam}")
+        # 处理连字符复姓（如 Daniel Cohen-Or / D. Cohen-Or）
+        if raw_parts and "-" in raw_parts[-1]:
+            hf = norm_name(raw_parts[-1])
+            if hf and len(hf.replace(" ", "")) >= 4:
+                out.add(f"{ini} {hf}")
+    return out
+
+
+def expand_abbrev_from_block(name: str, authors_block: str) -> str | None:
+    """当作者名为首字母缩写（如 M. Gales / J. Yamagishi）时，尝试从论文首页作者文本免费还原全名。"""
+    if not authors_block or not is_abbrev_name(name):
+        return None
+    raw = re.sub(r"\(.*?\)", " ", name or "").strip()
+    raw_parts = raw.split()
+    toks = norm_name(raw).split()
+    if len(toks) < 2:
+        return None
+    ini = toks[0][0]
+    last_raw = raw_parts[-1].strip(".,;:")
+    if len(re.sub(r"[^A-Za-z]", "", last_raw)) < 3:
+        return None
+    # 在 authors_block 中查找「同首字母开头的完整名（>=2 字母）+ 可选中间名 + 相同姓氏」
+    last_pat = re.escape(last_raw).replace(r"\-", r"[\-\s]")
+    pat = re.compile(
+        rf"\b({ini.upper()}[a-zA-Z\u00C0-\u024F\-]{{1,20}}(?:\s+[A-Z]\.?(?:[a-zA-Z\-]{{1,15}})?){{0,2}}\s+{last_pat})\b"
+    )
+    # 先对 authors_block 做 NFKD 去重音备用匹配，同时保留原始大小写文本
+    m = pat.search(authors_block)
+    if not m:
+        asc = unicodedata.normalize("NFKD", authors_block).encode("ascii", "ignore").decode()
+        m = pat.search(asc)
+    if not m:
+        return None
+    cand = " ".join(m.group(1).split())
+    # 确保首词长度 >= 2（真的还原出了完整名字而非又配到缩写）
+    first_alpha = re.sub(r"[^A-Za-z]", "", cand.split()[0])
+    return cand if len(first_alpha) >= 2 else None
 
 
 def _lines(html: str) -> list[str]:
@@ -554,6 +650,215 @@ def _parse_sigir_academy(html: str) -> list[dict]:
     return out
 
 
+def _clean_wiki_person_title(title: str) -> str | None:
+    """清理维基词条标题为干净人名（去掉括号消歧后缀、拦截列表/机构/非人名页面）。"""
+    t = (title or "").strip()
+    if not t or ":" in t:
+        return None
+    if re.match(r"^(?:List|Lists|Index|Category|Outline|Fellows? of|IEEE |Royal Academy|Members? of)\b", t, re.I):
+        return None
+    # 去掉维基括号消歧后缀如 "Ali Abdi (engineer)"
+    t = re.sub(r"\s*\([^()]{1,60}\)\s*$", "", t).strip()
+    # 去掉常见贵族/荣誉前缀或尾缀
+    t = re.sub(r"^(?:Sir|Dame|Lord|Lady|Baron|Baroness|Professor|Prof\.|Dr\.)\s+", "", t, flags=re.I).strip()
+    t = re.sub(r",\s*(?:Baron|Baroness|Bt|Jr\.?|Sr\.?|CBE|OBE|MBE|KBE|FRS|FREng|FIEEE).*$", "", t, flags=re.I).strip()
+    if not _is_name(t):
+        return None
+    return t
+
+
+def _parse_wiki_cat_members(titles: list[str]) -> list[dict]:
+    out, seen = [], set()
+    for raw in titles or []:
+        nm = _clean_wiki_person_title(raw)
+        if not nm:
+            continue
+        k = norm_name(nm)
+        if k and k not in seen:
+            seen.add(k)
+            out.append({"name": nm, "affiliation": "", "year": None, "citation": ""})
+    return out
+
+
+def _parse_ieee_society_table(wikitext: str) -> list[dict]:
+    """解析 Wikipedia 'List of fellows of IEEE ... Society' 的 {| class="wikitable" 三列表格（Year || Fellow || Citation）。"""
+    out, seen = [], set()
+    for block in re.split(r"\n\|-[^\n]*\n", wikitext or ""):
+        cells = []
+        for ln in block.splitlines():
+            s = ln.strip()
+            if not s or s.startswith("!") or s.startswith("{|") or s.startswith("|}"):
+                continue
+            if s.startswith("|"):
+                s = s[1:]
+                for part in s.split("||"):
+                    cells.append(part.strip())
+        if len(cells) < 2:
+            continue
+        ym = re.search(r"\b(19\d{2}|20\d{2})\b", _clean_wiki_text(cells[0]))
+        yr = int(ym.group(1)) if ym else None
+        nm = _clean_wiki_text(cells[1])
+        nm = re.sub(r"\s*\([^()]{1,60}\)\s*$", "", nm).strip()
+        cit = _clean_wiki_text(cells[2])[:220] if len(cells) >= 3 else ""
+        if nm and _is_name(nm) and norm_name(nm) not in seen:
+            seen.add(norm_name(nm))
+            out.append({"name": nm, "affiliation": "", "year": yr, "citation": cit})
+    return out
+
+
+def _parse_iapr_html(html: str) -> list[dict]:
+    """解析 IAPR 官方按年 Fellow 页面：<h3>2026</h3> ... <p><strong>Name</strong> (Country)<br />For ...</p>。"""
+    out, seen = [], set()
+    year: int | None = None
+    tokens = re.findall(r"<h3[^>]*>.*?</h3>|<p[^>]*>.*?</p>", html or "", flags=re.S | re.I)
+    for tok in tokens:
+        if tok.lower().startswith("<h3"):
+            ym = re.search(r"\b(19\d{2}|20\d{2})\b", _strip_tags(tok))
+            if ym:
+                year = int(ym.group(1))
+            continue
+        sm = re.search(r"<strong[^>]*>(.*?)</strong>", tok, flags=re.S | re.I)
+        if not sm:
+            continue
+        nm = _strip_tags(sm.group(1)).strip()
+        if not nm or not _is_name(nm):
+            continue
+        plain = _strip_tags(tok)
+        aff = ""
+        m_aff = re.search(r"</strong>\s*\(([^()]{2,60})\)", tok, flags=re.S | re.I)
+        if m_aff:
+            aff = _strip_tags(m_aff.group(1))
+        cit = ""
+        m_br = re.split(r"<br\s*/?>", tok, maxsplit=1, flags=re.I)
+        if len(m_br) == 2:
+            cit = _strip_tags(m_br[1])[:220]
+        elif plain:
+            cit = plain[:220]
+        k = (norm_name(nm), year)
+        if k not in seen:
+            seen.add(k)
+            out.append({"name": nm, "affiliation": aff, "year": year, "citation": cit})
+    return out
+
+
+def _parse_godel_prize(wikitext: str) -> list[dict]:
+    """解析 Gödel Prize 维基获奖表格（支持多年联合获奖拆分）。"""
+    out, seen = [], set()
+    sec = wikitext[wikitext.find("== Recipients"):] if "== Recipients" in (wikitext or "") else (wikitext or "")
+    for block in re.split(r"\n\|-[^\n]*\n", sec):
+        cells = []
+        for ln in block.splitlines():
+            s = ln.strip()
+            if not s or s.startswith("!") or s.startswith("{|") or s.startswith("|}"):
+                continue
+            if s.startswith("|"):
+                s = s[1:]
+                for part in s.split("||"):
+                    cells.append(part.strip())
+        if len(cells) < 2:
+            continue
+        ym = re.search(r"\b(19\d{2}|20\d{2})\b", _clean_wiki_text(cells[0]))
+        if not ym:
+            continue
+        yr = int(ym.group(1))
+        names_cell = _clean_wiki_text(cells[1])
+        cit = _clean_wiki_text(cells[2])[:220] if len(cells) >= 3 else ""
+        # 拆分 "A, B, and C"
+        names_cell = re.sub(r"\s+and\s+", ", ", names_cell)
+        for raw_nm in re.split(r",|;", names_cell):
+            nm = raw_nm.strip()
+            if nm and _is_name(nm) and (norm_name(nm), yr) not in seen:
+                seen.add((norm_name(nm), yr))
+                out.append({"name": nm, "affiliation": "", "year": yr, "citation": cit})
+    return out
+
+
+def _parse_von_neumann(wikitext: str) -> list[dict]:
+    """解析 IEEE John von Neumann Medal 获奖清单：'* 2024: [[Christopher D. Manning]]'。"""
+    out, seen = [], set()
+    for ln in (wikitext or "").splitlines():
+        m = re.match(r"^\*\s*(19\d{2}|20\d{2})\s*[:\-–]\s*(.+)$", ln.strip())
+        if not m:
+            continue
+        yr = int(m.group(1))
+        rest = _clean_wiki_text(m.group(2))
+        rest = re.sub(r"\s+and\s+", ", ", rest)
+        for raw_nm in re.split(r",|;", rest):
+            nm = re.sub(r"\s*\([^()]{1,60}\)\s*$", "", raw_nm).strip()
+            if nm and _is_name(nm) and (norm_name(nm), yr) not in seen:
+                seen.add((norm_name(nm), yr))
+                out.append({"name": nm, "affiliation": "", "year": yr, "citation": ""})
+    return out
+
+
+def _parse_imu_abacus(wikitext: str) -> list[dict]:
+    """解析 IMU Abacus Medal (原 Nevanlinna Prize) 获奖表格。"""
+    out, seen = [], set()
+    sec = wikitext[wikitext.find("== Laureates"):] if "== Laureates" in (wikitext or "") else (wikitext or "")
+    for block in re.split(r"\n\|-[^\n]*\n", sec):
+        cells = []
+        for ln in block.splitlines():
+            s = ln.strip()
+            if not s or s.startswith("!") or s.startswith("{|") or s.startswith("|}"):
+                continue
+            if s.startswith("|"):
+                s = s[1:]
+                for part in s.split("||"):
+                    cells.append(part.strip())
+        if len(cells) < 2:
+            continue
+        ym = re.search(r"\b(19\d{2}|20\d{2})\b", _clean_wiki_text(cells[0]))
+        if not ym:
+            continue
+        yr = int(ym.group(1))
+        nm = _clean_wiki_text(cells[1])
+        nm = re.sub(r"\s*\([^()]{1,60}\)\s*$", "", nm).strip()
+        cit = _clean_wiki_text(cells[2])[:220] if len(cells) >= 3 else ""
+        if nm and _is_name(nm) and (norm_name(nm), yr) not in seen:
+            seen.add((norm_name(nm), yr))
+            out.append({"name": nm, "affiliation": "", "year": yr, "citation": cit})
+    return out
+
+
+async def _fetch_wiki_category(net: Net, cmtitle: str, max_pages: int = 12) -> list[str]:
+    """翻页读取 Wikipedia 分类下的全部主命名空间词条标题。"""
+    out: list[str] = []
+    cmcontinue = None
+    for _ in range(max_pages):
+        params = {"action": "query", "list": "categorymembers", "cmtitle": cmtitle,
+                  "cmnamespace": "0", "cmlimit": "500", "format": "json", "formatversion": "2"}
+        if cmcontinue:
+            params["cmcontinue"] = cmcontinue
+        r = await net.fetch("https://en.wikipedia.org/w/api.php", params=params, kind="json",
+                            max_tries=3, per_try_timeout=25.0, total_timeout=90.0)
+        d = r.data if isinstance(r.data, dict) else {}
+        members = ((d.get("query") or {}).get("categorymembers") or [])
+        out.extend(m.get("title", "") for m in members if m.get("title"))
+        cmcontinue = ((d.get("continue") or {}).get("cmcontinue"))
+        if not cmcontinue:
+            break
+    return out
+
+
+async def _fetch_ieee_combo(net: Net) -> list[dict]:
+    """合并 Wikipedia IEEE Computer Society / Computational Intelligence Society 表格与 Category:Fellows_of_the_IEEE。"""
+    by_norm: dict[str, dict] = {}
+    for pg in ("List_of_fellows_of_IEEE_Computer_Society", "List_of_fellows_of_IEEE_Computational_Intelligence_Society"):
+        u = f"https://en.wikipedia.org/w/api.php?action=parse&page={pg}&prop=wikitext&format=json&formatversion=2"
+        r = await net.fetch(u, kind="json", max_tries=3, per_try_timeout=25.0, total_timeout=90.0)
+        wt = (((r.data or {}).get("parse") or {}).get("wikitext")) if isinstance(r.data, dict) else ""
+        for e in _parse_ieee_society_table(wt or ""):
+            k = norm_name(e["name"])
+            if k and k not in by_norm:
+                by_norm[k] = e
+    cat_titles = await _fetch_wiki_category(net, "Category:Fellows_of_the_IEEE", max_pages=12)
+    for e in _parse_wiki_cat_members(cat_titles):
+        k = norm_name(e["name"])
+        if k and k not in by_norm:
+            by_norm[k] = e
+    return list(by_norm.values())
+
+
 def _parse_source(title: str, data) -> list[dict]:
     if title == "图灵奖":
         wt = ((data.get("parse") or {}).get("wikitext") if isinstance(data, dict) else None) or ""
@@ -581,6 +886,17 @@ def _parse_source(title: str, data) -> list[dict]:
         return _parse_ijcai_excellence(data)
     if title == "SIGIR Academy":
         return _parse_sigir_academy(data)
+    if title == "IAPR Fellow":
+        return _parse_iapr_html(data)
+    if title == "哥德尔奖":
+        wt = ((data.get("parse") or {}).get("wikitext") if isinstance(data, dict) else None) or ""
+        return _parse_godel_prize(wt) if wt else []
+    if title == "IEEE 冯·诺依曼奖":
+        wt = ((data.get("parse") or {}).get("wikitext") if isinstance(data, dict) else None) or ""
+        return _parse_von_neumann(wt) if wt else []
+    if title == "IMU 算盘奖":
+        wt = ((data.get("parse") or {}).get("wikitext") if isinstance(data, dict) else None) or ""
+        return _parse_imu_abacus(wt) if wt else []
     return []
 
 
@@ -597,13 +913,21 @@ async def build_lists(net: Net, refresh: bool = False) -> dict:
                     continue
             except (json.JSONDecodeError, OSError):
                 pass
-        r = await net.fetch(fetch_url, kind=kind, max_tries=3, per_try_timeout=25.0, total_timeout=90.0)
-        if not r.data:
-            res[title] = {"title": title, "source": display_url, "status": r.status, "entries": []}
-            continue
-        entries = _parse_source(title, r.data)
-        res[title] = {"title": title, "source": display_url, "fetched": time.strftime("%Y-%m-%d"), "entries": entries}
-        if entries:
+        if kind == "ieee_combo":
+            entries = await _fetch_ieee_combo(net)
+            res[title] = {"title": title, "source": display_url, "fetched": time.strftime("%Y-%m-%d"), "entries": entries}
+        elif kind == "wiki_cat":
+            titles = await _fetch_wiki_category(net, fetch_url, max_pages=6)
+            entries = _parse_wiki_cat_members(titles)
+            res[title] = {"title": title, "source": display_url, "fetched": time.strftime("%Y-%m-%d"), "entries": entries}
+        else:
+            r = await net.fetch(fetch_url, kind=kind, max_tries=3, per_try_timeout=25.0, total_timeout=90.0)
+            if not r.data:
+                res[title] = {"title": title, "source": display_url, "status": r.status, "entries": []}
+                continue
+            entries = _parse_source(title, r.data)
+            res[title] = {"title": title, "source": display_url, "fetched": time.strftime("%Y-%m-%d"), "entries": entries}
+        if res[title].get("entries"):
             f.write_text(json.dumps(res[title], ensure_ascii=False, indent=1), encoding="utf-8")
     return res
 
@@ -612,12 +936,16 @@ class PrestigeIndex:
     def __init__(self, lists: dict):
         self.lists = lists
         self.idx: dict[str, list[dict]] = {}
+        self.abbrev_idx: dict[str, list[dict]] = {}
         for title, L in lists.items():
             for e in L.get("entries", []):
+                rec = e | {"list": title, "source": L["source"]}
                 for k in name_keys(e["name"], e.get("aliases")):
-                    self.idx.setdefault(k, []).append(e | {"list": title, "source": L["source"]})
+                    self.idx.setdefault(k, []).append(rec)
+                for ak in abbrev_keys(e["name"], e.get("aliases")):
+                    self.abbrev_idx.setdefault(ak, []).append(rec)
 
-    def match(self, name: str) -> list[dict]:
+    def match(self, name: str, *, allow_abbrev: bool = True, max_abbrev_hits: int = 3) -> list[dict]:
         hits, seen = [], set()
         for k in name_keys(name):
             for e in self.idx.get(k, []):
@@ -625,6 +953,23 @@ class PrestigeIndex:
                 if key not in seen:
                     seen.add(key)
                     hits.append(e)
+        if hits or not allow_abbrev or not is_abbrev_name(name):
+            return hits
+        # 二级缩写检索（如 M. Gales / S. Young / D. Povey / K. Livescu）：
+        # 先按人名去重统计候选人数，候选超过 max_abbrev_hits（如 J. Wang / L. Chen 等大姓缩写）不触发以防误报。
+        cand_by_person: dict[str, list[dict]] = {}
+        for ak in abbrev_keys(name):
+            for e in self.abbrev_idx.get(ak, []):
+                pk = norm_name(e["name"])
+                cand_by_person.setdefault(pk, []).append(e)
+        if not cand_by_person or len(cand_by_person) > max_abbrev_hits:
+            return []
+        for entries in cand_by_person.values():
+            for e in entries:
+                key = (e["list"], e["name"], e.get("year"))
+                if key not in seen:
+                    seen.add(key)
+                    hits.append(e | {"abbrev_match": True})
         return hits
 
     def stats(self) -> dict:

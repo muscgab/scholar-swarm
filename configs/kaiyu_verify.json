@@ -1,0 +1,44 @@
+{
+ "run_name": "kaiyu-verify",
+ "teacher": {
+  "name": "俞凯",
+  "name_en": "Kai Yu",
+  "affiliation": "上海交通大学",
+  "note": "验证运行：沿用 ask-1217-064148 由总控选定的 3 篇代表作，便于与旧代码结果对比"
+ },
+ "representative_papers": [
+  {
+   "id": "arXiv:2410.06885",
+   "short": "F5-TTS",
+   "title": "F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching",
+   "match_patterns": [
+    "F5\\-TTS:\\ A\\ Fairytaler\\ that\\ Fakes\\ Fluent\\ and\\ Faithful\\ Speech\\ with\\ Flow\\ Matching",
+    "F5\\-TTS",
+    "A\\ Fairytaler\\ that\\ Fakes\\ Fluent\\ and\\ Faithful"
+   ],
+   "selection_note": "确认代表作；高被引流匹配TTS方法。"
+  },
+  {
+   "id": "DOI:10.1016/j.csl.2009.04.001",
+   "short": "Hidden Information State",
+   "title": "The Hidden Information State model: A practical framework for POMDP-based spoken dialogue management",
+   "match_patterns": [
+    "The\\ Hidden\\ Information\\ State\\ model:\\ A\\ practical\\ framework\\ for\\ POMDP\\-based\\ spoken\\ dialogue\\ management",
+    "Hidden\\ Information\\ State",
+    "A\\ practical\\ framework\\ for\\ POMDP\\-based\\ spoken\\ dialogue"
+   ],
+   "selection_note": "确认代表作；末位作者的POMDP对话管理方法。"
+  },
+  {
+   "id": "DOI:10.1109/taslp.2016.2602884",
+   "short": "Very Deep CNN",
+   "title": "Very Deep Convolutional Neural Networks for Noise Robust Speech Recognition",
+   "match_patterns": [
+    "Very\\ Deep\\ Convolutional\\ Neural\\ Networks\\ for\\ Noise\\ Robust\\ Speech\\ Recognition",
+    "Very\\ Deep\\ CNN",
+    "Very\\ Deep\\ Convolutional\\ Neural\\ Networks\\ for"
+   ],
+   "selection_note": "确认代表作；末位作者，噪声鲁棒语音识别方法。"
+  }
+ ]
+}

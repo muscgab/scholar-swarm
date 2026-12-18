@@ -5,14 +5,15 @@
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import json
 import re
 import unicodedata
 import time
 import uuid
 
-from .locate import Doc
-from .prestige import PrestigeIndex, norm_name
+from .locate import Doc, relocate_by_sentences
+from .prestige import PrestigeIndex, expand_abbrev_from_block, norm_name
 
 LABELS = {
     "adoption": "直接采用其方法",
@@ -22,7 +23,7 @@ LABELS = {
     "baseline": "作为对比基准",
     "background": "背景性或并列提及",
     "negative": "负面评价或指出局限",
-    "unclear": "证据不足、无法判断",
+    "unclear": "信息不足，无法判断",
 }
 POSITIVE = {"adoption", "extension", "positive_eval"}
 STRENGTH = {"extension": 4, "adoption": 3, "positive_eval": 3, "data_reuse": 2, "baseline": 1,
@@ -52,22 +53,22 @@ def _short(s, n=90):
 
 # ---------------------------------------------------------------- 超时与失控保险（记录）
 
-FUSE_KIND_ZH = {"steps": "步数", "wallclock": "墙钟", "repeat": "重复调用", "cap": "次数", "timeout": "超时"}
+FUSE_KIND_ZH = {"steps": "轮数上限", "wallclock": "运行时间上限", "repeat": "防重复保护", "cap": "次数上限", "timeout": "超时"}
 
 
 def record_fuse(b, scope: str, who: str, kind: str, detail: str) -> dict:
-    """保险触发记录：写进 board.notes["fuses"]（报告“局限”展示），并记一条决策（Console 可见）。
+    """保护机制触发记录：写进 board.notes["fuses"]（报告“局限”展示），并记一条决策（Console 可见）。
     scope：agent / paper / run / web_search；kind：steps / wallclock / repeat / cap / timeout。"""
     rec = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "t": round(time.time() - b.t0, 1), "scope": scope, "who": who,
            "kind": kind, "detail": detail}
     b.notes.setdefault("fuses", []).append(rec)
-    b.decision_trace(who if who in b.agents else "commander", f"保险触发（{FUSE_KIND_ZH.get(kind, kind)}）", detail,
+    b.decision_trace(who if who in b.agents else "commander", f"保护机制（{FUSE_KIND_ZH.get(kind, kind)}）", detail,
                      {"scope": scope, "kind": kind, "fuse": True})
     return rec
 
 
 def cfg_num(cfg: dict, key: str, default: float | None, *aliases: str) -> float | None:
-    """读保险配置：按 key 与兼容别名查找；缺省用 default；显式设为 null 或 0 表示不设这道保险。"""
+    """读保护上限配置：按 key 与兼容别名查找；缺省用 default；显式设为 null 或 0 表示不设限制。"""
     for k in (key, *aliases):
         if k in cfg:
             v = cfg[k]
@@ -76,10 +77,10 @@ def cfg_num(cfg: dict, key: str, default: float | None, *aliases: str) -> float 
 
 
 def llm_failed(b, who: str, err: Exception | str, scope: str = "agent"):
-    """模型调用重试后仍失败：写入保险记录与决策追踪，便于报告与 Console 透明追溯。"""
+    """模型调用重试后仍失败：写入超时/保护记录与决策追踪，便于报告与 Console 透明追溯。"""
     e = str(err)
     is_to = ("超时" in e or "Timeout" in e or "timeout" in e)
-    detail = f"模型调用超时，重试后仍失败：{e[:160]}" if is_to else f"模型调用失败（重试耗尽，触发规则兜底）：{e[:160]}"
+    detail = f"模型调用超时，重试后仍失败：{e[:160]}" if is_to else f"模型调用失败（重试耗尽，改用备选方案）：{e[:160]}"
     record_fuse(b, scope, who, "timeout", detail)
 
 
@@ -272,7 +273,28 @@ WEB_VERIFY_TOOL_SYS = """你是身份核验官，负责通过多轮网页检索�
 - 只能依据本次搜索结果摘要、已抓取网页正文或已给出的官方名单条目，严禁使用记忆编造头衔或链接。
 - 同名不同人极常见：必须对照论文单位、合作者或研究方向确认是同一人，对不上就判 no/unknown 且 titles 留空。
 - 提交的每个头衔都必须提供对应的 source_url（必须是搜索结果 URL、已抓网页 URL 或名单来源 URL）与逐字摘自该来源原文的 evidence 片段（英文或中文原句）。
+- 不要把普通学会会员资格（如 IEEE Member、IEEE Senior Member、ACM Member、ACM Senior Member、CCF 会员/高级会员）当作学术荣誉头衔提交；若同时具备其他实质学术荣誉（如院士、国际学会 Fellow、知名青年学者奖、杰出/冠名教授）则正常提交实质荣誉。
 - 每次调用工具都必须在 why 里写一句中文理由。"""
+
+
+_PLAIN_MEMBERSHIP_RE = re.compile(
+    r"^(?:ieee|acm|ccf|aaai|acl|isca|iapr|aaas)\s+(?:student\s+|graduate\s+student\s+|life\s+|senior\s+)?member\b"
+    r"|^(?:ieee|acm|ccf|aaai|acl|isca)\s*(?:普通会员|高级会员|学生会员|会员)\s*$"
+    r"|非\s*fellow|非\s*会士|not\s+a\s+fellow|non[\-\s]?fellow",
+    re.I,
+)
+
+
+def is_plain_membership_title(title: str) -> bool:
+    """精确拦截普通学会会员（IEEE/ACM/CCF Member & Senior Member）与自否定项，保留其他实质学术荣誉与冠名教职。"""
+    s = re.sub(r"\s+", " ", (title or "").strip())
+    if not s:
+        return True
+    # 明确包含高级别荣誉词且不含自否定说明时直接放行
+    if not re.search(r"非\s*fellow|非\s*会士|not\s+a\s+fellow|non[\-\s]?fellow", s, re.I):
+        if re.search(r"\b(?:fellow|distinguished|laureate|academician|medal|prize|award|professor|professorship|academy)\b|院士|会士|教授|奖", s, re.I):
+            return False
+    return bool(_PLAIN_MEMBERSHIP_RE.search(s))
 
 
 def _squash(t: str) -> str:
@@ -285,12 +307,7 @@ def _vtool(name, desc, props, req):
             "parameters": {"type": "object", "properties": props, "required": req + ["why"]}}}
 
 
-VERIFIER_TOOLS = [
-    _vtool("web_search", "网页搜索作者主页、机构或学术头衔（单人最多 3 次）",
-           {"query": {"type": "string", "description": "检索词，如 'Name Affiliation Fellow' 或 'Name 院士'"}}, ["query"]),
-    _vtool("web_fetch", "抓取指定公开网页正文以核查头衔与单位（仅限搜索结果、作者主页、名单来源或已抓页面中的链接，不限次数）",
-           {"url": {"type": "string", "description": "要抓取的 http/https 链接"}}, ["url"]),
-    _vtool("submit_verification", "提交身份与头衔核验结论", {
+VERIFIER_SUBMIT_TOOL = _vtool("submit_verification", "提交身份与头衔核验结论", {
         "same_person": {"type": "string", "enum": ["yes", "likely", "no", "unknown"],
                         "description": "核实到的头衔归属与施引论文作者是否为同一人"},
         "titles": {
@@ -308,22 +325,45 @@ VERIFIER_TOOLS = [
             },
         },
         "reason": {"type": "string", "description": "不超过 80 字的中文核验理由"},
-    }, ["same_person", "titles", "reason"]),
+    }, ["same_person", "titles", "reason"])
+
+
+VERIFIER_TOOLS = [
+    _vtool("web_search", "网页搜索作者主页、机构或学术头衔（单人最多 3 次）",
+           {"query": {"type": "string", "description": "检索词，如 'Name Affiliation Fellow' 或 'Name 院士'"}}, ["query"]),
+    _vtool("web_fetch", "抓取指定公开网页正文以核查头衔与单位（仅限搜索结果、作者主页、名单来源或已抓页面中的链接，不限次数）",
+           {"url": {"type": "string", "description": "要抓取的 http/https 链接"}}, ["url"]),
+    VERIFIER_SUBMIT_TOOL,
 ]
 
 
+VERDICT_ZH = {"confirmed": "确认头衔", "likely": "大概率同一人", "web": "网页核实头衔", "no_title": "未见头衔",
+              "unknown": "无法确认同一人", "not_confirmed": "不是同一人", "search_failed": "联网核查失败"}
+
+_V_AID: contextvars.ContextVar[str | None] = contextvars.ContextVar("verifier_aid", default=None)
+
+
 class Verifier:
+    """头衔核查：id="verifier" 是代码调度节点（缓存、去重、名单比对、分配）；
+    需要调模型或联网的核查，为每个被核查的人生成一个 Verifier 智能体子节点（verifier-N），独立会话。"""
     id = "verifier"
+
+    @property
+    def aid(self) -> str:
+        """当前核查任务所属的节点：在子节点任务内为 verifier-N，否则为调度节点。"""
+        return _V_AID.get() or self.id
 
     def __init__(self, llm, board, index: PrestigeIndex, s2_authors: dict, thresholds: dict,
                  search=None, web_cap: int | None = None, fetcher=None, cfg: dict | None = None):
         self.llm, self.board, self.index, self.s2, self.th = llm, board, index, s2_authors, thresholds
         self.cfg = cfg or {}
         self.cache: dict[str, dict] = {}
+        self.name_cache: dict[str, dict] = {}  # 双键复用缓存：已核实头衔的学者按规范化姓名索引，避免 S2 拆档不同 authorId 重复重搜
         self.inflight: dict[str, asyncio.Future] = {}  # 同一人正在核验时，并发请求共用这一次（不重复搜索、不重复调用模型）
         self.failed: dict[str, dict] = {}  # 网页搜索/核验失败的人：{"res", "attempts", "final"}；不进 cache，下次遇到再试（最多 2 次）
         self._tasks: set[asyncio.Task] = set()
         self.active = 0
+        self.n_child = self.n_done = self.n_cached = 0  # 子节点编号、已核查人数、缓存命中次数（调度节点显示）
         # 网页搜索与抓取：web_cap 是整次运行失控保险，per_person_search_cap 默认 3 次；web_fetch 不设硬次数但受死机保险限制
         self.search, self.web_cap, self.web_used = search, web_cap, 0
         self.fetcher = fetcher
@@ -352,14 +392,14 @@ class Verifier:
             if not self.cap_hit:
                 self.cap_hit = True
                 record_fuse(self.board, "web_search", self.id, "cap",
-                            f"本次运行网页搜索已达 {int(self.web_cap)} 次（失控保险），之后的作者不再搜索，记为“未能核验”")
+                            f"本次运行网页搜索已达 {int(self.web_cap)} 次上限，之后的作者不再搜索，记为“未能核查”")
             self.stats["skipped_cap"] += 1
-            rec.update(status="skipped", reason=f"达到网页搜索失控保险（{int(self.web_cap)} 次）")
+            rec.update(status="skipped", reason=f"达到网页搜索上限（{int(self.web_cap)} 次）")
             self.board.notes.setdefault("web_search", []).append(rec)
             return None, rec
         self.web_used += 1
-        self.board.status(self.id, "working", f"网页搜索 {person_name}")
-        self.board.msg(self.id, "gateway", "request", f"网页搜索：{query}")
+        self.board.status(self.aid, "working", f"网页搜索 {person_name}")
+        self.board.msg(self.aid, "gateway", "request", f"网页搜索：{query}")
         try:
             results = await self.search(query, purpose)
             if results is None:
@@ -371,7 +411,7 @@ class Verifier:
             self.stats["failed"] += 1
             rec.update(status="failed", reason=reason)
             self.board.notes.setdefault("web_search", []).append(rec)
-            self.board.decision_trace(self.id, "网页搜索失败", f"{person_name}：{reason}", {"query": query})
+            self.board.decision_trace(self.aid, "网页搜索失败", f"{person_name}：{reason}", {"query": query})
             return None, rec
         rec["n"] = len(results)
         self.board.notes.setdefault("web_search", []).append(rec)
@@ -389,8 +429,8 @@ class Verifier:
         if url in self.page_cache:
             self.fetch_stats["cached"] += 1
             return self.page_cache[url]
-        self.board.status(self.id, "working", f"抓取网页核查 {person_name}")
-        self.board.msg(self.id, "gateway", "request", f"抓取网页：{_short(url, 70)}")
+        self.board.status(self.aid, "working", f"抓取网页核查 {person_name}")
+        self.board.msg(self.aid, "gateway", "request", f"抓取网页：{_short(url, 70)}")
         r = await self.fetcher(url)
         if r.get("ok"):
             self.fetch_stats["ok"] += 1
@@ -407,8 +447,9 @@ class Verifier:
             return None
         if not (pre["flag"] or list_unknown):
             return None
-        wall = cfg_num(self.cfg, "verifier_wallclock_s", 180)
+        wall = cfg_num(self.cfg, "verifier_wallclock_s", 240)
         t0 = time.monotonic()
+        deadline = (t0 + wall) if wall else None
         state: dict = {"recs": [], "fetched_urls": {}, "snippet_urls": {}, "allowed_urls": set(),
                        "search_used": 0, "search_failed_all": True, "any_search_attempted": False, "cap_hit": False,
                        "fused": None}
@@ -420,17 +461,22 @@ class Verifier:
                 state["allowed_urls"].add(h["source"])
 
         try:
-            out = await asyncio.wait_for(self._multi_turn_steps(pre, paper, doc, role, state, list_unknown=list_unknown),
-                                         timeout=wall)
+            # 外层预留 +35s 缓冲，确保触发软截止收尾轮时模型有时间调用 submit_verification 交出已有证据
+            hard_timeout = (wall + 35.0) if wall else None
+            out = await asyncio.wait_for(
+                self._multi_turn_steps(pre, paper, doc, role, state, list_unknown=list_unknown, deadline=deadline),
+                timeout=hard_timeout,
+            )
             return out
         except asyncio.TimeoutError:
             used = time.monotonic() - t0
-            detail = f"核验 {pre['name']} 累计耗时 {used:.0f} s，超过墙钟保险 {wall:.0f} s 仍未提交"
-            record_fuse(self.board, "agent", self.id, "wallclock", detail)
-            self.board.say(self.id, f"保险触发：{detail}，收尾返回。")
-            return {"titles": [], "failed": f"墙钟保险触发（{used:.0f} s）", "fuse": "wallclock"}
+            detail = f"核查 {pre['name']} 累计耗时 {used:.0f} s，超过单人限时 {wall:.0f} s 仍未完成"
+            record_fuse(self.board, "agent", self.aid, "wallclock", detail)
+            self.board.say(self.aid, f"达到限时保护：{detail}，收尾返回。")
+            return {"titles": [], "failed": f"超过限时保护（{used:.0f} s）", "fuse": "wallclock"}
 
-    async def _multi_turn_steps(self, pre: dict, paper: dict, doc, role: str, state: dict, *, list_unknown: bool) -> dict:
+    async def _multi_turn_steps(self, pre: dict, paper: dict, doc, role: str, state: dict, *,
+                                list_unknown: bool, deadline: float | None = None) -> dict:
         b = self.board
         max_turns = int(cfg_num(self.cfg, "verifier_fuse_steps", 20) or 20)
         hint_n = cfg_num(self.cfg, "tool_repeat_hint", 3)
@@ -440,7 +486,9 @@ class Verifier:
         fetched_ts = time.strftime("%Y-%m-%d %H:%M")
 
         hit_txt = "\n".join(
-            f"- {h['list']}（{h.get('year')}）：{h['name']}，{h.get('affiliation') or '名单未给机构'} | {h.get('source')}"
+            f"- {h['list']}（{h.get('year')}）：{h['name']}，{h.get('affiliation') or '名单未给机构'}"
+            + ("（首字母缩写候选）" if h.get("abbrev_match") else "")
+            + f" | {h.get('source')}"
             for h in (pre.get("list_hits") or [])
         )
         mode_hint = (
@@ -449,9 +497,10 @@ class Verifier:
             if list_unknown else
             "该作者未命中本地官方头衔名单，但 h 指数或总被引达到高声望门槛；请通过网页搜索与抓取个人主页/奖项页，核查其是否拥有权威学术头衔。"
         )
+        full_hint = f"（正文作者栏还原全名：{pre['expanded_name']}）" if pre.get("expanded_name") else ""
         user = (f"{mode_hint}\n\n"
                 f"施引论文：{paper.get('title')}（{paper.get('year') or '年份未知'}，{paper.get('venue') or '渠道未知'}）\n"
-                f"待核验作者：{pre['name']}（作者序位：{role}）\n"
+                f"待核验作者：{pre['name']}{full_hint}（作者序位：{role}）\n"
                 f"施引论文作者与单位文本：{(doc.authors_block if doc else '') or '（未取得）'}\n"
                 f"S2/OpenAlex 档案单位：{pre['affiliations'] or '（空）'}；h={pre['h']}；被引={pre['cites']}"
                 + (f"；档案主页：{pre['homepage']}" if pre.get("homepage") else "")
@@ -461,23 +510,36 @@ class Verifier:
         seen: dict[str, int] = {}
 
         for step in range(1, max_turns + 1):
-            force = step == max_turns
-            call_msgs = msgs + ([{"role": "user", "content": "你已经连续调用了很多次工具仍未提交，请立即依据已查到的原文调用 submit_verification 提交结论。"}] if force else [])
-            b.status(self.id, "thinking", f"核验 {pre['name']}（第 {step} 步）")
+            rem = (deadline - time.monotonic()) if deadline is not None else 9999.0
+            has_evidence = bool(state["fetched_urls"] or state["snippet_urls"])
+            soft_closing = (step == max_turns) or (rem <= 35.0 and (step >= 2 or has_evidence))
+            if soft_closing:
+                close_note = (
+                    "单人核查即将达到时限或步数上限，现在不再允许继续搜索或抓取网页。"
+                    "请立即依据目前已经查到的原文/摘要调用 submit_verification 提交结论，切勿遗漏已确认的高含金量头衔。"
+                )
+                call_msgs = msgs + [{"role": "user", "content": close_note}]
+                step_tools = [VERIFIER_SUBMIT_TOOL]
+            else:
+                call_msgs = msgs
+                step_tools = VERIFIER_TOOLS
+            b.status(self.aid, "thinking", f"核验 {pre['name']}（{'收尾提交' if soft_closing else f'第 {step} 步'}）")
             try:
-                m = await self.llm.chat(call_msgs, agent=self.id, role="verifier", session=session_id,
-                                        tools=VERIFIER_TOOLS, max_tokens=5000)
+                m = await self.llm.chat(call_msgs, agent=self.aid, role="verifier", session=session_id,
+                                        tools=step_tools, max_tokens=5000)
             except RuntimeError as e:
-                llm_failed(b, self.id, e, scope="web_search")
+                llm_failed(b, self.aid, e, scope="web_search")
                 return {"titles": [], "failed": f"网页核验模型调用失败（{str(e)[:80]}）"}
             am = {"role": "assistant", "content": m.get("content") or ""}
             if m.get("reasoning_content"):
                 am["reasoning_content"] = m["reasoning_content"]
-                b.thought(self.id, m["reasoning_content"])
+                b.thought(self.aid, m["reasoning_content"])
             if m.get("tool_calls"):
                 am["tool_calls"] = m["tool_calls"]
             msgs.append(am)
             if not m.get("tool_calls"):
+                if soft_closing:
+                    break
                 msgs.append({"role": "user", "content": "请调用工具继续核验，或立即调用 submit_verification 提交最终结论。"})
                 continue
 
@@ -506,7 +568,7 @@ class Verifier:
                     continue
                 why = args.get("why") or ""
                 if why:
-                    b.say(self.id, f"[{pre['name']}] {why}")
+                    b.say(self.aid, f"[{pre['name']}] {why}")
 
                 if tname == "web_search":
                     q = (args.get("query") or "").strip()
@@ -572,13 +634,13 @@ class Verifier:
             if submitted is not None:
                 return self._validate_submission(submitted, pre, state, fetched_ts)
             if repeat:
-                record_fuse(b, "agent", self.id, "repeat", repeat)
-                b.say(self.id, f"保险触发：{repeat}，结束核验。")
+                record_fuse(b, "agent", self.aid, "repeat", repeat)
+                b.say(self.aid, f"保险触发：{repeat}，结束核验。")
                 return {"titles": [], "failed": repeat, "fuse": "repeat"}
 
         detail = f"核验 {pre['name']} 连续 {max_turns} 步仍未提交（{FUSE_NOTE}）"
-        record_fuse(b, "agent", self.id, "steps", detail)
-        b.say(self.id, f"保险触发：{detail}。")
+        record_fuse(b, "agent", self.aid, "steps", detail)
+        b.say(self.aid, f"保险触发：{detail}。")
         return {"titles": [], "failed": detail, "fuse": "steps"}
 
     def _validate_submission(self, sub: dict, pre: dict, state: dict, fetched_ts: str) -> dict:
@@ -601,6 +663,9 @@ class Verifier:
                 src_u = (t.get("source_url") or "").strip()
                 ev = (t.get("evidence") or "").strip()
                 if not t_name or not src_u or not ev:
+                    dropped += 1
+                    continue
+                if is_plain_membership_title(t_name):
                     dropped += 1
                     continue
                 if any(_squash(x["title"]) == _squash(t_name) for x in titles):
@@ -644,28 +709,59 @@ class Verifier:
         return {"titles": titles, "same_person": sp, "reason": reason,
                 "fetched_n": len(state["fetched_urls"]), "search_n": state["search_used"]}
 
-    def prescreen(self, author: dict) -> dict:
+    def prescreen(self, author: dict, authors_block: str = "") -> dict:
         name = author.get("name") or ""
         meta = self.s2.get(author.get("authorId") or "", {})
-        hits = self.index.match(name)
+        expanded = expand_abbrev_from_block(name, authors_block) if authors_block else None
+        hits = self.index.match(expanded, allow_abbrev=False) if expanded else []
+        if not hits:
+            hits = self.index.match(name)
         flag = (meta.get("hIndex") or 0) >= self.th["h_index"] or (meta.get("citationCount") or 0) >= self.th["citations"]
-        return {"name": name, "authorId": author.get("authorId"), "list_hits": hits, "flag": flag,
+        return {"name": name, "expanded_name": expanded, "authorId": author.get("authorId"), "list_hits": hits, "flag": flag,
                 "h": meta.get("hIndex"), "cites": meta.get("citationCount"),
                 "affiliations": meta.get("affiliations") or [], "homepage": meta.get("homepage") or None}
 
+    def _reuse_name_cache(self, pre: dict) -> dict | None:
+        """双键缓存复用：若同名学者此前已在其他 S2 authorId 下确认拥有头衔且单位不冲突，直接复用避免重搜超时。"""
+        for cand_name in (pre.get("expanded_name"), pre.get("name")):
+            nk = norm_name(cand_name or "")
+            if not nk or nk not in self.name_cache:
+                continue
+            prev = self.name_cache[nk]
+            if not prev.get("titles") or prev.get("verdict") not in ("confirmed", "likely", "web"):
+                continue
+            # 单位兼容性检查：若两边都给出了单位且完全无共同词，不贸然复用（防同名不同人）
+            aff_cur = {w for s in (pre.get("affiliations") or []) for w in re.findall(r"[a-z]{3,}", s.lower())}
+            aff_prev = {w for s in ((prev.get("pre") or {}).get("affiliations") or []) for w in re.findall(r"[a-z]{3,}", s.lower())}
+            stop_aff = {"university", "institute", "college", "school", "department", "lab", "laboratory", "research", "technology", "science", "china", "national"}
+            aff_cur -= stop_aff
+            aff_prev -= stop_aff
+            if aff_cur and aff_prev and not (aff_cur & aff_prev):
+                continue
+            return prev
+        return None
+
     async def verify(self, author: dict, paper: dict, doc: Doc | None, requester: str, *, allow_web: bool = True) -> dict:
         key = author.get("authorId") or norm_name(author.get("name"))
-        pre = self.prescreen(author)
+        pre = self.prescreen(author, (doc.authors_block if doc else "") or "")
         names = [a.get("name") for a in paper.get("authors") or []]
         pos = names.index(author.get("name")) if author.get("name") in names else -1
         role = "唯一作者" if len(names) == 1 else ("第一作者" if pos == 0 else ("末位作者" if pos == len(names) - 1 else "中间作者"))
         self.board.msg(requester, self.id, "request", f"请核验 {pre['name']}" + ("（深度核验）" if allow_web else "（名单核验）"))
         cached = self.cache.get(key)
+        if not cached:
+            reused = self._reuse_name_cache(pre)
+            if reused:
+                cached = dict(reused, name=pre["name"], pre=pre)
+                self.cache[key] = cached
+                self.board.persons[key] = cached
         if cached:
             # 缓存升级：此前在过滤论文中仅做了本地轻量核验，现在在正向论文中遇到且具备联网深查价值 → 升级重查
             needs_upgrade = (allow_web and not cached.get("_web_done")
                              and (pre["flag"] or (pre["list_hits"] and cached.get("verdict") == "unknown")))
             if not needs_upgrade:
+                self.n_cached += 1
+                self._hub_status()
                 res = cached | {"role": role}
                 self.board.msg(self.id, requester, "reply", f"{pre['name']}：{_short(res['summary'], 70)}（缓存）",
                                full=f"{pre['name']}：{res['summary']}（缓存）")
@@ -696,18 +792,55 @@ class Verifier:
 
         task.add_done_callback(_cleanup)
         res = await asyncio.shield(task)  # 请求方被取消时立即穿透 CancelledError，但不连带取消共用这次核验的其他请求方
-        self.board.msg(self.id, requester, "reply", f"{pre['name']}：{_short(res['summary'], 70)}", full=f"{pre['name']}：{res['summary']}")
+        self.board.msg(res.get("_by") or self.id, requester, "reply", f"{pre['name']}：{_short(res['summary'], 70)}", full=f"{pre['name']}：{res['summary']}")
         return res | {"role": role}
+
+    def _needs_agent(self, pre: dict, allow_web: bool) -> bool:
+        """要调模型或联网才生成子节点；纯代码就能判定的（名单未命中且不联网/未达门槛）在调度节点上直接完成。"""
+        if pre["list_hits"]:
+            return True
+        return bool(allow_web and pre["flag"] and (self.search or (self.fetcher and pre.get("homepage"))))
+
+    def _hub_status(self):
+        parts = [f"核查中 {self.active} 人"] if self.active else []
+        parts.append(f"已核查 {self.n_done} 人")
+        if self.n_cached:
+            parts.append(f"缓存命中 {self.n_cached} 次")
+        self.board.status(self.id, "working" if self.active else "idle", " · ".join(parts))
 
     async def _check(self, key: str, pre: dict, paper: dict, doc: Doc | None, role: str, *, allow_web: bool = True) -> dict:
         self.active += 1
-        self.board.status(self.id, "working", f"核验 {pre['name']}" + (f"（并行 {self.active} 人）" if self.active > 1 else ""))
+        cid, token = None, None
+        if self._needs_agent(pre, allow_web):
+            self.n_child += 1
+            cid = f"verifier-{self.n_child}"
+            mode = "深度核查（可联网）" if allow_web else "名单核查"
+            self.board.spawn(cid, "verifier", f"核查 {_short(pre['name'], 24)}", parent=self.id,
+                             info={"person": pre["name"], "paper": paper.get("title"), "mode": mode,
+                                   "list_hits": [h.get("list") for h in pre.get("list_hits") or []],
+                                   "h": pre.get("h"), "cites": pre.get("cites"),
+                                   "desc": "头衔核查智能体：只负责这一位学者，比对官方名单，必要时联网搜索并核实主页正文"})
+            self.board.msg(self.id, cid, "dispatch", f"核查 {pre['name']}（{mode}）")
+            self.board.status(cid, "working", f"核查 {pre['name']}")
+            token = _V_AID.set(cid)
+        self._hub_status()
+        res = None
         try:
-            return await self._check_inner(key, pre, paper, doc, role, allow_web=allow_web)
+            res = await self._check_inner(key, pre, paper, doc, role, allow_web=allow_web)
+            return res
         finally:
+            if token is not None:
+                _V_AID.reset(token)
+            if cid:
+                v = (res or {}).get("verdict")
+                failed = res is None or v == "search_failed" or bool((res or {}).get("llm_error"))
+                self.board.status(cid, "failed" if failed else "done",
+                                  VERDICT_ZH.get(v, v or "未完成") if res else "未完成")
+                if res:
+                    res["_by"] = cid
             self.active -= 1
-            if self.active == 0:
-                self.board.status(self.id, "idle", "")
+            self.n_done += 1
+            self._hub_status()
 
     async def _check_inner(self, key: str, pre: dict, paper: dict, doc: Doc | None, role: str, *, allow_web: bool = True) -> dict:
         if not pre["list_hits"]:
@@ -718,7 +851,7 @@ class Verifier:
                        "_web_done": not pre["flag"]}
                 self.cache[key] = res
                 self.board.persons[key] = res
-                self.board.write(self.id, "persons", f"{pre['name']}：{res['verdict']}")
+                self.board.write(self.aid, "persons", f"{pre['name']}：{res['verdict']}")
                 return res
             web = await self.web_check(pre, paper, doc, role, list_unknown=False)
             if web and web.get("failed"):  # 搜索失败 / 达到保险：和“未达门槛”“没找到头衔”分开记
@@ -728,7 +861,7 @@ class Verifier:
                 prev = self.failed.get(key) or {"attempts": 0}
                 self.failed[key] = {"res": res, "attempts": prev["attempts"] + 1, "final": bool(web.get("final"))}
                 self.board.persons[key] = res
-                self.board.write(self.id, "persons", f"{pre['name']}：search_failed")
+                self.board.write(self.aid, "persons", f"{pre['name']}：search_failed")
                 return res
             if web and web["titles"]:
                 label = "、".join(f"{t['title']} {t['year'] or ''}".strip() for t in web["titles"])
@@ -741,21 +874,26 @@ class Verifier:
                            + ("疑似高声望，但无头衔来源，不能作为头衔证据" if pre["flag"] else "未达疑似门槛") + tail)
                 res = {"name": pre["name"], "verdict": "no_title", "titles": [], "summary": summary, "pre": pre, "_web_done": True}
         else:
-            hit_txt = "\n".join(f"- {h['list']}（{h.get('year')}）：{h['name']}，{h.get('affiliation') or '名单未给机构'}" for h in pre["list_hits"])
-            user = (f"施引论文：{paper.get('title')}\n作者：{pre['name']}（作者序位：{role}）\n"
+            hit_txt = "\n".join(
+                f"- {h['list']}（{h.get('year')}）：{h['name']}，{h.get('affiliation') or '名单未给机构'}"
+                + ("（首字母缩写候选，请严格核对单位与方向）" if h.get("abbrev_match") else "")
+                for h in pre["list_hits"]
+            )
+            full_hint = f"（正文作者栏还原全名：{pre['expanded_name']}）" if pre.get("expanded_name") else ""
+            user = (f"施引论文：{paper.get('title')}\n作者：{pre['name']}{full_hint}（作者序位：{role}）\n"
                     f"施引论文作者与单位文本：{(doc.authors_block if doc else '') or '（未取得）'}\n"
                     f"S2 档案单位：{pre['affiliations'] or '（空）'}；h={pre['h']}；被引={pre['cites']}\n名单条目：\n{hit_txt}")
             try:
-                j = await self.llm.json_call(VERIFY_SYS, user, agent=self.id, role="verifier", thinking=True, max_tokens=3000)
+                j = await self.llm.json_call(VERIFY_SYS, user, agent=self.aid, role="verifier", thinking=True, max_tokens=3000)
             except RuntimeError as e:
-                llm_failed(self.board, self.id, e)
+                llm_failed(self.board, self.aid, e)
                 res = {"name": pre["name"], "verdict": "unknown", "titles": [], "pre": pre, "llm_error": str(e)[:160],
                        "_web_done": False,
                        "summary": f"名单同名，但核验调用失败（{str(e)[:80]}），未能确认是否同一人"}
                 prev = self.failed.get(key) or {"attempts": 0}
                 self.failed[key] = {"res": res, "attempts": prev["attempts"] + 1, "final": False}
                 self.board.persons[key] = res
-                self.board.write(self.id, "persons", f"{pre['name']}：unknown")
+                self.board.write(self.aid, "persons", f"{pre['name']}：unknown")
                 return res
             sp = j.get("same_person", "unknown")
             # 若名单命中但单轮因信息不足判 unknown，且允许联网 → 启动多轮网页补查作者单位做消歧
@@ -784,8 +922,13 @@ class Verifier:
             res = {"name": pre["name"], "verdict": verdict, "titles": titles, "summary": summary, "pre": pre,
                    "_web_done": bool(allow_web or verdict != "unknown")}
         self.cache[key] = res
+        if res.get("titles") and res.get("verdict") in ("confirmed", "likely", "web"):
+            for cand_name in (pre.get("name"), pre.get("expanded_name")):
+                nk = norm_name(cand_name or "")
+                if nk:
+                    self.name_cache[nk] = res
         self.board.persons[key] = res
-        self.board.write(self.id, "persons", f"{pre['name']}：{res['verdict']}")
+        self.board.write(self.aid, "persons", f"{pre['name']}：{res['verdict']}")
         return res
 
 
@@ -855,9 +998,18 @@ def doc_tool(b, aid: str, d: Doc | None, name: str, args: dict, why: str) -> str
     return None
 
 
+def analyst_node(ctx, item: dict, tri: dict) -> tuple[str, dict]:
+    """分析员节点的标签与信息（排队时预先生成节点与开工时生成共用）。"""
+    p = item["citingPaper"]
+    return _short(p.get("title"), 60), {"paper": p.get("title"), "year": p.get("year"), "venue": p.get("venue"),
+                                         "arxiv": (p.get("externalIds") or {}).get("ArXiv"), "triage": tri,
+                                         "pick_reason": item.get("_pick_reason"), "target": ctx.target["short"]}
+
+
 class Analyst:
     def __init__(self, idx: int, ctx, paper_item: dict, triage_res: dict):
         self.id = f"analyst-{idx:02d}"
+        self.defer_final = False  # True：提交结论后先标“等待核查与复核”，最终状态由调度方在复核结束后设定
         self.parent = getattr(ctx, "paperlead", "paperlead")
         self.ctx = ctx
         self.item = paper_item
@@ -879,9 +1031,9 @@ class Analyst:
         """保险触发：结论记为“无法判断”，注明触发原因。"""
         if not self.finding:
             self.finding = {"label": "unclear", "quote": "", "occurrence": "", "confidence": "low", "fuse": kind,
-                            "rationale": f"无法判断：{detail}（保险触发）"}
+                            "rationale": f"无法判断：{detail}（已达保护限制）"}
         record_fuse(self.b, "agent", self.id, kind, detail)
-        self.b.say(self.id, f"保险触发：{detail}，结论记为“无法判断”。")
+        self.b.say(self.id, f"达到保护限制：{detail}，结论记为“无法判断”。")
 
     async def _exec(self, name, args) -> str:
         why = args.get("why") or ""
@@ -897,8 +1049,8 @@ class Analyst:
             au = next((a for a in self.p.get("authors") or [] if norm_name(a.get("name")) == norm_name(nm)), None)
             if not au:
                 return f"{nm} 不在这篇施引论文的作者列表中。"
-            self.b.status(self.id, "waiting", f"等待核验 {nm}")
-            self.b.decision_trace(self.id, "身份核验", why, {"name": nm})
+            self.b.status(self.id, "waiting", f"等待核查 {nm}")
+            self.b.decision_trace(self.id, "学者头衔核查", why, {"name": nm})
             r = await self.ctx.verifier.verify(au, self.p, d, self.id, allow_web=True)
             self.b.status(self.id, "working", "继续分析")
             return json.dumps({"核验结论": r["verdict"], "头衔": r["titles"], "作者序位": r["role"], "说明": r["summary"]}, ensure_ascii=False)
@@ -906,18 +1058,17 @@ class Analyst:
 
     async def run(self):
         b, p = self.b, self.p
-        b.spawn(self.id, "analyst", _short(p.get("title"), 60), parent=self.parent,
-                info={"paper": p.get("title"), "year": p.get("year"), "venue": p.get("venue"),
-                      "arxiv": (p.get("externalIds") or {}).get("ArXiv"), "triage": self.tri,
-                      "pick_reason": self.item.get("_pick_reason"), "target": self.ctx.target["short"]})
-        b.msg(self.parent, self.id, "dispatch", self.item.get("_pick_reason") or "深读")
-        b.status(self.id, "waiting", "排队下载全文")
+        if self.id not in b.agents:  # 排队阶段已由调度方生成节点（收在“排队中”里）时不重复生成
+            label, info = analyst_node(self.ctx, self.item, self.tri)
+            b.spawn(self.id, "analyst", label, parent=self.parent, info=info)
+        b.msg(self.parent, self.id, "dispatch", self.item.get("_pick_reason") or "精读")
+        b.status(self.id, "working", "取全文")
         self.doc, src_note = await self.ctx.get_doc(self.p)
         fused = getattr(self.ctx, "fused", None)
-        if fused and fused():  # 代表作或整次运行的墙钟保险已触发：不再开始新的深读
+        if fused and fused():  # 代表作或整次运行的时长上限已到：不再开始新的精读
             self.finding = {"label": "unclear", "quote": "", "occurrence": "", "confidence": "low", "fuse": "wallclock",
-                            "rationale": "未深读：代表作或整次运行的墙钟保险已触发，停止派发新任务", "skipped_by_fuse": True}
-            b.status(self.id, "filtered", "保险触发，未深读")
+                            "rationale": "未精读：代表作或整次调研已达时长上限，停止分配新任务", "skipped_by_fuse": True}
+            b.status(self.id, "filtered", "已达时限，跳过精读")
             return self._finish()
         if not self.doc:
             b.say(self.id, "拿不到可读全文，只能标记为“缺原文，用途未知”。")
@@ -927,6 +1078,10 @@ class Analyst:
             return self._finish()
         t = self.ctx.target
         self.loc = self.ctx.locate(self.doc)
+        if not self.loc["occurrences"]:  # 与初筛一致：定位器没找到时用 S2 引用原句反查
+            s2_kept, _ = clean_contexts(self.item.get("contexts") or [])
+            if s2_kept:
+                relocate_by_sentences(self.doc, self.loc, s2_kept)
         occ = self.loc["occurrences"]
         b.status(self.id, "working", f"定位到 {len(occ)} 处引用")
         b.say(self.id, f"读的是 {self.doc.version}；找到 {len(occ)} 处，分布在：" + "；".join(dict.fromkeys(o["section"] for o in occ))[:120] if occ else "全文里没找到引用标记，改用全文搜索。")
@@ -953,7 +1108,7 @@ class Analyst:
             await asyncio.wait_for(self._steps(), timeout=left)
         except asyncio.TimeoutError:
             used = self.work_secs + time.monotonic() - t0
-            self._fuse("wallclock", f"累计工作 {used:.0f} s，超过墙钟保险 {wall:.0f} s 仍未提交")
+            self._fuse("wallclock", f"累计工作 {used:.0f} s，超过限时 {wall:.0f} s 仍未提交")
         finally:
             self.work_secs += time.monotonic() - t0
 
@@ -1035,7 +1190,7 @@ class Analyst:
         """回应红队质询：可以继续读原文，直到重新提交（只受失控保险约束）。"""
         self.finding = None
         self.msgs.append({"role": "user", "content": f"红队审计官质询：{challenge}\n请据理回应：可以补读原文后坚持、修改或降级结论，然后重新调用 submit_finding。"})
-        self.b.status(self.id, "working", "回应红队质询")
+        self.b.status(self.id, "working", "回应复核质疑")
         await self._loop()
         return self.finding
 
@@ -1050,7 +1205,7 @@ class Analyst:
             if hit:
                 occ = {"occ": "relocated", "kind": "relocated", "para": hit["i"], "section": hit["section"] or "（未识别章节）",
                        "sentence": f["quote"], "paragraph": hit["text"]}
-                self.b.decision_trace(self.id, "位置校正", "短引不在所报位置，按原文重新定位", {"para": hit["i"]})
+                self.b.decision_trace(self.id, "位置校正", "原文摘录不在所报位置，已按原文重新定位", {"para": hit["i"]})
         draft = {"paper_id": p.get("paperId"), "title": p.get("title"), "year": p.get("year"), "venue": p.get("venue"),
                  "authors": [a.get("name") for a in p.get("authors") or []], "arxiv": (p.get("externalIds") or {}).get("ArXiv"),
                  "doi": (p.get("externalIds") or {}).get("DOI"), "version": self.doc.version if self.doc else None,
@@ -1060,7 +1215,10 @@ class Analyst:
                  "analyst": self.id, "self_cite": self.item.get("_self"), "pick_reason": self.item.get("_pick_reason")}
         self.b.drafts[self.id] = draft
         self.b.write(self.id, "drafts", f"{LABELS[f['label']]}：{_short(p.get('title'), 40)}")
-        self.b.status(self.id, "done" if f["label"] in ISSUABLE else "filtered", LABELS[f["label"]])
+        if self.defer_final:
+            self.b.status(self.id, "waiting", f"已提交（{LABELS[f['label']]}），等待核查与复核")
+        else:
+            self.b.status(self.id, "done" if f["label"] in ISSUABLE else "filtered", LABELS[f["label"]])
         return draft
 
 
@@ -1126,12 +1284,12 @@ class Auditor:
 
     def _fuse_verdict(self, draft: dict, case_id: str, kind: str, detail: str) -> dict:
         record_fuse(self.ctx.board, "agent", case_id, kind, detail)
-        self.ctx.board.say(case_id, f"保险触发：{detail}，按“证据不足”交 Commander 裁决。")
+        self.ctx.board.say(case_id, f"达到保护限制：{detail}，交总控决定。")
         return {"verdict": "need_more", "final_label": draft["finding"]["label"],
-                "reason": f"审计保险触发（{FUSE_KIND_ZH.get(kind, kind)}）：{detail}", "request": "", "fuse": kind}
+                "reason": f"复核达到保护限制（{FUSE_KIND_ZH.get(kind, kind)}）：{detail}", "request": "", "fuse": kind}
 
     async def llm_audit(self, draft, analyst, case_id: str, state: dict) -> dict:
-        """一轮审查：带单案墙钟保险、步数保险、重复调用保险与多工具混排支持。不吞 asyncio.CancelledError。"""
+        """一轮复核：带单篇超时、轮数上限、防重复保护与多工具混排支持。不吞 asyncio.CancelledError。"""
         cfg = self.ctx.cfg
         wall = cfg_num(cfg, "auditor_wallclock_s", 600, "auditor_fuse_wallclock_s")
         work_secs = float(state.get("work_secs") or 0.0)
@@ -1143,7 +1301,7 @@ class Auditor:
             return await asyncio.wait_for(self._audit_steps(draft, analyst, case_id, state), timeout=left)
         except asyncio.TimeoutError:
             used = work_secs + time.monotonic() - t0
-            return self._fuse_verdict(draft, case_id, "wallclock", f"单案累计审计 {used:.0f} s，超过墙钟保险 {wall:.0f} s 仍未提交")
+            return self._fuse_verdict(draft, case_id, "wallclock", f"单篇累计复核 {used:.0f} s，超过限时 {wall:.0f} s 仍未提交")
         finally:
             state["work_secs"] = work_secs + time.monotonic() - t0
 
@@ -1162,13 +1320,13 @@ class Auditor:
         for step in range(1, max_turns + 1):
             force = step == max_turns
             msgs = state["msgs"] + ([{"role": "user", "content": "你已经连续调用了很多次工具仍未提交，请根据已读到的原文调用 submit_verdict 提交。"}] if force else [])
-            b.status(case_id, "thinking", "独立审查" if step == 1 else f"核查原文（第 {step} 步）")
+            b.status(case_id, "thinking", "独立复核" if step == 1 else f"核查原文（第 {step} 步）")
             try:
                 m = await self.ctx.llm.chat(msgs, agent=case_id, role="auditor", session=state["session"], tools=AUDIT_TOOLS, max_tokens=8000)
             except RuntimeError as e:
                 llm_failed(b, case_id, e)
                 return {"verdict": "need_more", "final_label": draft["finding"]["label"],
-                        "reason": f"审计调用失败（{str(e)[:80]}），交 Commander 裁决", "request": "", "llm_error": True}
+                        "reason": f"复核调用失败（{str(e)[:80]}），交总控决定", "request": "", "llm_error": True}
             am = {"role": "assistant", "content": m.get("content") or ""}
             if m.get("reasoning_content"):
                 am["reasoning_content"] = m["reasoning_content"]
@@ -1236,10 +1394,10 @@ class Auditor:
         if q:
             out["evidence_verified"] = bool(d and quote_in_text(q, d.full_text + "\n" + "\n".join(p["text"] for p in d.paras)))
             if not out["evidence_verified"]:
-                out["reason"] += "（审计给的原文依据未能逐字核对）"
+                out["reason"] += "（复核附上的原文依据未能逐字对上）"
         elif out["verdict"] in ("downgrade", "reject"):
             out["evidence_verified"] = False
-            out["reason"] += "（审计未给原文依据）"
+            out["reason"] += "（复核未附原文依据）"
         return out
 
     async def review(self, analyst: Analyst, draft: dict) -> dict:
@@ -1247,18 +1405,18 @@ class Auditor:
         f = draft["finding"]
         cid = "auditor-" + analyst.id.split("-")[1]
         active = self._active_set()
-        b.spawn(cid, "auditor_case", f"审计 · {analyst.id}", parent="redteam",
-                info={"desc": "独立审计智能体：可以自己读原文核查，但看不到分析员的推理", "paper": draft["title"],
+        b.spawn(cid, "auditor_case", f"复核 · #{analyst.id.split('-')[1]}", parent="redteam",
+                info={"desc": "独立复核员：看不到分析员的推理过程，自己翻原文核实结论是否成立", "paper": draft["title"],
                       "target": self.ctx.target["short"]})
         active.add(cid)
-        b.status("redteam", "working", f"在审 {len(active)} 案")
-        b.msg("redteam", cid, "dispatch", f"审 {analyst.id} 的结论")
+        b.status("redteam", "working", f"正在复核 {len(active)} 篇")
+        b.msg("redteam", cid, "dispatch", f"复核 {analyst.id} 的结论")
 
         def _sub(fd, dr):
             loc = dr.get("location") or {}
-            return f"{LABELS[fd['label']]}：短引“{fd.get('quote') or ''}”（{loc.get('section') or '位置未知'}，段落 #{loc.get('para')}）"
+            return f"{LABELS[fd['label']]}：原文摘录“{fd.get('quote') or ''}”（{loc.get('section') or '位置未知'}，段落 #{loc.get('para')}）"
         b.msg(analyst.id, cid, "submit", f"{LABELS[f['label']]}：{_short(f.get('quote'), 80)}", full=_sub(f, draft))
-        b.status(cid, "working", "逐字核对短引")
+        b.status(cid, "working", "逐字核对原文摘录")
         history = []
         state: dict = {}
         try:
@@ -1266,33 +1424,32 @@ class Auditor:
                 fused = getattr(self.ctx, "fused", None)
                 if fused and fused():
                     verdict = {"verdict": "need_more", "final_label": f["label"],
-                               "reason": "代表作或整次运行的墙钟保险已触发，终止审计并交 Commander 裁决",
+                               "reason": "代表作或整次调研已达时长上限，结束复核并交总控决定",
                                "request": "", "fuse": "wallclock"}
                     history.append({"round": rnd + 1, "label": f["label"], "quote": f.get("quote"), **verdict, "deterministic": []})
                     break
                 probs = self.deterministic(draft, analyst.doc)
                 if probs:
                     verdict = {"verdict": "need_more", "final_label": f["label"], "reason": "；".join(probs),
-                               "request": "请给出能在原文中逐字找到的短引，并注明引用位置编号"}
+                               "request": "请给出能在原文中逐字找到的原文摘录，并注明引用位置编号"}
                 else:
                     verdict = await self.llm_audit(draft, analyst, cid, state)
                 verdict["final_label"] = verdict.get("final_label") if verdict.get("final_label") in LABELS else f["label"]
                 if STRENGTH[verdict["final_label"]] > STRENGTH[f["label"]]:
-                    # 红队只防拔高：不允许把结论往上调；记为分歧，交 Commander 取保守结论或标存疑
                     verdict["upgrade_blocked"] = verdict["final_label"]
-                    verdict["reason"] = "（红队提出上调，按规则不予上调）" + verdict.get("reason", "")
+                    verdict["reason"] = "（复核员提出上调，按规则不予上调）" + verdict.get("reason", "")
                 history.append({"round": rnd + 1, "label": f["label"], "quote": f.get("quote"), **verdict, "deterministic": probs})
                 v = verdict.get("verdict")
                 if v == "pass" and verdict["final_label"] == f["label"]:
                     b.msg(cid, analyst.id, "verdict", f"通过：{_short(verdict.get('reason'), 70)}", full=f"通过：{verdict.get('reason', '')}")
                     break
                 if verdict.get("fuse") or verdict.get("llm_error"):
-                    b.msg(cid, analyst.id, "challenge", _short(verdict.get("reason") or "审计保险触发", 110), full=verdict.get("reason") or "")
+                    b.msg(cid, analyst.id, "challenge", _short(verdict.get("reason") or "复核达到保护限制", 110), full=verdict.get("reason") or "")
                     break
-                text = (f"{'驳回' if v == 'reject' else ('主张改为' if verdict.get('upgrade_blocked') else '降级为') + LABELS[verdict['final_label']] if v == 'downgrade' else '证据不足'}："
+                text = (f"{'未通过' if v == 'reject' else ('主张改为' if verdict.get('upgrade_blocked') else '下调为') + LABELS[verdict['final_label']] if v == 'downgrade' else '依据不足'}："
                         f"{verdict.get('reason', '')} {verdict.get('request', '')}").strip()
                 if verdict.get("evidence_quote"):
-                    text += f"\n审计依据（段落 #{verdict.get('evidence_para')}）：“{verdict['evidence_quote']}”"
+                    text += f"\n复核原文依据（段落 #{verdict.get('evidence_para')}）：“{verdict['evidence_quote']}”"
                 b.msg(cid, analyst.id, "challenge", _short(text, 110), full=text)
                 if rnd == 1:
                     break
@@ -1304,12 +1461,12 @@ class Auditor:
                 b.msg(analyst.id, cid, "rebuttal", f"{LABELS[f['label']]}：{_short(f.get('quote'), 70)}", full=_sub(f, draft))
                 if f.get("fuse") or f.get("llm_error"):
                     history.append({"round": rnd + 2, "label": f["label"], "quote": f.get("quote"), "verdict": "need_more",
-                                    "final_label": "unclear", "reason": f.get("rationale") or "分析员回应质询时触发保险或调用失败",
+                                    "final_label": "unclear", "reason": f.get("rationale") or "分析员回应质疑时超时或调用失败",
                                     "request": "", "deterministic": []})
                     break
         finally:
             active.discard(cid)
-            b.status("redteam", "working" if active else "idle", f"在审 {len(active)} 案" if active else "")
+            b.status("redteam", "working" if active else "idle", f"正在复核 {len(active)} 篇" if active else "")
         last = history[-1]
         agreed = last.get("verdict") == "pass" and last["final_label"] == f["label"]
         b.status(cid, "done" if agreed else "waiting", "通过" if agreed else "仍有分歧，上报")
@@ -1330,7 +1487,7 @@ async def commander_quota(llm, summary: dict, bounds: list[int], board=None) -> 
     except RuntimeError as e:
         if board is not None:
             llm_failed(board, "commander", e, scope="paper")
-        hi = summary.get("优先级>=60")
+        hi = summary.get("评分>=60") if "评分>=60" in summary else summary.get("优先级>=60")
         readable = summary.get("取到全文、可分析", summary.get("可取得全文"))
         base = hi if isinstance(hi, int) and hi > 0 else (readable if isinstance(readable, int) and readable > 0 else bounds[0])
         q = max(bounds[0], min(bounds[1], base))
@@ -1361,11 +1518,21 @@ async def commander_escalate(llm, dispute: dict, board=None) -> dict:
 
 async def commander_stop(llm, coverage: dict, board=None) -> dict:
     user = (f"当前覆盖与花费（不设花费上限，不要以省钱为由停止或减少深读）：{json.dumps(coverage, ensure_ascii=False)}\n"
-            "请决定是否停止本次调研。如果某篇代表作剩余可读、但未深读的论文里还有较多高优先级的，可以不停止，并在 extra 里给出该篇追加深读的篇数"
-            "（系统按分诊优先级从剩余论文中取）。同时列出需要写进报告的未知事项。"
-            "输出 {\"stop\": true/false, \"reason\": \"不超过 80 字中文，引用表中数字\", \"extra\": {\"代表作简称\": 篇数}, \"unknowns\": [\"…\"]}")
+            "请决定是否结束本次调研。调研目标：尽可能多地找到给代表作高度认可的引用者，尤其是有头衔的知名学者；"
+            "有效引用只有五类：采用、扩展、正面评价、复用数据、作为对比基准（前三类价值更高）；"
+            "背景性或并列提及、负面评价、信息不足的论文即使作者是知名学者也不会收录，追加它们找不到 credit。\n"
+            "按预期收益决定，不要只因为还有剩余就全部追加，也不要只看分数档：逐篇对照剩余论文的初筛类型分布、优先级分档、"
+            "作者撞头衔名单与高被引的篇数，“各轮收效”里已做轮次的实际产出（收录率、核心正向数、新出现的头衔学者数），"
+            "以及“首轮随机抽查收效”（随机抽的低分论文深读后实际收录了多少，是判断低分段值不值得读的直接证据）。"
+            "预期收益明显下降的可以停止，或只追加其中一部分。\n"
+            "追加时给出篇数与选取方式：priority（按初筛评分从高到低）、vip_first（作者疑似知名学者且初筛属有效引用的优先）、"
+            "positive_first（初筛判为采用/扩展/正面评价的优先）；vip_first 只会先取“作者疑似知名学者且初筛属五类有效引用”的篇数，其余疑似知名学者的论文大多读了也不会收录。同时列出需要写进报告的未知事项。\n"
+            "输出 {\"stop\": true/false, \"analysis\": \"不超过 160 字中文，逐篇说明剩余论文的预期收益与已做轮次的收效，引用表中数字\", "
+            "\"reason\": \"不超过 80 字中文结论\", \"extra\": {\"代表作简称\": {\"n\": 篇数, \"focus\": \"priority|vip_first|positive_first\"}}, "
+            "\"unknowns\": [\"…\"]}")
     try:
-        return await llm.json_call(CMD_SYS, user, agent="commander", role="commander", thinking=True, max_tokens=2500)
+        # 信息变多后推理更长：实测 2500 会被截断（finish=length）后重试，调到 4000
+        return await llm.json_call(CMD_SYS, user, agent="commander", role="commander", thinking=True, max_tokens=4000)
     except RuntimeError as e:
         if board is not None:
             llm_failed(board, "commander", e, scope="run")
@@ -1381,10 +1548,16 @@ ECO_LABELS = {
     "third_party_adoption": "第三方项目采用/复现",
     "third_party_extension": "第三方扩展/集成应用",
     "benchmark_or_collection": "榜单/综述仓库收录",
+    "industry_product": "产业：产品或服务集成",
+    "industry_adoption": "产业：企业技术采用",
+    "platform_hosting": "产业：平台官方托管",
     "unrelated_collision": "同名撞车或无关项目",
     "unclear": "证据不足、无法确认",
 }
 ECO_STRENGTH = {
+    "industry_product": 4,
+    "industry_adoption": 3,
+    "platform_hosting": 2,
     "third_party_extension": 4,
     "third_party_adoption": 3,
     "official_repo": 2,
@@ -1392,7 +1565,9 @@ ECO_STRENGTH = {
     "unrelated_collision": 0,
     "unclear": 0,
 }
-ECO_ISSUABLE = {"official_repo", "third_party_adoption", "third_party_extension", "benchmark_or_collection"}
+ECO_ISSUABLE = {"official_repo", "third_party_adoption", "third_party_extension", "benchmark_or_collection",
+                "industry_product", "industry_adoption", "platform_hosting"}
+ECO_INDUSTRY = {"industry_product", "industry_adoption", "platform_hosting"}
 
 
 def eco_weaker(a: str, b: str) -> str:
@@ -1405,6 +1580,10 @@ ECO_RULES = """生态核查判定口径（必须严格遵守）：
 - third_party_extension：第三方在目标论文方法或代码基础上做了明确扩展、改进或二开产品化。
 - benchmark_or_collection：仅在 Awesome 列表、论文汇总仓库、榜单或教程中收录/提及，未见代码采用。
 - unrelated_collision：仅仅缩写/关键词重名，实际上是别的论文、别的工具或无关项目（例如把 Google 的同名数据集误匹配给目标论文）。
+- industry_product：某公司在**自己的**产品页、开发文档或服务说明里写明产品/服务使用或集成了目标论文的方法或模型。
+- industry_adoption：某公司在**自己的**技术博客、技术报告或工程文档里明确说明采用了目标论文的方法或模型。
+- platform_hosting：云平台或模型平台（如云厂商模型库、模型市场）**官方**上架了目标论文的模型（页面属于该平台本身）。
+- 产业类结论的 quote 必须逐字摘自该公司或平台自己域名下的页面；新闻报道、第三方转述、个人博客只能当线索，不能单独构成产业结论（只有这些时提交 unclear）。
 - unclear：README 与网页信息不足以确认是否与目标论文有关。
 严禁拔高：不能把作者官方仓说成第三方采用；不能把 Awesome 列表说成采用；不能把关键词撞车的无关仓库归入生态；quote 必须逐字摘自已读到的 README、网页正文或搜索摘要。"""
 
@@ -1416,6 +1595,15 @@ ECO_ANALYST_SYS = f"""你是生态调研分析员（EcoAnalyst），负责深入
 - 如需核查仓库 README 里的关联项目或外部生态，可调用 read_readme、web_fetch（限允许链接）或 web_search（单实例最多 2 次）。
 - 每次调用工具必须在 why 中用一句中文写清理由。
 - 最后必须调用 submit_eco_finding 提交结论。"""
+
+
+ECO_INDUSTRY_SYS = f"""你是产业生态调研分析员（EcoAnalyst · 产业线），负责查明目标论文在产业界的真实落地：公司产品或服务集成、企业技术采用、云/模型平台官方托管。
+{ECO_RULES}
+工作方式：
+- 用 web_search 找公司产品页、开发文档、技术博客、云平台模型页中明确提到目标论文方法名或模型名的页面，再用 web_fetch 打开原页核对。
+- 必须核对页面确实指向目标论文（方法名、论文标题、作者或 arXiv 链接），排除同名撞车；只在新闻或第三方文章里出现的，不能算产业结论。
+- 每次调用工具必须在 why 中用一句中文写清理由。
+- 最后调用 submit_eco_finding 提交一条最有代表性、证据最硬的产业结论；找不到可核实的公司或平台自有页面时提交 unclear。"""
 
 
 ECO_ANALYST_TOOLS = [
@@ -1480,8 +1668,12 @@ class EcoAnalyst:
     """挂在 EcoScout 下的生态深挖智能体：核实单个高星仓库或做综合生态深查。"""
 
     def __init__(self, aid: str, parent: str, ctx, repo: dict | None = None, *,
-                 fallback_repos: list[dict] | None = None, hf_models: list[dict] | None = None):
+                 fallback_repos: list[dict] | None = None, hf_models: list[dict] | None = None,
+                 mode: str = "open_source", hf_extra: dict | None = None):
         self.id = aid
+        self.mode = mode  # open_source：开源仓库核查；industry：产业生态（产品/企业采用/平台托管）
+        self.hf_extra = hf_extra or {}
+        self.search_cap = int(cfg_num(ctx.cfg, "eco_industry_search_cap", 6) or 6) if mode == "industry" else 2
         self.parent = parent
         self.ctx = ctx
         self.repo = repo  # 单仓模式下的仓库 dict；None 表示无高星时的综合生态模式
@@ -1506,9 +1698,9 @@ class EcoAnalyst:
             proj = (self.repo or {}).get("name") or f"{self.ctx.target['short']} 生态汇总"
             url = (self.repo or {}).get("url") or ""
             self.finding = {"label": "unclear", "repo_or_project": proj, "source_url": url, "quote": "",
-                            "confidence": "low", "fuse": kind, "rationale": f"无法确认：{detail}（保险触发）"}
+                            "confidence": "low", "fuse": kind, "rationale": f"无法确认：{detail}（已达保护限制）"}
         record_fuse(self.b, "agent", self.id, kind, detail)
-        self.b.say(self.id, f"保险触发：{detail}，结论记为“证据不足”。")
+        self.b.say(self.id, f"达到保护限制：{detail}，结论记为“无法确认”。")
 
     async def _read_repo(self, full_name: str, default_branch: str | None = None) -> dict:
         fn = (full_name or "").strip().strip("/")
@@ -1561,8 +1753,8 @@ class EcoAnalyst:
             q = (args.get("query") or "").strip()
             if not q:
                 return "参数错误：query 不能为空。"
-            if self.search_used >= 2:
-                return "已达单生态分析员 web_search 上限（2 次），请基于已读材料调用 read_readme / web_fetch 或 submit_eco_finding。"
+            if self.search_used >= self.search_cap:
+                return f"已达本分析员 web_search 上限（{self.search_cap} 次），请基于已读材料调用 read_readme / web_fetch 或 submit_eco_finding。"
             if not getattr(self.ctx, "eco_search", None):
                 return "未配置网页搜索，请基于仓库 README 判断并提交。"
             self.search_used += 1
@@ -1579,27 +1771,41 @@ class EcoAnalyst:
                     self.allowed_urls.add(u)
                     self.corpus[u] = f"{r.get('title') or ''} {r.get('snippet') or ''}"
                 lines.append(f"[{i}] {r.get('title')}\n    URL: {u}\n    摘要: {r.get('snippet')}")
-            return f"搜索结果（共 {len(results)} 条，剩余搜索额度：{2 - self.search_used} 次）：\n" + "\n".join(lines)
+            return f"搜索结果（共 {len(results)} 条，剩余搜索额度：{self.search_cap - self.search_used} 次）：\n" + "\n".join(lines)
         return f"未知工具：{name}"
 
     async def run(self) -> dict:
         b = self.b
         t = self.ctx.target
-        title_lbl = (f"生态 · {self.repo['name']}" if self.repo else f"生态综合 · {t['short']}")
+        title_lbl = (f"产业生态 · {t['short']}" if self.mode == "industry"
+                     else (f"生态 · {self.repo['name']}" if self.repo else f"生态综合 · {t['short']}"))
         b.spawn(self.id, "eco_analyst", _short(title_lbl, 44), parent=self.parent,
-                info={"desc": "生态深挖智能体：核实仓库 README 与外部生态真实归属，排除同名撞车",
+                info={"desc": ("产业生态核查智能体：查公司产品页、技术博客、开发文档与平台模型页，只认公司或平台自有页面"
+                               if self.mode == "industry" else "开源生态核查智能体：核实仓库 README 与网页内容，排除同名无关项目"),
+                      "mode": self.mode,
                       "repo": (self.repo or {}).get("name"), "stars": (self.repo or {}).get("stars"),
                       "target": t["short"]})
-        b.msg(self.parent, self.id, "dispatch", f"核查 {(self.repo or {}).get('name') or (t['short'] + ' 综合生态')}")
+        b.msg(self.parent, self.id, "dispatch", f"核查 {(self.repo or {}).get('name') or (t['short'] + ' 开源生态')}")
         fused = getattr(self.ctx, "fused", None)
         if fused and fused():
             self.finding = {"label": "unclear", "repo_or_project": (self.repo or {}).get("name") or t["short"],
                             "source_url": (self.repo or {}).get("url") or "", "quote": "", "confidence": "low",
-                            "rationale": "墙钟保险已触发，未启动生态核查", "skipped_by_fuse": True}
-            b.status(self.id, "filtered", "保险触发，未核查")
+                            "rationale": "已达时长上限，未启动开源项目核查", "skipped_by_fuse": True}
+            b.status(self.id, "filtered", "已达时限，未核查")
             return self._finish()
 
-        if self.repo:
+        if self.mode == "industry":
+            hx = self.hf_extra
+            hf_lines = [f"- HF 模型 {m.get('id')}（downloads={m.get('downloads')}, likes={m.get('likes')}）" for m in self.hf_models[:6]]
+            user = (f"目标论文：{t['title']}（简称 {t['short']}，年份 {t.get('year')}）\n"
+                    f"目标论文作者：{', '.join((t.get('authors') or [])[:12])}\n"
+                    f"目标论文摘要：{t.get('summary') or '（无）'}\n\n"
+                    "Hugging Face 参考数据（只作线索，不能单独构成产业结论）：\n"
+                    + ("\n".join(hf_lines) if hf_lines else "（无相关模型）") + "\n"
+                    + (f"- 以 {hx.get('base_model')} 为基础模型派生的模型：{hx.get('derived_n')} 个\n" if hx.get("base_model") else "")
+                    + (f"- 名称含 {t['short']} 的 Spaces：{hx.get('spaces_n')} 个\n" if hx.get("spaces_n") is not None else "")
+                    + f"\n请用 web_search（最多 {self.search_cap} 次）与 web_fetch 查找公司或平台自有页面上的产业落地证据，核实后提交一条最有代表性的产业结论。")
+        elif self.repo:
             if self.repo.get("url"):
                 self.allowed_urls.add(self.repo["url"])
             if self.repo.get("homepage"):
@@ -1632,7 +1838,8 @@ class EcoAnalyst:
                     + ("\n".join(hf_lines) if hf_lines else "（Hugging Face 无候选模型）")
                     + "\n\n请核实后提交最具代表性的一条真实生态结论（若均无关或找不到，提交 unrelated_collision 或 unclear）。")
 
-        self.msgs = [{"role": "system", "content": ECO_ANALYST_SYS}, {"role": "user", "content": user}]
+        self.msgs = [{"role": "system", "content": ECO_INDUSTRY_SYS if self.mode == "industry" else ECO_ANALYST_SYS},
+                     {"role": "user", "content": user}]
         await self._loop()
         return self._finish()
 
@@ -1731,7 +1938,7 @@ class EcoAnalyst:
     async def respond(self, challenge: str):
         self.finding = None
         self.msgs.append({"role": "user", "content": f"生态红队审计官质询：{challenge}\n请补查或重核 README/网页后坚持、修改或降级结论，并重新调用 submit_eco_finding。"})
-        self.b.status(self.id, "working", "回应生态红队质询")
+        self.b.status(self.id, "working", "回应开源复核质疑")
         await self._loop()
         return self.finding
 
@@ -1743,6 +1950,7 @@ class EcoAnalyst:
             "target": self.ctx.target["short"],
             "eco_analyst": self.id,
             "repo": (self.repo or {}).get("name") or f["repo_or_project"],
+            "mode": self.mode,
             "stars": (self.repo or {}).get("stars"),
             "forks": (self.repo or {}).get("forks"),
             "url": f.get("source_url") or (self.repo or {}).get("url") or "",
@@ -1801,10 +2009,10 @@ class EcoAuditor:
         if q:
             out["evidence_verified"] = bool(full_txt and quote_in_text(q, full_txt))
             if not out["evidence_verified"]:
-                out["reason"] += "（生态审计依据未能逐字核对）"
+                out["reason"] += "（开源复核依据未能逐字核对）"
         elif out["verdict"] in ("downgrade", "reject"):
             out["evidence_verified"] = False
-            out["reason"] += "（生态审计未给原文依据）"
+            out["reason"] += "（开源复核未附原文依据）"
         return out
 
     async def llm_audit(self, draft: dict, eco_an: EcoAnalyst, case_id: str, state: dict) -> dict:
@@ -1819,10 +2027,10 @@ class EcoAuditor:
             return await asyncio.wait_for(self._audit_steps(draft, eco_an, case_id, state), timeout=left)
         except asyncio.TimeoutError:
             used = work_secs + time.monotonic() - t0
-            detail = f"生态审计累计耗时 {used:.0f} s，超过墙钟保险 {wall:.0f} s"
+            detail = f"开源复核累计耗时 {used:.0f} s，超过限时 {wall:.0f} s"
             record_fuse(self.ctx.board, "agent", case_id, "wallclock", detail)
             return {"verdict": "need_more", "final_label": draft["finding"]["label"],
-                    "reason": f"生态审计墙钟保险触发：{detail}", "request": "", "fuse": "wallclock"}
+                    "reason": f"开源复核超时：{detail}", "request": "", "fuse": "wallclock"}
         finally:
             state["work_secs"] = work_secs + time.monotonic() - t0
 
@@ -1845,14 +2053,14 @@ class EcoAuditor:
         for step in range(1, max_turns + 1):
             force = step == max_turns
             msgs = state["msgs"] + ([{"role": "user", "content": "已连续调用多轮工具，请立即调用 submit_verdict 提交结论。"}] if force else [])
-            b.status(case_id, "thinking", "生态独立审查" if step == 1 else f"复核生态原文（第 {step} 步）")
+            b.status(case_id, "thinking", "开源独立复核" if step == 1 else f"复核开源原文（第 {step} 步）")
             try:
                 m = await self.ctx.llm.chat(msgs, agent=case_id, role="eco_auditor", session=state["session"],
                                             tools=ECO_AUDIT_TOOLS, max_tokens=5000)
             except RuntimeError as e:
                 llm_failed(b, case_id, e)
                 return {"verdict": "need_more", "final_label": draft["finding"]["label"],
-                        "reason": f"生态审计调用失败（{str(e)[:80]}）", "request": "", "llm_error": True}
+                        "reason": f"开源复核调用失败（{str(e)[:80]}）", "request": "", "llm_error": True}
             am = {"role": "assistant", "content": m.get("content") or ""}
             if m.get("reasoning_content"):
                 am["reasoning_content"] = m["reasoning_content"]
@@ -1921,8 +2129,8 @@ class EcoAuditor:
             if repeat:
                 record_fuse(b, "agent", case_id, "repeat", repeat)
                 return {"verdict": "need_more", "final_label": draft["finding"]["label"],
-                        "reason": f"生态审计重复调用保险触发：{repeat}", "request": "", "fuse": "repeat"}
-        detail = f"生态审计连续 {max_turns} 步仍未提交"
+                        "reason": f"开源复核触发防重复保护：{repeat}", "request": "", "fuse": "repeat"}
+        detail = f"开源复核连续 {max_turns} 步仍未提交"
         record_fuse(b, "agent", case_id, "steps", detail)
         return {"verdict": "need_more", "final_label": draft["finding"]["label"],
                 "reason": detail, "request": "", "fuse": "steps"}
@@ -1932,15 +2140,15 @@ class EcoAuditor:
         f = draft["finding"]
         cid = f"eco-auditor-{seq_no:02d}"
         active = self._active_set()
-        b.spawn(cid, "eco_auditor_case", f"生态审计 · {eco_an.id}", parent="eco_redteam",
-                info={"desc": "独立生态审计智能体：复核仓库 README 与外部生态链接，拦截同名撞车与过度拔高",
+        b.spawn(cid, "eco_auditor_case", f"开源复核 · #{seq_no:02d}", parent="eco_redteam",
+                info={"desc": "独立开源复核员：核查仓库 README 与网页内容，排除同名无关项目和夸大表述",
                       "repo": draft["repo"], "target": self.ctx.target["short"]})
         active.add(cid)
-        b.status("eco_redteam", "working", f"在审 {len(active)} 案")
-        b.msg("eco_redteam", cid, "dispatch", f"审 {eco_an.id}：{draft['repo']}")
+        b.status("eco_redteam", "working", f"正在复核 {len(active)} 项")
+        b.msg("eco_redteam", cid, "dispatch", f"复核 {eco_an.id}：{draft['repo']}")
         b.msg(eco_an.id, cid, "submit", f"{ECO_LABELS[f['label']]}：{draft['repo']}",
-              full=f"{ECO_LABELS[f['label']]}（{draft['repo']}）：短引“{f.get('quote') or ''}”")
-        b.status(cid, "working", "逐字核对生态依据")
+              full=f"{ECO_LABELS[f['label']]}（{draft['repo']}）：原文摘录“{f.get('quote') or ''}”")
+        b.status(cid, "working", "逐字核对开源依据")
         history = []
         state: dict = {}
         try:
@@ -1948,31 +2156,31 @@ class EcoAuditor:
                 fused = getattr(self.ctx, "fused", None)
                 if fused and fused():
                     verdict = {"verdict": "need_more", "final_label": f["label"],
-                               "reason": "墙钟保险已触发，终止生态审计", "request": "", "fuse": "wallclock"}
+                               "reason": "已达时长上限，结束开源复核", "request": "", "fuse": "wallclock"}
                     history.append({"round": rnd + 1, "label": f["label"], "quote": f.get("quote"), **verdict, "deterministic": []})
                     break
                 probs = self.deterministic(draft, eco_an)
                 if probs:
                     verdict = {"verdict": "need_more", "final_label": f["label"], "reason": "；".join(probs),
-                               "request": "请给出在 README 或已抓网页中能逐字找到的原文短引"}
+                               "request": "请给出在 README 或已抓网页中能逐字找到的原文摘录"}
                 else:
                     verdict = await self.llm_audit(draft, eco_an, cid, state)
                 verdict["final_label"] = verdict.get("final_label") if verdict.get("final_label") in ECO_LABELS else f["label"]
                 if ECO_STRENGTH[verdict["final_label"]] > ECO_STRENGTH[f["label"]]:
                     verdict["upgrade_blocked"] = verdict["final_label"]
-                    verdict["reason"] = "（生态红队提出上调，按规则不予上调）" + verdict.get("reason", "")
+                    verdict["reason"] = "（开源复核员提出上调，按规则不予上调）" + verdict.get("reason", "")
                 history.append({"round": rnd + 1, "label": f["label"], "quote": f.get("quote"), **verdict, "deterministic": probs})
                 v = verdict.get("verdict")
                 if v == "pass" and verdict["final_label"] == f["label"]:
                     b.msg(cid, eco_an.id, "verdict", f"通过：{_short(verdict.get('reason'), 70)}", full=f"通过：{verdict.get('reason', '')}")
                     break
                 if verdict.get("fuse") or verdict.get("llm_error"):
-                    b.msg(cid, eco_an.id, "challenge", _short(verdict.get("reason") or "生态审计保险触发", 110))
+                    b.msg(cid, eco_an.id, "challenge", _short(verdict.get("reason") or "开源复核达到保护限制", 110))
                     break
-                text = (f"{'驳回' if v == 'reject' else '降级为' + ECO_LABELS[verdict['final_label']] if v == 'downgrade' else '证据不足'}："
+                text = (f"{'未通过' if v == 'reject' else '下调为' + ECO_LABELS[verdict['final_label']] if v == 'downgrade' else '依据不足'}："
                         f"{verdict.get('reason', '')} {verdict.get('request', '')}").strip()
                 if verdict.get("evidence_quote"):
-                    text += f"\n生态审计依据：“{verdict['evidence_quote']}”"
+                    text += f"\n开源复核依据：“{verdict['evidence_quote']}”"
                 b.msg(cid, eco_an.id, "challenge", _short(text, 110), full=text)
                 if rnd == 1:
                     break
@@ -1982,14 +2190,14 @@ class EcoAuditor:
                 draft = eco_an._finish()
                 f = draft["finding"]
                 b.msg(eco_an.id, cid, "rebuttal", f"{ECO_LABELS[f['label']]}：{draft['repo']}",
-                      full=f"{ECO_LABELS[f['label']]}（{draft['repo']}）：短引“{f.get('quote') or ''}”")
+                      full=f"{ECO_LABELS[f['label']]}（{draft['repo']}）：原文摘录“{f.get('quote') or ''}”")
                 if f.get("fuse") or f.get("llm_error"):
                     history.append({"round": rnd + 2, "label": f["label"], "quote": f.get("quote"), "verdict": "need_more",
-                                    "final_label": "unclear", "reason": f.get("rationale") or "回应质询时触发保险", "request": "", "deterministic": []})
+                                    "final_label": "unclear", "reason": f.get("rationale") or "回应质疑时超时或调用失败", "request": "", "deterministic": []})
                     break
         finally:
             active.discard(cid)
-            b.status("eco_redteam", "working" if active else "idle", f"在审 {len(active)} 案" if active else "")
+            b.status("eco_redteam", "working" if active else "idle", f"正在复核 {len(active)} 项" if active else "")
         last = history[-1]
         agreed = last.get("verdict") == "pass" and last["final_label"] == f["label"]
         b.status(cid, "done" if agreed else "waiting", "通过" if agreed else "分歧保守处理")

@@ -117,7 +117,7 @@ def _seed_from_events(run_id: str) -> list[dict]:
             else:
                 c = d.get("coverage") or {}
                 rep = f"/runs/{run_id}/report.html" if (ROOT / "runs" / run_id / "report.html").exists() else None
-                rec = {"who": "commander", "text": f"调研结束：签发证据 {c.get('签发证据', 0)} 条，存疑 {c.get('存疑', 0)} 条。报告已生成。",
+                rec = {"who": "commander", "text": f"调研结束：共收录有效引用 {c.get('签发证据', 0)} 篇，有分歧 {c.get('存疑', 0)} 篇。报告已生成。",
                        "run_id": run_id, "kind": "run_end"}
                 if rep:
                     rec["report"] = rep
@@ -324,10 +324,10 @@ def status_text(run_id: str | None = None) -> str:
         an = [a for a in b.agents.values() if a["role"] == "analyst"]
         busy = sum(1 for a in an if a["status"] in ("working", "thinking"))
         return (f"本窗口绑定正在进行的调研：指令“{STATE['instruction']}”，运行编号 {STATE['run_id']}，已进行 {int(time.time() - b.t0)} 秒。\n"
-                f"Commander 当前：{cmd.get('status')}，{cmd.get('activity') or '—'}。\n"
-                f"锁定的学者：{person or '尚未锁定'}；代表作：{'、'.join(papers) or '尚未选出'}。\n"
-                f"分析员 {len(an)} 个（工作中 {busy}）；签发证据 {len(S.issued)} 条，过滤 {len(S.filtered)}，存疑 {len(S.uncertain)}；"
-                f"模型调用 {S.ledger.total['calls']} 次，花费标价 ${S.ledger.total['list_cost']:.3f}。\n"
+                f"总控当前：{cmd.get('status')}，{cmd.get('activity') or '—'}。\n"
+                f"已确认学者：{person or '尚未确认'}；代表作：{'、'.join(papers) or '尚未选出'}。\n"
+                f"精读分析员 {len(an)} 个（工作中 {busy}）；已收录有效引用 {len(S.issued)} 篇，未收录 {len(S.filtered)} 篇，有分歧 {len(S.uncertain)} 篇；"
+                f"模型调用 {S.ledger.total['calls']} 次，估算费用 ${S.ledger.total['list_cost']:.3f}。\n"
                 f"待用户回答的问题：{len(S.human.pending)} 个。")
 
     # 2) 当前窗口绑定了某次历史/已结束运行
@@ -350,22 +350,22 @@ def status_text(run_id: str | None = None) -> str:
                 if teacher.get("name"):
                     parts.append(f"目标学者：{teacher.get('name')}{('（' + teacher.get('label') + '）') if teacher.get('label') else ''}")
                 reps = c.get("代表作") or [p.get("short") for p in (raw.get("papers") or []) if p.get("short")]
-                parts.append(f"代表作：{'、'.join(reps) or '无'}；深读 {c.get('深读合计', '未知')} 篇，签发证据 {c.get('签发证据', 0)} 条，存疑 {c.get('存疑', 0)} 条，过滤 {c.get('过滤合计', '未知')} 篇。")
+                parts.append(f"代表作：{'、'.join(reps) or '无'}；精读 {c.get('深读合计', '未知')} 篇，收录有效引用 {c.get('签发证据', 0)} 篇，有分歧 {c.get('存疑', 0)} 篇，未收录 {c.get('过滤合计', '未知')} 篇。")
                 per_paper = c.get("各代表作") or {}
                 if per_paper:
                     pp_lines = []
                     for ps, pv in per_paper.items():
-                        pp_lines.append(f"  - {ps}：合并 {pv.get('merged')}，排除自引 {pv.get('self_excluded')}，分诊 {pv.get('triaged')}，可读全文 {pv.get('readable')}，深读 {pv.get('deep_read')}，签发 {pv.get('issued')}")
-                    parts.append("各代表作覆盖统计：\n" + "\n".join(pp_lines))
+                        pp_lines.append(f"  - {ps}：去重后引用 {pv.get('merged')}，排除自引 {pv.get('self_excluded')}，初筛 {pv.get('triaged')}，可分析全文 {pv.get('readable')}，精读 {pv.get('deep_read')}，收录 {pv.get('issued')}")
+                    parts.append("各代表作引用统计：\n" + "\n".join(pp_lines))
                 stop = raw.get("stop") or {}
                 if stop.get("reason"):
                     parts.append(f"停止理由：{stop['reason']}")
                 led = raw.get("ledger") or {}
                 if led:
-                    parts.append(f"模型调用：{led.get('calls', 0)} 次，标价花费 ${float(led.get('list_cost') or 0):.4f}。")
+                    parts.append(f"模型调用：{led.get('calls', 0)} 次，估算费用 ${float(led.get('list_cost') or 0):.4f}。")
                 unc = raw.get("uncertain") or []
                 if unc:
-                    parts.append("存疑论文：" + "；".join(str(x)[:60] for x in unc[:8]))
+                    parts.append("有分歧暂未收录的论文：" + "；".join(str(x)[:60] for x in unc[:8]))
             except Exception:
                 parts.append("coverage.json 读取失败。")
         else:
@@ -382,7 +382,7 @@ def status_text(run_id: str | None = None) -> str:
                             + (f"｜头衔作者：{pres}" if pres else "")
                             + (f"｜理由：{str(e.get('rationale') or '')[:90]}" if e.get("rationale") else "")
                         )
-                    parts.append(f"已签发正向证据（共 {len(evs)} 条）：\n" + "\n".join(ev_lines))
+                    parts.append(f"已收录的有效引用（共 {len(evs)} 篇）：\n" + "\n".join(ev_lines))
             except Exception:
                 pass
         if (rd / "report.html").exists():
@@ -393,24 +393,24 @@ def status_text(run_id: str | None = None) -> str:
     return f"本窗口是尚未启动调研的新对话窗口。用户说要查某位学者时即可新建独立调研任务。{bg_note}"
 
 
-CHAT_SYS = """你是 Commander，一个“学者引用影响力调研”多智能体系统的总控，正在和用户对话。
-每个调研任务都有自己独立的 Commander 主对话窗口：你只代表“当前状态”中绑定的这次调研任务回答问题，不要把不同任务混在一起。
-你的本事：用户说要查某位学者（姓名，最好加机构），你就新建一次独立调研任务——定位学者（拿不准会问用户）、选代表作、派分析员逐篇读施引论文、红队审计、出中文报告和证据表。你也能按用户要求停止正在进行的调研，或在历史调研窗口中严格基于该次运行的真实数据回答追问。
+CHAT_SYS = """你是“学者引用影响力调研”系统的总控助手，正在和用户对话。
+每个调研任务都有自己独立的对话窗口：你只代表“当前状态”中绑定的这次调研任务回答问题，不要把不同任务混在一起。
+你的能力：用户说要查某位学者（姓名，最好加机构），你就新建一次独立调研任务——确认学者身份（拿不准会问用户）、挑选代表作、快速初筛并精读引用论文、独立复核结果、生成中文调研报告和引用明细表。你也能按用户要求停止正在进行的调研，或在历史调研窗口中严格基于该次运行的真实数据回答追问。
 先判断用户这句话的意图，只能是下面一种（“当前状态”里写了哪些情况成立）：
 - stop：要你停止、取消、别查了、停下、先停一下正在进行的调研（只在有调研进行时成立；问“什么时候停”“会不会停”之类的问题不算）。
-- research：要你去查某位学者（出现人名并要求查/调研/看看；注意：如果只是追问本次调研中某篇施引论文或某位作者的细节，不算 research，算 chat）。
+- research：要你去查某位学者（出现人名并要求查/调研/看看；注意：如果只是追问本次调研中某篇引用论文或某位作者的细节，不算 research，算 chat）。
 - answer：在回答本窗口正在等的那个问题（只在“本窗口正在等用户回答的问题”存在时成立）：选了某个选项，或描述了方向、合作者、代表作、主页等。
 - confirm：同意你刚问的“要不要停掉当前调研、改查新的人”（只在你刚这样问过时成立）。
 - deny：不同意上面那件事，继续当前调研。
-- chat：其他一切（打招呼、问你在不在、问本次调研的进度/结果/某条证据细节、问怎么用、对选项有疑问、提意见、闲聊）。
+- chat：其他一切（打招呼、问你在不在、问本次调研的进度/结果/某篇引用论文细节、问怎么用、对选项有疑问、提意见、闲聊）。
 拿不准是 stop 还是别的时，按 chat 处理并在回复里问清楚，不要擅自停。
 例子：
 - “你停止”“停下吧，先别查了”“取消” → stop；“停止的话结果会保存吗？” → chat。
 - “改查俞凯老师吧”“换成王瑞”“帮我看看上海交大的俞凯” → research。即使当前有调研在跑也判 research：是否切换由系统来问，你不要自己在 reply 里问。
-- “E02 那篇论文为什么算直接采用？”“这次一共过滤了多少篇？” → chat（追问本次调研结果）。
+- “E02 那篇论文为什么算直接采用？”“这次一共排除了多少篇？” → chat（追问本次调研结果）。
 - 你问过要不要切换之后：“好”“换吧”“行” → confirm；“算了”“不用，继续” → deny。
 - 本窗口有问题在等回答时：“做对话系统的那位”“第二个” → answer；“这几个人有什么区别？” → chat。
-回答：中文，简短直接（1–4 句），像同事说话。进度、证据和数字只能严格根据“当前状态”与“本窗口近期对话”回答，状态里没有的就明确说不知道，不要编。
+回答：中文，平实易懂、简短直接（1–4 句），像同事说话；不要使用“签发”“分诊”“证据”“红队审计”“消歧”等内部术语，直接说“收录/有效引用”“初筛”“精读”“独立复核”“确认学者身份”。进度和数字只能严格根据“当前状态”与“本窗口近期对话”回答，状态里没有的就明确说不知道，不要编。
 只输出 JSON：{"intent": "stop|research|answer|confirm|deny|chat", "reply": "给用户的话"}"""
 
 STOP_RE = re.compile(r"(停止|停下|停掉|停一下|别查了|不查了|不用查了|取消|中止|终止|暂停|\bstop\b)", re.I)
@@ -465,7 +465,7 @@ def forward(run_id: str):
                 chat_add("commander", f"这次调研出错停止：{d['error'][:200]}", run_id=run_id, kind="run_end")
             else:
                 c = d.get("coverage") or {}
-                chat_add("commander", f"调研结束：签发证据 {c.get('签发证据', 0)} 条，存疑 {c.get('存疑', 0)} 条。报告已生成。",
+                chat_add("commander", f"调研结束：共收录有效引用 {c.get('签发证据', 0)} 篇，有分歧 {c.get('存疑', 0)} 篇。报告已生成。",
                          run_id=run_id, kind="run_end", report=f"/runs/{run_id}/report.html")
     return fn
 
@@ -617,7 +617,7 @@ class NetCfg(BaseModel):
 @app.get("/api/network")
 def network_get():
     return {"config": load_network(), "routes": ROUTES, "running": running(),
-            "fixed_local": "查论文信息（OpenAlex / S2）、模型调用、GitHub / HF、网页搜索——使用本地 .env / 环境变量中的 API Key，key 不离开本机"}
+            "fixed_local": "查论文信息（OpenAlex / Semantic Scholar）、模型调用、GitHub / Hugging Face、网页搜索——使用本地 .env / 环境变量中的 API Key，密钥不离开本机"}
 
 
 @app.post("/api/network")

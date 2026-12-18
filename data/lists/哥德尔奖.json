@@ -1,0 +1,565 @@
+{
+ "title": "哥德尔奖",
+ "source": "https://en.wikipedia.org/wiki/G%C3%B6del_Prize",
+ "fetched": "2026-12-17",
+ "entries": [
+  {
+   "name": "László Babai",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "for the development of interactive proof systems"
+  },
+  {
+   "name": "Shafi Goldwasser",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "for the development of interactive proof systems"
+  },
+  {
+   "name": "Silvio Micali",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "for the development of interactive proof systems"
+  },
+  {
+   "name": "Shlomo Moran",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "for the development of interactive proof systems"
+  },
+  {
+   "name": "Charles Rackoff",
+   "affiliation": "",
+   "year": 1993,
+   "citation": "for the development of interactive proof systems"
+  },
+  {
+   "name": "Johan Håstad",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "for an exponential lower bound on the size of constant-depth Boolean circuits (for the parity function)."
+  },
+  {
+   "name": "Neil Immerman",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "for the Immerman–Szelepcsényi theorem regarding nondeterministic space complexity"
+  },
+  {
+   "name": "Róbert Szelepcsényi",
+   "affiliation": "",
+   "year": 1995,
+   "citation": "for the Immerman–Szelepcsényi theorem regarding nondeterministic space complexity"
+  },
+  {
+   "name": "Mark Jerrum",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "for work on Markov chains and the approximation of the permanent of a matrix"
+  },
+  {
+   "name": "Alistair Sinclair",
+   "affiliation": "",
+   "year": 1996,
+   "citation": "for work on Markov chains and the approximation of the permanent of a matrix"
+  },
+  {
+   "name": "Joseph Halpern",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "for defining a formal notion of \"knowledge\" in distributed environments"
+  },
+  {
+   "name": "Yoram Moses",
+   "affiliation": "",
+   "year": 1997,
+   "citation": "for defining a formal notion of \"knowledge\" in distributed environments"
+  },
+  {
+   "name": "Seinosuke Toda",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "for Toda's theorem, which showed a connection between counting solutions (PP) and alternation of quantifiers (PH)"
+  },
+  {
+   "name": "Peter Shor",
+   "affiliation": "",
+   "year": 1999,
+   "citation": "for Shor's algorithm for factoring numbers in polynomial time on a quantum computer"
+  },
+  {
+   "name": "Moshe Y. Vardi",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "for work on temporal logic with finite automata"
+  },
+  {
+   "name": "Pierre Wolper",
+   "affiliation": "",
+   "year": 2000,
+   "citation": "for work on temporal logic with finite automata"
+  },
+  {
+   "name": "Sanjeev Arora",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "Uriel Feige",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "Shafi Goldwasser",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "Carsten Lund",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "László Lovász",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "Rajeev Motwani",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "Shmuel Safra",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "Madhu Sudan",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "Mario Szegedy",
+   "affiliation": "",
+   "year": 2001,
+   "citation": "for the PCP theorem and its applications to hardness of approximation"
+  },
+  {
+   "name": "Géraud Sénizergues",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "for proving that equivalence of deterministic pushdown automata is decidable"
+  },
+  {
+   "name": "Yoav Freund",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "for the AdaBoost algorithm in machine learning"
+  },
+  {
+   "name": "Robert Schapire",
+   "affiliation": "",
+   "year": 2003,
+   "citation": "for the AdaBoost algorithm in machine learning"
+  },
+  {
+   "name": "Maurice Herlihy",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "for applications of topology to the theory of distributed computing"
+  },
+  {
+   "name": "Michael Saks",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "for applications of topology to the theory of distributed computing"
+  },
+  {
+   "name": "Nir Shavit",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "for applications of topology to the theory of distributed computing"
+  },
+  {
+   "name": "Fotios Zaharoglou",
+   "affiliation": "",
+   "year": 2004,
+   "citation": "for applications of topology to the theory of distributed computing"
+  },
+  {
+   "name": "Noga Alon",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "for their foundational contribution to streaming algorithms"
+  },
+  {
+   "name": "Yossi Matias",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "for their foundational contribution to streaming algorithms"
+  },
+  {
+   "name": "Mario Szegedy",
+   "affiliation": "",
+   "year": 2005,
+   "citation": "for their foundational contribution to streaming algorithms"
+  },
+  {
+   "name": "Manindra Agrawal",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "for the AKS primality test"
+  },
+  {
+   "name": "Neeraj Kayal",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "for the AKS primality test"
+  },
+  {
+   "name": "Nitin Saxena",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "for the AKS primality test"
+  },
+  {
+   "name": "Alexander Razborov",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "for natural proofs"
+  },
+  {
+   "name": "Steven Rudich",
+   "affiliation": "",
+   "year": 2007,
+   "citation": "for natural proofs"
+  },
+  {
+   "name": "Daniel Spielman",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "for smoothed analysis of algorithms"
+  },
+  {
+   "name": "Shang-Hua Teng",
+   "affiliation": "",
+   "year": 2008,
+   "citation": "for smoothed analysis of algorithms"
+  },
+  {
+   "name": "Omer Reingold",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "for zig-zag product of graphs and undirected connectivity in log space"
+  },
+  {
+   "name": "Salil Vadhan",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "for zig-zag product of graphs and undirected connectivity in log space"
+  },
+  {
+   "name": "Avi Wigderson",
+   "affiliation": "",
+   "year": 2009,
+   "citation": "for zig-zag product of graphs and undirected connectivity in log space"
+  },
+  {
+   "name": "Sanjeev Arora",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "for their concurrent discovery of a polynomial-time approximation scheme for the Euclidean Travelling Salesman Problem"
+  },
+  {
+   "name": "Joseph S. B. Mitchell",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "for their concurrent discovery of a polynomial-time approximation scheme for the Euclidean Travelling Salesman Problem"
+  },
+  {
+   "name": "Johan Håstad",
+   "affiliation": "",
+   "year": 2011,
+   "citation": "for proving optimal inapproximability results for various combinatorial problems"
+  },
+  {
+   "name": "Elias Koutsoupias",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "for laying the foundations of algorithmic game theory"
+  },
+  {
+   "name": "Christos Papadimitriou",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "for laying the foundations of algorithmic game theory"
+  },
+  {
+   "name": "Noam Nisan",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "for laying the foundations of algorithmic game theory"
+  },
+  {
+   "name": "Amir Ronen",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "for laying the foundations of algorithmic game theory"
+  },
+  {
+   "name": "Tim Roughgarden",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "for laying the foundations of algorithmic game theory"
+  },
+  {
+   "name": "Éva Tardos",
+   "affiliation": "",
+   "year": 2012,
+   "citation": "for laying the foundations of algorithmic game theory"
+  },
+  {
+   "name": "Dan Boneh",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "for multi-party Diffie–Hellman key exchange and the Boneh–Franklin scheme in cryptography"
+  },
+  {
+   "name": "Matthew K. Franklin",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "for multi-party Diffie–Hellman key exchange and the Boneh–Franklin scheme in cryptography"
+  },
+  {
+   "name": "Antoine Joux",
+   "affiliation": "",
+   "year": 2013,
+   "citation": "for multi-party Diffie–Hellman key exchange and the Boneh–Franklin scheme in cryptography"
+  },
+  {
+   "name": "Ronald Fagin",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "for Optimal Aggregation Algorithms for middleware"
+  },
+  {
+   "name": "Moni Naor",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "for Optimal Aggregation Algorithms for middleware"
+  },
+  {
+   "name": "Daniel Spielman",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "| for their series of papers on nearly-linear-time Laplacian solvers"
+  },
+  {
+   "name": "Shang-Hua Teng",
+   "affiliation": "",
+   "year": 2015,
+   "citation": "| for their series of papers on nearly-linear-time Laplacian solvers"
+  },
+  {
+   "name": "Stephen Brookes",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "for their invention of Concurrent Separation Logic"
+  },
+  {
+   "name": "Peter W. O'Hearn",
+   "affiliation": "",
+   "year": 2016,
+   "citation": "for their invention of Concurrent Separation Logic"
+  },
+  {
+   "name": "Cynthia Dwork",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "for the invention of differential privacy"
+  },
+  {
+   "name": "Frank McSherry",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "for the invention of differential privacy"
+  },
+  {
+   "name": "Kobbi Nissim",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "for the invention of differential privacy"
+  },
+  {
+   "name": "Adam D. Smith",
+   "affiliation": "",
+   "year": 2017,
+   "citation": "for the invention of differential privacy"
+  },
+  {
+   "name": "Oded Regev",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "for introducing the learning with errors problem"
+  },
+  {
+   "name": "Irit Dinur",
+   "affiliation": "",
+   "year": 2019,
+   "citation": "for her new proof of the PCP theorem by gap amplification"
+  },
+  {
+   "name": "Robin Moser",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "for their constructive proof of the Lovász local lemma"
+  },
+  {
+   "name": "Gábor Tardos",
+   "affiliation": "",
+   "year": 2020,
+   "citation": "for their constructive proof of the Lovász local lemma"
+  },
+  {
+   "name": "Andrei Bulatov",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "for their work on the classification of the counting complexity of constraint satisfaction problems"
+  },
+  {
+   "name": "Jin-Yi Cai",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "for their work on the classification of the counting complexity of constraint satisfaction problems"
+  },
+  {
+   "name": "Xi Chen",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "for their work on the classification of the counting complexity of constraint satisfaction problems"
+  },
+  {
+   "name": "Martin Dyer",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "for their work on the classification of the counting complexity of constraint satisfaction problems"
+  },
+  {
+   "name": "David Richerby",
+   "affiliation": "",
+   "year": 2021,
+   "citation": "for their work on the classification of the counting complexity of constraint satisfaction problems"
+  },
+  {
+   "name": "Zvika Brakerski",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "for their transformative contributions to cryptography by constructing efficient fully homomorphic encryption (FHE) schemes"
+  },
+  {
+   "name": "Craig Gentry",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "for their transformative contributions to cryptography by constructing efficient fully homomorphic encryption (FHE) schemes"
+  },
+  {
+   "name": "Vinod Vaikuntanathan",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "for their transformative contributions to cryptography by constructing efficient fully homomorphic encryption (FHE) schemes"
+  },
+  {
+   "name": "Samuel Fiorini",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "for showing that any extended formulation for the TSP polytope or the Matching polytope has exponential size"
+  },
+  {
+   "name": "Serge Massar",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "for showing that any extended formulation for the TSP polytope or the Matching polytope has exponential size"
+  },
+  {
+   "name": "Sebastian Pokutta",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "for showing that any extended formulation for the TSP polytope or the Matching polytope has exponential size"
+  },
+  {
+   "name": "Hans Raj Tiwary",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "for showing that any extended formulation for the TSP polytope or the Matching polytope has exponential size"
+  },
+  {
+   "name": "Thomas Rothvoss",
+   "affiliation": "",
+   "year": 2023,
+   "citation": "for showing that any extended formulation for the TSP polytope or the Matching polytope has exponential size"
+  },
+  {
+   "name": "Ryan Williams",
+   "affiliation": "",
+   "year": 2024,
+   "citation": "for his work on circuit lower bounds and the \"algorithms to lower bounds\" paradigm"
+  },
+  {
+   "name": "Eshan Chattopadhyay",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "for their work constructing \"an explicit two-source extractor with polylogarithmic min-entropy, resolving a central problem in the theory of computation that had been open for almost three decades.\""
+  },
+  {
+   "name": "David Zuckerman",
+   "affiliation": "",
+   "year": 2025,
+   "citation": "for their work constructing \"an explicit two-source extractor with polylogarithmic min-entropy, resolving a central problem in the theory of computation that had been open for almost three decades.\""
+  },
+  {
+   "name": "Ilias Diakonikolas",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "for efficient algorithms to learn high-dimensional distributions in the presence of adversarial corruptions"
+  },
+  {
+   "name": "Gautam Kamath",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "for efficient algorithms to learn high-dimensional distributions in the presence of adversarial corruptions"
+  },
+  {
+   "name": "Daniel Kane",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "for efficient algorithms to learn high-dimensional distributions in the presence of adversarial corruptions"
+  },
+  {
+   "name": "Jerry Li",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "for efficient algorithms to learn high-dimensional distributions in the presence of adversarial corruptions"
+  },
+  {
+   "name": "Ankur Moitra",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "for efficient algorithms to learn high-dimensional distributions in the presence of adversarial corruptions"
+  },
+  {
+   "name": "Alistair Stewart",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "for efficient algorithms to learn high-dimensional distributions in the presence of adversarial corruptions"
+  }
+ ]
+}

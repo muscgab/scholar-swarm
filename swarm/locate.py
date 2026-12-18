@@ -436,15 +436,28 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
         elif first_author:
             # 2) 作者 + 年份（支持多年份并列如 “Zhang et al., 2024b, 2023”，支持 “X and Y” / “X & Y”；
             #    不采用“作者 et al. [编号]”兜底，避免常见姓氏误配他人论文）
-            info["marker"] = f"{first_author} et al., {year}" if year else f"{first_author} et al."
+            # 同一篇代表作各家写的年份可能不同（如 arXiv 2024 / 会议 2025、期刊在线 2009 / 刊出 2010）。
+            # 以本文参考文献条目里写的年份为准（含 a/b 后缀：2024a 与 2024b 是同一作者的两篇不同论文，必须对上）；
+            # 没找到参考文献条目时退回代表作年份（后缀不限，与旧行为一致）
+            ref_years = sorted({(y, suf) for y, suf in re.findall(r"\b((?:19|20)\d{2})([a-z]?)\b", info.get("ref_text") or "")
+                                if year and abs(int(y) - int(year)) <= 2})
+            # 条目里同一年既有带后缀的（2025b，作者年份制的消歧写法）又有不带的（多半是会议名里的年份，如 ACL 2025）：只认带后缀的
+            ref_years = [(y, suf) for y, suf in ref_years if suf or not any(y2 == y and s2 for y2, s2 in ref_years)]
+            if ref_years:
+                yr = "(?:" + "|".join(f"{y}{suf}" if suf else f"{y}(?![a-z])" for y, suf in ref_years) + ")"
+                ylabel = "/".join(f"{y}{suf}" for y, suf in ref_years)
+            else:
+                yr = f"{year}[a-z]?" if year else ""
+                ylabel = str(year) if year else ""
+            info["marker"] = f"{first_author} et al., {ylabel}" if ylabel else f"{first_author} et al."
             fa = re.escape(first_author)
             if year:
                 if len(surnames) == 1:
                     ay = re.compile(rf"\b{fa}(?:\s+(?:et\s+al\.?|and\s+[A-Z][\w'’\-]+|&\s*[A-Z][\w'’\-]+))?\s*,?\s*\(?\s*"
-                                    rf"(?:\d{{4}}[a-z]?\s*[,;]\s*){{0,4}}{year}[a-z]?\b", re.I)
+                                    rf"(?:\d{{4}}[a-z]?\s*[,;]\s*){{0,4}}{yr}\b", re.I)
                 else:
                     ay = re.compile(rf"\b{fa}\s+(?:et\s+al\.?|and\s+[A-Z][\w'’\-]+|&\s*[A-Z][\w'’\-]+)\s*,?\s*\(?\s*"
-                                    rf"(?:\d{{4}}[a-z]?\s*[,;]\s*){{0,4}}{year}[a-z]?\b", re.I)
+                                    rf"(?:\d{{4}}[a-z]?\s*[,;]\s*){{0,4}}{yr}\b", re.I)
                 for p in doc.paras:
                     if p["i"] not in bib_paras and ay.search(p["text"]):
                         sents = [s for s in split_sentences(p["text"]) if ay.search(s)]
@@ -461,3 +474,38 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
                 sents = [s for s in split_sentences(p["text"]) if any(rx.search(s) for rx in mention_rxs)]
                 add("mention", p, " … ".join(sents) or p["text"])
     return info
+
+
+def _snorm(s: str) -> str:
+    import unicodedata
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKC", s or "").lower())
+
+
+def relocate_by_sentences(doc: Doc, info: dict, sentences: list[str]) -> int:
+    """定位器没找到引用处时，用 S2 给的引用原句在全文里反查所在段落与章节（纯文本匹配，不调模型）。
+    取原句规范化后中段 40 字符作探针，命中且不是参考文献条目的段落记为一处引用（via=按 S2 原句反查定位）。
+    返回新增处数。"""
+    occ = info.setdefault("occurrences", [])
+    skip = set(info.get("bib_paras") or [])
+    have = {o.get("para") for o in occ}
+    paras = [(p, _snorm(p.get("text", ""))) for p in doc.paras if p.get("i") not in skip]
+    added = 0
+    for s in sentences or []:
+        n = _snorm(s)
+        if len(n) < 30:
+            continue
+        mid = len(n) // 2
+        probes = [n[max(0, mid - 20):mid + 20], n[:40]]
+        for p, pn in paras:
+            if p["i"] in have or not any(pr and pr in pn for pr in probes):
+                continue
+            sent = next((x for x in split_sentences(p["text"]) if any(pr[:24] in _snorm(x) for pr in probes)), s)
+            occ.append({"occ": f"o{len(occ) + 1}", "kind": "cite", "para": p["i"], "section": p.get("section") or "（未识别章节）",
+                        "sentence": sent[:4000], "paragraph": p["text"][:12000], "via": "按 S2 原句反查定位"})
+            have.add(p["i"])
+            added += 1
+            break
+    if added and not info.get("marker"):
+        info["marker"] = "S2 原句"
+    return added
+

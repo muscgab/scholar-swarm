@@ -1,0 +1,79 @@
+{
+ "title": "IMU 算盘奖",
+ "source": "https://en.wikipedia.org/wiki/IMU_Abacus_Medal",
+ "fetched": "2026-12-17",
+ "entries": [
+  {
+   "name": "Robert Tarjan",
+   "affiliation": "",
+   "year": 1982,
+   "citation": "\"Received the first Nevanlinna Prize for outstanding contributions to mathematical aspects of information science. \"Pure mathematics enjoys the luxury of studying its constructions, whether finite or infinite, in complet"
+  },
+  {
+   "name": "Leslie Valiant",
+   "affiliation": "",
+   "year": 1986,
+   "citation": "\"Valiant has contributed in a decisive way to the growth of almost every branch of the fast growing young tree of theoretical computer science, his theory of counting problems being perhaps his most important and mature "
+  },
+  {
+   "name": "Alexander Razborov",
+   "affiliation": "",
+   "year": 1990,
+   "citation": "\"For his groundbreaking work on lower bounds for circuit complexity.\""
+  },
+  {
+   "name": "Avi Wigderson",
+   "affiliation": "",
+   "year": 1994,
+   "citation": "\"For his outstanding work on the mathematical foundations of computer science. The objects of research there include, for example, finding efficient methods for solving complex tasks as well as upper and lower bounds for"
+  },
+  {
+   "name": "Peter Shor",
+   "affiliation": "",
+   "year": 1998,
+   "citation": "\"For his outstanding work on quantum computation and in particular for deriving the Shor's algorithm.\""
+  },
+  {
+   "name": "Madhu Sudan",
+   "affiliation": "",
+   "year": 2002,
+   "citation": "\"For important contributions to several areas of theoretical computer science, including probabilistically checkable proofs, non-approximability of optimization problems, and error-correcting codes.\""
+  },
+  {
+   "name": "Jon Kleinberg",
+   "affiliation": "",
+   "year": 2006,
+   "citation": "\"For deep, creative and insightful contributions to the mathematical theory of the global information environment, including the influential \"hubs and authorities\"-algorithm; methods for discovering short chains in large"
+  },
+  {
+   "name": "Daniel Spielman",
+   "affiliation": "",
+   "year": 2010,
+   "citation": "\"For smoothed analysis of Linear Programming, algorithms for graph-based codes and applications of graph theory to Numerical Computing.\""
+  },
+  {
+   "name": "Subhash Khot",
+   "affiliation": "",
+   "year": 2014,
+   "citation": "\"For his prescient definition of the “Unique Games” problem, and leading the effort to understand its complexity and its pivotal role in the study of efficient approximation of optimization problems; his work has led to "
+  },
+  {
+   "name": "Constantinos Daskalakis",
+   "affiliation": "",
+   "year": 2018,
+   "citation": "\"For transforming our understanding of the computational complexity of fundamental problems in markets, auctions, equilibria, and other economic structures. His work provides both efficient algorithms and limits on what "
+  },
+  {
+   "name": "Mark Braverman",
+   "affiliation": "",
+   "year": 2022,
+   "citation": "\"For his path-breaking research developing the theory of information complexity, a framework for using information theory to reason about communication protocols. His work has led to direct-sum theorems giving lower boun"
+  },
+  {
+   "name": "Shayan Oveis Gharan",
+   "affiliation": "",
+   "year": 2026,
+   "citation": "\"For his landmark contributions to the theory of algorithms, taking the analysis of algorithms beyond combinatorics and probabilistic analysis into the theory of the geometry of polynomials and related topics. His work h"
+  }
+ ]
+}

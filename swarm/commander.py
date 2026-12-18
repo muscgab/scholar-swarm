@@ -170,14 +170,14 @@ async def _decide(ctx, req, rows, extra="", fallback_ids=None):
     except RuntimeError as e:
         llm_failed(ctx.board, "disambiguator", e, scope="agent")
         return {"decision": "uncertain", "chosen": list(fallback_ids or []),
-                "reason": f"消歧模型调用失败（{str(e)[:80]}），交用户确认或按规则兜底",
-                "question": "消歧模型暂时失败，请确认你要查的是以下哪一位？", "options": [], "fallback": True}
+                "reason": f"核对同名学者时模型调用失败（{str(e)[:80]}），交用户确认或改用备选规则",
+                "question": "自动核对同名学者暂时失败，请确认你要查的是以下哪一位？", "options": [], "fallback": True}
 
 
 async def disambiguate(ctx, req: dict) -> dict:
     b, net = ctx.board, ctx.net
-    b.spawn("disambiguator", "disambiguator", "Disambiguator · 消歧", parent="commander",
-            info={"desc": "OpenAlex 候选档案 + 机构/领域/代表作比对；同一人被拆分时合并"})
+    b.spawn("disambiguator", "disambiguator", "身份核对", parent="commander",
+            info={"desc": "比对机构、研究方向与代表作，区分同名学者并合并拆分档案"})
     b.msg("commander", "disambiguator", "dispatch", f"定位 {req.get('name_zh') or ''} {req.get('name_en')}")
     b.status("disambiguator", "working", "查机构与候选档案")
     inst = None
@@ -227,7 +227,7 @@ async def disambiguate(ctx, req: dict) -> dict:
             j2 = await _decide(ctx, req, rows, f"用户补充线索：{ans}\n", fallback_ids=[opts[0]["id"]])
             chosen = [c for c in (j2.get("chosen") or []) if c in ids] or [opts[0]["id"]]
             j = j2
-        b.decision_trace("commander", "身份确认", f"消歧不确定，向用户确认（{rec['how']}）后采用 {', '.join(chosen)}：{j.get('reason', '')}",
+        b.decision_trace("commander", "身份确认", f"存在多位同名学者，向用户确认（{rec['how']}）后采用 {', '.join(chosen)}：{j.get('reason', '')}",
                          {"chosen": chosen})
     else:
         direction = None
@@ -286,9 +286,9 @@ async def select_papers(ctx, person: dict, req: dict, k_max: int) -> list[dict]:
     except RuntimeError as e:  # 模型两次都没给出合法 JSON 或超时：退回透明的规则选法，并记录保险与决策
         llm_failed(b, "commander", e, scope="run")
         ranked = sorted(pool, key=lambda c: (c["role"] not in ("第一作者", "末位作者", "唯一作者"), -(c["cites"] or 0)))
-        j = {"papers": [{"wid": c["wid"], "short": " ".join(c["title"].split()[:4]), "reason": f"规则兜底：{c['role']}，被引 {c['cites']}"} for c in ranked[:k]],
-             "excluded": [], "rule": "模型选择失败，按“第一/末位作者优先、再按被引”的规则兜底（未做方向过滤）", "fallback": True}
-        b.say("commander", "选代表作的模型调用失败，改用规则兜底，结果写入报告。")
+        j = {"papers": [{"wid": c["wid"], "short": " ".join(c["title"].split()[:4]), "reason": f"备选规则：{c['role']}，被引 {c['cites']}"} for c in ranked[:k]],
+             "excluded": [], "rule": "模型选择失败，自动按“第一/末位作者优先、再按被引”的备选规则筛选（未做方向过滤）", "fallback": True}
+        b.say("commander", "挑选代表作时模型调用失败，已自动按备选规则筛选，结果写入报告。")
     chosen = []
     for p in (j.get("papers") or [])[:k]:
         c = next((x for x in pool if x["wid"] == p.get("wid")), None)

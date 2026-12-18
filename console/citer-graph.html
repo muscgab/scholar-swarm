@@ -58,6 +58,20 @@ body.in-iframe .embed-bar{display:flex}
 }
 .pill-btn:hover{color:var(--fg);border-color:var(--line2)}
 .pill-btn.on{color:var(--blue);border-color:#b8d7fb;background:#f4f9ff;font-weight:500}
+.seg-group{display:inline-flex;align-items:center;background:rgba(242,242,247,.92);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.seg-btn{border:0;background:transparent;border-radius:999px;height:24px;padding:0 10px;font:11.5px/1 -apple-system,"SF Pro Text","PingFang SC",sans-serif;color:var(--mute2);cursor:pointer;white-space:nowrap;transition:all .15s}
+.seg-btn:hover{color:var(--fg)}
+.seg-btn.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.legend .item.cat-btn{cursor:pointer;padding:2px 6px;border-radius:999px;transition:background .15s,opacity .15s;user-select:none}
+.legend .item.cat-btn:hover{background:rgba(0,0,0,.045)}
+.legend .item.cat-btn.off{opacity:.38;text-decoration:line-through}
+.legend .item.cat-btn .cnt{color:var(--mute);font-size:10px;font-variant-numeric:tabular-nums}
+.focus-banner{display:none;position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:13;
+  align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;
+  border:1px solid #c9c8f4;background:rgba(243,242,255,.94);color:#5856d6;font-size:12px;font-weight:500;backdrop-filter:blur(10px)}
+.focus-banner.on{display:inline-flex}
+.focus-banner button{border:0;background:none;color:#5856d6;font-size:11.5px;cursor:pointer;text-decoration:underline;padding:0}
+.panel-act{display:inline-flex;align-items:center;gap:6px;margin-top:10px}
 select.run-sel{
   height:30px;padding:0 10px;border:1px solid var(--line2);border-radius:9px;
   background:#fff;color:var(--fg);font:12.5px/1 -apple-system,"SF Pro Text","PingFang SC",sans-serif;
@@ -167,12 +181,19 @@ body.in-iframe #panel{padding-top:54px}
 .edge-base{fill:none;stroke:#d2d2d7;stroke-width:1.25;stroke-linecap:round;transition:stroke .16s,stroke-width .16s,stroke-opacity .16s}
 .edge-base.filtered{stroke:#e0e0e6;stroke-width:1;stroke-opacity:.75}
 .edge-base.author{stroke:#e4cc8e;stroke-dasharray:3 3;stroke-width:1.2}
+.edge-base.stack{stroke:#d8d8de;stroke-dasharray:2 4;stroke-width:1.2}
+.node .stk-back{fill:#fbfbfd;stroke:#e3e3e8;stroke-width:1}
+.node .stk-face{fill:#fff}
+.node .stk-num{font:600 11px/1 -apple-system,"SF Pro Text","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;fill:#1d1d1f}
 .edge-base.hl{stroke:var(--blue);stroke-width:2.1;stroke-opacity:1}
 .edge-base.author.hl{stroke:var(--gold);stroke-width:2}
 
 .edge-flow{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:0 16;opacity:.62;pointer-events:none;animation:flow 1.8s linear infinite}
 .edge-flow.hl{opacity:.95;stroke-width:2.2;animation-duration:.95s}
 @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-16}}
+/* 大图轻量模式：上千个元素同时跑无限动画会让每帧重绘几十到上百毫秒。代表作保留呼吸光晕，其余静止；流动光点只在选中节点的连线上播放 */
+.lite .node:not(.t-target) .halo{animation:none;opacity:.12}
+.lite .edge-flow:not(.hl){display:none}
 
 .node{cursor:grab}
 .node:active{cursor:grabbing}
@@ -205,13 +226,18 @@ body.in-iframe #panel{padding-top:54px}
 <header class="top-bar">
   <div>
     <h1>引用影响力关系图谱</h1>
-    <div class="sub">代表作 → 施引论文（按引用性质着色） → 高影响力引用者</div>
   </div>
   <span class="spacer"></span>
   <div class="top-controls">
     <label class="sub" for="runSel">运行</label>
     <select id="runSel" class="run-sel"></select>
-    <button id="toggleFiltTop" class="pill-btn">显示被过滤论文</button>
+    <div class="seg-group" id="modeSegTop" role="tablist" aria-label="视图模式">
+      <button class="seg-btn" data-mode="vip" title="默认：只展开含已核实头衔学者的有效引用，其余收进叠片，点叠片就地展开">知名学者</button>
+      <button class="seg-btn" data-mode="core" title="知名学者引用 + 直接采用、扩展改进、正面评价">精选核心</button>
+      <button class="seg-btn" data-mode="all" title="展示全部有效引用（含对比基准与复用数据）">全部</button>
+    </div>
+    <button id="toggleHiTop" class="pill-btn" title="额外显示仅按 h 指数或被引数达标但暂无头衔的学者">含高被引无头衔</button>
+    <button id="toggleFiltTop" class="pill-btn">显示未收录论文</button>
     <button id="resetTop" class="pill-btn" title="解除固定并重置缩放居中">重置视图</button>
   </div>
 </header>
@@ -220,8 +246,17 @@ body.in-iframe #panel{padding-top:54px}
   <div id="canvasWrap">
     <div class="embed-bar">
       <span class="embed-badge"><i class="dot"></i><span>引用图谱</span><span class="cnt" id="embedStat"></span></span>
-      <button id="toggleFiltEmbed" class="pill-btn">显示被过滤论文</button>
+      <div class="seg-group" id="modeSegEmbed" role="tablist" aria-label="视图模式">
+        <button class="seg-btn" data-mode="vip">知名学者</button>
+        <button class="seg-btn" data-mode="core">精选核心</button>
+        <button class="seg-btn" data-mode="all">全部</button>
+      </div>
+      <button id="toggleFiltEmbed" class="pill-btn">显示未收录论文</button>
       <button id="resetEmbed" class="pill-btn" title="解除固定并重置缩放居中">重置视图</button>
+    </div>
+    <div class="focus-banner" id="focusBanner">
+      <span id="focusText"></span>
+      <button id="btnClearFocus">查看全部代表作</button>
     </div>
 
     <svg id="graph">
@@ -237,20 +272,19 @@ body.in-iframe #panel{padding-top:54px}
     <div class="legend" id="legend">
       <div class="legend-row">
         <span class="item"><span class="sw target"></span>代表作</span>
-        <span class="item"><span class="sw" style="color:var(--blue)"></span>直接采用</span>
-        <span class="item"><span class="sw" style="color:var(--green)"></span>扩展改进</span>
-        <span class="item"><span class="sw" style="color:var(--cyan)"></span>正面评价</span>
-        <span class="item"><span class="sw" style="color:var(--purple)"></span>复用数据</span>
-        <span class="item"><span class="sw" style="color:var(--teal)"></span>作为对比基准</span>
-        <span class="item"><span class="sw author"></span>高影响力引用者</span>
+        <span class="item cat-btn" data-cat="adoption" title="点击显示/隐藏此类引用"><span class="sw" style="color:var(--blue)"></span>直接采用 <span class="cnt" data-cnt="adoption"></span></span>
+        <span class="item cat-btn" data-cat="extension" title="点击显示/隐藏此类引用"><span class="sw" style="color:var(--green)"></span>扩展改进 <span class="cnt" data-cnt="extension"></span></span>
+        <span class="item cat-btn" data-cat="positive_eval" title="点击显示/隐藏此类引用"><span class="sw" style="color:var(--cyan)"></span>正面评价 <span class="cnt" data-cnt="positive_eval"></span></span>
+        <span class="item cat-btn" data-cat="data_reuse" title="点击显示/隐藏此类引用"><span class="sw" style="color:var(--purple)"></span>复用数据 <span class="cnt" data-cnt="data_reuse"></span></span>
+        <span class="item cat-btn" data-cat="baseline" title="点击显示/隐藏此类引用"><span class="sw" style="color:var(--teal)"></span>作为对比基准 <span class="cnt" data-cnt="baseline"></span></span>
+        <span class="item"><span class="sw author"></span>知名引用学者（已核实头衔）</span>
       </div>
       <div class="legend-row">
-        <span class="item" style="color:var(--mute)">未签发：</span>
+        <span class="item" style="color:var(--mute)">未收录：</span>
         <span class="item"><span class="sw" style="color:var(--gray)"></span>背景提及</span>
         <span class="item"><span class="sw" style="color:var(--red)"></span>指出局限</span>
         <span class="item"><span class="sw" style="color:var(--amber)"></span>无法判断</span>
         <span class="sep">·</span>
-        <span class="hint">拖动节点弹性联动（双击固定/取消）· 滚轮缩放 · 点击查看详情</span>
       </div>
     </div>
   </div>
@@ -311,7 +345,32 @@ function shortTitle(t){
   return out;
 }
 
+const CORE_LABELS = new Set(["adoption", "extension", "positive_eval"]);
+const PLAIN_MEM_RE = /^(?:ieee|acm|ccf|aaai|acl|isca|iapr|aaas)\s+(?:student\s+|graduate\s+student\s+|life\s+|senior\s+)?member\b|非\s*fellow|非\s*会士|not\s+a\s+fellow|non[\-\s]?fellow/i;
+function validHonorTitles(titles){
+  return (titles || []).filter(t => {
+    const s = String(t?.title || "").trim();
+    if (!s) return false;
+    if (!/非\s*fellow|非\s*会士|not\s+a\s+fellow|non[\-\s]?fellow/i.test(s)
+      && /\b(?:fellow|distinguished|laureate|academician|medal|prize|award|professor|professorship|academy)\b|院士|会士|教授|奖/i.test(s)) return true;
+    return !PLAIN_MEM_RE.test(s);
+  });
+}
+function normPerson(name){
+  return String(name || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function authorMergeKey(name){
+  const toks = normPerson(name).split(" ").filter(Boolean);
+  if (toks.length < 2) return normPerson(name);
+  return toks[0][0] + "|" + toks[toks.length - 1];
+}
+
 let showFilt = false;
+let showHighNonTitle = false;
+let viewMode = "vip"; // "vip"（默认：只展开知名学者的引用）| "core" | "all"
+let expandedStacks = new Set(); // 已就地展开的叠片：键为 “代表作|引用方式”
+let focusTarget = null;
+let enabledCats = new Set(["adoption", "extension", "positive_eval", "data_reuse", "baseline"]);
 let currentRunId = "";
 let allNodes = [], allEdges = [];
 let sim = null;
@@ -325,9 +384,45 @@ const tip = d3.select("#tooltip");
 const panel = d3.select("#panel");
 const emptyEl = document.getElementById("emptyState");
 const embedStatEl = document.getElementById("embedStat");
+const focusBanner = document.getElementById("focusBanner");
+const focusText = document.getElementById("focusText");
+
+function syncControlsUI(){
+  const nFilt = allNodes.filter(n => n.type === "citing" && n.kind === "filtered").length;
+  syncFiltButtons(nFilt);
+  document.querySelectorAll(".seg-btn[data-mode]").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.mode === viewMode);
+  });
+  const hiBtn = document.getElementById("toggleHiTop");
+  if (hiBtn) hiBtn.classList.toggle("on", showHighNonTitle);
+  // 统计每个类别在当前全部有效引用里的数量，并同步开关状态
+  const counts = {};
+  for (const n of allNodes) {
+    if (n.type === "citing" && n.kind === "issued") counts[n.label] = (counts[n.label] || 0) + 1;
+  }
+  document.querySelectorAll(".legend .cat-btn").forEach(el => {
+    const c = el.dataset.cat;
+    el.classList.toggle("off", !enabledCats.has(c));
+    const sp = el.querySelector(`[data-cnt="${c}"]`);
+    if (sp) sp.textContent = counts[c] ? `(${counts[c]})` : "";
+  });
+  if (focusBanner && focusText) {
+    focusBanner.classList.toggle("on", !!focusTarget);
+    focusText.textContent = focusTarget ? `当前聚焦代表作：${focusTarget}` : "";
+  }
+  if (embedStatEl) {
+    const vis = visibleNodes();
+    const nEv = vis.filter(n => n.type === "citing" && n.kind === "issued").length;
+    const totEv = allNodes.filter(n => n.type === "citing" && n.kind === "issued").length;
+    const nAuth = vis.filter(n => n.type === "author").length;
+    embedStatEl.textContent = (nEv < totEv)
+      ? `· 显示 ${nEv}/${totEv} 有效引用 · ${nAuth} 位学者`
+      : `· ${totEv} 有效引用 · ${nAuth} 位学者`;
+  }
+}
 
 function syncFiltButtons(filteredCount){
-  const label = showFilt ? `隐藏被过滤论文（${filteredCount}）` : `显示被过滤论文（${filteredCount}）`;
+  const label = showFilt ? `隐藏未收录论文（${filteredCount}）` : `显示未收录论文（${filteredCount}）`;
   for (const id of ["toggleFiltTop", "toggleFiltEmbed"]) {
     const el = document.getElementById(id);
     if (!el) continue;
@@ -366,7 +461,7 @@ async function init(){
   }
 }
 
-async function loadRun(runId){
+async function loadRun(runId, opts){
   const id = String(runId || "").trim();
   if (!id) return;
   const seq = ++lastLoadedSeq;
@@ -375,7 +470,12 @@ async function loadRun(runId){
   try { const r = await fetch(`/runs/${encodeURIComponent(id)}/evidence.json`, {cache:"no-store"}); if (r.ok) ev = await r.json(); } catch {}
   try { const r = await fetch(`/runs/${encodeURIComponent(id)}/coverage.json`, {cache:"no-store"}); if (r.ok) cov = await r.json(); } catch {}
   if (seq !== lastLoadedSeq) return; // 丢弃过期并发加载
+  liveMode = false; liveSig = "";
+  buildGraph(ev, cov, {keepView: !!(opts && opts.keepView)});
+}
 
+// 由收录引用与代表作信息建图；keepView=true 时保留当前视图选项与节点位置（实时增量更新用）
+function buildGraph(ev, cov, opts = {}){
   const papers = Array.isArray(cov.papers) ? cov.papers : [];
   const filtered = Array.isArray(cov.filtered) ? cov.filtered : [];
   ev = Array.isArray(ev) ? ev : [];
@@ -399,29 +499,73 @@ async function loadRun(runId){
     }));
   }
 
+  const teacherNameNorm = normPerson(cov.teacher?.name || "");
+  const teacherAliasNorms = new Set([teacherNameNorm, ...(cov.teacher?.aliases || []).map(normPerson)].filter(Boolean));
+  // 学者去重表：先按 (首字母+姓氏) 合并如 Helen Meng / Helen M. Meng、O. Pietquin / Olivier Pietquin、Björn Schuller / Björn Wolfgang Schuller
+  const authorByKey = new Map();
+
   for (const e of ev) {
     const cid = "citing:" + (e.eid || e.title);
     const col = COLOR[e.label] || "#0071e3";
-    ensure(cid, () => ({
+    const isNonIndep = !!e.non_independent;
+    let hasVip = false;
+    const citingNode = ensure(cid, () => ({
       id: cid, type: "citing", kind: "issued", eid: e.eid, targetPaper: e.target,
-      title: e.title, year: e.year, venue: e.venue,
+      title: e.title, year: e.year, venue: e.venue, nonIndependent: isNonIndep,
       label: e.label, label_zh: LABEL_ZH[e.label] || e.label_zh || e.label,
       quote: e.quote, section: e.section, para: e.para, url: e.url || (e.arxiv ? `https://arxiv.org/abs/${e.arxiv}` : ""),
-      rationale: e.rationale, text_zh: e.text_zh, authors: e.authors_detail || []
+      rationale: e.rationale, text_zh: e.text_zh, authors: e.authors_detail || [], hasVip: false
     }));
     const t = nid.get("target:" + e.target);
     if (t) addEdge(t.id, cid, "cite", LABEL_ZH[e.label] || e.label_zh || "", col);
     for (const a of (e.authors_detail || [])) {
-      const hi = (a.titles && a.titles.length > 0) || (a.h != null && a.h >= HI_H) || (a.cites != null && a.cites >= HI_C);
-      if (!hi || !a.name) continue;
-      const aid = "author:" + a.name;
-      const an = ensure(aid, () => ({
-        id: aid, type: "author", name: a.name, role: a.role, h: a.h, cites: a.cites,
-        affiliation: a.affiliation, titles: a.titles || [], papers: []
-      }));
-      an.papers.push({cid, eid: e.eid, title: e.title, label: e.label, label_zh: LABEL_ZH[e.label] || e.label, role: a.role, target: e.target});
-      addEdge(cid, aid, "author", "", "#c58a00");
+      if (!a.name) continue;
+      // 跳过目标学者本人（避免拆档自引把老师自己画成外部知名学者）
+      const anorm = normPerson(a.name);
+      if (anorm && teacherAliasNorms.has(anorm)) continue;
+      const cleanTitles = validHonorTitles(a.titles);
+      const hasTitle = cleanTitles.length > 0 && !isNonIndep;
+      const isHighMetric = !hasTitle && !isNonIndep && ((a.h != null && a.h >= HI_H) || (a.cites != null && a.cites >= HI_C));
+      if (!hasTitle && !isHighMetric) continue;
+      if (hasTitle) hasVip = true;
+      // 已核实头衔学者按「首字母+姓氏」且共享头衔合并同人变体，仅高被引无头衔按规范化全名归并
+      const mk = hasTitle ? ("vip:" + authorMergeKey(a.name)) : ("hi:" + anorm);
+      let an = authorByKey.get(mk);
+      if (an && hasTitle && an.titles.length) {
+        // 核对是否共享任一头衔或全名前缀兼容，防同姓同首字母不同人误并
+        const prevT = new Set(an.titles.map(x => String(x.title || "").toLowerCase()));
+        const shareT = cleanTitles.some(x => prevT.has(String(x.title || "").toLowerCase()));
+        const pToks = normPerson(an.name).split(" "), cToks = anorm.split(" ");
+        const nameCompat = (pToks[0].length === 1 || cToks[0].length === 1 || pToks[0] === cToks[0]);
+        if (!shareT && !nameCompat) an = null;
+      }
+      if (!an) {
+        const aid = "author:" + (hasTitle ? (authorMergeKey(a.name) + ":" + anorm) : anorm);
+        an = ensure(aid, () => ({
+          id: aid, type: "author", authorTier: hasTitle ? "vip" : "metric",
+          name: a.name, role: a.role, h: a.h, cites: a.cites,
+          affiliation: a.affiliation, titles: [], papers: [], _seenPapers: new Set(), _seenTitles: new Set()
+        }));
+        authorByKey.set(mk, an);
+      } else {
+        // 优先保留更完整的名字（如 Olivier Pietquin 优先于 O. Pietquin，Helen M. Meng 优先于 Helen Meng）
+        if (a.name.length > an.name.length) an.name = a.name;
+        if ((a.h || 0) > (an.h || 0)) an.h = a.h;
+        if ((a.cites || 0) > (an.cites || 0)) an.cites = a.cites;
+        if (!an.affiliation && a.affiliation) an.affiliation = a.affiliation;
+        if (hasTitle) an.authorTier = "vip";
+      }
+      for (const tt of cleanTitles) {
+        const tk = String(tt.title || "").toLowerCase();
+        if (!an._seenTitles.has(tk)) { an._seenTitles.add(tk); an.titles.push(tt); }
+      }
+      if (!an._seenPapers.has(cid)) {
+        an._seenPapers.add(cid);
+        an.papers.push({cid, eid: e.eid, title: e.title, label: e.label, label_zh: LABEL_ZH[e.label] || e.label, role: a.role, target: e.target});
+      }
+      addEdge(cid, an.id, "author", "", an.authorTier === "vip" ? "#c58a00" : "#8e8e93");
     }
+    citingNode.hasVip = hasVip;
   }
 
   for (let i = 0; i < filtered.length; i++) {
@@ -440,23 +584,100 @@ async function loadRun(runId){
 
   allNodes = nodes;
   allEdges = edges;
+  if (opts.keepView) {
+    syncControlsUI();
+    render(false, {live: true});
+    return;
+  }
   showFilt = false;
+  showHighNonTitle = false;
+  focusTarget = null;
+  // 默认只展开含已核实头衔学者的引用；其余按“代表作 × 引用方式”收进叠片
+  viewMode = "vip";
+  expandedStacks = new Set();
+  enabledCats = new Set(["adoption", "extension", "positive_eval", "data_reuse", "baseline"]);
   selectedId = null;
   panel.classed("open", false);
-  syncFiltButtons(filtered.length);
-  if (embedStatEl) {
-    const nAuth = nodes.filter(n => n.type === "author").length;
-    embedStatEl.textContent = `· ${ev.length} 证据 · ${nAuth} 学者`;
-  }
+  syncControlsUI();
   render(true);
 }
 
+// 实时模式：Console 把当前时刻以前收录的引用推过来（运行中或回放中），图随之增量生长；运行结束后改读最终文件
+let liveMode = false, liveSig = "";
+function applyLive(d){
+  const id = String(d.runId || "").trim();
+  if (!id) return;
+  const sel = document.getElementById("runSel");
+  if (sel && [...sel.options].some(o => o.value === id)) sel.value = id;
+  if (d.ended) {
+    if (liveMode || id !== currentRunId) loadRun(id, {keepView: id === currentRunId});
+    return;
+  }
+  const ev = Array.isArray(d.evidence) ? d.evidence : [];
+  const cov = d.cov || {};
+  const sig = id + "|" + ev.length + "|" + (cov.papers || []).map(p => `${p.short}:${p.deep_read}:${p.issued}`).join(",");
+  if (sig === liveSig) return;
+  const newRun = id !== currentRunId;
+  liveSig = sig; liveMode = true; currentRunId = id; ++lastLoadedSeq;
+  buildGraph(ev, cov, {keepView: !newRun});
+}
+
 function visibleNodes(){
-  return allNodes.filter(n => n.type !== "citing" || n.kind !== "filtered" || showFilt);
+  const keepTargets = new Set(
+    allNodes.filter(n => n.type === "target" && (!focusTarget || n.short === focusTarget)).map(n => n.short)
+  );
+  const keptCiting = new Set();
+  const stackBins = new Map();
+  const vis = [];
+  for (const n of allNodes) {
+    if (n.type === "target") {
+      if (keepTargets.has(n.short)) vis.push(n);
+    } else if (n.type === "citing") {
+      if (!keepTargets.has(n.targetPaper)) continue;
+      if (n.kind === "filtered") {
+        if (showFilt) { vis.push(n); keptCiting.add(n.id); }
+        continue;
+      }
+      if (!enabledCats.has(n.label)) continue;
+      const hiddenByMode = (viewMode === "vip" && !n.hasVip) || (viewMode === "core" && !CORE_LABELS.has(n.label) && !n.hasVip);
+      if (hiddenByMode) {
+        const key = n.targetPaper + "|" + n.label;
+        let bin = stackBins.get(key);
+        if (!bin) { bin = {key, targetPaper: n.targetPaper, label: n.label, members: []}; stackBins.set(key, bin); }
+        bin.members.push(n);
+        if (!expandedStacks.has(key)) continue;
+      }
+      vis.push(n);
+      keptCiting.add(n.id);
+    }
+  }
+  // 叠片：每个“代表作 × 引用方式”一个，显示收起的篇数；已展开的叠片仍保留，用来收回
+  for (const bin of stackBins.values()) {
+    vis.push({id: "stk:" + bin.key, type: "stack", kind: "stack", key: bin.key, targetPaper: bin.targetPaper, label: bin.label,
+              count: bin.members.length, expanded: expandedStacks.has(bin.key), members: bin.members});
+  }
+  // 仅保留与当前可见引用论文相连的学者节点
+  const activeAuthorIds = new Set();
+  for (const e of allEdges) {
+    if (e.kind === "author" && keptCiting.has(e.source)) activeAuthorIds.add(e.target);
+  }
+  for (const n of allNodes) {
+    if (n.type === "author") {
+      if (n.authorTier !== "vip" && !showHighNonTitle) continue;
+      if (activeAuthorIds.has(n.id)) vis.push(n);
+    }
+  }
+  return vis;
 }
 function visibleEdges(visNodes){
   const ids = new Set(visNodes.map(n => n.id));
-  return allEdges.filter(e => ids.has(e.source) && ids.has(e.target));
+  const out = allEdges.filter(e => ids.has(e.source) && ids.has(e.target));
+  for (const n of visNodes) {
+    if (n.type === "stack" && ids.has("target:" + n.targetPaper)) {
+      out.push({source: "target:" + n.targetPaper, target: n.id, kind: "stack", color: COLOR[n.label] || "#8e8e93"});
+    }
+  }
+  return out;
 }
 function edgeEndId(v){ return (v && typeof v === "object") ? v.id : v; }
 
@@ -477,7 +698,11 @@ function softBoundsForce(W, H){
   return f;
 }
 
-function render(resetZoom = false){
+function render(resetZoom = false, opts = {}){
+  const prevPos = new Map();
+  if (opts.live && window.__CITER__ && Array.isArray(window.__CITER__.nodes)) {
+    for (const n of window.__CITER__.nodes) if (Number.isFinite(n.x)) prevPos.set(n.id, {x: n.x, y: n.y, fx: n.fx, fy: n.fy});
+  }
   if (sim) { sim.stop(); sim = null; }
   rootG.selectAll("*").remove();
 
@@ -485,16 +710,23 @@ function render(resetZoom = false){
   const W = Math.max(320, wrap.clientWidth || 800);
   const H = Math.max(260, wrap.clientHeight || 520);
 
-  const nodes = visibleNodes().map(n => ({...n}));
+  const nodes = visibleNodes().map(n => {
+    const c = {...n}, p = prevPos.get(n.id);
+    if (p) { c.x = p.x; c.y = p.y; c.fx = p.fx; c.fy = p.fy; }
+    return c;
+  });
+  const live = !!opts.live && prevPos.size > 0;
+  const grew = live ? nodes.filter(n => !prevPos.has(n.id)).length : 0;
   const nodeById = new Map(nodes.map(n => [n.id, n]));
   const edges = visibleEdges(nodes).map(e => ({...e}));
 
   emptyEl.classList.toggle("on", nodes.length === 0);
   if (!nodes.length) return;
 
-  // 为代表作安排水平均匀的初始种子位置，避免冷启动重叠甩飞
+  // 为代表作安排水平均匀的初始种子位置，按总节点规模动态加大间距防大簇重叠
   const targets = nodes.filter(n => n.type === "target");
-  const spread = Math.min(W * 0.62, Math.max(180, targets.length * 220));
+  const isMega = nodes.length > 160;
+  const spread = Math.min(isMega ? Math.max(W * 0.95, 760) : W * 0.62, Math.max(200, targets.length * (isMega ? 320 : 220)));
   targets.forEach((t, i) => {
     const frac = targets.length === 1 ? 0.5 : i / (targets.length - 1);
     t.x = W / 2 - spread / 2 + frac * spread;
@@ -503,14 +735,14 @@ function render(resetZoom = false){
   nodes.forEach((n, idx) => {
     if (n.x != null) return;
     const ang = (idx * 2.399963) % (Math.PI * 2);
-    const rad = n.type === "author" ? 130 : (n.kind === "filtered" ? 165 : 95);
+    const rad = n.type === "author" ? (isMega ? 210 : 140) : (n.kind === "filtered" ? 165 : (isMega ? 130 : 95));
     const anchor = (n.targetPaper && nodeById.get("target:" + n.targetPaper)) || targets[0] || {x: W / 2, y: H / 2};
     n.x = anchor.x + Math.cos(ang) * rad;
     n.y = anchor.y + Math.sin(ang) * rad;
   });
 
   const issuedCount = nodes.filter(n => n.type === "citing" && n.kind === "issued").length;
-  rootG.classed("dense-graph", issuedCount > 45).classed("zoomed-in", false);
+  rootG.classed("dense-graph", issuedCount > 45).classed("zoomed-in", false).classed("lite", isMega);
   const linkLayer = rootG.append("g").attr("class", "links");
   const linkGroups = linkLayer.selectAll("g.lg").data(edges).enter().append("g").attr("class", "lg");
 
@@ -525,7 +757,11 @@ function render(resetZoom = false){
   const nodeLayer = rootG.append("g").attr("class", "nodes");
   const nodeSel = nodeLayer.selectAll("g.node").data(nodes, d => d.id).enter().append("g")
     .attr("class", d => "node t-" + d.type + (d.kind ? " k-" + d.kind : ""))
-    .on("click", (ev, n) => { ev.stopPropagation(); selectNode(n); })
+    .on("click", (ev, n) => {
+      ev.stopPropagation();
+      if (n.type === "stack") return;  // 叠片只汇总篇数，点击不展开（看全部请切到“全部”视图）
+      selectNode(n);
+    })
     .on("dblclick", (ev, n) => {
       ev.stopPropagation();
       if (n.fx != null) { n.fx = null; n.fy = null; d3.select(ev.currentTarget).classed("pinned", false); }
@@ -547,17 +783,35 @@ function render(resetZoom = false){
       s.append("circle").attr("class", "pin-dot").attr("cx", 15).attr("cy", -15).attr("r", 2.4);
       s.append("text").attr("dy", 33).attr("text-anchor", "middle").attr("font-weight", 600).text(n.short);
       s.append("text").attr("class", "sub-lbl").attr("dy", 45).attr("text-anchor", "middle")
-        .text(`${n.issued} 证据 · 深读 ${n.deep_read}`);
+        .text(`${n.issued} 有效引用 · 精读 ${n.deep_read}`);
     } else if (n.type === "author") {
-      s.append("circle").attr("class", "halo").attr("r", 17).attr("fill", "#c58a00");
-      s.append("circle").attr("class", "sel-ring").attr("r", 15);
-      // 金色菱形星徽，与圆形“无法判断”节点彻底区分
-      s.append("path").attr("class", "core").attr("d", "M0,-11 L11,0 L0,11 L-11,0 Z")
-        .style("fill", "#fdf7e6").attr("stroke", "#9a6a00").attr("stroke-width", 1.7).attr("filter", "url(#softShadow)");
-      s.append("path").attr("d", "M0,-4.5 L1.5,-1.5 L4.5,0 L1.5,1.5 L0,4.5 L-1.5,1.5 L-4.5,0 L-1.5,-1.5 Z")
-        .attr("fill", "#b27600").attr("pointer-events", "none");
+      const isVip = n.authorTier === "vip";
+      if (isVip) {
+        s.append("circle").attr("class", "halo").attr("r", 17).attr("fill", "#c58a00");
+        s.append("circle").attr("class", "sel-ring").attr("r", 15);
+        // 金色菱形星徽：严格专供已核实学术头衔的知名学者
+        s.append("path").attr("class", "core").attr("d", "M0,-11 L11,0 L0,11 L-11,0 Z")
+          .style("fill", "#fdf7e6").attr("stroke", "#9a6a00").attr("stroke-width", 1.7);
+        s.append("path").attr("d", "M0,-4.5 L1.5,-1.5 L4.5,0 L1.5,1.5 L0,4.5 L-1.5,1.5 L-4.5,0 L-1.5,-1.5 Z")
+          .attr("fill", "#b27600").attr("pointer-events", "none");
+      } else {
+        s.append("circle").attr("class", "sel-ring").attr("r", 12);
+        s.append("path").attr("class", "core").attr("d", "M0,-8.5 L8.5,0 L0,8.5 L-8.5,0 Z")
+          .style("fill", "#f5f5f7").attr("stroke", "#8e8e93").attr("stroke-width", 1.4);
+        s.append("circle").attr("r", 2.5).attr("fill", "#8e8e93").attr("pointer-events", "none");
+      }
       s.append("circle").attr("class", "pin-dot").attr("cx", 8).attr("cy", -8).attr("r", 2);
-      s.append("text").attr("dy", 22).attr("text-anchor", "middle").attr("font-weight", 500).text(n.name);
+      s.append("text").attr("dy", 22).attr("text-anchor", "middle").attr("font-weight", isVip ? 500 : 400).text(n.name);
+    } else if (n.type === "stack") {
+      // 叠片：错开的圆片 + 引用方式颜色外环 + 篇数（只汇总，不可展开）
+      const col = COLOR[n.label] || "#8e8e93";
+      s.append("circle").attr("class", "stk-back").attr("cx", 6).attr("cy", -5).attr("r", 12);
+      s.append("circle").attr("class", "stk-back").attr("cx", 3).attr("cy", -2.5).attr("r", 12);
+      s.append("circle").attr("class", "sel-ring").attr("r", 18);
+      s.append("circle").attr("class", "core stk-face").attr("r", 13).attr("stroke", col).attr("stroke-width", n.expanded ? 1.2 : 2)
+        .attr("stroke-dasharray", n.expanded ? "3 2.5" : null);
+      s.append("text").attr("class", "stk-num").attr("dy", 4).attr("text-anchor", "middle").text(n.expanded ? "−" : n.count);
+      s.append("text").attr("dy", 30).attr("text-anchor", "middle").text(`${LABEL_ZH[n.label] || n.label} · ${n.count}`);
     } else {
       const isIssued = n.kind === "issued";
       const col = COLOR[n.label] || "#8e8e93";
@@ -567,8 +821,7 @@ function render(resetZoom = false){
       }
       s.append("circle").attr("class", "sel-ring").attr("r", r + 4.5);
       s.append("circle").attr("class", "core").attr("r", r)
-        .attr("stroke", col).attr("stroke-width", isIssued ? 1.8 : 1.35)
-        .attr("filter", isIssued ? "url(#softShadow)" : null);
+        .attr("stroke", col).attr("stroke-width", isIssued ? 1.8 : 1.35);
       s.append("circle").attr("r", isIssued ? 4.2 : 2.6).attr("fill", col).attr("pointer-events", "none");
       s.append("circle").attr("class", "pin-dot").attr("cx", r - 1).attr("cy", -(r - 1)).attr("r", 2);
       if (isIssued) {
@@ -578,14 +831,14 @@ function render(resetZoom = false){
   });
 
   // 弹性阻尼力导向：拖动弹性明显、收敛后彻底停表（0 px 抖动）
-  const linkDist = e => e.kind === "author" ? 72 : (e.kind === "filtered" ? 136 : 112);
-  const chargeStr = n => n.type === "target" ? -560 : (n.type === "author" ? -240 : (n.kind === "filtered" ? -95 : -270));
-  const collideR = n => n.type === "target" ? 48 : (n.type === "author" ? 30 : (n.kind === "filtered" ? 13.5 : 34));
+  const linkDist = e => e.kind === "author" ? 72 : (e.kind === "filtered" ? 136 : (e.kind === "stack" ? 128 : 112));
+  const chargeStr = n => n.type === "target" ? -560 : (n.type === "author" ? -240 : (n.type === "stack" ? -320 : (n.kind === "filtered" ? -95 : -270)));
+  const collideR = n => n.type === "target" ? 48 : (n.type === "author" ? 30 : (n.type === "stack" ? 44 : (n.kind === "filtered" ? 13.5 : 34)));
 
   sim = d3.forceSimulation(nodes)
-    .velocityDecay(0.32)
-    .alphaDecay(0.028)
-    .alphaMin(0.005)
+    .velocityDecay(isMega ? 0.38 : 0.32)
+    .alphaDecay(isMega ? 0.045 : 0.028)
+    .alphaMin(0.006)
     .force("link", d3.forceLink(edges).id(d => d.id).distance(linkDist).strength(e => e.kind === "filtered" ? 0.35 : 0.6))
     .force("charge", d3.forceManyBody().strength(chargeStr).distanceMax(440))
     .force("collide", d3.forceCollide(collideR).iterations(3))
@@ -599,6 +852,7 @@ function render(resetZoom = false){
     }).strength(n => n.type === "target" ? 0.08 : 0.035))
     .force("y", d3.forceY(H * 0.46).strength(0.045))
     .force("bounds", softBoundsForce(W, H));
+  if (live) sim.alpha(grew ? 0.3 : 0.08);  // 增量更新：旧节点不动，只让新节点就位
 
   // 弹性拖拽：拖动时拉起相邻节点弹性跟随，松手后自然回弹收敛停稳（无抖动）
   nodeSel.call(d3.drag()
@@ -623,8 +877,8 @@ function render(resetZoom = false){
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (const n of nodes) {
       if (!Number.isFinite(n.x) || !Number.isFinite(n.y)) continue;
-      const rx = n.type === "target" ? 56 : (n.kind === "issued" ? 62 : 24);
-      const ry = n.type === "target" ? 52 : (n.kind === "issued" ? 32 : 18);
+      const rx = n.type === "target" ? 58 : (n.type === "author" ? 48 : (n.kind === "issued" ? 62 : 24));
+      const ry = n.type === "target" ? 54 : (n.type === "author" ? 36 : (n.kind === "issued" ? 34 : 18));
       if (n.x - rx < minX) minX = n.x - rx;
       if (n.x + rx > maxX) maxX = n.x + rx;
       if (n.y - ry < minY) minY = n.y - ry;
@@ -633,10 +887,12 @@ function render(resetZoom = false){
     if (!Number.isFinite(minX) || !Number.isFinite(maxX)) return;
     const bw = Math.max(120, maxX - minX);
     const bh = Math.max(120, maxY - minY);
-    const padL = 24, padR = 24, padT = 56, padB = 78;
+    const legEl = document.getElementById("legend");
+    const legH = legEl ? Math.ceil(legEl.getBoundingClientRect().height) : 64;
+    const padL = 28, padR = 28, padT = 68, padB = Math.max(92, legH + 30);
     const availW = Math.max(180, cw - padL - padR);
     const availH = Math.max(160, ch - padT - padB);
-    const k = Math.min(1.02, Math.max(0.42, Math.min(availW / bw, availH / bh)));
+    const k = Math.min(1.02, Math.max(0.18, Math.min(availW / bw, availH / bh)));
     const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
     const tx = padL + availW / 2 - cx * k;
     const ty = padT + availH / 2 - cy * k;
@@ -646,7 +902,9 @@ function render(resetZoom = false){
     else svg.call(zoomBehavior.transform, t);
   }
 
+  let tickNo = 0;
   sim.on("tick", () => {
+    tickNo++;
     linkBase
       .attr("x1", e => e.source.x).attr("y1", e => e.source.y)
       .attr("x2", e => e.target.x).attr("y2", e => e.target.y);
@@ -654,14 +912,18 @@ function render(resetZoom = false){
       .attr("x1", e => e.source.x).attr("y1", e => e.source.y)
       .attr("x2", e => e.target.x).attr("y2", e => e.target.y);
     nodeSel.attr("transform", n => `translate(${n.x.toFixed(2)},${n.y.toFixed(2)})`);
+    // 大簇不在 end 前干等：第 35 tick 立即无动画纳入安全框，第 85 tick 平滑微调一次
+    if (!live && (tickNo === 35 || tickNo === 85) && wrap.clientWidth >= 60 && wrap.clientHeight >= 60) {
+      fitView(tickNo === 85);
+    }
   }).on("end", () => {
-    if (!fittedOnce && wrap.clientWidth >= 60 && wrap.clientHeight >= 60) {
+    if ((!live || grew > 0) && wrap.clientWidth >= 60 && wrap.clientHeight >= 60) {
       fittedOnce = true;
       fitView(true);
     }
   });
 
-  zoomBehavior = d3.zoom().scaleExtent([0.35, 3.2]).on("zoom", ev => {
+  zoomBehavior = d3.zoom().scaleExtent([0.2, 3.2]).on("zoom", ev => {
     const tr = ev.transform;
     if (Number.isFinite(tr.x) && Number.isFinite(tr.y) && Number.isFinite(tr.k)) {
       rootG.attr("transform", tr);
@@ -724,15 +986,18 @@ function clearHighlight(){
 }
 
 function tipHtml(n){
+  if (n.type === "stack") {
+    return `<b>${esc(LABEL_ZH[n.label] || n.label)} · ${n.count} 篇</b><div class="tt-sub">${esc(n.targetPaper)} 的这类有效引用中，作者里没有已核实头衔学者的论文；要逐篇查看请切到“全部”视图</div>`;
+  }
   if (n.type === "target") {
-    return `<b>${esc(n.short)}</b><div class="tt-sub">代表作 · 深读 ${n.deep_read} 篇 · 签发 ${n.issued} 条</div>`;
+    return `<b>${esc(n.short)}</b><div class="tt-sub">代表作 · 精读 ${n.deep_read} 篇 · 收录 ${n.issued} 篇</div>`;
   }
   if (n.type === "author") {
     const ts = (n.titles || []).map(t => t.title).filter(Boolean).slice(0, 2).join("、");
-    return `<b>${esc(n.name)}</b><div class="tt-sub">${esc(ts || "高影响力学者")} · h=${n.h ?? "—"} · 被引=${n.cites ?? "—"}</div>`;
+    return `<b>${esc(n.name)}</b><div class="tt-sub">${esc(ts || "知名学者")} · h=${n.h ?? "—"} · 被引=${n.cites ?? "—"}</div>`;
   }
-  const tag = n.label_zh || LABEL_ZH[n.label] || "";
-  return `<b>${esc(n.eid ? n.eid + " · " : "")}${esc((n.title || "").slice(0, 64))}</b><div class="tt-sub">${esc(tag)}${n.year ? " · " + esc(n.year) : ""}${n.kind === "filtered" ? "（未签发）" : ""}</div>`;
+  const tag = LABEL_ZH[n.label] || n.label_zh || "";
+  return `<b>${esc(n.eid ? n.eid + " · " : "")}${esc((n.title || "").slice(0, 64))}</b><div class="tt-sub">${esc(tag)}${n.year ? " · " + esc(n.year) : ""}${n.kind === "filtered" ? "（未收录）" : ""}</div>`;
 }
 function showTip(html, ev){ tip.html(html).style("display", "block"); moveTip(ev); }
 function moveTip(ev){
@@ -750,17 +1015,27 @@ function showDetail(n){
   }
   const closeBtn = `<button class="panel-close" id="btnClosePanel" title="关闭详情">×</button>`;
   if (n.type === "target") {
+    const focused = focusTarget === n.short;
     panel.html(`
       <div class="panel-top"><h2>${esc(n.short)}</h2>${closeBtn}</div>
       <div class="meta-row"><span class="badge" style="border-color:#c9c8f4;background:#f3f2ff;color:#5856d6">代表作</span></div>
       <div class="val">${esc(n.title || "")}</div>
-      <div class="k">覆盖统计</div>
+      <div class="panel-act">
+        <button class="pill-btn ${focused ? "on" : ""}" id="btnFocusTarget">${focused ? "恢复全部代表作" : "只看这篇代表作"}</button>
+      </div>
+      <div class="k">引用统计</div>
       <div class="stat-grid">
-        <div><b>${esc(n.raw || "—")}</b><span>合并施引</span></div>
-        <div><b>${esc(n.deep_read)}</b><span>深读</span></div>
-        <div><b>${esc(n.issued)}</b><span>签发证据</span></div>
+        <div><b>${esc(n.raw || "—")}</b><span>去重后引用</span></div>
+        <div><b>${esc(n.deep_read)}</b><span>已精读</span></div>
+        <div><b>${esc(n.issued)}</b><span>有效引用</span></div>
       </div>
     `);
+    const fb = document.getElementById("btnFocusTarget");
+    if (fb) fb.onclick = () => {
+      focusTarget = (focusTarget === n.short) ? null : n.short;
+      syncControlsUI();
+      render(false);
+    };
   } else if (n.type === "author") {
     const tHtml = (n.titles || []).length
       ? n.titles.map(t => {
@@ -768,23 +1043,23 @@ function showDetail(n){
           const u = safeUrl(t.source);
           return `<span class="badge star">${u ? `<a href="${esc(u)}" target="_blank" style="color:inherit">${txt}</a>` : txt}</span>`;
         }).join(" ")
-      : `<div class="val">未在静默名单中确认头衔（达到 h ≥ ${HI_H} 或被引 ≥ ${HI_C.toLocaleString()} 门槛）</div>`;
+      : `<div class="val">未在内置头衔名单中匹配到（按 h 指数 ≥ ${HI_H} 或总被引 ≥ ${HI_C.toLocaleString()} 纳入）</div>`;
     const relHtml = (n.papers || []).map(p => `
       <div class="rel-paper" data-cid="${esc(p.cid)}">
         <div class="rt">${esc(p.eid ? p.eid + " · " : "")}${esc(p.title)}</div>
-        <div class="rm"><span>${esc(p.label_zh)}</span><span>·</span><span>引用 ${esc(p.target)}</span>${p.role ? `<span>· ${esc(p.role)}</span>` : ""}</div>
+        <div class="rm"><span>${esc(LABEL_ZH[p.label] || p.label_zh || "")}</span><span>·</span><span>引用 ${esc(p.target)}</span>${p.role ? `<span>· ${esc(p.role)}</span>` : ""}</div>
       </div>
     `).join("");
     panel.html(`
       <div class="panel-top"><h2>${esc(n.name)}</h2>${closeBtn}</div>
-      <div class="meta-row"><span class="badge star">高影响力引用者</span>${n.role ? `<span>${esc(n.role)}</span>` : ""}</div>
+      <div class="meta-row"><span class="badge star">知名引用学者</span>${n.role ? `<span>${esc(n.role)}</span>` : ""}</div>
       <div class="stat-grid" style="grid-template-columns:1fr 1fr">
         <div><b>${esc(n.h ?? "—")}</b><span>h 指数</span></div>
         <div><b>${n.cites != null ? esc(Number(n.cites).toLocaleString()) : "—"}</b><span>总被引</span></div>
       </div>
       <div class="k">学术头衔</div><div>${tHtml}</div>
       <div class="k">机构</div><div class="val">${esc(n.affiliation || "档案未列单位")}</div>
-      ${relHtml ? `<div class="k">关联施引论文（点击跳转）</div>${relHtml}` : ""}
+      ${relHtml ? `<div class="k">相关引用论文（点击查看）</div>${relHtml}` : ""}
     `);
     panel.selectAll(".rel-paper").on("click", function(){
       const cid = this.getAttribute("data-cid");
@@ -795,7 +1070,7 @@ function showDetail(n){
     const isIssued = n.kind === "issued";
     const col = COLOR[n.label] || "#8e8e93";
     const bg = PILL_BG[n.label] || "#f5f5f7";
-    const badge = `<span class="badge" style="color:${col};border-color:${col}55;background:${bg}">${esc(n.label_zh || LABEL_ZH[n.label] || n.label)}</span>`;
+    const badge = `<span class="badge" style="color:${col};border-color:${col}55;background:${bg}">${esc(LABEL_ZH[n.label] || n.label_zh || n.label)}</span>`;
     const u = safeUrl(n.url);
     const auHtml = (n.authors || []).length
       ? `<div class="au-list">${n.authors.slice(0, 12).map(a => {
@@ -805,11 +1080,11 @@ function showDetail(n){
       : "";
     panel.html(`
       <div class="panel-top"><h2>${esc(n.eid ? n.eid + " · " : "")}${esc(n.title || "")}</h2>${closeBtn}</div>
-      <div class="meta-row">${badge}${n.year ? `<span>${esc(n.year)}</span>` : ""}${n.venue ? `<span>· ${esc(n.venue)}</span>` : ""}${!isIssued ? `<span class="badge">未签发</span>` : ""}</div>
-      ${auHtml ? `<div class="k">施引作者</div>${auHtml}` : ""}
-      ${n.quote ? `<div class="k">原文短引</div><div class="quote">${esc(n.quote)}</div>` : ""}
+      <div class="meta-row">${badge}${n.year ? `<span>${esc(n.year)}</span>` : ""}${n.venue ? `<span>· ${esc(n.venue)}</span>` : ""}${!isIssued ? `<span class="badge">未收录</span>` : ""}</div>
+      ${auHtml ? `<div class="k">论文作者</div>${auHtml}` : ""}
+      ${n.quote ? `<div class="k">原文摘录</div><div class="quote">${esc(n.quote)}</div>` : ""}
       ${n.section ? `<div class="k">引用位置</div><div class="val">${esc(n.section)}${n.para != null ? `（段落 #${esc(n.para)}）` : ""}</div>` : ""}
-      <div class="k">${isIssued ? "分析员理由" : "未签发理由"}</div>
+      <div class="k">${isIssued ? "判定理由" : "未收录原因"}</div>
       <div class="val">${esc(n.rationale || n.text_zh || LABEL_ZH[n.label] || "—")}</div>
       ${u ? `<div class="k">原文链接</div><div class="val"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>` : ""}
     `);
@@ -825,11 +1100,23 @@ function showDetail(n){
 
 function onToggleFilt(){
   showFilt = !showFilt;
-  const nFilt = allNodes.filter(n => n.type === "citing" && n.kind === "filtered").length;
-  syncFiltButtons(nFilt);
+  syncControlsUI();
+  render(false);
+}
+function onSetMode(mode){
+  if (viewMode === mode) return;
+  viewMode = mode;
+  syncControlsUI();
+  render(false);
+}
+function onToggleHi(){
+  showHighNonTitle = !showHighNonTitle;
+  syncControlsUI();
   render(false);
 }
 function onResetView(){
+  focusTarget = null;
+  syncControlsUI();
   if (zoomBehavior) svg.transition().duration(260).call(zoomBehavior.transform, d3.zoomIdentity);
   render(true);
 }
@@ -842,6 +1129,29 @@ for (const id of ["resetTop", "resetEmbed"]) {
   const el = document.getElementById(id);
   if (el) el.addEventListener("click", onResetView);
 }
+document.querySelectorAll(".seg-btn[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => onSetMode(btn.dataset.mode));
+});
+const hiTopEl = document.getElementById("toggleHiTop");
+if (hiTopEl) hiTopEl.addEventListener("click", onToggleHi);
+document.querySelectorAll(".legend .cat-btn").forEach(el => {
+  el.addEventListener("click", () => {
+    const c = el.dataset.cat;
+    if (enabledCats.has(c)) {
+      if (enabledCats.size > 1) enabledCats.delete(c);
+    } else {
+      enabledCats.add(c);
+    }
+    syncControlsUI();
+    render(false);
+  });
+});
+const clearFocusBtn = document.getElementById("btnClearFocus");
+if (clearFocusBtn) clearFocusBtn.addEventListener("click", () => {
+  focusTarget = null;
+  syncControlsUI();
+  render(false);
+});
 
 let resizeTimer = null;
 if (typeof ResizeObserver !== "undefined") {
@@ -866,6 +1176,7 @@ window.addEventListener("resize", () => {
 });
 
 window.addEventListener("message", ev => {
+  if (ev.data && ev.data.type === "scholar-swarm:live") { applyLive(ev.data); return; }
   if (!ev.data || ev.data.type !== "scholar-swarm:run") return;
   const id = String(ev.data.runId || "").trim();
   if (!id || id === currentRunId) return;

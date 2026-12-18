@@ -22,16 +22,18 @@ from . import agents as A
 from .board import Board
 from .commander import Human, disambiguate, parse_instruction, select_papers
 from .llm import LLM, Ledger
-from .locate import locate, parse_arxiv_html, parse_pdf, split_sentences
+from .locate import locate, parse_arxiv_html, parse_pdf, relocate_by_sentences, split_sentences
 from .fulltext import load_doc, save_doc
 from .gateway import Gateway
 from .net import is_arxiv_host
-from .prestige import PrestigeIndex, build_lists, norm_name
+from .prestige import PrestigeIndex, build_lists, expand_abbrev_from_block, norm_name
 from .report import render as render_report
 from .writer import write_report_text
 from .sources import (arxiv_html, dedupe_citations, fetch_pdf, fetch_webpage, github_readme, github_repos, hf_models,
-                      norm_title, s2_authors, s2_citations, s2_paper, tinyfish_key, web_search, gcs_arxiv_name,
-                      merge_sources, oa_abstract, oa_author_stats, oa_citing, oa_find_work, oa_short, oa_to_citation)
+                      hf_derived_count, hf_spaces_count,
+                      norm_arxiv_id, norm_doi_id, norm_title, s2_authors, s2_citations, s2_paper, tinyfish_key,
+                      web_search, gcs_arxiv_name, merge_sources, oa_abstract, oa_author_stats, oa_citing,
+                      oa_find_work, oa_short, oa_to_citation, _author_surnames)
 
 HTML_PRIO_DEEP = 1000  # 已入选深读的论文：在下载队列里排最前
 
@@ -41,7 +43,7 @@ def export_html_url(ax: str) -> str:
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = json.loads((ROOT / "configs" / "defaults.json").read_text(encoding="utf-8"))
-POS_GUESS = {"adoption", "extension", "positive_eval", "data_reuse", "baseline"}  # 分诊初判为这几类的一律深读，不占名额（含对比基线，用户决定 2026-12-17）
+POS_GUESS = {"adoption", "extension", "positive_eval"}  # 初筛为核心正向（采用/扩展/正面评价）一律全量精读不占名额；对比基准与数据复用回归总控名额竞争（知名学者命中仍保底）
 
 
 def _index_update(entry: dict):
@@ -51,6 +53,78 @@ def _index_update(entry: dict):
     idx = [x for x in idx if x["run_id"] != entry["run_id"]]
     idx.insert(0, entry)
     f.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+EXTRA_FOCUS = {"priority": "按初筛评分从高到低", "vip_first": "作者疑似知名学者且初筛属有效引用的优先", "positive_first": "初筛判为采用/扩展/正面评价的优先"}
+
+
+def remaining_profile(rest: list[dict]) -> dict:
+    """给 Commander 的剩余论文画像：分数档、初筛类型分布、作者疑似知名学者的篇数。"""
+    pr = [it["_tri"]["priority"] for it in rest]
+    kinds: dict[str, int] = {}
+    for it in rest:
+        lab = A.LABELS.get(it["_tri"]["guess"], it["_tri"]["guess"])
+        kinds[lab] = kinds.get(lab, 0) + 1
+    return {"剩余可读未深读": len(rest),
+            "其中优先级>=60": sum(1 for x in pr if x >= 60), "其中优先级40-59": sum(1 for x in pr if 40 <= x < 60),
+            "其中优先级20-39": sum(1 for x in pr if 20 <= x < 40), "其中优先级<20": sum(1 for x in pr if x < 20),
+            "剩余按初筛类型": dict(sorted(kinds.items(), key=lambda kv: -kv[1])),
+            "剩余中初筛正向（采用/扩展/正面）的篇数": sum(1 for it in rest if it["_tri"]["guess"] in A.POSITIVE),
+            "剩余中作者撞头衔名单的篇数": sum(1 for it in rest if it.get("_list_hits")),
+            "剩余中作者高被引（未撞名单）的篇数": sum(1 for it in rest if it.get("_flags") and not it.get("_list_hits")),
+            "剩余中撞名单且评分>=40 的篇数": sum(1 for it in rest if it.get("_list_hits") and it["_tri"]["priority"] >= 40),
+            "剩余中作者疑似知名学者、且初筛属五类有效引用的篇数": sum(1 for it in rest if _vip_valid(it)),
+            "剩余中作者疑似知名学者、但初筛为背景/负面/信息不足的篇数": sum(1 for it in rest if (it.get("_list_hits") or it.get("_flags")) and not _vip_valid(it))}
+
+
+def _vip_valid(it: dict) -> bool:
+    return bool(it.get("_list_hits") or it.get("_flags")) and it["_tri"]["guess"] in A.ISSUABLE
+
+
+def spot_check_outcome(picks: list[dict], issued: list[dict]) -> dict:
+    """首轮随机抽查的实际收效：低分论文深读后有多少能收录，供 Commander 判断低分段值不值得追加。"""
+    pr = [it["_tri"]["priority"] for it in picks]
+    return {"随机抽查深读": len(picks), "抽查论文的初筛评分范围": f"{min(pr)}–{max(pr)}" if pr else "无",
+            "其中收录": len(issued), "其中核心正向（采用/扩展/正面）": sum(1 for e in issued if e.get("label") in A.POSITIVE),
+            "其中含头衔学者的收录": sum(1 for e in issued if e.get("prestige"))}
+
+
+def select_extra(rest: list[dict], n: int, focus: str = "priority") -> list[dict]:
+    """按 Commander 指定的方式从剩余论文里取 n 篇。"""
+    pr = lambda it: -it["_tri"]["priority"]
+    if focus == "vip_first":
+        # 先取“作者疑似知名学者且初筛属有效引用”的，再取其余疑似知名学者的，最后按评分
+        key = lambda it: (not _vip_valid(it), not it.get("_list_hits"), not it.get("_flags"), pr(it))
+    elif focus == "positive_first":
+        key = lambda it: (it["_tri"]["guess"] not in A.POSITIVE, pr(it))
+    else:
+        key = pr
+    return sorted(rest, key=key)[:max(0, int(n))]
+
+
+def round_outcome(name: str, deep: int, issued: list[dict], seen_vip: set) -> dict:
+    """一轮精读的实际收效；seen_vip 为此前已出现过的头衔学者（规范化姓名），函数会把本轮新出现的加进去。"""
+    vip = {norm_name(p.get("name") or "") for e in issued for p in (e.get("prestige") or [])} - {""}
+    new = vip - seen_vip
+    seen_vip |= vip
+    return {"轮次": name, "深读": deep, "收录": len(issued),
+            "其中核心正向（采用/扩展/正面）": sum(1 for e in issued if e.get("label") in A.POSITIVE),
+            "其中对比基准": sum(1 for e in issued if e.get("label") == "baseline"),
+            "其中复用数据": sum(1 for e in issued if e.get("label") == "data_reuse"),
+            "含头衔学者的收录": sum(1 for e in issued if e.get("prestige")), "新出现的头衔学者": len(new)}
+
+
+def parse_extra(v) -> tuple[int, str]:
+    """Commander 的 extra 既可能是整数，也可能是 {"n": 篇数, "focus": 方式}。"""
+    if isinstance(v, dict):
+        n, focus = v.get("n"), v.get("focus") or "priority"
+    else:
+        n, focus = v, "priority"
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        n = 0
+    return max(0, n), (focus if focus in EXTRA_FOCUS else "priority")
 
 
 def _item_key(it: dict) -> str:
@@ -107,7 +181,8 @@ class Session:
         b.notes.setdefault("web_search", [])
         self.gw = Gateway(b, cfg)  # 数据网关：独立于 Commander，连本机与远程机器，按 configs/network.json 的路由下载
         self.net = self.gw.net
-        self.llm = LLM(self.ledger, b, concurrency=cfg["concurrency"], timeout_s=A.cfg_num(cfg, "llm_timeout_s", 300))
+        self.llm = LLM(self.ledger, b, concurrency=cfg["concurrency"], timeout_s=A.cfg_num(cfg, "llm_timeout_s", 300),
+                       priority_concurrency=int(A.cfg_num(cfg, "verifier_concurrency", 4) or 0))
         b.notes["llm_model"] = self.llm.model
         self.human = Human(b, interactive, timeout=cfg.get("ask_timeout", 600))
         self.search_key = tinyfish_key()
@@ -143,9 +218,9 @@ class Session:
         if self.run_fused:
             return
         self.run_fused = True
-        msg = detail or f"整次运行已达墙钟保险 {self.run_wallclock_s:.0f} s，停止派发新任务并在宽限期后输出已有结果"
+        msg = detail or f"整次调研已达时长上限 {self.run_wallclock_s:.0f} s，停止分配新任务并在收尾后输出已有结果"
         A.record_fuse(self.board, "run", "commander", "wallclock", msg)
-        self.board.say("commander", f"保险触发：{msg}。")
+        self.board.say("commander", f"触发超时保护：{msg}。")
 
     async def close(self):
         if self.verifier:
@@ -174,19 +249,19 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
         if not paper_fused["hit"] and paper_deadline is not None and time.monotonic() >= paper_deadline:
             paper_fused["hit"] = True
             S.paper_fused[tpaper["short"]] = True
-            msg = f"代表作 {tpaper['short']} 已达墙钟保险 {paper_wall:.0f} s，停止派发新任务并在宽限期后汇总已有结果"
+            msg = f"代表作 {tpaper['short']} 已达时长上限 {paper_wall:.0f} s，停止分配新任务并在收尾后汇总已有结果"
             A.record_fuse(b, "paper", lead, "wallclock", msg)
-            b.say(lead, f"保险触发：{msg}。")
+            b.say(lead, f"触发超时保护：{msg}。")
 
-    b.spawn(lead, "paperlead", f"PaperLead · {tpaper['short']}", parent="commander",
-            info={"desc": "代码派发器（不是智能体）：取引用、去重、自引识别、按规则派发深读", "paper": tpaper.get("title") or tpaper["short"]})
+    b.spawn(lead, "paperlead", f"代表作 · {tpaper['short']}", parent="commander",
+            info={"desc": "单篇代表作调度模块：收集引用论文、去重、排除自引并安排精读", "paper": tpaper.get("title") or tpaper["short"]})
     b.msg("commander", lead, "dispatch", f"调研代表作 {tpaper['short']}")
     if is_fused():
         trigger_fuse()
-        b.status(lead, "done", "保险触发，未启动")
-        S.papers.append({"short": tpaper["short"], "error": "墙钟保险已触发，未开始调研"})
+        b.status(lead, "done", "已超时，未启动")
+        S.papers.append({"short": tpaper["short"], "error": "已达时长上限，未开始调研"})
         return
-    b.status(lead, "working", "取代表作元数据")
+    b.status(lead, "working", "获取代表作信息")
     tp, st = await s2_paper(net, tpaper["id"], with_status=True)
     ext0 = {}
     m = re.match(r"(?i)arxiv:(.+)", tpaper["id"])
@@ -197,14 +272,14 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
     b.status("gateway", "working", f"OpenAlex 查代表作：{tpaper['short']}")
     ow = await oa_find_work(net, (tp or {}).get("externalIds") or ext0, (tp or {}).get("title") or tpaper.get("title"))
     b.status("gateway", "idle", "")
-    if not tp and ow:  # S2 查不到或限流：用 OpenAlex 的元数据继续（施引列表只剩 OpenAlex 一个来源）
-        why = "S2 限流（HTTP 429）" if st == 429 else f"S2 查不到（HTTP {st}）"
-        b.say(lead, f"{why}，改用 OpenAlex 的元数据继续；这篇的施引列表只来自 OpenAlex（没有 S2 引用原句）。")
+    if not tp and ow:  # Semantic Scholar 查不到或限流：改用 OpenAlex 继续
+        why = "Semantic Scholar 限流（HTTP 429）" if st == 429 else f"Semantic Scholar 查不到（HTTP {st}）"
+        b.say(lead, f"{why}，改用 OpenAlex 的信息继续；这篇的引用列表只来自 OpenAlex（没有 Semantic Scholar 引用摘录）。")
         tp = {"title": ow.get("title"), "year": ow.get("publication_year"), "abstract": oa_abstract(ow.get("abstract_inverted_index")),
               "authors": [{"name": (a.get("author") or {}).get("display_name"), "authorId": oa_short((a.get("author") or {}).get("id"))}
                           for a in ow.get("authorships") or []], "_from": "openalex"}
     if not tp:
-        why = "S2 限流（HTTP 429）且 OpenAlex 也找不到" if st == 429 else f"S2 查不到这篇论文（HTTP {st}），OpenAlex 也找不到"
+        why = "Semantic Scholar 限流（HTTP 429）且 OpenAlex 也找不到" if st == 429 else f"Semantic Scholar 查不到这篇论文（HTTP {st}），OpenAlex 也找不到"
         b.say(lead, f"{why}，跳过这篇代表作。")
         b.status(lead, "failed", "查不到代表作")
         S.papers.append({"short": tpaper["short"], "error": why})
@@ -230,16 +305,16 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
 
     raw = []
     if tp.get("_from") != "openalex":
-        b.status("gateway", "working", f"S2 引用接口：{tpaper['short']}")
+        b.status("gateway", "working", f"Semantic Scholar 引用查询：{tpaper['short']}")
         raw = await s2_citations(net, tpaper["id"])
     oa_raw = []
     if ow:
-        b.status("gateway", "working", f"OpenAlex 施引列表：{tpaper['short']}")
+        b.status("gateway", "working", f"OpenAlex 引用查询：{tpaper['short']}")
         oa_raw = [oa_to_citation(w) for w in await oa_citing(net, ow["id"])]
     merged, dup, src = merge_sources(raw, oa_raw)
     b.status("gateway", "idle", "")
-    b.write(lead, "sources", f"{tpaper['short']}：S2 {src['s2_rows']} 条、OpenAlex {src['oa_rows']} 条 → 合并 {src['merged']} 篇"
-            f"（两边都有 {src['both']}，仅 S2 {src['s2_only']}，仅 OpenAlex {src['oa_only']}）")
+    b.write(lead, "sources", f"{tpaper['short']}：Semantic Scholar {src['s2_rows']} 条、OpenAlex {src['oa_rows']} 条 → 去重合并 {src['merged']} 篇"
+            f"（两边都有 {src['both']}，仅 Semantic Scholar {src['s2_only']}，仅 OpenAlex {src['oa_only']}）")
     self_n = nonind_n = 0
     pool = []
     for it in merged:
@@ -278,13 +353,13 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
     for it in no_source:
         it["_no_ft"] = "没有全文来源"
     pool = [it for it in pool if has_ft(it)]
-    b.say(lead, f"排除自引后 {n_pool_all} 篇；其中 {len(no_source)} 篇没有任何全文来源（没有 arXiv 编号、也没有开放 PDF），"
-                "直接排除，不查作者、不分诊、不深读，只计数。")
+    b.say(lead, f"排除自引后 {n_pool_all} 篇；其中 {len(no_source)} 篇没有任何全文来源（没有 arXiv 编号、也没有公开 PDF），"
+                "直接排除，不查作者、不初筛、不精读，只计数。")
     cap = cfg.get("triage_cap")
     sampled_from = len(pool) if cap and len(pool) > cap else None
     if cap and len(pool) > cap:
         pool = random.Random(cfg.get("seed", 7)).sample(pool, cap)
-        b.say(lead, f"施引论文超过 {cap} 篇，随机抽 {cap} 篇进入分诊（规则写入报告）。")
+        b.say(lead, f"引用论文超过 {cap} 篇，随机抽 {cap} 篇进入初筛（规则写入报告）。")
     b.write(lead, "citations", f"{tpaper['short']}：引用 {len(raw)} 条，去重 {len(merged)} 篇，排除自引 {self_n}，非独立 {nonind_n}")
 
     all_auth = [a for it in pool for a in it["citingPaper"].get("authors") or []]
@@ -388,9 +463,9 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
     pc.locate = lambda d: locate(d, tpaper["match_patterns"], t_first, target["year"], tpaper["short"], target["authors"])
 
     tri = f"triage-{k}"
-    b.spawn(tri, "triage", f"Triage · {tpaper['short']}", parent=lead,
-            info={"desc": "无状态模型筛选器（non-thinking）：对每篇施引论文独立快速初筛，不带工具"})
-    b.msg(lead, tri, "dispatch", f"分诊 {len(pool)} 篇")
+    b.spawn(tri, "triage", f"初筛 · {tpaper['short']}", parent=lead,
+            info={"desc": "快速初筛器（单轮快判，不深度推理）：逐篇快速判断引用方式和优先级"})
+    b.msg(lead, tri, "dispatch", f"初筛 {len(pool)} 篇")
     ins_min_prio = int(cfg.get("insurance_min_priority") or 0)
     is_ins_cand = lambda it: bool(it.get("_list_hits") or (cfg.get("insurance_flagged", True) and it.get("_flags")))
     need = [it for it in pool if has_ft(it)]
@@ -398,8 +473,8 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
     prefetched: dict[str, dict] = {}  # arXiv 号 -> item
     cnt = {"loc": 0, "tri": 0}
     if pool:
-        b.say(tri, f"{len(need)} 篇有全文来源：逐篇下载并定位引用处（有 S2 原句的与原句合并），定位完立即分诊；"
-                   "下载失败或全文中定位不到引用（且无 S2 原句）的不在分析范围，不分诊（只计数）。")
+        b.say(tri, f"{len(need)} 篇有全文来源：逐篇下载并定位引用处（同时保留 Semantic Scholar 引用摘录），定位完立即初筛；"
+                   "下载失败或正文中定位不到引用（且无引用摘录）的不在分析范围，不初筛（只计数）。")
 
     async def one(it):
         if is_fused():
@@ -420,8 +495,13 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                     info = pc.locate(d)
                     it["_located"] = A.located_snippets(info, pdf=(d.kind == "pdf"))
                     if not it["_located"]:
-                        # 用户决定（2026-12-17 D4）：定位修完仍定位不到的丢弃（不分诊不深读，只计数）；有 S2 原句的保留
+                        # 定位器没找到：用 S2 引用原句在全文里反查段落与章节（用户决定 2026-12-18，单独计数）
                         s2_kept, _ = A.clean_contexts(it.get("contexts") or [])
+                        if s2_kept and relocate_by_sentences(d, info, s2_kept):
+                            it["_located"] = A.located_snippets(info, pdf=(d.kind == "pdf"))
+                            it["_s2_relocated"] = True
+                    if not it["_located"]:
+                        # 用户决定（2026-12-17 D4）：定位修完仍定位不到的丢弃（不分诊不深读，只计数）；有 S2 原句的保留
                         if not s2_kept:
                             it["_locate_note"] = f"{note}：全文中未定位到引用（不在分析范围）"
                             it["_no_ft"] = "全文中定位不到引用"
@@ -429,7 +509,8 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                             return
                         it["_locate_note"] = f"{note}：全文中未定位到引用（保留 S2 原句）"
                     else:
-                        it["_locate_note"] = f"{note}：定位到 {len(it['_located'])} 处"
+                        it["_locate_note"] = (f"{note}：按 S2 原句反查定位到 {len(it['_located'])} 处" if it.get("_s2_relocated")
+                                              else f"{note}：定位到 {len(it['_located'])} 处")
             except asyncio.CancelledError:
                 raise
             except Exception as e:  # noqa
@@ -449,14 +530,14 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
         it["_tri"] = await A.triage(llm, b, target, it, tri)
         cnt["tri"] += 1
         if cnt["tri"] % 10 == 0 or cnt["tri"] == len(pool):
-            b.status(tri, "working", f"定位 {cnt['loc']}/{len(need)}，分诊 {cnt['tri']}")
+            b.status(tri, "working", f"定位 {cnt['loc']}/{len(need)}，初筛 {cnt['tri']}")
         ax = (it["citingPaper"].get("externalIds") or {}).get("ArXiv")
         is_pos_guess = it["_tri"]["guess"] in POS_GUESS
         ins_ok = (is_ins_cand(it) and it["_tri"]["priority"] >= ins_min_prio) or is_pos_guess
-        if S.html and ax and not is_fused() and (it["_tri"]["priority"] >= pf_min or ins_ok):  # 边分诊边预取深读 HTML（初判正向必读同样预取）
+        if S.html and ax and not is_fused() and (it["_tri"]["priority"] >= pf_min or ins_ok):  # 边初筛边预取精读 HTML
             prefetched[ax] = it
             S.html.request(export_html_url(ax), prio=it["_tri"]["priority"] + (120 if is_pos_guess else (100 if ins_ok else 0)))
-    b.status(tri, "working", f"分诊 0/{len(pool)}")
+    b.status(tri, "working", f"初筛 0/{len(pool)}")
     await _run_tasks_with_deadline([one(it) for it in pool], eff_deadline(), S.fuse_grace_s, trigger_fuse)
     triaged_pool = [it for it in pool if "_tri" in it]
     dl_failed = [it for it in pool if it.get("_no_ft") == "下载失败"]
@@ -486,6 +567,7 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
              "fulltext_downloaded": len(triaged_pool) + len(not_located),
              "located_paragraphs": sum(e["located"] for e in evs),
              "locate_failed": sum(1 for it in need if not it.get("_located")),
+             "s2_relocated": sum(1 for it in triaged_pool if it.get("_s2_relocated")),
              "out_of_scope_no_fulltext": len(out_scope), "out_of_scope_no_source": oos["no_source"],
              "out_of_scope_download_failed": oos["download_failed"], "out_of_scope_not_located": oos["not_located"],
              "fulltext_ok": len(triaged_pool),
@@ -498,26 +580,26 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
             fh.write(json.dumps({"target": tpaper["short"], "paperId": cp.get("paperId"), "title": cp.get("title"), "year": cp.get("year"),
                                  "guess": it["_tri"]["guess"], "priority": it["_tri"]["priority"], "reason": it["_tri"].get("reason"),
                                  "evidence": it["_tri"]["evidence"], "evidence_text": it["_tri"].pop("_text", "")}, ensure_ascii=False) + "\n")
-    b.write(tri, "triage_evidence", f"{tpaper['short']} 分诊证据：S2 原句 {tstat['source_s2']} 篇、全文定位 {tstat['source_located']} 篇、"
-            f"原句+定位 {tstat['source_both']} 篇、仅标题 {tstat['title_only']} 篇；定位不到排除 {oos['not_located']} 篇；证据约 {tstat['tokens_est_total']:,} tokens")
-    readable = triaged_pool  # 进入分诊的均已取到全文且定位到引用（或有 S2 原句）；其余在 out_scope 里，不在分析范围
-    b.status(tri, "done", "分诊完成" if len(triaged_pool) + len(dl_failed) + len(not_located) == len(pool)
-             else f"分诊 {len(triaged_pool)}/{len(pool) - len(dl_failed) - len(not_located)}（保险触发）")
-    b.msg(tri, "commander", "report", f"{tpaper['short']} 分诊：" + "，".join(f"{A.LABELS[x]} {v}" for x, v in sorted(dist.items(), key=lambda z: -z[1])[:4]))
+    b.write(tri, "triage_evidence", f"{tpaper['short']} 初筛材料：Semantic Scholar 摘录 {tstat['source_s2']} 篇、全文定位 {tstat['source_located']} 篇、"
+            f"摘录+定位 {tstat['source_both']} 篇（其中按 S2 原句反查定位 {tstat['s2_relocated']} 篇）、仅标题 {tstat['title_only']} 篇；定位不到排除 {oos['not_located']} 篇；材料约 {tstat['tokens_est_total']:,} tokens")
+    readable = triaged_pool
+    b.status(tri, "done", "初筛完成" if len(triaged_pool) + len(dl_failed) + len(not_located) == len(pool)
+             else f"初筛 {len(triaged_pool)}/{len(pool) - len(dl_failed) - len(not_located)}（已达上限）")
+    b.msg(tri, "commander", "report", f"{tpaper['short']} 初筛：" + "，".join(f"{A.LABELS[x]} {v}" for x, v in sorted(dist.items(), key=lambda z: -z[1])[:4]))
 
     hi = sum(1 for it in triaged_pool if it["_tri"]["priority"] >= 60)
-    summary = {"代表作": tpaper["short"], "施引论文（合并去重、排除自引后）": n_pool_all, "取到全文、可分析": len(triaged_pool),
+    summary = {"代表作": tpaper["short"], "引用论文（合并去重、排除自引后）": n_pool_all, "取到全文、可分析": len(triaged_pool),
                "不在分析范围（无来源/下载失败/定位不到）": f"{len(out_scope)}（无来源 {oos['no_source']}、下载失败 {oos['download_failed']}、定位不到 {oos['not_located']}）",
-               "分诊分布": dist, "优先级>=60": hi,
-               "含名单同名作者的论文": hit_papers, "已花费（标价，不设上限）": f"${S.ledger.total['list_cost']:.3f}"}
+               "初筛分布": dist, "评分>=60": hi,
+               "含名单同名作者的论文": hit_papers, "估算费用（不设上限）": f"${S.ledger.total['list_cost']:.3f}"}
     if is_fused():
         trigger_fuse()
-        q = {"quota": 0, "rationale": "墙钟保险已触发，停止派发新深读任务"}
+        q = {"quota": 0, "rationale": "已达时长上限，停止分配新的精读任务"}
     else:
-        b.status("commander", "thinking", f"定 {tpaper['short']} 的深读名额")
+        b.status("commander", "thinking", f"确定 {tpaper['short']} 的精读名额")
         q = await A.commander_quota(llm, summary, cfg["quota_bounds"], board=b)
-        b.decision_trace("commander", f"深读名额（{tpaper['short']}）", q["rationale"], {"quota": q["quota"]})
-        b.msg("commander", lead, "decision", f"深读名额 {q['quota']}")
+        b.decision_trace("commander", f"精读名额（{tpaper['short']}）", q["rationale"], {"quota": q["quota"]})
+        b.msg("commander", lead, "decision", f"精读名额 {q['quota']} 篇")
         b.status("commander", "working", "")
 
     quota = q["quota"]
@@ -535,18 +617,17 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
 
     n_pos = n_ins = n_main = n_rand_actual = 0
     if not is_fused() and quota > 0:
-        # 用户决定（2026-12-17）：分诊初判为正向或对比基准的一律深读，不论优先级，不占名额。
         for it in sorted(readable, key=lambda x: -x["_tri"]["priority"]):
-            if it["_tri"]["guess"] in POS_GUESS and pick(it, f"分诊初判为正向（必读）：{A.LABELS[it['_tri']['guess']]}，优先级 {it['_tri']['priority']}"):
+            if it["_tri"]["guess"] in POS_GUESS and pick(it, f"初筛看好（直接精读）：{A.LABELS[it['_tri']['guess']]}，评分 {it['_tri']['priority']}"):
                 n_pos += 1
-        ins_cap = cfg.get("insurance_cap")  # None：不设上限；0：关闭保底
+        ins_cap = cfg.get("insurance_cap")
         ins = [it for it in readable if is_ins_cand(it) and it["_tri"]["priority"] >= ins_min_prio]
         ins.sort(key=lambda x: (not x["_list_hits"], -x["_tri"]["priority"]))
         ins = ins[:int(ins_cap)] if ins_cap is not None else ins
         for it in ins:
             who = (f"作者含名单同名者 {', '.join(it['_list_hits'][:2])}" if it["_list_hits"]
                    else f"作者含高被引学者 {', '.join(it['_flags'][:2])}")
-            if pick(it, f"大牛保底：{who}；分诊={A.LABELS[it['_tri']['guess']]}，优先级 {it['_tri']['priority']}"):
+            if pick(it, f"知名学者优先：{who}；初筛={A.LABELS[it['_tri']['guess']]}，评分 {it['_tri']['priority']}"):
                 n_ins += 1
         ratio = float(cfg.get("random_check_ratio") or 0.0)
         n_rand_target = min(quota - 1, max(1, math.ceil(quota * ratio))) if (ratio > 0 and quota > 1) else 0
@@ -555,11 +636,11 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                 break
             if _item_key(it) in ids:
                 continue
-            if pick(it, f"分诊优先级 {it['_tri']['priority']}：{A.LABELS[it['_tri']['guess']]}（{it['_tri'].get('reason', '')}）"):
+            if pick(it, f"按初筛评分 {it['_tri']['priority']}：{A.LABELS[it['_tri']['guess']]}（{it['_tri'].get('reason', '')}）"):
                 n_main += 1
         rest = [it for it in readable if _item_key(it) not in ids]
         for it in rnd.sample(rest, min(n_rand_target, len(rest))):
-            if pick(it, f"随机抽查（检验漏判）；分诊={A.LABELS[it['_tri']['guess']]}，优先级 {it['_tri']['priority']}"):
+            if pick(it, f"随机抽查（检验漏判）；初筛={A.LABELS[it['_tri']['guess']]}，评分 {it['_tri']['priority']}"):
                 n_rand_actual += 1
     if S.html:
         chosen_ax = {(it["citingPaper"].get("externalIds") or {}).get("ArXiv") for it in chosen} - {None}
@@ -568,86 +649,168 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
         for ax in set(prefetched) - chosen_ax:
             S.html.cancel(export_html_url(ax))
     unread_hi = [it for it in triaged_pool if it not in readable and it["_tri"]["priority"] >= 60]
-    b.say(lead, f"派发 {len(chosen)} 篇深读：初判正向必读 {n_pos}、大牛保底 {n_ins}（都另算不占名额），按优先级 {n_main}，"
+    b.say(lead, f"安排精读 {len(chosen)} 篇：初筛看好必读 {n_pos}、知名学者优先 {n_ins}（都不占名额），按评分 {n_main}，"
                 f"随机抽查 {n_rand_actual}；{len(out_scope)} 篇不在分析范围（无来源 {oos['no_source']}、下载失败 {oos['download_failed']}、定位不到 {oos['not_located']}）。")
 
     auditor = A.Auditor(pc)
     drafts = []
+    work_cap = max(4, int(A.cfg_num(cfg, "work_pool_cap", max(24, int(cfg.get("concurrency") or 20))) or 30))
+    # 工作池在整次运行内共用（三篇代表作并行时合计不超过 work_cap，而不是每篇各 work_cap）
+    if getattr(S, "work_sem", None) is None:
+        S.work_sem = asyncio.Semaphore(work_cap)
+    work_sem = S.work_sem
+    pool_state = {"active": 0, "done": 0, "total": len(chosen)}
+
+    def _update_lead_progress():
+        wait_n = max(0, pool_state["total"] - pool_state["active"] - pool_state["done"])
+        if pool_state["active"] > 0 or wait_n > 0:
+            b.status(lead, "working", f"精读 {pool_state['active']} · 已完 {pool_state['done']} · 待排 {wait_n}")
+
+    def queue_nodes(items):
+        """分派即生成分析员节点（状态 queued，前端收进“排队中”）；拿到工作池位置后才展开开工。"""
+        for it in items:
+            if it.get("_aid_no"):
+                continue
+            S.analyst_no += 1
+            it["_aid_no"] = S.analyst_no
+            aid = f"analyst-{S.analyst_no:02d}"
+            label, info = A.analyst_node(pc, it, it["_tri"])
+            b.spawn(aid, "analyst", label, parent=lead, info=info)
+            b.status(aid, "queued", "排队等待精读")
 
     async def work(it):
         if is_fused():
             return
-        S.analyst_no += 1
-        an = A.Analyst(S.analyst_no, pc, it, it["_tri"])
-        draft = await an.run()
-        draft_idx = len(drafts)
-        drafts.append(draft)
-        if draft["finding"].get("skipped_by_fuse"):
-            draft["authors_detail"] = author_detail(S, it["citingPaper"])
-            S.filtered.append(draft | {"target": tpaper["short"]})
-            b.bump("filtered", an.id, "保险触发，未深读")
-            return
-        lab = draft["finding"]["label"]
-        is_pos_cand = lab in A.ISSUABLE
-        # 分层身份核验：正向候选对全部名单同名+高被引作者开启多轮网页深查；已过滤论文只对官方名单同名做本地核验，不消耗网页额度
-        to_check = (set(it.get("_list_hits") or []) | set(it.get("_flags") or [])) if is_pos_cand else set(it.get("_list_hits") or [])
-        if to_check and not is_fused():
-            mode_zh = "深度核验头衔" if is_pos_cand else "官方名单本地核验"
-            b.decision_trace(an.id, "身份核验", f"作者含{'名单同名或高被引' if is_pos_cand else '官方名单同名'}学者 {', '.join(sorted(to_check)[:3])}，{mode_zh}", {})
-            for au in it["citingPaper"].get("authors") or []:
-                if au.get("name") in to_check:
-                    await S.verifier.verify(au, it["citingPaper"], an.doc, an.id, allow_web=is_pos_cand)
-        draft["authors_detail"] = author_detail(S, it["citingPaper"])
-        if lab not in A.ISSUABLE:
-            S.filtered.append(draft | {"target": tpaper["short"]})
-            b.bump("filtered", an.id, f"过滤：{A.LABELS[lab]}")
-            return
-        rv = await auditor.review(an, draft)
-        draft = rv["draft"]
-        detail = author_detail(S, it["citingPaper"])
-        draft["authors_detail"] = detail
-        drafts[draft_idx] = draft
-        final = draft["finding"]["label"]
-        if not rv["agreed"]:
-            b.status("commander", "thinking", f"裁决 {an.id} 的分歧")
-            b.msg(rv["case"], "commander", "escalate", f"{an.id} 仍有分歧：分析={A.LABELS[rv['analyst_label']]}，审计={A.LABELS[rv['auditor_label']]}")
-            esc = await A.commander_escalate(llm, {"paper": draft["title"], "analyst_label": rv["analyst_label"],
-                                                   "auditor_label": rv["auditor_label"], "history": rv["history"]}, board=b)
-            b.decision_trace("commander", "分歧裁决", esc.get("rationale", ""), {"analyst": an.id, "decision": esc["decision"]})
-            b.msg("commander", an.id, "decision", ("采用较弱结论" if esc["decision"] == "adopt_conservative" else "标为存疑") + f"：{esc.get('rationale', '')}")
-            b.status(rv["case"], "done", "已裁决")
-            b.status("commander", "working", "")
-            if esc["decision"] == "mark_uncertain":
-                S.uncertain.append(draft | {"audit": rv["history"], "escalation": esc, "target": tpaper["short"]})
-                b.bump("uncertain", "commander", f"存疑：{A._short(draft['title'], 40)}")
+        async with work_sem:
+            if is_fused():
                 return
-            final = A.weaker(rv["analyst_label"], rv["auditor_label"])
-        if final not in A.ISSUABLE:
-            S.filtered.append(draft | {"audit": rv["history"], "final_label": final, "target": tpaper["short"]})
-            b.bump("filtered", rv["case"], f"审计后过滤：{A.LABELS[final]}")
-            return
-        prestige = [{"name": a["name"], "titles": a["titles"], "role": a["role"], "verdict": a["verdict"],
-                     "h": a["h"], "cites": a["cites"], "affiliation": a["affiliation"]} for a in detail if a["titles"]]
-        loc = draft.get("location") or {}
-        async with S.evlock:
-            ev = {"eid": f"E{len(S.issued) + 1:02d}", "target": tpaper["short"], "label": final, "label_zh": A.LABELS[final],
-                  "title": draft["title"], "year": draft["year"], "venue": draft["venue"], "authors": draft["authors"],
-                  "arxiv": draft["arxiv"], "doi": draft["doi"], "url": draft["url"], "version": draft["version"],
-                  "section": loc.get("section"), "para": loc.get("para"), "quote": draft["finding"].get("quote"),
-                  "paragraph": loc.get("paragraph"), "rationale": draft["finding"].get("rationale"), "audit": rv["history"],
-                  "prestige": prestige, "authors_detail": detail, "non_independent": it.get("_self"), "pick_reason": it.get("_pick_reason"),
-                  "analyst": an.id, "auditor_case": rv["case"], "n_occurrences": draft["n_occurrences"],
-                  "occ_sections": draft["occ_sections"]}
-            S.issued.append(ev)
-            b.evidence.append(ev)
-        b.emit("evidence", rv["case"], ev)
-        b.write(rv["case"], "evidence", f"签发 {ev['eid']}：{ev['label_zh']}｜{A._short(ev['title'], 40)}")
+            pool_state["active"] += 1
+            _update_lead_progress()
+            an = None
+            fin = ["failed", "未完成"]  # 复核等全部结束后才设定节点最终状态（期间显示“等待核查与复核”）
+            try:
+                if not it.get("_aid_no"):
+                    S.analyst_no += 1
+                    it["_aid_no"] = S.analyst_no
+                an = A.Analyst(it["_aid_no"], pc, it, it["_tri"])
+                an.defer_final = True
+                draft = await an.run()
+                draft_idx = len(drafts)
+                drafts.append(draft)
+                if draft["finding"].get("skipped_by_fuse"):
+                    draft["authors_detail"] = author_detail(S, it["citingPaper"])
+                    S.filtered.append(draft | {"target": tpaper["short"]})
+                    b.bump("filtered", an.id, "已达时限，跳过精读")
+                    fin[:] = ["filtered", "已达时限，跳过精读"]
+                    return
+                lab = draft["finding"]["label"]
+                is_pos_cand = lab in A.ISSUABLE
+                to_check = (set(it.get("_list_hits") or []) | set(it.get("_flags") or [])) if is_pos_cand else set(it.get("_list_hits") or [])
+                # 拿到论文首页作者文本后，对缩写作者免费还原全名再撞官方名单，补捞初筛阶段漏掉的缩写大牛
+                ab_blk = (an.doc.authors_block if an.doc else "") or ""
+                if ab_blk:
+                    for au in it["citingPaper"].get("authors") or []:
+                        nm = au.get("name") or ""
+                        if nm and nm not in to_check:
+                            full_nm = expand_abbrev_from_block(nm, ab_blk)
+                            if full_nm and S.verifier.index.match(full_nm, allow_abbrev=False):
+                                to_check.add(nm)
+                if to_check and not is_fused():
+                    mode_zh = "深度核查头衔" if is_pos_cand else "官方名单本地核查"
+                    b.decision_trace(an.id, "学者头衔核查", f"作者含{'名单同名或高被引' if is_pos_cand else '官方名单同名'}学者 {', '.join(sorted(to_check)[:3])}，{mode_zh}", {})
+                    for au in it["citingPaper"].get("authors") or []:
+                        if au.get("name") in to_check:
+                            await S.verifier.verify(au, it["citingPaper"], an.doc, an.id, allow_web=is_pos_cand)
+                draft["authors_detail"] = author_detail(S, it["citingPaper"])
+                if lab not in A.ISSUABLE:
+                    S.filtered.append(draft | {"target": tpaper["short"]})
+                    b.bump("filtered", an.id, f"未收录：{A.LABELS[lab]}")
+                    fin[:] = ["filtered", f"未收录：{A.LABELS[lab]}"]
+                    return
+                rv = await auditor.review(an, draft)
+                draft = rv["draft"]
+                detail = author_detail(S, it["citingPaper"])
+                draft["authors_detail"] = detail
+                drafts[draft_idx] = draft
+                final = draft["finding"]["label"]
+                if not rv["agreed"]:
+                    b.status("commander", "thinking", f"处理 {an.id} 的复核分歧")
+                    b.msg(rv["case"], "commander", "escalate", f"{an.id} 仍有分歧：分析员={A.LABELS[rv['analyst_label']]}，复核员={A.LABELS[rv['auditor_label']]}")
+                    esc = await A.commander_escalate(llm, {"paper": draft["title"], "analyst_label": rv["analyst_label"],
+                                                           "auditor_label": rv["auditor_label"], "history": rv["history"]}, board=b)
+                    b.decision_trace("commander", "分歧处理", esc.get("rationale", ""), {"analyst": an.id, "decision": esc["decision"]})
+                    b.msg("commander", an.id, "decision", ("采用较保守结论" if esc["decision"] == "adopt_conservative" else "标为有分歧") + f"：{esc.get('rationale', '')}")
+                    b.status(rv["case"], "done", "已决定")
+                    b.status("commander", "working", "")
+                    if esc["decision"] == "mark_uncertain":
+                        S.uncertain.append(draft | {"audit": rv["history"], "escalation": esc, "target": tpaper["short"]})
+                        b.bump("uncertain", "commander", f"有分歧：{A._short(draft['title'], 40)}")
+                        fin[:] = ["filtered", "复核有分歧，标为不确定"]
+                        return
+                    final = A.weaker(rv["analyst_label"], rv["auditor_label"])
+                if final not in A.ISSUABLE:
+                    S.filtered.append(draft | {"audit": rv["history"], "final_label": final, "target": tpaper["short"]})
+                    b.bump("filtered", rv["case"], f"复核后未收录：{A.LABELS[final]}")
+                    fin[:] = ["filtered", f"复核后未收录：{A.LABELS[final]}"]
+                    return
+                prestige = [{"name": a["name"], "titles": a["titles"], "role": a["role"], "verdict": a["verdict"],
+                             "h": a["h"], "cites": a["cites"], "affiliation": a["affiliation"]} for a in detail if a["titles"]]
+                loc = draft.get("location") or {}
+                dup_of = None
+                async with S.evlock:
+                    cur_ax = norm_arxiv_id(draft.get("arxiv"), draft.get("doi"))
+                    cur_doi = norm_doi_id(draft.get("doi"))
+                    cur_q = norm_title(draft["finding"].get("quote") or "")
+                    cur_au = _author_surnames({"authors": draft.get("authors") or []})
+                    for prev in S.issued:
+                        if prev.get("target") != tpaper["short"]:
+                            continue
+                        prev_ax = norm_arxiv_id(prev.get("arxiv"), prev.get("doi"))
+                        prev_doi = norm_doi_id(prev.get("doi"))
+                        prev_q = norm_title(prev.get("quote") or "")
+                        prev_au = _author_surnames({"authors": prev.get("authors") or []})
+                        same_id = (cur_ax and cur_ax == prev_ax) or (cur_doi and cur_doi == prev_doi)
+                        same_quote = len(cur_q) >= 40 and cur_q == prev_q and (bool(cur_au & prev_au) or not cur_au or not prev_au)
+                        if same_id or same_quote:
+                            dup_of = prev
+                            prev.setdefault("merged_versions", []).append({
+                                "title": draft["title"], "year": draft.get("year"), "venue": draft.get("venue"),
+                                "arxiv": draft.get("arxiv"), "doi": draft.get("doi"),
+                            })
+                            break
+                    if dup_of is None:
+                        ev = {"eid": f"E{len(S.issued) + 1:02d}", "target": tpaper["short"], "label": final, "label_zh": A.LABELS[final],
+                              "title": draft["title"], "year": draft["year"], "venue": draft["venue"], "authors": draft["authors"],
+                              "arxiv": draft["arxiv"], "doi": draft["doi"], "url": draft["url"], "version": draft["version"],
+                              "section": loc.get("section"), "para": loc.get("para"), "quote": draft["finding"].get("quote"),
+                              "paragraph": loc.get("paragraph"), "rationale": draft["finding"].get("rationale"), "audit": rv["history"],
+                              "prestige": prestige, "authors_detail": detail, "non_independent": it.get("_self"), "pick_reason": it.get("_pick_reason"),
+                              "analyst": an.id, "auditor_case": rv["case"], "n_occurrences": draft["n_occurrences"],
+                              "occ_sections": draft["occ_sections"], "merged_versions": it.get("_merged_versions") or []}
+                        S.issued.append(ev)
+                        b.evidence.append(ev)
+                if dup_of is not None:
+                    S.filtered.append(draft | {"audit": rv["history"], "final_label": "duplicate_version",
+                                               "target": tpaper["short"], "duplicate_of": dup_of["eid"]})
+                    b.decision_trace(rv["case"], "跨版本去重", f"与已收录 {dup_of['eid']}（{A._short(dup_of['title'], 35)}）为同篇不同版本或同句重复，合并记录不重复计条", {})
+                    b.bump("filtered", rv["case"], f"跨版本重复，已合并至 {dup_of['eid']}")
+                    fin[:] = ["filtered", f"跨版本重复（并入 {dup_of['eid']}）"]
+                    return
+                b.emit("evidence", rv["case"], ev)
+                b.write(rv["case"], "evidence", f"收录 {ev['eid']}：{ev['label_zh']}｜{A._short(ev['title'], 40)}")
+                fin[:] = ["done", f"已收录 {ev['eid']}：{ev['label_zh']}"]
+            finally:
+                if an is not None:
+                    b.status(an.id, fin[0], fin[1])
+                pool_state["active"] = max(0, pool_state["active"] - 1)
+                pool_state["done"] += 1
+                _update_lead_progress()
 
     async def eco():
         es = f"ecoscout-{k}"
-        b.spawn(es, "ecoscout", f"EcoScout · {tpaper['short']}", parent=lead,
-                info={"desc": "生态采集与派发模块：检索 GitHub / Hugging Face，并向高星或候选仓库分派 EcoAnalyst 深查与生态红队审核"})
-        b.status(es, "working", f"GitHub / HF 检索 {tpaper['short']}")
+        b.spawn(es, "ecoscout", f"生态调查 · {tpaper['short']}", parent=lead,
+                info={"desc": "生态调查模块：开源线检索 GitHub / Hugging Face，产业线查公司产品、技术博客与平台托管，逐个核查并独立复核"})
+        b.status(es, "working", f"检索 GitHub / Hugging Face：{tpaper['short']}")
         # 精确短语优先（避免把 ACT-SQL / META-GUI 拆词搜出无关高星仓库），按 GitHub 相关度优先排序；再补论文主标题检索
         short_q = tpaper["short"].strip()
         phrase_q = f'"{short_q}"' if ("-" in short_q or " " in short_q) else short_q
@@ -669,6 +832,14 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                   "desc": (r.get("description") or "")[:160], "default_branch": r.get("default_branch"),
                   "homepage": r.get("homepage") or ""} for r in gh_items[:10]]
         models = [{"id": m.get("id"), "downloads": m.get("downloads"), "likes": m.get("likes")} for m in (hf or [])[:10]]
+        # 产业线参考数据：名称含简称、下载量最高的 HF 模型的派生模型数，以及名称含简称的 Spaces 数（只作线索）
+        hf_extra = {}
+        base = next((m for m in sorted(models, key=lambda m: -(m.get("downloads") or 0))
+                     if short_q.lower().replace("-", "") in (m.get("id") or "").lower().replace("-", "")), None)
+        if base:
+            hf_extra["base_model"] = base["id"]
+            hf_extra["derived_n"] = await hf_derived_count(net, base["id"])
+        hf_extra["spaces_n"] = await hf_spaces_count(net, tpaper["short"].lower())
         top = repos[0] if repos else None
         b.say(es, (f"GitHub 检索到 {(gh or {}).get('total_count')} 个候选，最相关候选 {top['name']}（★{top['stars']}）。" if top else "GitHub 无直接候选仓库。")
               + f" HF 相关模型 {len(models)} 个。开始分派 EcoAnalyst 核查真伪。")
@@ -681,14 +852,14 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
         rejected_list: list[dict] = []
         n_eco_auditors = 0
 
-        async def run_one_eco(sub_idx: int, repo_obj: dict | None):
+        async def run_one_eco(sub_idx: int, repo_obj: dict | None, mode: str = "open_source"):
             nonlocal n_eco_auditors
             if is_fused():
                 return
-            aid = f"eco-{k}-{sub_idx:02d}"
+            aid = f"eco-{k}-ind" if mode == "industry" else f"eco-{k}-{sub_idx:02d}"
             ea = A.EcoAnalyst(aid, es, pc, repo=repo_obj,
-                              fallback_repos=(repos[:4] if repo_obj is None else None),
-                              hf_models=(models if repo_obj is None else None))
+                              fallback_repos=(repos[:4] if (repo_obj is None and mode != "industry") else None),
+                              hf_models=(models if repo_obj is None else None), mode=mode, hf_extra=hf_extra)
             draft = await ea.run()
             if draft["finding"].get("skipped_by_fuse"):
                 return
@@ -714,6 +885,7 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                 "label": final_lab, "label_zh": A.ECO_LABELS[final_lab],
                 "quote": draft["finding"].get("quote"), "rationale": draft["finding"].get("rationale"),
                 "eco_analyst": aid, "auditor_case": rv["case"], "audit": rv["history"], "agreed": rv["agreed"],
+                "kind": "industry" if final_lab in A.ECO_INDUSTRY else "open_source",
             }
             if final_lab in A.ECO_ISSUABLE:
                 verified_list.append(entry)
@@ -722,29 +894,37 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                 rejected_list.append(entry | {"by": rv["case"], "audited": True})
 
         if high_repos:
-            b.status(es, "working", f"分派 {len(high_repos)} 个 EcoAnalyst 核查高星仓库")
+            b.status(es, "working", f"安排核查 {len(high_repos)} 个高星开源仓库")
             await _run_tasks_with_deadline([run_one_eco(i + 1, rp) for i, rp in enumerate(high_repos)],
                                            eff_deadline(), S.fuse_grace_s, trigger_fuse)
             n_eco_analysts = len(high_repos)
-            # 若高星候选全被判为撞车/无关，自动补派 1 个综合 EcoAnalyst 通过网页检索核查官方仓库与外部生态
             if not verified_list and not is_fused() and S.eco_search:
-                b.status(es, "working", "高星候选均被排除，补派综合 EcoAnalyst 检索官方仓与生态")
+                b.status(es, "working", "高星候选均不相关，补充综合检索官方仓库")
                 await _run_tasks_with_deadline([run_one_eco(n_eco_analysts + 1, None)],
                                                eff_deadline(), S.fuse_grace_s, trigger_fuse)
                 n_eco_analysts += 1
         else:
-            b.status(es, "working", "无高星仓库，派 1 个综合 EcoAnalyst 深查")
+            b.status(es, "working", "无高星仓库，安排 1 项综合开源核查")
             await _run_tasks_with_deadline([run_one_eco(1, None)], eff_deadline(), S.fuse_grace_s, trigger_fuse)
             n_eco_analysts = 1
 
-        b.say(es, f"生态核查完成：核实有效 {len(verified_list)} 项，排除同名/无关 {len(rejected_list)} 项（生态红队审 {n_eco_auditors} 案）。")
-        b.status(es, "done", f"核实 {len(verified_list)} / 排除 {len(rejected_list)}")
-        return {"github_total": (gh or {}).get("total_count"), "repos": repos, "hf_models": models,
+        # 产业线：每篇代表作 1 位产业生态分析员（需要网页搜索）
+        n_ind = 0
+        if S.eco_search and not is_fused() and cfg.get("eco_industry", True):
+            b.status(es, "working", "产业线：查公司产品、技术博客与平台托管")
+            await _run_tasks_with_deadline([run_one_eco(0, None, mode="industry")], eff_deadline(), S.fuse_grace_s, trigger_fuse)
+            n_ind = 1
+        n_ind_ok = sum(1 for v in verified_list if v.get("kind") == "industry")
+        b.say(es, f"生态调查完成：开源与产业共确认有效 {len(verified_list)} 项（其中产业 {n_ind_ok} 项），排除同名无关 {len(rejected_list)} 项（独立复核 {n_eco_auditors} 项）。")
+        b.status(es, "done", f"确认 {len(verified_list)} / 排除 {len(rejected_list)}")
+        return {"github_total": (gh or {}).get("total_count"), "repos": repos, "hf_models": models, "hf_extra": hf_extra,
+                "industry_analysts": n_ind,
                 "fetched": time.strftime("%Y-%m-%d %H:%M"), "query": tpaper["short"],
                 "verified": verified_list, "rejected": rejected_list,
                 "eco_analysts": n_eco_analysts, "eco_auditors": n_eco_auditors}
 
-    b.status(lead, "working", f"派发 {len(chosen)} 个分析员")
+    b.status(lead, "working", f"安排 {len(chosen)} 位分析员精读")
+    queue_nodes(chosen)
     res = await _run_tasks_with_deadline([eco(), *(work(it) for it in chosen)], eff_deadline(), S.fuse_grace_s, trigger_fuse)
     eco_data = res[0] if res and isinstance(res[0], dict) else {"github_total": None, "repos": [], "hf_models": [],
                                                                 "fetched": time.strftime("%Y-%m-%d %H:%M"), "query": tpaper["short"]}
@@ -765,27 +945,34 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
              "deep_dist": by, "issued": sum(1 for e in S.issued if e["target"] == tpaper["short"]),
              "authors_unique": uniq, "list_hit_papers": hit_papers, "flag_papers": flag_n, "ecosystem": eco_data}
     S.papers.append(pinfo)
+    seen_vip: set = set()
+    mine = lambda: [e for e in S.issued if e["target"] == tpaper["short"]]
+    pinfo["round_log"] = [round_outcome("首轮", len(drafts), mine(), seen_vip)]
+    pinfo["spot_check"] = spot_check_outcome([it for it in chosen if (it.get("_pick_reason") or "").startswith("随机抽查")],
+                                             [e for e in mine() if (e.get("pick_reason") or "").startswith("随机抽查")])
 
     def remaining():
         rest = [it for it in readable if _item_key(it) not in ids]
-        return {"剩余可读未深读": len(rest), "其中优先级>=60": sum(1 for it in rest if it["_tri"]["priority"] >= 60),
-                "其中优先级40-59": sum(1 for it in rest if 40 <= it["_tri"]["priority"] < 60)}
+        return {**remaining_profile(rest), "各轮收效": pinfo.get("round_log", []), "首轮随机抽查收效": pinfo.get("spot_check")}
 
-    async def more(n: int, rnd_no: int) -> int:
-        """Commander 决定不停止：从剩余可读论文中按分诊优先级再深读 n 篇。"""
+    async def more(n: int, rnd_no: int, focus: str = "priority") -> int:
+        """Commander 决定不停止：从剩余可读论文中按指定方式再深读 n 篇。"""
         if is_fused():
             trigger_fuse()
             return 0
-        cand = [it for it in sorted(readable, key=lambda x: -x["_tri"]["priority"]) if _item_key(it) not in ids][:n]
+        cand = select_extra([it for it in readable if _item_key(it) not in ids], n, focus)
+        issued_before = {id(e) for e in mine()}
         for it in cand:
-            pick(it, f"Commander 追加深读（第 {rnd_no} 轮）：分诊优先级 {it['_tri']['priority']}，{A.LABELS[it['_tri']['guess']]}")
+            pick(it, f"总控追加精读（第 {rnd_no} 轮，{EXTRA_FOCUS.get(focus, focus)}）：初筛评分 {it['_tri']['priority']}，{A.LABELS[it['_tri']['guess']]}")
             ax = (it["citingPaper"].get("externalIds") or {}).get("ArXiv")
             if S.html and ax:
                 S.html.request(export_html_url(ax), prio=HTML_PRIO_DEEP)
         if not cand:
             return 0
-        b.msg("commander", lead, "dispatch", f"追加深读 {len(cand)} 篇（第 {rnd_no} 轮）")
-        b.status(lead, "working", f"追加深读 {len(cand)} 篇")
+        b.msg("commander", lead, "dispatch", f"追加精读 {len(cand)} 篇（第 {rnd_no} 轮）")
+        queue_nodes(cand)
+        pool_state["total"] += len(cand)
+        b.status(lead, "working", f"追加精读 {len(cand)} 篇")
         before = len(drafts)
         await _run_tasks_with_deadline([work(it) for it in cand], eff_deadline(), S.fuse_grace_s, trigger_fuse)
         dist = {}
@@ -794,13 +981,15 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
         added = len(drafts) - before
         pinfo.update({"deep_read": len(drafts), "deep_dist": dist, "issued": sum(1 for e in S.issued if e["target"] == tpaper["short"]),
                       "no_fulltext": sum(1 for d in drafts if d["finding"].get("no_fulltext")),
-                      "extra_rounds": pinfo.get("extra_rounds", []) + [{"round": rnd_no, "n": added}]})
-        b.status(lead, "done", "完成" if not is_fused() else "保险触发，已收尾")
+                      "extra_rounds": pinfo.get("extra_rounds", []) + [{"round": rnd_no, "n": added, "focus": focus}]})
+        pinfo["round_log"].append(round_outcome(f"追加第 {rnd_no} 轮（{EXTRA_FOCUS.get(focus, focus)}）", added,
+                                                [e for e in mine() if id(e) not in issued_before], seen_vip))
+        b.status(lead, "done", "完成" if not is_fused() else "已达时限，提前收尾")
         return added
 
     S.more[tpaper["short"]] = more
     S.remaining[tpaper["short"]] = remaining
-    b.status(lead, "done", "完成" if not is_fused() else "保险触发，已收尾")
+    b.status(lead, "done", "完成" if not is_fused() else "已达时限，提前收尾")
 
 
 def author_detail(S, paper: dict) -> list[dict]:
@@ -835,15 +1024,15 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
                    "instruction": instruction or cfg.get("teacher", {}).get("name")})
     try:
         b.emit("run_start", "commander", {"run_id": run_id, "config": cfg, "instruction": instruction})
-        b.spawn("commander", "commander", "Commander · 总控", info={"desc": "唯一对人出口：理解指令、定位学者、选代表作、定名额、裁决分歧、决定停止"})
-        b.spawn("blackboard", "blackboard", "Blackboard · 告示板", parent="commander", info={"desc": "共享存储（不是智能体）：草稿、证据、核验、决策"})
-        S.gw.spawn_nodes()  # 网关独立于 Commander，下挂本机与远程机器
-        b.spawn("verifier", "verifier", "Verifier · 身份核验", parent="commander",
-                info={"desc": "多轮身份核验智能体：12 份官方名单比对 + 网页搜索（单人≤3次）+ 受控网页正文核实"})
-        b.spawn("redteam", "redteam", "Red Team · 论文红队", parent="commander",
-                info={"desc": "论文审计调度模块：每来一条待审引用结论，派生一个独立审计员"})
-        b.spawn("eco_redteam", "eco_redteam", "Eco Red Team · 生态红队", parent="commander",
-                info={"desc": "生态审计调度模块：每来一条生态核查结论，派生一个独立生态审计员拦截同名撞车与拔高"})
+        b.spawn("commander", "commander", "总控", info={"desc": "理解指令、确认学者身份、挑选代表作、决定精读名额、处理复核分歧与决定何时结束"})
+        b.spawn("blackboard", "blackboard", "进展看板", parent="commander", info={"desc": "汇总精读进度、有效引用、头衔核查与关键决策"})
+        S.gw.spawn_nodes()  # 下载调度独立于总控，下挂本机与远程机器
+        b.spawn("verifier", "verifier_hub", "头衔核查", parent="commander",
+                info={"desc": "头衔核查调度模块：查缓存、合并重复请求、比对官方名单；需要调模型或联网时，为每位学者指派一个核查员智能体"})
+        b.spawn("redteam", "redteam", "引用复核", parent="commander",
+                info={"desc": "独立复核调度模块：为每条待收录的引用结论指派独立的复核员检查"})
+        b.spawn("eco_redteam", "eco_redteam", "开源复核", parent="commander",
+                info={"desc": "开源项目复核调度模块：为每个开源项目结论指派独立复核员，排除同名无关项目与夸大描述"})
         S.red_active.clear()
         S.eco_red_active.clear()
         if instruction:
@@ -911,7 +1100,7 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
         S.eco_search = _eco_search if search else None
         if search:
             b.write("gateway", "search",
-                    f"网页搜索已接入（TinySearch）{'，全局上限 ' + str(int(web_cap)) + ' 次' if web_cap else ''}，单人核验上限 {S.verifier.per_person_search_cap} 次，单次超时 {int(ws_to)} s；web_fetch 已启用（≤{wf_bytes // 1024} KB / {int(wf_to)} s）")
+                    f"网页搜索已启用（TinySearch）{'，全局上限 ' + str(int(web_cap)) + ' 次' if web_cap else ''}，单人核查上限 {S.verifier.per_person_search_cap} 次，单次超时 {int(ws_to)} s；网页正文读取已启用（≤{wf_bytes // 1024} KB / {int(wf_to)} s）")
         b.write("gateway", "lists", "头衔名单：" + "，".join(f"{x} {v} 人" for x, v in pidx.stats().items()))
         if not papers:
             b.say("commander", "没有选出可调研的代表作，停止。")
@@ -936,38 +1125,43 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
                         "已追加深读轮数": rounds}
             if S.is_run_fused():
                 S.mark_run_fused()
-                stop = {"stop": True, "reason": "整次运行墙钟保险已触发，停止追加深读并输出已有结果与报告",
-                        "unknowns": ["整次运行墙钟保险触发，部分论文未能完成深读或追加核查"]}
+                stop = {"stop": True, "reason": "整次调研已达时长上限，停止追加精读并输出已有结果与报告",
+                        "unknowns": ["整次调研已达时长上限，部分论文未能完成精读或追加核查"]}
                 break
-            b.status("commander", "thinking", "决定是否停止")
+            b.status("commander", "thinking", "决定是否结束调研")
             stop = await A.commander_stop(S.llm, coverage, board=b)
-            extra = {k2: v for k2, v in (stop.get("extra") or {}).items() if k2 in S.more}
-            go = not stop.get("stop", True) and any(isinstance(v, int) and v > 0 for v in extra.values())
-            b.decision_trace("commander", "停止" if not go else "追加深读", stop.get("reason", ""), {"stop": not go, "extra": extra})
+            extra = {k2: parse_extra(v) for k2, v in (stop.get("extra") or {}).items() if k2 in S.more}
+            extra = {k2: v for k2, v in extra.items() if v[0] > 0}
+            go = not stop.get("stop", True) and bool(extra)
+            if stop.get("analysis"):
+                b.say("commander", f"研判：{stop['analysis']}")
+            b.decision_trace("commander", "结束调研" if not go else "追加精读", stop.get("reason", ""),
+                             {"stop": not go, "extra": {k2: {"n": n, "focus": f} for k2, (n, f) in extra.items()},
+                              "analysis": stop.get("analysis", "")})
             if not go:
                 break
             if rounds >= fuse:
-                A.record_fuse(b, "run", "commander", "cap", f"追加深读已达 {rounds} 轮（失控保险），停止追加")
-                b.say("commander", f"已追加 {rounds} 轮，达到失控保险，停止。")
-                stop["reason"] = (stop.get("reason") or "") + f"（已追加 {rounds} 轮，达到失控保险后停止）"
+                A.record_fuse(b, "run", "commander", "cap", f"追加精读已达 {rounds} 轮上限，停止追加")
+                b.say("commander", f"已追加 {rounds} 轮，达到上限，结束调研。")
+                stop["reason"] = (stop.get("reason") or "") + f"（已追加 {rounds} 轮，达到上限后结束）"
                 break
             rounds += 1
-            b.say("commander", f"继续：{stop.get('reason', '')}。追加深读 " + "，".join(f"{k2} {v} 篇" for k2, v in extra.items() if v > 0))
-            await _run_tasks_with_deadline([S.more[k2](int(v), rounds) for k2, v in extra.items() if isinstance(v, int) and v > 0],
+            b.say("commander", f"继续：{stop.get('reason', '')}。追加精读 " + "，".join(f"{k2} {n} 篇（{EXTRA_FOCUS[f]}）" for k2, (n, f) in extra.items()))
+            await _run_tasks_with_deadline([S.more[k2](n, rounds, f) for k2, (n, f) in extra.items()],
                                            S.run_deadline, S.fuse_grace_s, S.mark_run_fused)
         coverage["已追加深读轮数"] = rounds
-        b.say("commander", f"停止：{stop.get('reason', '')}")
+        b.say("commander", f"结束调研：{stop.get('reason', '')}")
 
-        b.spawn("reporter", "reporter", "Reporter · 报告撰写", parent="commander", info={"desc": "只改写已签发证据，不新增事实"})
-        b.msg("commander", "reporter", "dispatch", f"撰写报告：{len(S.issued)} 条证据")
+        b.spawn("reporter", "reporter", "报告撰写", parent="commander", info={"desc": "严格按已收录的有效引用生成中文调研报告，不新增事实"})
+        b.msg("commander", "reporter", "dispatch", f"撰写报告：{len(S.issued)} 篇有效引用")
         b.status("reporter", "working", "撰写中文报告")
         try:
             txt = await write_report_text(S.llm, {"title": "；".join(p.get("title") or p["short"] for p in S.papers if not p.get("error")),
                                                    "short": "、".join(p["short"] for p in S.papers if not p.get("error"))}, S.issued) \
-                if S.issued else {"items": {}, "summary": "本次核查范围内未签发正向证据。"}
+                if S.issued else {"items": {}, "summary": "本次核查范围内未收录有效引用。"}
         except RuntimeError as e:
             A.llm_failed(b, "reporter", e, scope="run")
-            txt = {"items": {}, "summary": "报告撰写调用失败，以下仅列出证据表。"}
+            txt = {"items": {}, "summary": "报告撰写调用失败，以下仅列出引用明细表。"}
         if isinstance(txt, dict) and txt.get("_style"):
             b.notes["style_check"] = txt["_style"]
         for e in S.issued:
@@ -976,7 +1170,7 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
         (rd / "evidence.json").write_text(json.dumps(S.issued, ensure_ascii=False, indent=1), encoding="utf-8")
         with open(rd / "evidence.csv", "w", newline="", encoding="utf-8-sig") as fh:
             w = csv.writer(fh)
-            w.writerow(["证据编号", "代表作", "类型", "施引论文", "年份", "渠道", "章节", "段落序号", "原文短引", "头衔核验", "独立性", "所读版本", "链接", "分析员理由"])
+            w.writerow(["条目编号", "代表作", "引用类型", "引用论文", "年份", "期刊/会议", "章节", "段落序号", "原文摘录", "知名学者头衔", "独立性", "所读版本", "链接", "判定理由"])
             for e in S.issued:
                 w.writerow([e["eid"], e["target"], e["label_zh"], e["title"], e["year"], e["venue"], e["section"], e["para"], e["quote"],
                             "；".join(f"{p['name']}：{'、'.join(t['title'] + str(t['year'] or '') for t in p['titles'])}（{p['role']}）" for p in e["prestige"]),
@@ -993,24 +1187,24 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
                                                      ensure_ascii=False, indent=1), encoding="utf-8")
         render_report(rd)
         b.status("reporter", "done", "report.html 已生成")
-        b.write("reporter", "report", "报告与证据表已生成")
+        b.write("reporter", "report", "中文报告与引用明细表已生成")
         S.gw.finish()
         if S.verifier and S.verifier.cache:
-            b.status("verifier", "done", f"核验 {len(S.verifier.cache)} 人")
+            b.status("verifier", "done", f"核查 {len(S.verifier.cache)} 人")
         else:
             b.status("verifier", "idle", "")
         n_red_cases = sum(1 for a in b.agents.values() if a.get("role") == "auditor_case")
         if n_red_cases:
-            b.status("redteam", "done", f"已审 {n_red_cases} 案")
+            b.status("redteam", "done", f"已复核 {n_red_cases} 篇")
         n_eco_cases = sum(1 for a in b.agents.values() if a.get("role") == "eco_auditor_case")
         if n_eco_cases:
-            b.status("eco_redteam", "done", f"已审 {n_eco_cases} 案")
+            b.status("eco_redteam", "done", f"已复核 {n_eco_cases} 项")
         b.status("commander", "done", "完成")
         b.emit("run_end", "commander", {"coverage": coverage, "ledger": S.ledger.total})
         _index_update({"run_id": run_id, "status": "done", "time": time.strftime("%Y-%m-%d %H:%M"),
                        "instruction": instruction or teacher["name"], "evidence": len(S.issued)})
         return {"run_id": run_id, "coverage": coverage, "cost_usd_list": round(S.ledger.total["list_cost"], 4)}
-    except asyncio.CancelledError:  # 用户在对话里让 Commander 停止
+    except asyncio.CancelledError:  # 用户在对话里让总控停止
         rd = S.run_dir
         (rd / "evidence.json").write_text(json.dumps(S.issued, ensure_ascii=False, indent=1), encoding="utf-8")
         (rd / "coverage.json").write_text(json.dumps({"stopped_by_user": True, "papers": S.papers, "issued": len(S.issued),
@@ -1022,7 +1216,7 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
             if a["status"] in ("working", "thinking", "waiting"):
                 b.status(aid, "idle", "已停止")
         b.decision_trace("commander", "停止", "用户要求停止", {"stop": True, "by": "user"})
-        b.say("commander", f"已停止。到停止时签发证据 {len(S.issued)} 条（已存 evidence.json），未生成报告。")
+        b.say("commander", f"已停止。截至停止时共收录有效引用 {len(S.issued)} 篇（已存 evidence.json），未生成报告。")
         b.emit("run_end", "commander", {"stopped": True, "coverage": {"签发证据": len(S.issued), "存疑": len(S.uncertain)},
                                         "ledger": S.ledger.total})
         _index_update({"run_id": run_id, "status": "stopped", "time": time.strftime("%Y-%m-%d %H:%M"),

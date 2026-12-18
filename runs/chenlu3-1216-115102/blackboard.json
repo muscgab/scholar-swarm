@@ -18499,7 +18499,7 @@
      "oa_pdf": "remote",
      "arxiv": "remote"
     },
-    "remote_host": "sjtu-npu",
+    "remote_host": "远程机器",
     "fallback": true
    }
   },
@@ -18518,12 +18518,12 @@
   "machine-remote": {
    "id": "machine-remote",
    "role": "machine",
-   "label": "sjtu-npu",
+   "label": "远程机器",
    "parent": "gateway",
    "status": "done",
    "activity": "",
    "info": {
-    "desc": "远程机器 sjtu-npu（经 SSH）：GCS 上的 arXiv PDF、其他开放 PDF（ACL、出版商）、arXiv（export HTML / PDF）",
+    "desc": "远程机器 远程机器（经 SSH）：GCS 上的 arXiv PDF、其他开放 PDF（ACL、出版商）、arXiv（export HTML / PDF）",
     "machine": "remote"
    }
   },
@@ -20210,7 +20210,7 @@
       "located": 1,
       "located_total": 1,
       "budget_cut": false,
-      "locate_note": "PDF（经sjtu-npu）：定位到 1 处",
+      "locate_note": "PDF（经远程机器）：定位到 1 处",
       "tokens": 80
      }
     },

@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 try:  # 文风复查用；writer 导入失败时附录不显示复查结果
@@ -19,22 +20,65 @@ try:  # 文风复查用；writer 导入失败时附录不显示复查结果
 except Exception:  # noqa
     style_hits = bad_numbers = None
 
+try:
+    from .agents import is_plain_membership_title as _is_plain_member
+except Exception:  # noqa
+    def _is_plain_member(title: str) -> bool:
+        return bool(re.search(r"^(?:ieee|acm|ccf)\s+(?:senior\s+)?member\b|非\s*fellow|非\s*会士", (title or "").strip(), re.I))
+
+try:
+    from .prestige import zh_pinyin_aliases as _zh_pinyin_aliases
+except Exception:  # noqa
+    def _zh_pinyin_aliases(name: str) -> list[str]:
+        return []
+
 LABELS = {"adoption": "直接采用", "extension": "扩展改进", "positive_eval": "正面评价", "data_reuse": "复用数据或资源",
-          "baseline": "作为对比基准", "background": "背景提及", "negative": "指出局限", "unclear": "无法判断", "uncertain": "存疑"}
+          "baseline": "作为对比基准", "background": "背景提及", "negative": "指出局限", "unclear": "无法判断", "uncertain": "有分歧"}
 ZH2KEY = {"直接采用其方法": "adoption", "在其基础上扩展改进": "extension", "明确正面评价": "positive_eval", "仅复用其数据/资源": "data_reuse",
-          "作为对比基线": "baseline", "作为对比基准": "baseline", "背景性或并列提及": "background", "负面评价或指出局限": "negative", "证据不足、无法判断": "unclear"}
+          "作为对比基线": "baseline", "作为对比基准": "baseline", "背景性或并列提及": "background", "负面评价或指出局限": "negative",
+          "证据不足、无法判断": "unclear", "信息不足，无法判断": "unclear"}
 ORDER = ["adoption", "extension", "positive_eval", "data_reuse", "baseline", "background", "negative", "unclear", "uncertain"]
 POSITIVE = {"adoption", "extension", "positive_eval", "data_reuse"}
 CREDIT_KEYS = POSITIVE | {"baseline"}
 OK_VERDICTS = {"confirmed", "likely", "web"}
 COLORS = {"adoption": "#0066cc", "extension": "#4a90d9", "positive_eval": "#7fb2e5", "data_reuse": "#8e7cc3",
           "baseline": "#2a9d8f", "background": "#c7c7cc", "negative": "#d98a6a", "unclear": "#e5e5ea", "uncertain": "#e3b341"}
-AUDIT_ZH = {"pass": "通过", "downgrade": "降级", "reject": "驳回", "need_more": "要求补证"}
-FUSE_KIND = {"steps": "步数上限", "wallclock": "运行时间上限", "repeat": "重复调用保险", "cap": "次数上限", "timeout": "超时"}
+AUDIT_ZH = {"pass": "通过", "downgrade": "下调级别", "reject": "未通过", "need_more": "需补充原文"}
+FUSE_KIND = {"steps": "轮数上限", "wallclock": "运行时间上限", "repeat": "防重复保护", "cap": "次数上限", "timeout": "超时"}
+ROLE_ZH = {"analyst": "论文精读", "auditor": "独立复核", "triage": "快速初筛", "verifier": "头衔核查",
+           "commander": "总控", "commander-chat": "对话助手", "disambiguator": "身份核对",
+           "reporter": "报告撰写", "eco_analyst": "开源核查", "eco_auditor": "开源复核"}
 
 
 def esc(s) -> str:
     return html.escape(str(s if s is not None else ""))
+
+
+_SYS_PLAIN = (
+    ("分诊初判为正向（必读）", "初筛看好（直接精读）"),
+    ("分诊优先级", "初筛评分"),
+    ("；分诊=", "；初筛="),
+    ("大牛保底", "知名学者优先"),
+    ("Commander 追加深读", "总控追加精读"),
+    ("墙钟保险", "时长上限"),
+    ("（红队提出上调，按规则不予上调）", "（复核员提出上调，按规则不予上调）"),
+    ("（生态红队提出上调，按规则不予上调）", "（开源复核员提出上调，按规则不予上调）"),
+    ("（审计给的原文依据未能逐字核对）", "（复核附上的原文依据未能逐字对上）"),
+    ("（审计未给原文依据）", "（复核未附原文依据）"),
+    ("（生态审计依据未能逐字核对）", "（开源复核依据未能逐字对上）"),
+    ("（生态审计未给原文依据）", "（开源复核未附原文依据）"),
+    ("核验 ", "核查 "),
+    ("消歧不确定", "存在多位同名学者"),
+    ("消歧模型调用失败", "核对同名学者时模型调用失败"),
+    ("规则兜底", "备选规则"),
+)
+
+
+def _plain_sys(s) -> str:
+    t = str(s or "")
+    for a, b in _SYS_PLAIN:
+        t = t.replace(a, b)
+    return t
 
 
 def _key(x: str | None) -> str:
@@ -137,7 +181,18 @@ ul.plain{padding-left:18px;margin:8px 0}ul.plain li{margin:4px 0}
 .sch .nm{font-size:17px;font-weight:600;margin-right:8px}.sch .sub{font-size:13px;color:var(--fg2);margin:4px 0 8px}
 .sch ul{margin:6px 0 0;padding-left:18px;font-size:14px}.sch li{margin:3px 0}
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}
-@media print{nav{display:none}details{border:0}details>div{display:block}}
+.dec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:12px 0 8px}
+.dec-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.dec-card b{display:block;font-size:13.5px;color:var(--fg);margin-bottom:4px}
+.dec-card p{margin:0;font-size:13px;color:var(--fg2);line-height:1.55}
+.ev-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ev-fbtn{border:1px solid var(--line2);background:#fff;color:var(--fg2);border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer}
+.ev-fbtn:hover{border-color:#9a9aa4;color:var(--fg)}
+.ev-fbtn.on{background:#f2f8ff;border-color:#8cc0f8;color:#0066cc;font-weight:500}
+.ev-q{margin-left:auto;min-width:170px;height:28px;padding:0 10px;border:1px solid var(--line2);border-radius:8px;font-size:12.5px}
+.ev-hidden{display:none!important}
+.ev-empty{color:var(--mute);font-size:13px;padding:10px 4px;display:none}
+@media print{nav,.ev-toolbar{display:none}details{border:0}details>div{display:block}}
 """
 
 
@@ -214,35 +269,90 @@ def load(run_dir: Path) -> dict:
             "n_eco_auditors": max(sum(1 for a in agents if a.get("role") == "eco_auditor_case"), n_eco_from_papers)}
 
 
+def _norm_person_en(name: str) -> str:
+    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
+    return " ".join(re.sub(r"[^a-z\s]", " ", s).split())
+
+
+def _person_merge_key(name: str) -> str:
+    toks = _norm_person_en(name).split()
+    if len(toks) < 2:
+        return _norm_person_en(name) or (name or "").strip().lower()
+    return f"{toks[0][0]}|{toks[-1]}"
+
+
+def _clean_titles(titles: list) -> list[dict]:
+    out = []
+    for t in titles or []:
+        if not isinstance(t, dict):
+            continue
+        tn = (t.get("title") or "").strip()
+        if not tn or _is_plain_member(tn):
+            continue
+        out.append(t)
+    return out
+
+
 def _scholars(D) -> list[dict]:
-    """核实头衔的学者，按人合并：每人一条，附其署名的深读论文（签发证据在前）。"""
-    people: dict[str, dict] = {}
+    """核实头衔的学者，按人合并姓名变体（如 Helen Meng / Helen M. Meng、O. Pietquin / Olivier Pietquin），排除目标老师本人与普通学会会员。"""
+    people: list[dict] = []
+    by_mk: dict[str, list[dict]] = {}
     rank = {"confirmed": 0, "likely": 1, "web": 2}
+    t_obj = D.get("teacher") or {}
+    t_raw = [t_obj.get("name"), *(t_obj.get("aliases") or [])]
+    if t_obj.get("name"):
+        t_raw.extend(_zh_pinyin_aliases(t_obj["name"]))
+    teacher_norms = {_norm_person_en(x) for x in t_raw if x} - {""}
     for kind, rows in (("ev", D["ev"]), ("filtered", D["filtered"])):
         for x in rows:
             pkey = (kind, x.get("eid") if kind == "ev" else (x.get("target"), x.get("title")))
             for a in x.get("authors_detail") or []:
-                if not a.get("titles") or not a.get("name"):
+                nm = (a.get("name") or "").strip()
+                if not nm:
                     continue
-                p = people.setdefault(a["name"], {"name": a["name"], "titles": [], "verdict": a.get("verdict"),
-                                                  "h": a.get("h"), "cites": a.get("cites"), "affiliation": a.get("affiliation"),
-                                                  "papers": [], "_seen_papers": set(), "_seen_titles": set()})
-                for t in a["titles"]:
-                    if not isinstance(t, dict):
-                        continue
-                    tk = (t.get("title"), t.get("year"))
+                anorm = _norm_person_en(nm)
+                if anorm and anorm in teacher_norms:
+                    continue
+                valid_ts = _clean_titles(a.get("titles") or [])
+                if not valid_ts:
+                    continue
+                mk = _person_merge_key(nm)
+                cur_tset = {(t.get("title") or "").lower() for t in valid_ts}
+                cur_toks = anorm.split()
+                p = None
+                for cand in by_mk.get(mk, []):
+                    prev_tset = {(t.get("title") or "").lower() for t in cand["titles"]}
+                    p_toks = _norm_person_en(cand["name"]).split()
+                    same_full = anorm == _norm_person_en(cand["name"])
+                    share_t = bool(cur_tset & prev_tset)
+                    name_compat = bool(cur_toks and p_toks and (len(cur_toks[0]) == 1 or len(p_toks[0]) == 1 or cur_toks[0] == p_toks[0]))
+                    if same_full or (name_compat and (share_t or len(cur_toks[0]) == 1 or len(p_toks[0]) == 1)):
+                        p = cand
+                        break
+                if p is None:
+                    p = {"name": nm, "titles": [], "verdict": a.get("verdict"),
+                         "h": a.get("h"), "cites": a.get("cites"), "affiliation": a.get("affiliation"),
+                         "papers": [], "_seen_papers": set(), "_seen_titles": set()}
+                    people.append(p)
+                    by_mk.setdefault(mk, []).append(p)
+                elif len(nm) > len(p["name"]):
+                    p["name"] = nm
+                for t in valid_ts:
+                    tk = ((t.get("title") or "").lower(), t.get("year"))
                     if tk not in p["_seen_titles"]:
                         p["_seen_titles"].add(tk)
                         p["titles"].append(t)
                 if rank.get(a.get("verdict"), 3) < rank.get(p.get("verdict"), 3):
                     p["verdict"] = a.get("verdict")
-                p["h"] = p["h"] if p["h"] is not None else a.get("h")
-                p["cites"] = p["cites"] if p["cites"] is not None else a.get("cites")
+                if (a.get("h") or 0) > (p.get("h") or 0):
+                    p["h"] = a.get("h")
+                if (a.get("cites") or 0) > (p.get("cites") or 0):
+                    p["cites"] = a.get("cites")
                 p["affiliation"] = p["affiliation"] or a.get("affiliation")
                 if pkey not in p["_seen_papers"]:
                     p["_seen_papers"].add(pkey)
                     p["papers"].append({"kind": kind, "role": a.get("role"), "x": x})
-    out = [p for p in people.values() if p["titles"]]
+    out = [p for p in people if p["titles"]]
     out.sort(key=lambda p: (all(q["kind"] != "ev" for q in p["papers"]), rank.get(p.get("verdict"), 3), -(p.get("h") or 0)))
     return out
 
@@ -285,7 +395,7 @@ def _titles_txt(titles: list[dict], link: bool = True) -> str:
 
 def _verdict_txt(v: str | None) -> str:
     return {"confirmed": "官方名单核实", "likely": "官方名单同名，结合论文署名与方向判断大概率是同一人",
-            "web": "网页搜索/正文核实，未经静态名单覆盖"}.get(v or "", "")
+            "web": "网页搜索与主页核实（不在内置名单内）"}.get(v or "", "")
 
 
 def _aff_txt(p: dict) -> str:
@@ -342,12 +452,12 @@ def _scope_line(p) -> str:
     df = p.get("out_of_scope_download_failed") or 0
     if p.get("out_of_scope_not_located") is not None:
         nl = p.get("out_of_scope_not_located") or 0
-        return (f"排除自引后的 {_num(pool)} 篇施引论文里，进入分诊 {_num(ft)} 篇（{_pct(ft, pool)}）；"
+        return (f"排除自引后的 {_num(pool)} 篇引用论文里，进入初筛 {_num(ft)} 篇（{_pct(ft, pool)}）；"
                 f"不在分析范围共 {_num(oos)} 篇（没有全文来源 {_num(ns)} 篇、下载失败 {_num(df)} 篇、"
-                f"取到全文但全文中定位不到引用 {_num(nl)} 篇），没有分诊和深读。")
-    return (f"排除自引后的 {_num(pool)} 篇施引论文里，取到全文 {_num(ft)} 篇（{_pct(ft, pool)}）；"
+                f"取到全文但正文中定位不到引用 {_num(nl)} 篇），没有进行初筛和精读。")
+    return (f"排除自引后的 {_num(pool)} 篇引用论文里，取到全文 {_num(ft)} 篇（{_pct(ft, pool)}）；"
             f"拿不到全文的 {_num(oos)} 篇（没有全文来源 {_num(ns)} 篇、下载失败 "
-            f"{_num(df)} 篇）不在分析范围，没有分诊和深读。")
+            f"{_num(df)} 篇）不在分析范围，没有进行初筛和精读。")
 
 
 def _findings(D) -> str:
@@ -366,30 +476,35 @@ def _findings(D) -> str:
         groups: dict[str, list] = {}
         for e in pos_evs:
             groups.setdefault(_key(e.get("label")), []).append(e)
-        parts = [f"{LABELS.get(k, k)} {len(groups[k])} 条（" + "、".join(f'<a href="#{esc(e["eid"])}">{esc(_short_title(e.get("title")))}</a>' for e in groups[k]) + "）"
+        def _sample_links(rows, limit=4):
+            ordered = sorted(rows, key=lambda e: (0 if any(_clean_titles(a.get("titles") or []) for a in (e.get("authors_detail") or [])) else 1, 1 if e.get("non_independent") else 0))
+            links = "、".join(f'<a href="#{esc(e["eid"])}">{esc(_short_title(e.get("title")))}</a>' for e in ordered[:limit])
+            return f"{links} 等" if len(ordered) > limit else links
+
+        parts = [f"{LABELS.get(k, k)} {len(groups[k])} 篇（{_sample_links(groups[k])}）"
                  for k in ORDER if k in groups]
-        base_part = (f"作为对比基准 {len(base_evs)} 条（" + "、".join(f'<a href="#{esc(e["eid"])}">{esc(_short_title(e.get("title")))}</a>' for e in base_evs) + "）"
+        base_part = (f"作为对比基准 {len(base_evs)} 篇（{_sample_links(base_evs)}）"
                      if base_evs else "")
         fd = _final_dist(D, p["short"], single)
-        head = (f"取到全文可分析的 {_num(p.get('readable'))} 篇施引论文（共 {_num(p.get('pool'))} 篇）中，" if _scope_new(p) else "")
+        head = (f"取到全文可分析的 {_num(p.get('readable'))} 篇引用论文（共 {_num(p.get('pool'))} 篇）中，" if _scope_new(p) else "")
         if evs:
-            rate = (f"（占可分析的 {_pct(len(evs), p.get('readable') or 0)}，占全部施引的 {_pct(len(evs), p.get('pool') or 0)}）"
+            rate = (f"（占可分析的 {_pct(len(evs), p.get('readable') or 0)}，占全部引用的 {_pct(len(evs), p.get('pool') or 0)}）"
                     if _scope_new(p) else "")
             if base_evs and pos_evs:
-                line = (head + f"深读 {_num(p.get('deep_read'))} 篇，签发 {len(evs)} 条证据{rate}："
-                        + f"实质性正向引用 {len(pos_evs)} 条（" + "，".join(parts) + f"）；另{base_part}。")
+                line = (head + f"精读 {_num(p.get('deep_read'))} 篇，收录 {len(evs)} 篇有效引用{rate}："
+                        + f"实质性正向引用 {len(pos_evs)} 篇（" + "，".join(parts) + f"）；另{base_part}。")
             elif base_evs:
-                line = head + f"深读 {_num(p.get('deep_read'))} 篇，无实质性正向引用，另签发{base_part}{rate}。"
+                line = head + f"精读 {_num(p.get('deep_read'))} 篇，无实质性正向引用，另收录{base_part}{rate}。"
             else:
-                line = head + f"深读 {_num(p.get('deep_read'))} 篇，签发 {len(evs)} 条正向证据{rate}：" + "，".join(parts) + "。"
+                line = head + f"精读 {_num(p.get('deep_read'))} 篇，收录 {len(evs)} 篇有效引用{rate}：" + "，".join(parts) + "。"
         else:
-            line = head + f"深读 {_num(p.get('deep_read'))} 篇，没有签发{'证据' if base_credit else '正向证据'}。"
+            line = head + f"精读 {_num(p.get('deep_read'))} 篇，未收录有效引用。"
             other = max(((k, v) for k, v in fd.items() if k not in iss_keys), key=lambda x: x[1], default=None)
             if other:
-                line += f"深读结论最多的是{LABELS.get(other[0], other[0])}（{other[1]} 篇）。"
-        star = [e for e in evs if any(a.get("titles") for a in e.get("authors_detail") or [])]
+                line += f"精读结论最多的是{LABELS.get(other[0], other[0])}（{other[1]} 篇）。"
+        star = [e for e in evs if not e.get("non_independent") and any(_clean_titles(a.get("titles") or []) for a in e.get("authors_detail") or [])]
         if star:
-            line += f"其中 {len(star)} 条的施引论文作者里有核实头衔的学者。"
+            line += f"其中 {len(star)} 篇的作者里有核实头衔的学者。"
         items.append(f"<li><b>{esc(p['short'])}</b>　{line}</li>")
     sch = _scholars(D)
     s_ev = [p for p in sch if any(q["kind"] == "ev" for q in p["papers"])]
@@ -403,12 +518,12 @@ def _findings(D) -> str:
             out.append(f"{esc(p['name'])}{t_txt}")
         return "、".join(out)
     if sch:
-        t = f"签发证据的施引论文里有 {len(s_ev)} 位：{names(s_ev)}。" if s_ev else "签发证据的施引论文作者里没有核实头衔的学者。"
+        t = f"已收录的引用论文里有 {len(s_ev)} 位：{names(s_ev)}。" if s_ev else "已收录的引用论文作者里没有核实头衔的学者。"
         if s_ft:
-            t += f"深读过但未签发的论文里有 {len(s_ft)} 位：{names(s_ft)}。"
+            t += f"已精读但未收录的论文里有 {len(s_ft)} 位：{names(s_ft)}。"
         items.append(f'<li><b>知名学者</b>　{t}<a href="#people">详情</a></li>')
     else:
-        items.append("<li><b>知名学者</b>　深读论文的作者里没有核实到头衔的学者。</li>")
+        items.append("<li><b>知名学者</b>　精读论文的作者里没有核实到头衔的学者。</li>")
     return '<ul class="find">' + "".join(items) + "</ul>"
 
 
@@ -421,7 +536,7 @@ def _paper_line(x: dict, kind: str, role: str | None) -> str:
         return (f'<li><a href="#{eid}">{eid}</a> {esc(_short_title(x.get("title")))}{yr}{rl}。'
                 f'引用 {esc(x.get("target"))}：<b>{esc(_lab(x.get("label")))}</b>。{esc(what)}</li>')
     return (f'<li>{esc(_short_title(x.get("title")))}{yr}{rl}。'
-            f'引用 {esc(x.get("target"))}：{esc(_lab(x.get("label")))}，未签发。</li>')
+            f'引用 {esc(x.get("target"))}：{esc(_lab(x.get("label")))}，未收录。</li>')
 
 
 def _sch_card(p: dict, gold: bool) -> str:
@@ -433,7 +548,7 @@ def _sch_card(p: dict, gold: bool) -> str:
 
 
 def _people(D) -> str:
-    """给施引论文作者的 credit：核实头衔的学者在前，其次是签发证据里的高被引作者。"""
+    """展示引用论文里的知名学者：核实头衔的学者在前，其次是已收录引用论文里的高被引作者。"""
     sch = _scholars(D)
     s_ev = [p for p in sch if any(q["kind"] == "ev" for q in p["papers"])]
     s_ft = [p for p in sch if p not in s_ev]
@@ -446,19 +561,19 @@ def _people(D) -> str:
                 seen.add((a["name"], e["eid"]))
                 hi.append((a, e))
     if not sch and not hi:
-        return "<p>本次深读论文的作者里没有核实到头衔的学者。</p>"
+        return "<p>本次精读论文的作者里没有核实到头衔的学者。</p>"
     out = []
     if sch:
-        out.append('<p class="small">头衔属于施引论文作者团队里的对应学者。下面只说明其署名的论文怎样引用了代表作，不代表学者本人对代表作的评价。'
+        out.append('<p class="small">头衔属于引用论文作者团队里的对应学者。下面只说明其署名的论文怎样引用了代表作，不代表学者本人对代表作的评价。'
                    '头衔来源可点开核对；标注“名单所列”的单位取自头衔名单，不一定是现单位。</p>')
     if s_ev:
-        out.append("<h4>签发证据里的头衔学者</h4>" + "".join(_sch_card(p, True) for p in s_ev))
+        out.append("<h4>已收录引用论文里的头衔学者</h4>" + "".join(_sch_card(p, True) for p in s_ev))
     else:
-        out.append("<p>签发证据的施引论文作者里没有核实头衔的学者。</p>")
+        out.append("<p>已收录的引用论文作者里没有核实头衔的学者。</p>")
     if s_ft:
-        ft_desc = ("这些论文深读后判为背景提及、指出局限或无法判断，未签发。"
-                   if _has_baseline_credit(D) else "这些论文深读后判为基线、背景、指出局限或无法判断，不计入正向证据。")
-        out.append(f"<h4>深读过、未签发的论文里的头衔学者</h4><p class=\"small\">{ft_desc}</p>"
+        ft_desc = ("这些论文精读后判为背景提及、指出局限或无法判断，未收录。"
+                   if _has_baseline_credit(D) else "这些论文精读后判为基线、背景、指出局限或无法判断，未收录。")
+        out.append(f"<h4>已精读但未收录论文里的头衔学者</h4><p class=\"small\">{ft_desc}</p>"
                    + "".join(_sch_card(p, False) for p in s_ft))
     if hi:
         rows = []
@@ -468,9 +583,9 @@ def _people(D) -> str:
             rows.append(f"""<tr><td>{esc(a['name'])}<div class="small">{esc(a.get('affiliation') or '档案未列单位')}</div></td>
 <td class="num">{_num(a.get('h'))}</td><td class="num">{_num(a.get('cites'))}</td>
 <td><a href="#{eid}">{eid}</a> {esc(_short_title(e.get('title')))}<div class="small">{meta}</div></td></tr>""")
-        out.append(f"""<h4>签发证据里的高被引作者</h4><p class="small">h 指数 ≥ {h_th} 或被引 ≥ {_num(c_th)}、但没有核实到头衔的作者（与大牛保底的门槛相同）。
+        out.append(f"""<h4>已收录引用论文里的高被引作者</h4><p class="small">h 指数 ≥ {h_th} 或被引 ≥ {_num(c_th)}、但没有核实到头衔的作者（与知名学者优先精读的门槛相同）。
 数字取自 Semantic Scholar 或 OpenAlex 作者档案，档案可能合并了同名者。</p>
-<table><tr><th>作者</th><th class="num">h 指数</th><th class="num">被引</th><th>施引论文与用法</th></tr>{"".join(rows)}</table>""")
+<table><tr><th>作者</th><th class="num">h 指数</th><th class="num">被引</th><th>引用论文与用法</th></tr>{"".join(rows)}</table>""")
     return "".join(out)
 
 
@@ -484,15 +599,15 @@ def _ev_card(e) -> str:
         else:
             names.append(esc(a.get("name")))
     more = f" 等 {len(det)} 人" if len(det) > 12 else ""
-    stars = [a for a in det if a.get("titles")]
+    stars = [a for a in det if _clean_titles(a.get("titles") or [])]
     star_pills = "".join(
-        f'<span class="pill star">{esc(a["name"])} · {esc((a["titles"][0] or {}).get("title"))}</span>'
-        for a in stars if isinstance(a.get("titles"), list) and a["titles"] and (a["titles"][0] or {}).get("title"))
+        f'<span class="pill star">{esc(a["name"])} · {esc((_clean_titles(a.get("titles") or [])[0] or {}).get("title"))}</span>'
+        for a in stars)
     star_lines = []
     for a in stars:
         info = [x for x in (esc(a.get("role")) if a.get("role") else "", _aff_txt(a),
                             f"h 指数 {_num(a.get('h'))}" if a.get("h") is not None else "") if x]
-        t_html = _titles_txt(a.get("titles") or [])
+        t_html = _titles_txt(_clean_titles(a.get("titles") or []))
         star_lines.append(f"<b>{esc(a['name'])}</b>" + (f"（{'，'.join(info)}）" if info else "") + (f"：{t_html}" if t_html else ""))
     star_box = (f'<div class="st">作者团队中的头衔学者：{"；".join(star_lines)}。'
                 '<span class="small">（头衔属于作者团队成员，不代表本人评价）</span></div>') if star_lines else ""
@@ -511,19 +626,22 @@ def _ev_card(e) -> str:
     occ = e.get("occ_sections") or []
     n_occ = e.get("n_occurrences")
     occ_txt = (f"全文引用 {esc(n_occ)} 处" if n_occ is not None else "全文引用") + (f"，分布在 {len(occ)} 个章节" if len(occ) > 1 else "")
-    rounds = "".join(f"<li>第 {esc(h.get('round', i + 1))} 轮{esc(AUDIT_ZH.get(h.get('verdict'), h.get('verdict') or ''))}：{esc(h.get('reason'))}"
+    rounds = "".join(f"<li>第 {esc(h.get('round', i + 1))} 轮{esc(AUDIT_ZH.get(h.get('verdict'), h.get('verdict') or ''))}：{esc(_plain_sys(h.get('reason')))}"
                      + (f"<div class='small mono'>{esc(h.get('evidence_quote'))}</div>" if h.get("evidence_quote") else "") + "</li>"
                      for i, h in enumerate(audit))
     acase = f"（{esc(e.get('auditor_case'))}）" if e.get("auditor_case") else ""
     basis = f"""<details><summary>判断依据</summary><div>
-<p><b>分析员理由</b>　{esc(e.get('rationale'))}</p>
-{f'<p><b>红队审计</b>{acase}</p><ul class="plain">{rounds}</ul>' if rounds else ''}
-{f'<p class="small">入选深读：{esc(e.get("pick_reason"))}</p>' if e.get('pick_reason') else ''}
+<p><b>判定理由</b>　{esc(e.get('rationale'))}</p>
+{f'<p><b>独立复核</b>{acase}</p><ul class="plain">{rounds}</ul>' if rounds else ''}
+{f'<p class="small">入选精读原因：{esc(_plain_sys(e.get("pick_reason")))}</p>' if e.get('pick_reason') else ''}
 {f'<p class="small">引用所在章节：{esc("；".join(occ))}</p>' if len(occ) > 1 else ''}</div></details>"""
     eid = esc(e.get("eid"))
     lkey = _key(e.get("label"))
     pub_meta = "　".join(x for x in (esc(e.get("year")) if e.get("year") else "", esc(e.get("venue")) if e.get("venue") else "") if x)
-    return f"""<div class="ev" id="{eid}"><div class="hd"><span class="eid">{eid}</span>
+    has_vip_attr = "1" if stars else "0"
+    indep_attr = "0" if e.get("non_independent") else "1"
+    search_attr = esc(f"{e.get('eid') or ''} {e.get('title') or ''} {e.get('venue') or ''} {' '.join(a.get('name') or '' for a in det[:10])}".lower())
+    return f"""<div class="ev" id="{eid}" data-cat="{esc(lkey)}" data-vip="{has_vip_attr}" data-indep="{indep_attr}" data-q="{search_attr}"><div class="hd"><span class="eid">{eid}</span>
 <span class="pill k-{esc(lkey)}">{esc(_lab(e.get('label')))}</span>{star_pills}{indep}</div>
 <div class="t">{esc(_clean_title(e.get('title')))}</div>
 {f'<div class="small">{pub_meta}</div>' if pub_meta else ''}
@@ -531,7 +649,7 @@ def _ev_card(e) -> str:
 <p class="what">{esc(what)}</p>{f'<p class="fb">{fb}</p>' if fb else ''}
 <blockquote>{esc(e.get('quote'))}</blockquote>
 <div class="ft"><span>位置：{esc(e.get('section') or '未识别')}{sec_note}</span><span>{occ_txt}</span>
-<span>读的版本：{_version_txt(e.get('version'))}</span><span>红队：{esc(audit_txt)}</span>{f'<a href="{esc(link)}" target="_blank">原文</a>' if link else ''}</div>
+<span>所读版本：{_version_txt(e.get('version'))}</span><span>独立复核：{esc(audit_txt)}</span>{f'<a href="{esc(link)}" target="_blank">原文</a>' if link else ''}</div>
 {basis}</div>"""
 
 
@@ -554,31 +672,32 @@ def _paper(D, p) -> str:
     prio = max(deep - pos_mr - ins - rnd - n_extra, 0)
     comp = []
     if p.get("positive_guess_must_read") is not None:
-        comp.append(f"初判正向必读 {pos_mr} 篇")
-    comp += [f"按分诊优先级 {prio} 篇", f"大牛保底 {ins} 篇", f"随机抽查 {rnd} 篇"]
+        comp.append(f"初筛看好必读 {pos_mr} 篇")
+    comp += [f"按初筛评分 {prio} 篇", f"知名学者优先 {ins} 篇", f"随机抽查 {rnd} 篇"]
     if extra:
-        comp.append("Commander 追加 " + "、".join(f"第 {esc(x.get('round'))} 轮 {esc(x.get('n'))} 篇" for x in extra))
-    quota_label = "Commander 初定名额" if extra else "Commander 定的名额"
+        comp.append("总控追加 " + "、".join(f"第 {esc(x.get('round'))} 轮 {esc(x.get('n'))} 篇" for x in extra))
+    quota_label = "总控初定名额" if extra else "总控定的名额"
     tcap = D["cfg"].get("triage_cap")
     non_self = max((p.get("merged") or 0) - (p.get("self_excluded") or 0), 0)
     if _scope_new(p):
-        tcap_txt = (f"有全文来源的 {_num(p.get('triage_sampled_from'))} 篇超出分诊上限 {_num(tcap)} 篇，随机抽样 {_num(tcap)} 篇。"
+        tcap_txt = (f"有全文来源的 {_num(p.get('triage_sampled_from'))} 篇超出初筛上限 {_num(tcap)} 篇，随机抽样 {_num(tcap)} 篇。"
                     if p.get("triage_sampled_from") else "")
     else:
-        tcap_txt = (f"超出分诊上限 {_num(tcap)} 篇，随机抽样 {_num(p.get('triaged'))} 篇进入分诊。"
+        tcap_txt = (f"超出初筛上限 {_num(tcap)} 篇，随机抽样 {_num(p.get('triaged'))} 篇进入初筛。"
                     if tcap and p.get("triaged") is not None and non_self > p.get("triaged") else "")
     base_credit = _has_baseline_credit(D)
     iss_keys = _issuable_keys(D)
     pos_before = sum(v for k, v in dd.items() if k in iss_keys)
     pos_after = sum(v for k, v in fd.items() if k in iss_keys)
-    audit_line = ((f"分析员初判可签发（含对比基准）的 {pos_before} 篇，经红队审计后签发 {pos_after} 条。" if base_credit
-                   else f"分析员初判为正向的 {pos_before} 篇，经红队审计后签发 {pos_after} 条。") if dd else "")
+    audit_line = ((f"分析员初判可收录（含对比基准）的 {pos_before} 篇，经独立复核后收录 {pos_after} 篇。" if base_credit
+                   else f"分析员初判为正向的 {pos_before} 篇，经独立复核后收录 {pos_after} 篇。") if dd else "")
     bars = ""
     if dd or fd:
-        bars = '<div class="bars">' + (f"<span>分析员初判</span>{_dist_bar(dd)}" if dd else "") + (f"<span>审计后</span>{_dist_bar(fd)}" if fd else "") + "</div>"
+        bars = '<div class="bars">' + (f"<span>分析员初判</span>{_dist_bar(dd)}" if dd else "") + (f"<span>复核后</span>{_dist_bar(fd)}" if fd else "") + "</div>"
         bars += _legend(dd, fd)
-        bars += f'<p class="small">分析员初判：{_dist_txt(dd) or "—"}。审计后：{_dist_txt(fd) or "—"}。{audit_line}</p>'
+        bars += f'<p class="small">分析员初判：{_dist_txt(dd) or "—"}。复核后：{_dist_txt(fd) or "—"}。{audit_line}</p>'
     eco = p.get("ecosystem") or {}
+    _cap100 = lambda v: ("100 以上（接口单次最多返回 100）" if v == 100 else _num(v))
     repos = eco.get("repos") or []
     eco_verified = eco.get("verified") or []
     eco_rejected = eco.get("rejected") or []
@@ -590,13 +709,33 @@ def _paper(D, p) -> str:
         eco_rows += f"<tr><td>{nm}</td><td class='num'>{_num(r.get('stars'))}</td><td class='num'>{_num(r.get('forks'))}</td><td class='small'>{esc(r.get('desc'))}</td></tr>"
     eco_block = ""
     if eco_has_audit:
+        ind_items = [x for x in eco_verified if x.get("kind") == "industry"]
+        eco_verified_os = [x for x in eco_verified if x.get("kind") != "industry"]
+        ind_rows = ""
+        for item in ind_items:
+            u = _safe_url(item.get("url"))
+            nm = f"<a href='{esc(u)}' target='_blank'>{esc(item.get('repo'))}</a>" if u else esc(item.get("repo"))
+            qt = f"<div class='small mono'>“{esc(item.get('quote'))}”</div>" if item.get("quote") else ""
+            au = f"<div class='small'>独立复核：{esc(item.get('auditor_case'))}</div>" if item.get("auditor_case") else ""
+            ind_rows += (f"<tr><td>{nm}<div class='small'><span class='pill k-extension'>{esc(item.get('label_zh') or item.get('label'))}</span></div></td>"
+                         f"<td class='small'>{esc(item.get('rationale'))}{qt}{au}</td></tr>")
+        hx = eco.get("hf_extra") or {}
+        hx_note = "；".join(x for x in [
+            (f"Hugging Face 上以 {esc(hx.get('base_model'))} 为基础模型派生的模型 {_cap100(hx.get('derived_n'))} 个" if hx.get("base_model") else ""),
+            (f"名称含“{esc(eco.get('query') or p['short'])}”的 Spaces {_cap100(hx.get('spaces_n'))} 个" if hx.get("spaces_n") is not None else "")] if x)
+        ind_html = ((f"<h4>经独立复核确认的产业落地（{len(ind_items)} 项）</h4>"
+                     f"<table><tr><th>公司 / 平台 · 类型</th><th>核实说明与原页原句（只认公司或平台自有页面）</th></tr>{ind_rows}</table>")
+                    if ind_rows else ("<p class='small'>本次产业生态核查未确认可核实的产业落地（新闻或第三方转述不计入）。</p>"
+                                      if eco.get("industry_analysts") else ""))
+        if hx_note:
+            ind_html += f"<p class='small'>参考数据（只作线索，不单独构成结论）：{hx_note}。</p>"
         v_rows = ""
-        for item in eco_verified:
+        for item in eco_verified_os:
             u = _safe_url(item.get("url"))
             nm = f"<a href='{esc(u)}' target='_blank'>{esc(item.get('repo'))}</a>" if u else esc(item.get("repo"))
             st = _num(item.get("stars")) if item.get("stars") is not None else "—"
             qt = f"<div class='small mono'>“{esc(item.get('quote'))}”</div>" if item.get("quote") else ""
-            au = f"<div class='small'>生态红队：{esc(item.get('auditor_case'))}</div>" if item.get("auditor_case") else ""
+            au = f"<div class='small'>独立开源复核：{esc(item.get('auditor_case'))}</div>" if item.get("auditor_case") else ""
             v_rows += (f"<tr><td>{nm}<div class='small'><span class='pill k-adoption'>{esc(item.get('label_zh') or item.get('label'))}</span></div></td>"
                        f"<td class='num'>{st}</td><td class='small'>{esc(item.get('rationale'))}{qt}{au}</td></tr>")
         rej_rows = ""
@@ -606,46 +745,95 @@ def _paper(D, p) -> str:
             st = _num(item.get("stars")) if item.get("stars") is not None else "—"
             rej_rows += (f"<tr><td>{nm}</td><td class='num'>{st}</td>"
                          f"<td class='small'>{esc(item.get('label_zh') or item.get('label'))}：{esc(item.get('rationale'))}</td></tr>")
-        v_html = (f"<h4>经生态红队核实的开源项目（{len(eco_verified)} 项）</h4>"
+        v_html = (f"<h4>经独立复核确认的开源项目（{len(eco_verified_os)} 项）</h4>"
                   f"<table><tr><th>项目 / 类型</th><th class='num'>星标</th><th>核实说明与 README/网页原句</th></tr>{v_rows}</table>"
-                  if v_rows else "<p class='small'>本次生态核查未确认与该代表作直接相关的开源项目。</p>")
-        rej_html = (f"<h4>已排除的同名撞车或无关项目（{len(eco_rejected)} 项）</h4>"
+                  if v_rows else "<p class='small'>本次开源生态核查未确认与该代表作直接相关的开源项目。</p>")
+        rej_html = (f"<h4>已排除的同名无关项目（{len(eco_rejected)} 项）</h4>"
                     f"<table><tr><th>候选项目</th><th class='num'>星标</th><th>排除理由</th></tr>{rej_rows}</table>"
                     if rej_rows else "")
         raw_html = (f"<details><summary>原始 GitHub 检索候选（前 {min(len(repos), 6)} 个）</summary><div>"
                     f"<table><tr><th>仓库</th><th class='num'>星标</th><th class='num'>Fork</th><th>说明</th></tr>{eco_rows}</table></div></details>"
                     if eco_rows else "")
-        eco_block = (f"""<details open><summary>开源生态核查（核实 {len(eco_verified)} 项，排除撞车/无关 {len(eco_rejected)} 项；GitHub 搜索“{esc(eco.get("query") or p["short"])}”共 {_num(eco.get("github_total"))} 个候选）</summary><div>
-{v_html}{rej_html}{raw_html}
-<p class="small">获取时间 {esc(eco.get("fetched") or "未记录")}。高星仓库由 EcoAnalyst 逐一读取 README 核查，并经 Eco Red Team 独立复核。</p></div></details>""")
+        eco_block = (f"""<details open><summary>开源与产业生态核查（开源核实 {len(eco_verified_os)} 项、产业核实 {len(ind_items)} 项，排除同名无关 {len(eco_rejected)} 项；GitHub 搜索“{esc(eco.get("query") or p["short"])}”共 {_num(eco.get("github_total"))} 个候选）</summary><div>
+{v_html}{ind_html}{rej_html}{raw_html}
+<p class="small">获取时间 {esc(eco.get("fetched") or "未记录")}。高星仓库逐一读取 README 核查，并经独立开源复核确认。</p></div></details>""")
     elif repos:
         eco_block = (f"""<details><summary>开源生态（GitHub 搜索“{esc(eco.get("query") or p["short"])}”，共 {_num(eco.get("github_total"))} 个仓库）</summary><div>
 <table><tr><th>仓库</th><th class="num">星标</th><th class="num">Fork</th><th>说明</th></tr>{eco_rows}</table>
 <p class="small">获取时间 {esc(eco.get("fetched") or "未记录")}。仓库与代表作的对应关系没有逐一核实。</p></div></details>""")
+    def _ev_sort_key(e):
+        has_vip = any(_clean_titles(a.get("titles") or []) for a in (e.get("authors_detail") or []))
+        is_indep = not bool(e.get("non_independent"))
+        lbl_rank = {"extension": 0, "adoption": 1, "positive_eval": 2, "data_reuse": 3, "baseline": 4}.get(_key(e.get("label")), 5)
+        v = (e.get("venue") or "").strip().lower()
+        has_formal_v = bool(v) and ("arxiv" not in v)
+        return (0 if (is_indep and has_vip) else (1 if has_vip else (2 if is_indep else 3)), lbl_rank, 0 if has_formal_v else 1, -(int(e.get("year") or 0)))
+
     if evs:
-        pos_evs = [e for e in evs if _key(e.get("label")) != "baseline"]
-        base_evs = [e for e in evs if _key(e.get("label")) == "baseline"]
+        core_evs = sorted([e for e in evs if _key(e.get("label")) in ("adoption", "extension", "positive_eval")], key=_ev_sort_key)
+        reuse_evs = sorted([e for e in evs if _key(e.get("label")) == "data_reuse"], key=_ev_sort_key)
+        base_evs = sorted([e for e in evs if _key(e.get("label")) == "baseline"], key=_ev_sort_key)
+        sec_parts = []
+        # 当单篇有效引用超过 10 条时提供前端快捷筛选栏（纯静态内联脚本，零外部依赖）
+        scope_id = f"ev-sec-{esc(_slug(p.get('short')))}"
+        if len(evs) > 10:
+            cat_btns = ['<button type="button" class="ev-fbtn on" data-fcat="all">全部 (' + str(len(evs)) + ')</button>']
+            for ck, clbl in (("adoption", "直接采用"), ("extension", "扩展改进"), ("positive_eval", "正面评价"), ("data_reuse", "复用数据"), ("baseline", "对比基准")):
+                cn = sum(1 for e in evs if _key(e.get("label")) == ck)
+                if cn:
+                    cat_btns.append(f'<button type="button" class="ev-fbtn" data-fcat="{ck}">{clbl} ({cn})</button>')
+            cat_btns.append('<button type="button" class="ev-fbtn" data-fvip="1">仅看知名学者</button>')
+            cat_btns.append('<button type="button" class="ev-fbtn" data-findep="1">仅看独立引用</button>')
+            sec_parts.append(
+                f'<div class="ev-toolbar" data-scope="{scope_id}">{"".join(cat_btns)}'
+                '<input type="search" class="ev-q" placeholder="搜索编号、论文标题、学者或会议…"></div>'
+            )
+        if core_evs:
+            indep_core = sum(1 for e in core_evs if not e.get("non_independent"))
+            sec_parts.append(f"<h4>核心实质性引用：直接采用 / 扩展改进 / 正面评价（{len(core_evs)} 篇，其中独立引用 {indep_core} 篇）</h4>")
+            if len(core_evs) > 15:
+                top_n = 15
+                sec_parts.append("".join(_ev_card(e) for e in core_evs[:top_n]))
+                sec_parts.append(
+                    f'<details class="ev-fold"><summary>展开其余 {len(core_evs) - top_n} 篇核心实质引用（优先按知名学者与发表渠道排序）</summary>'
+                    f'<div>{"".join(_ev_card(e) for e in core_evs[top_n:])}</div></details>'
+                )
+            else:
+                sec_parts.append("".join(_ev_card(e) for e in core_evs))
+        if reuse_evs:
+            if len(evs) > 15:
+                sec_parts.append(
+                    f'<details class="ev-fold"><summary>仅复用数据或资源（{len(reuse_evs)} 篇，单独归类，默认折叠）</summary>'
+                    f'<div><p class="small">以下论文复用了代表作配套数据、代码或预训练资源，未直接采用核心算法，按规则单列说明。</p>'
+                    f'{"".join(_ev_card(e) for e in reuse_evs)}</div></details>'
+                )
+            else:
+                sec_parts.append(f"<h4>仅复用数据或资源（{len(reuse_evs)} 篇）</h4>" + "".join(_ev_card(e) for e in reuse_evs))
         if base_evs:
-            sec_parts = []
-            if pos_evs:
-                sec_parts.append(f"<h4>实质性正向引用（{len(pos_evs)} 条）</h4>" + "".join(_ev_card(e) for e in pos_evs))
-            sec_parts.append(f"<h4>作为对比基准（{len(base_evs)} 条）</h4>"
-                             '<p class="small">以下论文在实验中将代表作作为对比基线，计入影响力 credit，单独归类，不混作正面评价。</p>'
-                             + "".join(_ev_card(e) for e in base_evs))
-            body = "".join(sec_parts)
-        else:
-            body = "".join(_ev_card(e) for e in evs)
+            if len(evs) > 15:
+                sec_parts.append(
+                    f'<details class="ev-fold"><summary>作为对比基准（{len(base_evs)} 篇，单独归类，默认折叠）</summary>'
+                    f'<div><p class="small">以下论文在实验中将代表作作为对比基线，计入影响力统计，单独归类，不混作正面评价。</p>'
+                    f'{"".join(_ev_card(e) for e in base_evs)}</div></details>'
+                )
+            else:
+                sec_parts.append(
+                    f"<h4>作为对比基准（{len(base_evs)} 篇）</h4>"
+                    '<p class="small">以下论文在实验中将代表作作为对比基线，计入影响力统计，单独归类，不混作正面评价。</p>'
+                    + "".join(_ev_card(e) for e in base_evs)
+                )
+        body = f'<div class="ev-scope" id="{scope_id}">{"".join(sec_parts)}<div class="ev-empty">当前筛选条件下没有匹配的引用论文。</div></div>'
     else:
         other = max(((k, v) for k, v in fd.items() if k not in iss_keys), key=lambda x: x[1], default=None)
-        body = f"<p>这篇代表作在本次深读范围内没有签发{'证据' if base_credit else '正向证据'}。" + (
-            f"深读结论最多的是{LABELS.get(other[0], other[0])}（{other[1]} 篇），见<a href=\"#filtered\">未签发的深读结果</a>。" if other else "") + "</p>"
+        body = f"<p>这篇代表作在本次精读范围内未收录有效引用。" + (
+            f"精读结论最多的是{LABELS.get(other[0], other[0])}（{other[1]} 篇），见<a href=\"#filtered\">未收录的精读论文</a>。" if other else "") + "</p>"
     yr = f"（{esc(p.get('year'))}）" if p.get("year") else ""
     return f"""<h3 id="p-{esc(_slug(p.get('short')))}">{esc(p['short'])}</h3>
 <p class="small">{esc(p.get('title'))}{yr}{('　选择理由：' + esc(p.get('selection_note'))) if p.get('selection_note') else ''}</p>
-<div class="stats"><div><b>{_num(p.get('merged'))}</b><span>施引论文</span></div><div><b>{_num(p.get('triaged'))}</b><span>分诊</span></div>
-<div><b>{_num(p.get('readable'))}</b><span>{'取到全文' if _scope_new(p) else '有全文'}</span></div><div><b>{_num(p.get('deep_read'))}</b><span>深读</span></div><div><b>{_num(len(evs))}</b><span>签发证据</span></div></div>
-<p class="small">施引论文来源：{src}。排除自引 {_num(p.get('self_excluded'))} 篇；与代表作作者重合的 {_num(p.get('non_independent'))} 篇保留，标为非独立。{tcap_txt}
-深读 {_num(deep)} 篇：{"、".join(comp)}（{quota_label} {_num(p.get('quota'))} 篇）。{_scope_line(p) if _scope_new(p) else f"分诊优先级 ≥ 60 但拿不到全文的 {_num(p.get('high_priority_unreadable'))} 篇没有深读。"}</p>
+<div class="stats"><div><b>{_num(p.get('merged'))}</b><span>引用论文</span></div><div><b>{_num(p.get('triaged'))}</b><span>初筛</span></div>
+<div><b>{_num(p.get('readable'))}</b><span>{'取到全文' if _scope_new(p) else '有全文'}</span></div><div><b>{_num(p.get('deep_read'))}</b><span>精读</span></div><div><b>{_num(len(evs))}</b><span>有效引用</span></div></div>
+<p class="small">引用论文来源：{src}。排除自引 {_num(p.get('self_excluded'))} 篇；与代表作作者重合的 {_num(p.get('non_independent'))} 篇保留，标为非独立。{tcap_txt}
+精读 {_num(deep)} 篇：{"、".join(comp)}（{quota_label} {_num(p.get('quota'))} 篇）。{_scope_line(p) if _scope_new(p) else f"初筛评分 ≥ 60 但拿不到全文的 {_num(p.get('high_priority_unreadable'))} 篇没有精读。"}</p>
 {bars}
 {body}
 {eco_block}"""
@@ -676,7 +864,7 @@ def _filtered(D) -> str:
             tr += (f"<tr>{('<td>' + esc(f.get('target')) + '</td>') if multi else ''}<td>{esc(_clean_title(f.get('title')))}{st}</td>"
                    f"<td class='small'>{esc(rat)}{nf}</td></tr>")
         out.append(f"<details><summary>{esc(LABELS.get(k, k))}（{len(fs)} 篇）</summary><div><table><tr>{'<th>代表作</th>' if multi else ''}"
-                   f"<th>施引论文</th><th>分析员理由（原文）</th></tr>{tr}</table></div></details>")
+                   f"<th>引用论文</th><th>判定理由（分析员原文）</th></tr>{tr}</table></div></details>")
     return "".join(out)
 
 
@@ -739,7 +927,7 @@ def _method(D) -> str:
     cap = cfg.get("web_search_cap")
     if W["people"]:
         if W["has_status"]:
-            fail_word = "搜索失败或达到上限跳过、未能核验" if W["has_skipped"] else "搜索失败、未能核验"
+            fail_word = "搜索失败或达到上限跳过、未能核查" if W["has_skipped"] else "搜索失败、未能核查"
             none_word = "搜到但无核实头衔或无结果"
         else:
             fail_word = "搜索无结果或失败"
@@ -748,8 +936,8 @@ def _method(D) -> str:
         cap_note = f"（上限 {cap} 次）" if cap else ""
         wf = D.get("web_fetch_stats") or {}
         wf_note = f"，网页正文抓取成功 {wf.get('ok', 0)} 次（失败 {wf.get('failed', 0)} 次）" if (wf.get("ok") or wf.get("failed")) else ""
-        web = (f"名单没有命中、但 h 指数或被引达到门槛（h ≥ {th.get('h_index', 50)} 或被引 ≥ {_num(th.get('citations', 10000))}）的正向候选作者（及名单同名缺单位者），再做多轮网页搜索与网页正文抓取核实。"
-               f"本次涉及 {W['people']} 人{calls_note}{cap_note}{wf_note}：采用头衔 {len(W['kept'])} 人，"
+        web = (f"名单没有命中、但 h 指数或被引达到门槛（h ≥ {th.get('h_index', 50)} 或被引 ≥ {_num(th.get('citations', 10000))}）的候选作者（及名单同名缺单位者），再做多轮网页搜索与主页正文核实。"
+               f"本次涉及 {W['people']} 人{calls_note}{cap_note}{wf_note}：确认头衔 {len(W['kept'])} 人，"
                f"{none_word} {len(W['none'])} 人，{fail_word} {len(W['unresolved'])} 人。"
                "只采用搜索结果摘要或抓取到的网页正文里逐字写明、单位和方向对得上的头衔，并附来源链接。")
     elif D["search_on"] is False:
@@ -761,65 +949,65 @@ def _method(D) -> str:
     iss_keys = _issuable_keys(D)
     n_pos = sum(v for p in D["papers"] for k, v in ((_key(a), b) for a, b in (p.get("deep_dist") or {}).items()) if k in iss_keys)
     if D["n_auditors"]:
-        red = (f"本次论文红队派出 {D['n_auditors']} 个审计员（分析员初判可签发的共 {n_pos} 篇），签发的 {len(D['ev'])} 条证据分别由 {len(cases)} 个审计员审过。"
-               if base_credit else f"本次论文红队派出 {D['n_auditors']} 个审计员（分析员初判为正向的共 {n_pos} 篇），签发的 {len(D['ev'])} 条证据分别由 {len(cases)} 个审计员审过。")
+        red = (f"本次独立复核派出 {D['n_auditors']} 位复核员（分析员初判可收录的共 {n_pos} 篇），最终收录的 {len(D['ev'])} 篇有效引用分别由 {len(cases)} 位复核员审过。"
+               if base_credit else f"本次独立复核派出 {D['n_auditors']} 位复核员（分析员初判为正向的共 {n_pos} 篇），最终收录的 {len(D['ev'])} 篇有效引用分别由 {len(cases)} 位复核员审过。")
     elif cases:
-        red = f"签发的 {len(D['ev'])} 条证据分别由 {len(cases)} 个审计员审过。"
+        red = f"收录的 {len(D['ev'])} 篇有效引用分别由 {len(cases)} 位复核员审过。"
     else:
-        red = "本次没有需要审计的候选初判。" if (not D["ev"] and base_credit) else ("本次没有需要审计的正向初判。" if not D["ev"] else "")
-    eco_red = f"生态红队（Eco Red Team）另派出 {D['n_eco_auditors']} 个独立生态审计员复核开源项目归属。" if D.get("n_eco_auditors") else ""
+        red = "本次没有需要复核的候选初判。" if (not D["ev"] and base_credit) else ("本次没有需要复核的正向初判。" if not D["ev"] else "")
+    eco_red = f"开源项目复核另派出 {D['n_eco_auditors']} 位独立复核员核对开源项目归属。" if D.get("n_eco_auditors") else ""
     ins_cap = cfg.get("insurance_cap")
     ins_min = cfg.get("insurance_min_priority")
-    ins_txt = (f"（每篇上限 {int(ins_cap)} 篇" + (f"且分诊优先级 ≥ {int(ins_min)}" if ins_min else "") + "）"
+    ins_txt = (f"（每篇上限 {int(ins_cap)} 篇" + (f"且初筛评分 ≥ {int(ins_min)}" if ins_min else "") + "）"
                if ins_cap is not None else "（不设上限）")
     tri_r = D["by_role"].get("triage") or {}
-    tri_mode = "非思考单轮筛选" if (tri_r and not (tri_r.get("reasoning") or 0) and cfg.get("verifier_fuse_steps")) else "单轮模型筛选"
+    tri_mode = "快速单轮筛选（不开启深度推理）" if (tri_r and not (tri_r.get("reasoning") or 0) and cfg.get("verifier_fuse_steps")) else "单轮模型筛选"
     turns = []
     if cfg.get("analyst_max_turns"):
         turns.append(f"分析员最多 {cfg['analyst_max_turns']} 步工具调用")
     if cfg.get("auditor_max_turns"):
-        turns.append(f"审计员最多 {cfg['auditor_max_turns']} 步")
+        turns.append(f"复核员最多 {cfg['auditor_max_turns']} 步")
     turns_txt = ("；" + "，".join(turns)) if turns else ""
     by_role = D["by_role"]
-    role_rows = "".join(f"<tr><td>{esc(r)}</td><td class='num'>{_num(v.get('calls'))}</td><td class='num'>{_num(v.get('input'))}</td><td class='num'>{_num(v.get('output'))}</td><td class='num'>${(v.get('list_cost') or 0):.4f}</td></tr>"
+    role_rows = "".join(f"<tr><td>{esc(ROLE_ZH.get(r, r))}</td><td class='num'>{_num(v.get('calls'))}</td><td class='num'>{_num(v.get('input'))}</td><td class='num'>{_num(v.get('output'))}</td><td class='num'>${(v.get('list_cost') or 0):.4f}</td></tr>"
                         for r, v in sorted(by_role.items(), key=lambda kv: -(kv[1].get("list_cost") or 0)))
     style_ref = "（见附录）" if _has_style_section(D) else ""
     has_not_loc = any(p.get("out_of_scope_not_located") is not None for p in D["papers"])
     has_must_read = any(p.get("positive_guess_must_read") is not None for p in D["papers"])
     triage_scope_txt = (
-        "只对取到全文且定位到引用（或有 S2 引用原句）的施引论文分诊；没有全文来源、下载失败或取到全文但全文中定位不到引用（且无 S2 原句）的不在分析范围，只计数；每篇"
+        "只对取到全文且在正文中定位到引用（或有 Semantic Scholar 引用摘录）的引用论文做初筛；没有全文来源、下载失败或正文中定位不到引用（且无引用摘录）的不在分析范围，只计数；每篇"
         if has_not_loc else
-        ("只对取到全文的施引论文分诊（拿不到全文的不在分析范围，只计数）；每篇" if any(_scope_new(p) for p in D["papers"]) else "每篇施引论文")
+        ("只对取到全文的引用论文做初筛（拿不到全文的不在分析范围，只计数）；每篇" if any(_scope_new(p) for p in D["papers"]) else "每篇引用论文")
     )
-    deep_must_txt = ("分诊初判为采用、扩展、正面评价、复用数据或对比基准的一律深读且不占名额；其余" if has_must_read else "")
+    deep_must_txt = ("初筛判为采用、扩展、正面评价、复用数据或对比基准的一律精读且不占名额；其余" if has_must_read else "")
     base_method_li = (
-        "\n<li><b>对比基准口径</b>：在实验中把目标论文作为对比基线计入 credit，在报告中单独归类为「作为对比基准」，不混作正面评价；若引用的主旨是明确指出目标论文的缺陷或局限（而不只是报告实验指标更低），判为负向并过滤。</li>"
+        "\n<li><b>对比基准说明</b>：在实验中把目标论文作为对比基线计入影响力统计，在报告中单独归类为「作为对比基准」，不混作正面评价；若引用的主旨是明确指出目标论文的缺陷或局限（而不只是报告实验指标更低），判为指出局限且不收录。</li>"
         if base_credit else ""
     )
     return f"""<ul class="plain">
 <li><b>时间范围</b>：{esc(cfg.get('time_window', '代表作发表至今'))}。</li>
-<li><b>施引论文来源</b>：Semantic Scholar 引用接口与 OpenAlex（只用元数据），按规范化标题合并。</li>
-<li><b>自引</b>：目标学者署名的施引论文不计入；与代表作作者重合的保留，标为非独立。</li>
-<li><b>分诊</b>：{triage_scope_txt}做一次{tri_mode}，依据 S2 给出的引用原句和全文里定位到的引用段落（定位时排除混入正文的参考文献条目）；两者都没有的{'已按规则丢弃' if has_not_loc else '只凭标题'}。</li>
-<li><b>深读</b>：每篇一个分析员智能体，可以读原文、全文搜索、请求身份核验。{deep_must_txt}按分诊优先级取 Commander 定的名额，另加大牛保底{ins_txt}和随机抽查。Commander 看完结果可以追加深读{turns_txt}。</li>{base_method_li}
-<li><b>红队</b>：每条正向初判由 Red Team 派一个独立审计员复核。审计员看不到分析员的推理，可以自己读原文，只能维持或降级；与分析员意见不一致时，由 Commander 取较弱的结论或标为存疑。{red}{eco_red}</li>
+<li><b>引用论文来源</b>：Semantic Scholar 引用接口与 OpenAlex（只用元数据），按规范化标题合并。</li>
+<li><b>自引</b>：目标学者署名的引用论文不计入；与代表作作者重合的保留，标为非独立。</li>
+<li><b>初筛</b>：{triage_scope_txt}做一次{tri_mode}，依据 Semantic Scholar 引用摘录和全文里定位到的引用段落（定位时排除混入正文的参考文献条目）；两者都没有的{'已按规则排除' if has_not_loc else '只凭标题'}。</li>
+<li><b>精读</b>：每篇安排一个 Analyst，可以翻阅原文、全文搜索、查证作者头衔。{deep_must_txt}按初筛评分取总控定的名额，另加知名学者优先精读{ins_txt}和随机抽查。总控看完结果可决定追加精读{turns_txt}。</li>{base_method_li}
+<li><b>独立复核</b>：每条待收录的初判结论由一位独立复核员重新检查。复核员看不到分析员的推理过程，可以自己查原文，只能维持、下调级别或不予通过；双方意见不一致时，由总控采纳较保守的结论或标为有分歧（暂不收录）。{red}{eco_red}</li>
 <li><b>头衔</b>：与 ACL / AAAI / ACM / ISCA Fellow、图灵奖、CCF 会士、两院信息学部院士、美国 NAE/NAS（CS）、IJCAI 卓越研究奖、SIGIR Academy 等官方/公开名单比对，同名者由模型对照单位和研究方向判断是否同一人。{web}</li>
-<li><b>全文</b>：arXiv 论文取 GCS 公开桶的 PDF 或 export.arxiv.org 的 HTML，其余取开放 PDF。PDF 推断的章节名可能不准。</li>
-<li><b>报告文字</b>：每条证据下的一句描述由模型撰写，经代码做文风检查和数字核对{style_ref}；其余文字由代码按数据生成。</li></ul>
-{f'<details><summary>分诊依据统计</summary><div><table><tr><th>代表作</th><th class="num">分诊</th><th class="num">原句和定位</th><th class="num">仅原句</th><th class="num">仅定位</th><th class="num">仅标题</th><th class="num">有全文</th></tr>{tri_rows}</table></div></details>' if tri_rows else ''}
-{f'<details><summary>模型调用与花费（按角色）</summary><div><table><tr><th>角色</th><th class="num">调用</th><th class="num">输入 tokens</th><th class="num">输出 tokens</th><th class="num">标价</th></tr>{role_rows}</table></div></details>' if role_rows else ''}"""
+<li><b>全文</b>：arXiv 论文取公开镜像（GCS）的 PDF 或 arXiv 的 HTML，其余取公开 PDF。PDF 推断的章节名可能不准。</li>
+<li><b>报告文字</b>：每条有效引用下的一句描述由模型撰写，经代码做文风检查和数字核对{style_ref}；其余文字由代码按数据生成。</li></ul>
+{f'<details><summary>初筛材料来源统计</summary><div><table><tr><th>代表作</th><th class="num">初筛</th><th class="num">摘录与定位</th><th class="num">仅摘录</th><th class="num">仅定位</th><th class="num">仅标题</th><th class="num">有全文</th></tr>{tri_rows}</table></div></details>' if tri_rows else ''}
+{f'<details><summary>模型调用与费用（按环节）</summary><div><table><tr><th>环节</th><th class="num">调用</th><th class="num">输入 tokens</th><th class="num">输出 tokens</th><th class="num">估算费用</th></tr>{role_rows}</table></div></details>' if role_rows else ''}"""
 
 
 def _who(scope: str | None, who: str | None) -> str:
     if scope in ("paper", "run", "web_search"):
         return {"paper": "代表作", "run": "整次运行", "web_search": "网页搜索"}[scope]
     w = str(who or "")
-    for pre, zh in (("analyst", "分析员"), ("eco-auditor", "生态审计员"), ("eco-", "生态分析员"), ("eco_redteam", "生态红队"),
-                    ("auditor", "审计员"), ("verifier", "身份核验"), ("commander", "Commander"),
-                    ("reporter", "报告撰写"), ("triage", "分诊"), ("redteam", "Red Team")):
+    for pre, zh in (("analyst", "分析员"), ("eco-auditor", "开源复核员"), ("eco-", "开源核查员"), ("eco_redteam", "开源复核"),
+                    ("auditor", "复核员"), ("verifier", "头衔核查"), ("commander", "总控"),
+                    ("reporter", "报告撰写"), ("triage", "初筛"), ("redteam", "引用复核")):
         if w.startswith(pre):
             return zh
-    return "智能体"
+    return "Agent"
 
 
 def _fuse_lines(D) -> list[str]:
@@ -828,18 +1016,18 @@ def _fuse_lines(D) -> list[str]:
         groups.setdefault((_who(f.get("scope"), f.get("who")), f.get("kind")), []).append(f.get("who") or f.get("scope") or "")
     out = []
     for (who, kind), raw_ids in sorted(groups.items(), key=lambda kv: -len(kv[1])):
-        k = FUSE_KIND.get(kind, kind or "保险")
+        k = FUSE_KIND.get(kind, kind or "保护限制")
         uniq = sorted({str(i) for i in raw_ids if i})
         cnt = len(raw_ids)
-        if who in ("分析员", "审计员"):
+        if who in ("分析员", "复核员"):
             n_u = len(uniq) or cnt
             extra = f"（共 {cnt} 次）" if cnt > n_u else ""
-            out.append(f"{n_u} 个{who}触发{k}后提前收尾{extra}。")
+            out.append(f"{n_u} 个{who}达到{k}后提前收尾{extra}。")
         elif who == "代表作":
             target = "、".join(uniq) or "代表作"
-            out.append(f"{target} 的处理触发{k}" + (f"（{cnt} 次）" if cnt > len(uniq) else "") + "。")
+            out.append(f"{target} 的处理达到{k}" + (f"（{cnt} 次）" if cnt > len(uniq) else "") + "。")
         else:
-            out.append(f"{who}触发{k}（{cnt} 次）。")
+            out.append(f"{who}达到{k}（{cnt} 次）。")
     return out
 
 
@@ -851,19 +1039,19 @@ def _limits(D) -> str:
             continue
         non_self = max((p.get("merged") or 0) - (p.get("self_excluded") or 0), 0)
         if _scope_new(p):
-            cap_part = (f"有全文来源的 {_num(p.get('triage_sampled_from'))} 篇受分诊上限（{_num(tcap)} 篇）限制随机抽样；"
+            cap_part = (f"有全文来源的 {_num(p.get('triage_sampled_from'))} 篇受初筛上限（{_num(tcap)} 篇）限制随机抽样；"
                         if p.get("triage_sampled_from") else "")
         else:
-            cap_part = (f"排除自引后剩余 {_num(non_self)} 篇，受分诊上限（{_num(tcap)} 篇）限制随机抽样 {_num(p.get('triaged'))} 篇进入分诊；"
+            cap_part = (f"排除自引后剩余 {_num(non_self)} 篇，受初筛上限（{_num(tcap)} 篇）限制随机抽样 {_num(p.get('triaged'))} 篇进入初筛；"
                         if tcap and p.get("triaged") is not None and non_self > p.get("triaged") else "")
         if _scope_new(p):
-            li.append(f"{esc(p['short'])}：{cap_part}{_scope_line(p)}取到全文的 {_num(p.get('readable'))} 篇里深读了 {_num(p.get('deep_read'))} 篇"
-                      f"（{_pct(p.get('deep_read') or 0, p.get('readable') or 0)}）。没有深读的论文不代表没有正向引用；"
-                      "拿不到全文的论文是否有正向引用，本报告不作判断。")
+            li.append(f"{esc(p['short'])}：{cap_part}{_scope_line(p)}取到全文的 {_num(p.get('readable'))} 篇里精读了 {_num(p.get('deep_read'))} 篇"
+                      f"（{_pct(p.get('deep_read') or 0, p.get('readable') or 0)}）。没有精读的论文不代表没有有效引用；"
+                      "拿不到全文的论文是否有有效引用，本报告不作判断。")
         else:
-            li.append(f"{esc(p['short'])}：{cap_part}有全文的 {_num(p.get('readable'))} 篇里深读了 {_num(p.get('deep_read'))} 篇"
-                      f"（{_pct(p.get('deep_read') or 0, p.get('readable') or 0)}）；分诊优先级 ≥ 60 但拿不到全文的 {_num(p.get('high_priority_unreadable'))} 篇没有读。"
-                      "没有深读的论文不代表没有正向引用。")
+            li.append(f"{esc(p['short'])}：{cap_part}有全文的 {_num(p.get('readable'))} 篇里精读了 {_num(p.get('deep_read'))} 篇"
+                      f"（{_pct(p.get('deep_read') or 0, p.get('readable') or 0)}）；初筛评分 ≥ 60 但拿不到全文的 {_num(p.get('high_priority_unreadable'))} 篇没有精读。"
+                      "没有精读的论文不代表没有有效引用。")
     for line in _fuse_lines(D):
         li.append(esc(line) + ' 明细见<a href="#fuses">附录</a>。')
     W = _web_counts(D)
@@ -873,20 +1061,20 @@ def _limits(D) -> str:
             reason_word = "失败或达到上限跳过" if W["has_skipped"] else "失败"
         else:
             reason_word = "无结果或失败"
-        li.append(f"网页搜索{reason_word}的 {nf} 位作者没有完成名单外头衔的核验，他们即使有头衔也不会出现在报告里。")
+        li.append(f"网页搜索{reason_word}的 {nf} 位作者没有完成名单外头衔核查，他们即使有头衔也不会出现在报告里。")
     if D["uncertain_detail"] is not None:
         multi = len(D["papers"]) > 1
         for u in D["uncertain_detail"]:
             tgt = f"{esc(u.get('target'))} · " if (multi and u.get("target")) else ""
-            li.append(f"{tgt}{esc(u.get('title'))}：分析员与红队意见不一致，Commander 标为存疑，不计入证据。")
+            li.append(f"{tgt}{esc(u.get('title'))}：分析员与复核员意见不一致，总控标为有分歧，暂不收录。")
     else:
         for u in D["uncertain"]:
-            li.append(f"{esc(u)}：分析员与红队意见不一致，Commander 标为存疑，不计入证据。")
+            li.append(f"{esc(u)}：分析员与复核员意见不一致，总控标为有分歧，暂不收录。")
     li.append("头衔只认名单和网页搜索结果里逐字写明的；名单之外、搜索也没找到的头衔会漏掉。")
     li.append("PDF 推断的章节名可能不准，以原文链接为准。")
     unk = "".join(f"<li>{esc(u)}</li>" for u in (D["stop"].get("unknowns") or []))
     return ('<ul class="plain">' + "".join(f"<li>{x}</li>" for x in li) + "</ul>"
-            + (f'<h4>Commander 结束时列出的未知项</h4><p class="small">模型原文，未改写。</p><ul class="plain">{unk}</ul>' if unk else ""))
+            + (f'<h4>调研结束时列出的未知项</h4><p class="small">模型原文，未改写。</p><ul class="plain">{unk}</ul>' if unk else ""))
 
 
 def _style_section(D) -> str:
@@ -937,7 +1125,7 @@ def _style_section(D) -> str:
         errs = S.get("errors") or []
         err_note = f" 撰写调用异常 {len(errs)} 次：{'；'.join(str(x) for x in errs[:3])}。" if errs else ""
         head = f"{n_total} 条描述：首写通过 {n_ok} 条，重写后通过 {n_rw} 条，退回分析员理由 {n_tpl} 条{soft_note}。{err_note}"
-        table = (f"<table><tr><th>证据</th><th>处理</th><th>首写命中</th><th>最终命中</th></tr>{rows}</table>" if rows else "")
+        table = (f"<table><tr><th>条目</th><th>处理</th><th>首写命中</th><th>最终命中</th></tr>{rows}</table>" if rows else "")
     elif style_hits:
         cnt: dict[str, int] = {}
         bad = 0
@@ -955,7 +1143,7 @@ def _style_section(D) -> str:
     rule = ("检查项：假对比句式（不仅…还、不是…而是）、意义拔高（彰显、标志着、里程碑）、AI 高频词（至关重要、深入探讨、赋能）、"
             "影响力断言、评价套话（充分体现、有力证明、高度认可）、句尾拔高（体现了、彰显了）、夸饰形容词、过渡或收尾套话（值得注意的是、综上所述）、"
             "以偏概全（广泛、普遍、常被）、借权威、作者或头衔、复述类型标签、“进行”加动词、破折号、感叹号、长度，以及数字核对"
-            "（句中数字必须能在章节、短引或分析员理由里找到）。清单参考 humanizer-zh（整理自 Wikipedia “Signs of AI writing”）。")
+            "（句中数字必须能在章节、原文摘录或分析员理由里找到）。清单参考 humanizer-zh（整理自 Wikipedia “Signs of AI writing”）。")
     return f"<details><summary>文风检查</summary><div><p>{esc(head)}</p>{table}<p class='small'>{esc(rule)}</p></div></details>"
 
 
@@ -973,18 +1161,18 @@ def _appendix(D) -> str:
         fuses += (f"<tr><td class='small'>{esc(f.get('time'))}</td>"
                   f"<td>{esc(_who(f.get('scope'), f.get('who')))}{who_id}</td>"
                   f"<td>{esc(FUSE_KIND.get(f.get('kind'), f.get('kind')))}</td>"
-                  f"<td class='small'>{esc(f.get('detail'))}</td></tr>")
+                  f"<td class='small'>{esc(_plain_sys(f.get('detail')))}</td></tr>")
     W = _web_counts(D)
     web_rows = ""
     for r in W["all"]:
         rk = W["rec_kind"](r)
         kept = [str(x) for x in (r.get("kept") or []) if x]
         if rk == "kept":
-            state = "采用头衔：" + "、".join(kept)
+            state = "确认头衔：" + "、".join(kept)
         elif rk == "skipped":
-            state = "达到上限跳过（未能核验）"
+            state = "达到上限跳过（未能核查）"
         elif rk == "failed":
-            state = "搜索失败（未能核验）" if W["has_status"] else "无结果或失败"
+            state = "搜索失败（未能核查）" if W["has_status"] else "无结果或失败"
         elif rk == "empty":
             state = "无结果"
         else:
@@ -1008,13 +1196,60 @@ def _appendix(D) -> str:
     mdl_label = ("DeepSeek V4.1 Flash 1214（OpenCode Go）"
                  if (not mdl_raw or mdl_raw == "deepseek-v4.1-flash") else mdl_raw)
     return f"""{_style_section(D)}
-{f'<details id="fuses"><summary>保险记录（{len(D["fuses"])} 条）</summary><div><table><tr><th>时间</th><th>对象</th><th>类型</th><th>说明</th></tr>{fuses}</table></div></details>' if fuses else ''}
+{f'<details id="fuses"><summary>超时与保护记录（{len(D["fuses"])} 条）</summary><div><table><tr><th>时间</th><th>对象</th><th>类型</th><th>说明</th></tr>{fuses}</table></div></details>' if fuses else ''}
 {f'<details><summary>网页搜索明细（{len(W["all"])} 次）</summary><div><table><tr><th>作者</th><th>查询</th><th class="num">结果数</th><th>结论</th><th>时间</th></tr>{web_rows}</table></div></details>' if web_rows else ''}
-{f'<details><summary>Commander 决策记录</summary><div><p class="small">模型原文，未改写。</p><table><tr><th>决策</th><th>依据</th></tr>{dec}</table></div></details>' if dec else ''}
-<details><summary>人工干预</summary><div>{('<ul class="plain">' + human + '</ul>') if human else '<p>本次 Commander 没有向用户提问。</p>'}</div></details>
+{f'<details><summary>总控关键决策记录</summary><div><p class="small">模型原文，未改写。</p><table><tr><th>决策</th><th>依据</th></tr>{dec}</table></div></details>' if dec else ''}
+<details><summary>人工确认记录</summary><div>{('<ul class="plain">' + human + '</ul>') if human else '<p>本次调研无需人工确认。</p>'}</div></details>
 {person_block}
 <p class="note">模型 {esc(mdl_label)}。调用 {_num(L.get('calls'))} 次，输入 {_num(L.get('input'))} tokens（缓存命中 {_num(L.get('cached'))}），
-输出 {_num(L.get('output'))}（思考 {_num(L.get('reasoning'))}），标价 ${(L.get('list_cost') or 0):.3f}。运行编号 {esc(D['run_id'])}；证据表 evidence.csv、evidence.json，过程记录 events.jsonl。本报告由系统生成，未经人工修改。</p>"""
+输出 {_num(L.get('output'))}（思考 {_num(L.get('reasoning'))}），估算费用 ${(L.get('list_cost') or 0):.3f}。运行编号 {esc(D['run_id'])}；引用明细表 evidence.csv、evidence.json，过程记录 events.jsonl。本报告由系统生成，未经人工修改。</p>"""
+
+
+def _decision_highlights(D) -> str:
+    """提炼由中间证据触发的自主决策摘要（对应课堂汇报四项核心问题）。"""
+    cards: list[str] = []
+    # 1. 身份确认 / 人工消歧
+    if D["human"]:
+        h0 = D["human"][0]
+        q_txt = (h0.get("question") or "").strip()
+        q_short = (q_txt[:48] + "…") if len(q_txt) > 48 else q_txt
+        cards.append(f"<div class='dec-card'><b>同名学者身份确认（{len(D['human'])} 次）</b>"
+                     f"<p>{esc(q_short)} → 采用「{esc(h0.get('answer'))}」"
+                     f"{('（' + esc(h0.get('how')) + '）') if h0.get('how') else ''}。</p></div>")
+    # 2. 独立复核拦截或下调级别
+    rej_n = sum(1 for f in D["filtered"] if f.get("audit"))
+    dg_evs = [e for e in D["ev"] if any((h.get("verdict") == "downgrade") for h in (e.get("audit") or []))]
+    if rej_n or dg_evs:
+        sample = ""
+        if dg_evs:
+            sample = f"代表例：{esc(dg_evs[0].get('eid'))}《{esc(_short_title(dg_evs[0].get('title')))}》经复核下调级别后收录。"
+        elif rej_n:
+            rf = next((f for f in D["filtered"] if f.get("audit")), None)
+            if rf:
+                sample = f"代表例：《{esc(_short_title(rf.get('title')))}》经核查原文后未予收录。"
+        cards.append(f"<div class='dec-card'><b>独立复核纠偏（拦截 {rej_n} 篇 · 下调级别 {len(dg_evs)} 篇）</b>"
+                     f"<p>对所有初判可收录的论文派独立复核员核对原文，拦截拔高表述。{sample}</p></div>")
+    # 3. 学者头衔多轮网页核实
+    W = _web_counts(D)
+    kept_recs = [r for r in W["all"] if W["rec_kind"](r) == "kept"]
+    if kept_recs:
+        names = list(dict.fromkeys(r.get("name") for r in kept_recs if r.get("name")))
+        cards.append(f"<div class='dec-card'><b>学者头衔主动网页核实（核实 {len(names)} 位）</b>"
+                     f"<p>对本地名单未命中但高被引的作者发起多轮检索与网页正文读取，确认如 {esc('、'.join(names[:4]))} 等学者的头衔与出处。</p></div>")
+    # 4. 开源生态核实与同名撞车拦截
+    eco_v = sum(len(((p.get("ecosystem") or {}).get("verified") or [])) for p in D["papers"])
+    eco_r = sum(len(((p.get("ecosystem") or {}).get("rejected") or [])) for p in D["papers"])
+    if eco_v or eco_r:
+        cards.append(f"<div class='dec-card'><b>开源生态核查与同名排除（确认 {eco_v} 项 · 排除 {eco_r} 项）</b>"
+                     f"<p>逐一读取高星仓库 README 并经独立开源复核，确认真实生态仓库并剔除高星同名无关项目。</p></div>")
+    # 5. 跨版本论文去重
+    dedup_n = sum(int(p.get("dedup_removed") or 0) for p in D["papers"])
+    if dedup_n:
+        cards.append(f"<div class='dec-card'><b>跨版本论文去重（归并 {dedup_n} 篇重复记录）</b>"
+                     f"<p>对 Semantic Scholar 与 OpenAlex 检索结果按 arXiv 号、正式 DOI、规范化标题及跨版本近重复归并，避免同一论文重复计条。</p></div>")
+    if not cards:
+        return ""
+    return f"<h3 style='margin-top:18px'>关键自主决策摘要</h3><div class='dec-grid'>{''.join(cards)}</div>"
 
 
 def render(run_dir, out_name: str = "report.html") -> Path:
@@ -1022,33 +1257,83 @@ def render(run_dir, out_name: str = "report.html") -> Path:
     t, papers, ev = D["teacher"], D["papers"], D["ev"]
     sch = _scholars(D)
     deep = sum(p.get("deep_read") or 0 for p in papers)
+    core_n = sum(1 for e in ev if _key(e.get("label")) in ("adoption", "extension", "positive_eval"))
+    indep_core_n = sum(1 for e in ev if _key(e.get("label")) in ("adoption", "extension", "positive_eval") and not e.get("non_independent"))
     when = (D["started"] or "").replace("T", " ")[:16]
     meta = "　·　".join(x for x in (f"运行时间 {esc(when)}" if when else "", f"时间范围 {esc(D['cfg'].get('time_window'))}" if D["cfg"].get("time_window") else "",
                                    f"运行编号 {esc(D['run_id'])}") if x)
     base_credit = _has_baseline_credit(D)
-    ev_stat_label = "签发证据" if base_credit else "正向证据"
-    find_note = ("签发证据包含实质性正向引用（直接采用、扩展改进、明确正面评价、复用数据或资源），以及单独归类的「作为对比基准」（不混作正面评价），均经红队审计通过。只统计深读过的论文。"
-                 if base_credit else "正向证据指施引论文直接采用、扩展改进、明确正面评价或复用了代表作，并经红队审计通过。只统计深读过的论文。")
-    filt_note = ("深读后判为背景提及、指出局限或无法判断的论文，按结论分组。理由是分析员原文。"
-                 if base_credit else "深读后判为基线、背景、指出局限或无法判断的论文，按结论分组。理由是分析员原文。")
+    ev_stat_label = "有效引用"
+    find_note = (f"有效引用共 {len(ev)} 篇，其中核心实质性引用（直接采用、扩展改进、明确正面评价）{core_n} 篇（独立引用 {indep_core_n} 篇），"
+                 "复用数据/资源与作为对比基准均单独归类，不混作正面评价，全部经独立复核通过。只统计精读过的论文。"
+                 if base_credit else "有效引用指引用论文直接采用、扩展改进、明确正面评价或复用了代表作，并经独立复核通过。只统计精读过的论文。")
+    filt_note = ("精读后判为背景提及、指出局限或无法判断的论文，按结论分组。理由是分析员原文。"
+                 if base_credit else "精读后判为基线、背景、指出局限或无法判断的论文，按结论分组。理由是分析员原文。")
+    filter_js = """<script>
+document.querySelectorAll('.ev-toolbar').forEach(tb => {
+  const scope = document.getElementById(tb.dataset.scope);
+  if (!scope) return;
+  let fcat = 'all', fvip = false, findep = false, fq = '';
+  const apply = () => {
+    const active = (fcat !== 'all' || fvip || findep || fq !== '');
+    let shown = 0;
+    scope.querySelectorAll('.ev').forEach(card => {
+      const ok = (fcat === 'all' || card.dataset.cat === fcat)
+        && (!fvip || card.dataset.vip === '1')
+        && (!findep || card.dataset.indep === '1')
+        && (!fq || (card.dataset.q || '').includes(fq));
+      card.classList.toggle('ev-hidden', !ok);
+      if (ok) shown++;
+    });
+    scope.querySelectorAll('details.ev-fold').forEach(det => {
+      if (active) {
+        const hasVis = !!det.querySelector('.ev:not(.ev-hidden)');
+        det.open = hasVis;
+        det.style.display = hasVis ? '' : 'none';
+      } else {
+        det.style.display = '';
+        det.open = false;
+      }
+    });
+    const emp = scope.querySelector('.ev-empty');
+    if (emp) emp.style.display = shown === 0 ? 'block' : 'none';
+  };
+  tb.addEventListener('click', e => {
+    const b = e.target.closest('.ev-fbtn');
+    if (!b) return;
+    if (b.dataset.fcat) {
+      fcat = b.dataset.fcat;
+      tb.querySelectorAll('[data-fcat]').forEach(x => x.classList.toggle('on', x === b));
+    } else if (b.dataset.fvip) {
+      fvip = !fvip; b.classList.toggle('on', fvip);
+    } else if (b.dataset.findep) {
+      findep = !findep; b.classList.toggle('on', findep);
+    }
+    apply();
+  });
+  const inp = tb.querySelector('.ev-q');
+  if (inp) inp.addEventListener('input', () => { fq = (inp.value || '').trim().toLowerCase(); apply(); });
+});
+</script>"""
     page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(t.get('name'))} · 代表作引用调研</title><style>{CSS}</style></head><body>
-<nav><div><a href="#find">主要发现</a><a href="#people">知名学者的引用</a><a href="#papers">证据</a><a href="#filtered">未签发的深读结果</a><a href="#method">方法与范围</a><a href="#limits">局限与未知</a><a href="#appendix">附录</a></div></nav>
+<nav><div><a href="#find">主要发现</a><a href="#people">知名学者的引用</a><a href="#papers">有效引用</a><a href="#filtered">未收录的精读论文</a><a href="#method">方法与范围</a><a href="#limits">局限与未知</a><a href="#appendix">附录</a></div></nav>
 <main>
 <p class="eyebrow">代表作引用调研</p>
 <h1>{esc(t.get('name'))}</h1>
 <p class="lede">{esc(t.get('label') or t.get('affiliation') or '')}{('　指令：' + esc(D['instruction'])) if D['instruction'] else ''}</p>
 <p class="meta">{meta}</p>
-<div class="stats"><div><b>{len(papers)}</b><span>代表作</span></div><div><b>{_num(sum(p.get('merged') or 0 for p in papers))}</b><span>施引论文</span></div>{f"<div><b>{_num(sum(p.get('readable') or 0 for p in papers))}</b><span>{'可分析' if any(p.get('out_of_scope_not_located') is not None for p in papers) else '取到全文'}</span></div>" if any(_scope_new(p) for p in papers) else ""}
-<div><b>{deep}</b><span>深读</span></div><div><b>{len(ev)}</b><span>{ev_stat_label}</span></div><div><b>{len(sch)}</b><span>深读论文中的头衔学者</span></div></div>
+<div class="stats"><div><b>{len(papers)}</b><span>代表作</span></div><div><b>{_num(sum(p.get('merged') or 0 for p in papers))}</b><span>引用论文</span></div>{f"<div><b>{_num(sum(p.get('readable') or 0 for p in papers))}</b><span>{'可分析' if any(p.get('out_of_scope_not_located') is not None for p in papers) else '取到全文'}</span></div>" if any(_scope_new(p) for p in papers) else ""}
+<div><b>{deep}</b><span>精读</span></div><div><b>{len(ev)}</b><span>{ev_stat_label}</span></div><div><b>{indep_core_n}</b><span>独立核心引用</span></div><div><b>{len(sch)}</b><span>头衔学者</span></div></div>
 <h2 id="find">主要发现</h2>
 {_findings(D)}
 <p class="small">{find_note}</p>
+{_decision_highlights(D)}
 <h2 id="people">知名学者的引用</h2>
 {_people(D)}
-<h2 id="papers">证据</h2>
+<h2 id="papers">有效引用</h2>
 {''.join(_paper(D, p) for p in papers) or '<p>没有代表作数据。</p>'}
-<h2 id="filtered">未签发的深读结果</h2>
+<h2 id="filtered">未收录的精读论文</h2>
 <p class="small">{filt_note}</p>
 {_filtered(D)}
 <h2 id="method">方法与范围</h2>
@@ -1057,7 +1342,7 @@ def render(run_dir, out_name: str = "report.html") -> Path:
 {_limits(D)}
 <h2 id="appendix">附录</h2>
 {_appendix(D)}
-</main></body></html>"""
+</main>{filter_js}</body></html>"""
     out = Path(run_dir) / out_name
     out.write_text(page, encoding="utf-8")
     return out

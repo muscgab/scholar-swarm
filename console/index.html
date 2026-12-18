@@ -70,7 +70,9 @@ aside{border-left:1px solid var(--line);background:var(--panel);overflow:hidden;
 .tab{border:0;background:none;font:inherit;color:var(--mute2);padding:6px 10px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
 .tab:hover{color:var(--fg)}
 .tab.on{background:#f2f2f7;color:var(--fg);font-weight:500}
-.tab-dock{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fafafc;font:500 12px/1 -apple-system,"SF Pro Text",sans-serif;color:var(--mute2);padding:6px 10px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab-node{position:relative;margin-left:10px}
+.tab-node::before{content:"";position:absolute;left:-6px;top:7px;bottom:7px;width:1px;background:var(--line2)}
+.tab-dock{margin-left:0;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fafafc;font:500 12px/1 -apple-system,"SF Pro Text",sans-serif;color:var(--mute2);padding:6px 10px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap}
 .tab-dock:hover{border-color:var(--line2);color:var(--fg)}
 .tab-dock.on{border-color:var(--blue);background:#f2f8ff;color:var(--blue)}
 .tab-dock .tdot{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block}
@@ -106,6 +108,9 @@ input[type=range]{flex:1;accent-color:var(--fg)}
 .node.dragging{cursor:grabbing}
 .node text{font-size:11px;fill:var(--fg);pointer-events:none;paint-order:stroke;stroke:rgba(251,251,253,.88);stroke-width:3px;stroke-linejoin:round}
 .node .st{fill:var(--mute);font-size:10px}
+#graph.compact .node.grid-leaf .st{display:none}
+.stn-num{font-size:11.5px;font-weight:600;fill:var(--ink);pointer-events:none;font-variant-numeric:tabular-nums}
+.node.has-stack .core{cursor:pointer}
 .node .say{fill:var(--mute2);font-size:10px}
 .node .core{fill:#fff;stroke-width:1.5;transition:stroke .15s}
 .node.sel .core{stroke-width:2.4}
@@ -135,19 +140,61 @@ input[type=range]{flex:1;accent-color:var(--fg)}
 .bb-tag{font:500 9.5px/1 -apple-system,"SF Pro Text",sans-serif;fill:var(--mute)}
 .bb-sep{stroke:#ececf1;stroke-width:.8}
 .bb-num{font:600 12.5px/1 -apple-system,"SF Pro Display",sans-serif;font-variant-numeric:tabular-nums;fill:var(--fg)}
+.bb-by{font:600 10px/1 -apple-system,"SF Pro Text",sans-serif;fill:var(--blue)}
+.bb-txt{font:400 10.5px/1 -apple-system,"SF Pro Text",sans-serif;fill:var(--fg)}
+.node.bb-fresh .bb-card{stroke:#9cc8f5}
 .bb-lbl{font:400 9.5px/1 -apple-system,"SF Pro Text",sans-serif;fill:var(--mute)}
 
+/* stacked collapse node (叠片) */
+.node .cl-back{fill:#fbfbfd;stroke:#e3e3e8;stroke-width:1}
+.node .cl-face{fill:#fff;stroke-width:1.2;transition:filter .2s}
+.node:hover .cl-face{filter:url(#bbShadow)}
+.node.sel .cl-face{stroke:#0071e3!important;stroke-width:1.6}
+.node .cl-num{font:600 11.5px/1 -apple-system,"SF Pro Text","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;fill:#1d1d1f;stroke:none!important;paint-order:normal}
+/* 中途等待（等核查、等复核、排队等模型槽）：节点留在原位，只变淡 */
+.node.is-wait .core,.node.is-wait .dot,.node.is-wait .ring{opacity:.45}
+.node.is-wait .halo{opacity:0!important}
+.cl-search{width:100%;height:32px;padding:0 11px;border:1px solid var(--line2);border-radius:9px;background:#fff;
+  font:12.5px/1 -apple-system,"SF Pro Text","PingFang SC",sans-serif;color:var(--fg);outline:none;margin:10px 0 8px}
+.cl-search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.cl-list{display:flex;flex-direction:column;gap:4px}
+.cl-row{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.cl-row:hover{border-color:#b8d7fb;background:#f7fbff}
+.cl-row i{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.cl-row .cl-main{min-width:0;flex:1}
+.cl-row .cl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+.cl-row .cl-id{font-weight:600;color:var(--fg);flex-shrink:0}
+.cl-row .cl-meta{font-size:11px;color:var(--mute);flex-shrink:0;font-variant-numeric:tabular-nums}
+.cl-row .cl-title{font-size:12px;color:var(--fg2);margin-top:2px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cl-back{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--blue);cursor:pointer;margin-bottom:8px;border:0;background:none;padding:0}
+.cl-back:hover{text-decoration:underline}
+
 /* floating controls */
-.stage-tools{position:absolute;right:16px;top:14px;z-index:15;display:flex;gap:6px}
+.stage-tools{position:absolute;right:16px;top:14px;z-index:15;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.stage-views{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.new-run-btn{flex:0 0 auto;height:32px;padding:0 14px;border:0;border-radius:999px;background:var(--blue);color:#fff;
+  font:500 13px/1 -apple-system,"SF Pro Text",sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,box-shadow .15s}
+.new-run-btn:hover{background:#0062c4;box-shadow:0 2px 8px rgba(0,113,227,.25)}
+#cmd.attn{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.15)}
+header h1{white-space:nowrap}
+/* 顶栏在窄窗口下：先收窄间距与副标题，再依次隐藏次要指标（活跃、Tokens、估算费用） */
+@media (max-width:1180px){ header{gap:14px} header .sub{max-width:150px} .metrics .metric:nth-child(2),.metrics .metric:nth-child(4){display:none} }
+@media (max-width:960px){ .metrics .metric:nth-child(5){display:none} .run-picker{min-width:140px} }
+.seg-ctl{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.seg-btn{border:0;background:none;font:inherit;font-size:12px;color:var(--mute2);padding:5px 12px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+.seg-btn:hover{color:var(--fg)}
+.seg-btn.on{background:#f2f2f7;color:var(--fg);font-weight:500}
+.tool-btn.icon{padding:0;width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.tool-btn.icon svg{display:block}
 .tool-btn{border:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:999px;
   height:28px;padding:0 11px;font:11.5px/1 -apple-system,"SF Pro Text",sans-serif;color:var(--mute2);cursor:pointer;transition:color .15s,border-color .15s}
 .tool-btn:hover{color:var(--fg);border-color:var(--line2)}
 .tool-btn.on{color:var(--blue);border-color:#b8d7fb;background:#f4f9ff}
-.legend{position:absolute;left:14px;bottom:10px;display:flex;flex-direction:column;gap:2px;color:var(--mute2);font-size:10.5px;
-  background:rgba(251,251,253,.86);backdrop-filter:blur(10px);border:1px solid var(--line);padding:6px 10px;border-radius:10px;pointer-events:none}
-.legend-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.legend{position:absolute;left:14px;bottom:10px;max-width:min(420px, calc(50% - 134px));display:flex;flex-direction:column;gap:2px;color:var(--mute2);font-size:10.5px;
+  background:rgba(251,251,253,.88);backdrop-filter:blur(10px);border:1px solid var(--line);padding:6px 10px;border-radius:10px;pointer-events:none;z-index:8}
+.legend-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .legend i{display:inline-block;width:6.5px;height:6.5px;border-radius:50%;margin-right:4px;vertical-align:0}
-.legend .hint{color:var(--mute);font-size:10px}
+.legend .hint{color:var(--mute);font-size:10px;line-height:1.35}
 
 /* panel common */
 h3{font:600 15px/1.3 -apple-system,"SF Pro Display",sans-serif;margin:0}
@@ -264,6 +311,15 @@ a{color:var(--blue);text-decoration:none}
 /* live report docked right panel (no popup overlay) */
 #reportDock{display:none;position:relative;border-left:1px solid var(--line);background:var(--panel);overflow:hidden;min-width:0;flex-direction:column}
 #app.dock-open #reportDock{display:flex}
+/* 引用与报告视图：报告在画布右侧，与引用图并排 */
+#stage{--rep-w:clamp(340px,44%,640px)}
+#stage.with-report #reportDock{display:flex;position:absolute;top:0;right:0;bottom:0;width:var(--rep-w);z-index:6}
+#stage.with-report #citerIframe{width:calc(100% - var(--rep-w))!important}
+#stage.with-report #dockResizer{display:none}
+#stage.with-report .stage-tools{display:none}
+.seg-btn .tdot{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;margin-right:5px;vertical-align:1px}
+.seg-btn .tdot.done{background:var(--green)}
+.seg-btn .tdot.idle{background:var(--gray)}
 #dockResizer{position:absolute;left:0;top:0;bottom:0;width:6px;cursor:col-resize;z-index:10;background:transparent;transition:background .15s}
 #dockResizer:hover,#dockResizer.active{background:rgba(0,113,227,.18)}
 .dock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 16px 10px 18px;border-bottom:1px solid var(--line);background:#fbfbfd;flex-shrink:0}
@@ -434,6 +490,7 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
 <div id="app">
   <header>
     <div><h1>Scholar Swarm</h1><div class="sub" id="subtitle">—</div></div>
+    <button class="new-run-btn" id="btnNewRun" type="button" title="新开一次学者调研">＋ 新调研</button>
     <div class="run-picker" id="runPicker">
       <button class="run-btn" id="runBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="runPop" title="切换运行">
         <i class="sdot" id="runBtnDot"></i>
@@ -442,13 +499,20 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
       </button>
       <div class="run-pop" id="runPop" role="listbox" aria-label="运行记录" tabindex="-1"></div>
     </div>
+    <!-- 视图切换放在顶栏：选“看哪次运行”之后紧接着选“看哪张图”；画布右上只留画布操作 -->
+    <div class="stage-views">
+      <div class="seg-ctl" role="tablist">
+        <button class="seg-btn on" id="viewSwarm" title="Agent 协作图">协作图</button>
+        <button class="seg-btn" id="btnCiterGraph" title="引用关系图与实时报告"><i class="tdot idle" id="tabRepDot"></i>引用与报告</button>
+      </div>
+    </div>
     <div class="metrics">
-      <div class="metric"><b id="mAgents">0</b><span>智能体</span></div>
+      <div class="metric"><b id="mAgents">0</b><span>Agents</span></div>
       <div class="metric"><b id="mActive">0</b><span>活跃</span></div>
       <div class="metric"><b id="mCalls">0</b><span>模型调用</span></div>
       <div class="metric"><b id="mTokens">0</b><span>Tokens</span></div>
-      <div class="metric"><b id="mCost">$0.000</b><span>花费（标价）</span></div>
-      <div class="metric"><b id="mEv">0</b><span>证据</span></div>
+      <div class="metric" title="按模型官方标价估算"><b id="mCost">$0.000</b><span>估算费用</span></div>
+      <div class="metric"><b id="mEv">0</b><span>有效引用</span></div>
     </div>
   </header>
   <div id="stage">
@@ -460,12 +524,9 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
       </defs>
     </svg>
     <div class="stage-tools">
-      <button class="tool-btn" id="btnHidden" title="被过滤、或运行结束时没有任务的节点默认隐藏；点开后以淡色显示">已隐藏的节点 0</button>
-      <button class="tool-btn" id="btnNet" title="设置每类下载走本机还是远程机器">网络</button>
-      <button class="tool-btn" id="btnReport" title="在最右侧展开/收起实时报告栏">实时报告</button>
-      <button class="tool-btn" id="btnCiterGraph" title="切换到引用影响力关系图谱（Stage 内嵌）">引用图谱</button>
-      <button class="tool-btn" id="btnCiterPop" title="在新标签页打开引用图谱">⇗</button>
+      <button class="tool-btn" id="btnCluster" title="Hub 默认把排队中和已做完的成员收起；点此把它们全部展开成单独节点（节点多时会拥挤）">展开成员</button>
       <button class="tool-btn" id="btnReset" title="解除手动定位并重新填满排布">重置布局</button>
+      <button class="tool-btn icon" id="btnNet" title="下载设置：每类论文下载走本机还是远程机器"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.9 4.6 1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 8.9 1.7 1.7 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
     </div>
     <div class="net-pop" id="netPop"></div>
     <div class="legend">
@@ -473,10 +534,9 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
         <span><i style="background:var(--blue)"></i>工作/思考</span>
         <span><i style="background:var(--amber)"></i>等待</span>
         <span><i style="background:var(--green)"></i>完成</span>
-        <span><i style="background:var(--gray)"></i>过滤/空闲</span>
-        <span style="color:var(--mute)">○ 智能体 ◇ 筛选 □ 模块</span>
+        <span><i style="background:var(--gray)"></i>未入选/空闲</span>
+        <span style="color:var(--mute)">○ Agent ◇ Triage □ Hub</span>
       </div>
-      <span class="hint">拖 Commander/You 移整树 · 拖 Gateway 移网关 · 拖连线移子树 · 拖节点移单点（双击复原）· 点节点打开对话</span>
     </div>
     <iframe id="citerIframe" src="/console/citer-graph.html"
       style="display:none;width:100%;height:100%;border:0;background:#fbfbfd;position:absolute;inset:0;z-index:5"></iframe>
@@ -484,10 +544,8 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
   <aside>
     <div class="tabs">
       <button class="tab on" data-tab="chat">对话</button>
-      <button class="tab" data-tab="evidence">证据</button>
-      <button class="tab" data-tab="board">告示板</button>
-      <button class="tab" data-tab="node">节点对话</button>
-      <button class="tab-dock" id="tabReportDock" title="在最右侧展开/收起实时报告"><i class="tdot idle" id="tabRepDot"></i>报告</button>
+      <button class="tab" data-tab="evidence">引用清单</button>
+      <button class="tab tab-node" data-tab="node" style="display:none">节点</button>
     </div>
     <div class="pane" id="pane"></div>
     <div id="composer"><textarea id="cmd" rows="2" placeholder="例如：帮我查一下上海交通大学的俞凯老师"></textarea><button class="btn send" id="send">发送</button></div>
@@ -507,30 +565,175 @@ details.fold pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-mo
 </div>
 <script>
 const ROLE = {
-  user:{name:"You", r:10, kind:"human", desc:"给 Commander 下指令、确认消歧并回答关键问题"},
-  commander:{name:"Commander", r:16, kind:"agent", desc:"总控智能体：理解指令、定位学者、选代表作、定名额、裁决分歧与停止"},
-  blackboard:{name:"告示板", r:0, kind:"service", desc:"共享状态存储：汇总草稿、证据、头衔核验与决策记录"},
-  gateway:{name:"Gateway", r:9, kind:"service", desc:"数据网关：独立于 Commander，所有联网下载都经过它；按路由分给本机与远程机器，按主机限速、退避、缓存"},
-  machine:{name:"Machine", r:8, kind:"service", desc:"执行下载的机器，由网关调度"},
-  disambiguator:{name:"Disambiguator", r:10, kind:"agent", desc:"消歧智能体：比对机构、方向与代表作，定位学者档案"},
-  paperlead:{name:"PaperLead", r:9, kind:"service", desc:"代表作调度模块：取引用、去重、识别自引并按规则派发深读"},
-  triage:{name:"Triage", r:9.5, kind:"filter", desc:"无状态模型筛选器（non-thinking）：与 PaperLead 水平绑定，对每篇施引论文快速初筛，不带工具"},
-  verifier:{name:"Verifier", r:11, kind:"agent", variant:"verifier", desc:"多轮头衔核验智能体：12 份官方名单比对 + 网页搜索（单人≤3次）+ 受控网页正文核实"},
-  redteam:{name:"Red Team", r:9, kind:"service", desc:"论文红队调度模块：为每条待审引用结论派生独立审计员"},
-  eco_redteam:{name:"Eco Red Team", r:9, kind:"service", desc:"生态红队调度模块：为每条生态结论派生独立生态审计员拦截同名撞车与拔高"},
-  auditor:{name:"Auditor", r:10, kind:"agent", desc:"红队审计智能体：先做逐字核对，再独立审查"},
-  auditor_case:{name:"Auditor", r:7, kind:"agent", desc:"论文红队审计员：独立读原文核查，看不到分析员推理"},
-  eco_auditor_case:{name:"Eco Auditor", r:7, kind:"agent", desc:"生态红队审计员：独立核查仓库 README 与网页，拦截同名撞车与拔高"},
-  ecoscout:{name:"Eco", r:8, kind:"service", desc:"生态采集与派发模块：检索 GitHub / Hugging Face 并分派 EcoAnalyst 深查"},
-  eco_analyst:{name:"EcoAnalyst", r:7, kind:"agent", desc:"生态深挖智能体：核实仓库 README 与外部生态真实归属"},
-  reporter:{name:"Reporter", r:11, kind:"agent", variant:"reporter", desc:"报告撰写智能体：严格基于已签发证据生成中文报告"},
-  analyst:{name:"Analyst", r:7, kind:"agent", desc:"引用分析智能体：一篇施引论文独立实例，带正文检视工具"},
+  user:{name:"你", r:10, kind:"human", desc:"给总控下指令、确认同名学者并回答关键问题"},
+  commander:{name:"Commander", r:16, kind:"agent", desc:"总控：理解指令、确认学者身份、选代表作、定精读数量、处理复核分歧与决定何时结束"},
+  blackboard:{name:"Blackboard", r:0, kind:"service", desc:"汇总整次调研的精读数、有效引用、学者头衔核查与关键决策"},
+  gateway:{name:"Gateway", r:9, kind:"service", desc:"独立管理所有联网下载，按设置分配给本机或远程机器，自动限速、重试与缓存"},
+  machine:{name:"Machine", r:8, kind:"service", desc:"实际执行论文下载的机器"},
+  disambiguator:{name:"Disambiguator", r:10, kind:"agent", desc:"比对机构、研究方向与代表作，区分同名学者并合并拆分档案"},
+  paperlead:{name:"PaperLead", r:15, kind:"service", station:true, desc:"单篇代表作的 Hub（代码）：收集引用论文、去重、排除自引并派发精读；排队中与已做完的 Analyst 收在这里（方块上的数字与色条），点开看清单"},
+  triage:{name:"Triage", r:9.5, kind:"filter", desc:"初筛：单轮快判，逐篇给出引用方式和优先级"},
+  verifier_hub:{name:"Verifier Hub", r:15, kind:"service", station:true, desc:"头衔核查的 Hub（代码）：查缓存、合并重复请求、比对官方名单；需要调模型或联网时为每位学者指派一个 Verifier，做完的 Verifier 收在这里，点开看清单"},
+  verifier:{name:"Verifier", r:7, kind:"agent", variant:"verifier", desc:"只核查一位学者，比对官方名单，必要时联网搜索并核实主页正文"},
+  verifier_solo:{name:"Verifier", r:11, kind:"agent", variant:"verifier", desc:"头衔核查（旧版运行：一个节点核查全部学者）"},
+  redteam:{name:"Red Team", r:15, kind:"service", station:true, desc:"独立复核的 Hub（代码）：为每条待收录的引用结论指派独立的 Auditor；做完的 Auditor 收在这里，点开看清单"},
+  eco_redteam:{name:"Eco Red Team", r:15, kind:"service", station:true, desc:"生态复核的 Hub（代码）：为每个生态结论指派独立的 Eco Auditor，排除同名无关项目与夸大描述；做完的 Eco Auditor 收在这里，点开看清单"},
+  auditor:{name:"Auditor", r:10, kind:"agent", desc:"独立复核：先逐字核对原文摘录，再独立审阅结论"},
+  auditor_case:{name:"Auditor", r:7, kind:"agent", desc:"独立复核员：看不到分析员的推理过程，自己翻原文核实结论是否成立"},
+  eco_auditor_case:{name:"Eco Auditor", r:7, kind:"agent", desc:"独立开源复核员：核查仓库 README 与网页内容，排除同名无关项目和夸大表述"},
+  ecoscout:{name:"EcoScout", r:15, kind:"service", station:true, desc:"生态调查的 Hub（代码）：开源线检索 GitHub / Hugging Face，产业线查公司产品、技术博客与平台托管；做完的 EcoAnalyst 收在这里，点开看清单"},
+  eco_analyst:{name:"EcoAnalyst", r:7, kind:"agent", desc:"生态核查：开源线读仓库 README，产业线查公司或平台自有页面，确认是否与代表作真正相关"},
+  reporter:{name:"Reporter", r:11, kind:"agent", variant:"reporter", desc:"写报告：严格按已收录的有效引用生成中文调研报告"},
+  analyst:{name:"Analyst", r:7, kind:"agent", desc:"精读一篇引用论文，可调取原文段落与章节"},
 };
-const KIND_LABEL = {agent:"智能体", filter:"模型筛选", service:"代码模块", human:"用户"};
-const ST = {idle:"空闲", working:"工作中", thinking:"思考中", waiting:"等待", done:"完成", filtered:"已过滤", failed:"失败"};
+const KIND_LABEL = {agent:"Agent", filter:"Triage", service:"Hub", human:"用户"};
+const ST = {idle:"空闲", working:"处理中", thinking:"思考中", waiting:"等待", queued:"排队", done:"完成", filtered:"未入选", failed:"失败"};
 const ST_COLOR = s => ({working:"var(--blue)",thinking:"var(--blue)",waiting:"var(--amber)",done:"var(--green)",failed:"var(--red)"}[s]||"var(--gray)");
 const MSG_COLOR = k => ({challenge:"#d70015",escalate:"#d70015",rebuttal:"#b25000",verdict:"#248a3d",decision:"#1d1d1f"}[k]||"#0071e3");
-const MSG_ZH = {dispatch:"派发",request:"请求",reply:"回复",report:"汇报",decision:"决定",submit:"提交审计",challenge:"质询",rebuttal:"反驳",verdict:"裁定",escalate:"上报",ask:"提问",answer:"回答",instruct:"指令"};
+const MSG_ZH = {dispatch:"分配任务",request:"请求",reply:"回复",report:"汇报",decision:"决定",submit:"提交复核",challenge:"提出质疑",rebuttal:"回应说明",verdict:"复核结论",escalate:"上报分歧",ask:"提问",answer:"回答",instruct:"指令"};
+const AUDIT_VERDICT_ZH = {pass:"通过", downgrade:"下调级别", reject:"未通过", need_more:"需补充原文"};
+const CIT_LABEL_ZH = {
+  adoption:"直接采用", extension:"扩展改进", positive_eval:"正面评价", data_reuse:"复用数据/资源",
+  baseline:"作为对比基准", background:"背景提及", negative:"指出局限", unclear:"信息不足，无法判断",
+};
+function plainLabelZh(e){
+  if(!e) return "";
+  if(e.label && CIT_LABEL_ZH[e.label]) return CIT_LABEL_ZH[e.label];
+  const s = String(e.label_zh || "");
+  if(s === "证据不足、无法判断") return "信息不足，无法判断";
+  return s;
+}
+function plainVerdict(v){ return AUDIT_VERDICT_ZH[v] || String(v || ""); }
+// 展示层通俗化清洗：把历史运行日志/事件里的内部术语转换成易懂的日常中文，不修改原始论文标题和原文摘录
+const PLAIN_RULES = [
+  [/分诊证据/g, "初筛材料"],
+  [/施引分诊/g, "快速初筛"],
+  [/分诊初判为正向（必读）/g, "初筛看好（直接精读）"],
+  [/初判正向必读/g, "初筛看好必读"],
+  [/分诊优先级/g, "初筛评分"],
+  [/进入分诊/g, "进入初筛"],
+  [/分诊完成/g, "初筛完成"],
+  [/分诊/g, "初筛"],
+  [/已签发正向证据|正式正向证据|签发证据|正向证据|正式证据/g, "有效引用"],
+  [/条证据/g, "篇有效引用"],
+  [/未签发/g, "未收录"],
+  [/签发/g, "收录"],
+  [/证据不足、无法判断/g, "信息不足，无法判断"],
+  [/证据不足/g, "依据不足"],
+  [/证据表/g, "引用明细表"],
+  [/中间证据/g, "调研进展"],
+  [/大牛保底/g, "知名学者优先"],
+  [/墙钟保险/g, "超时保护"],
+  [/失控保险/g, "上限保护"],
+  [/保险触发（墙钟）/g, "触发超时保护"],
+  [/保险触发（步数）/g, "触发轮数上限保护"],
+  [/保险触发（重复调用）/g, "触发防重复保护"],
+  [/保险触发（次数）/g, "触发次数上限保护"],
+  [/保险触发（超时）/g, "触发超时保护"],
+  [/保险触发/g, "触发保护机制"],
+  [/论文红队/g, "引用复核"],
+  [/生态红队/g, "开源复核"],
+  [/红队审计/g, "独立复核"],
+  [/红队质询/g, "复核质疑"],
+  [/红队/g, "独立复核"],
+  [/生态审计/g, "开源复核"],
+  [/审计后过滤/g, "复核后未收录"],
+  [/审计员/g, "复核员"],
+  [/提交审计/g, "提交复核"],
+  [/审计/g, "复核"],
+  [/在审\s*(\d+)\s*案/g, "正在复核 $1 篇"],
+  [/已审\s*(\d+)\s*案/g, "已复核 $1 篇"],
+  [/审\s+(analyst-\d+|eco-[\w-]+)\s*的结论/g, "复核 $1 的结论"],
+  [/审\s+(eco-[\w-]+)[：:]/g, "复核 $1："],
+  [/消歧/g, "身份核对"],
+  [/施引论文/g, "引用论文"],
+  [/施引作者/g, "论文作者"],
+  [/施引列表/g, "引用列表"],
+  [/合并施引/g, "去重后引用"],
+  [/施引/g, "引用"],
+  [/黑板/g, "进展看板"],
+  [/告示板/g, "进展看板"],
+  [/深读草稿/g, "已精读"],
+  [/存疑/g, "有分歧"],
+  [/同名撞车/g, "同名无关"],
+  [/撞车/g, "重名无关"],
+  [/规则兜底/g, "备选规则"],
+  [/兜底/g, "备选方案"],
+  [/原文短引/g, "原文摘录"],
+  [/短引/g, "原文摘录"],
+  [/派发依据|派发理由/g, "入选原因"],
+  [/派发/g, "分配"],
+  [/深读/g, "精读"],
+  [/S2\s*原句/g, "Semantic Scholar 引用摘录"],
+  [/S2\s*引用接口/g, "Semantic Scholar 引用查询"],
+  [/S2\s*限流/g, "Semantic Scholar 限流"],
+  [/S2\s*查不到/g, "Semantic Scholar 查不到"],
+  [/\bS2\b/g, "Semantic Scholar"],
+  [/web_fetch/g, "网页正文读取"],
+  [/\bnot_confirmed\b/g, "未确认"],
+  [/\bsearch_failed\b/g, "搜索失败"],
+  [/\bno_title\b/g, "无头衔"],
+  [/GCS\s*PDF/g, "arXiv 镜像 PDF"],
+  [/头衔核验/g, "头衔核查"],
+  [/身份核验/g, "学者身份核查"],
+  [/人物核验/g, "学者核查"],
+  [/核验/g, "核查"],
+  [/质询/g, "质疑"],
+  [/驳回/g, "未通过"],
+  [/降级为/g, "下调为"],
+  [/降级/g, "下调级别"],
+  [/裁决/g, "决定"],
+  [/静默名单/g, "内置头衔名单"],
+];
+function plainText(raw){
+  if(raw == null) return "";
+  let s = String(raw);
+  for(const [re, rep] of PLAIN_RULES) s = s.replace(re, rep);
+  return s;
+}
+function plainNodeLabel(n){
+  if(!n) return "";
+  if(n.role === "user") return "你";
+  if(n.role === "commander") return "Commander";
+  if(n.role === "blackboard") return "Blackboard";
+  if(n.role === "gateway") return "Gateway";
+  if(n.role === "disambiguator") return "Disambiguator";
+  if(n.role === "verifier_hub") return "Verifier Hub";
+  if(n.role === "verifier_solo") return "Verifier";
+  if(n.role === "verifier") return n.info?.person ? `Verifier · ${n.info.person}` : plainText(n.label || n.id);
+  if(n.role === "redteam") return "Red Team";
+  if(n.role === "eco_redteam") return "Eco Red Team";
+  if(n.role === "reporter") return "Reporter";
+  if(n.role === "triage"){
+    const tail = String(n.label || "").split("·").pop().trim();
+    return tail && !/^(triage|分诊|初筛)$/i.test(tail) ? `Triage · ${tail}` : "Triage";
+  }
+  if(n.role === "paperlead"){
+    const tail = String(n.label || "").split("·").pop().trim();
+    return tail ? `PaperLead · ${tail}` : (n.label || n.id);
+  }
+  if(n.role === "ecoscout"){
+    const tail = String(n.label || "").split("·").pop().trim();
+    return tail && !/^(eco|开源生态|生态|生态调查)$/i.test(tail) ? `EcoScout · ${tail}` : "EcoScout";
+  }
+  if(n.role === "auditor_case"){
+    const num = (n.id || "").split("-")[1] || "";
+    return num ? `Auditor · #${num}` : plainText(n.label || n.id);
+  }
+  if(n.role === "eco_auditor_case"){
+    const tail = (n.id || "").split("-").slice(2).join("-") || (n.id || "").split("-").pop();
+    return tail ? `Eco Auditor · #${tail}` : plainText(n.label || n.id);
+  }
+  if(n.role === "analyst"){
+    const num = (n.id || "").split("-")[1] || "";
+    return num ? `Analyst · #${num}` : plainText(n.label || n.id);
+  }
+  if(n.role === "eco_analyst"){
+    const tail = (n.id || "").split("-").slice(1).join("-");
+    return tail ? `EcoAnalyst · #${tail}` : plainText(n.label || n.id);
+  }
+  return plainText(n.label || n.id);
+}
 const fmtT = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const linkKey = l => (typeof l.source==="object"?l.source.id:l.source) + ">" + (typeof l.target==="object"?l.target.id:l.target);
@@ -541,7 +744,7 @@ function cleanDesc(raw){
   // 去掉历史运行记录里类似“（不是智能体）”“（代码服务，不是智能体）”的冗余标注
   s = s.replace(/[（(][^）)]*(?:不是\s*(?:智能体|agent)|非\s*(?:智能体|agent))[^）)]*[）)]/gi, "");
   s = s.replace(/^(?:代码派发器|代码服务|代码分配|共享存储)\s*[：:]\s*/g, "");
-  return s.replace(/\s+/g, " ").trim();
+  return plainText(s.replace(/\s+/g, " ").trim());
 }
 function nodeDesc(n){
   const base = ROLE[n.role]?.desc || "";
@@ -549,17 +752,21 @@ function nodeDesc(n){
   if(!extra) return base;
   if(!base) return extra;
   if(base.includes(extra) || extra.includes(base)) return extra.length >= base.length ? extra : base;
-  // 服务模块优先展示简明职责，不把重复句子拼在一起
-  if(ROLE[n.role]?.kind === "service") return extra;
-  return `${base}；${extra}`;
+  if(ROLE[n.role]?.kind === "service" || ROLE[n.role]?.kind === "filter") return base;
+  return base;
 }
 
 let RUN=null, EVENTS=[], ended=false, cursor=0, playing=false, live=false, speed=4, lastFrame=0, tView=0;
 let S=null, selected=null, draggingLink=null, hoveredNode=null, hoveredLink=null, tab="chat", evSel=null, boardFilter="all";
 let reportMode="live", dockOpen=false, lastRepDockSig="";
 let treeOffset={x:0, y:0}, bbPinned=false;
-let showHidden=false, dragFixed=new Set(), dragWhole=false, gwOffset={x:0, y:0};
+let dragFixed=new Set(), dragWhole=false, gwOffset={x:0, y:0};
 let openConvs=[], activeConv=null, convThread={}, convOpen=new Set(), TX={};
+const AGG_THRESHOLD = 20;          // 同一父节点下同类节点超过这么多，已完成的收进叠片
+const DWELL_S = 3;                 // 节点完成后先在原位停留约 3 秒（按现实时间；回放时乘以倍速）再收进叠片
+const CLUSTER_ROLES = new Set(["analyst", "auditor_case", "verifier", "eco_analyst", "eco_auditor_case"]);
+const CLUSTER_ROLE_NAME = {analyst:"Analyst", auditor_case:"Auditor", verifier:"Verifier", eco_analyst:"EcoAnalyst", eco_auditor_case:"Eco Auditor"};
+let autoCluster = true, clusterCache = new Map(), activeCluster = null, lastCluster = null, clusterQuery = "";
 
 function fresh(){
   return {chat:[], questions:{}, nodes:new Map(), links:[], counts:{drafts:0,evidence:0,persons:0,filtered:0,uncertain:0}, evidence:[], boardLog:[],
@@ -573,31 +780,140 @@ function pushFeed(t, who, kind, text){
   S.liveFeed.push({t, who, kind, text:String(text).slice(0,120)});
   if(S.liveFeed.length > 48) S.liveFeed.shift();
 }
-function node(id){ return S.nodes.get(id); }
-function isAgent(n){ return ROLE[n?.role]?.kind === "agent"; }
+function node(id){ return S?.nodes.get(id) || clusterCache.get(id); }
+function isAgent(n){ return !n?.isCluster && ROLE[n?.role]?.kind === "agent"; }
 // 判断节点当前是否应在节点图中显示：
 // Red Team 是代码调度模块（方盒子，挂 Commander 下），各案审计员圆圈挂在它下面，始终显示；
 // 已隐藏：被过滤的节点，以及运行结束时仍空闲（没接到任务）的节点。不删除，点“已隐藏的节点”时以淡色显示。已完成绿色节点（done）永不隐藏。
+// 完成（含未收录、失败）后的停留期：期间仍作为独立节点显示
+// 完成后原位停留按真实时间算（约 3 秒），不再按事件时间 × 倍速：
+// 此前 64× 回放时停留期折合 192 s 事件时间，而运行收尾阶段事件稀疏，最后几个节点会一直停在图上收不回去
+function inDwell(n){
+  if(!n || n.doneWall == null || !S) return false;
+  return (performance.now() - n.doneWall) < DWELL_S * 1000;
+}
+function expireDwell(){
+  if(!S || !S.dwell || !S.dwell.size) return false;
+  let changed = false;
+  for(const id of [...S.dwell]){
+    const dn = S.nodes.get(id);
+    if(!dn || !inDwell(dn)){ S.dwell.delete(id); changed = true; }
+  }
+  if(changed){ structureChanged = true; _visCache = null; }
+  return changed;
+}
+// 不再提供“显示已隐藏节点”：未收录的成员与其他做完的成员一样收回所属调度站（色条里单独一段）；
+// 只有运行结束时从没接到任务的非成员节点不画出来
 function isHiddenNode(n){
-  if(!n) return false;
-  if(["user","commander","blackboard","gateway","machine","redteam","eco_redteam"].includes(n.role)) return false;
-  if(n.status === "filtered") return true;
+  if(!n || n.isCluster) return false;
+  if(CLUSTER_ROLES.has(n.role)) return false;
+  if(["user","commander","blackboard","gateway","machine","redteam","eco_redteam","verifier_hub"].includes(n.role)) return false;
   if(S?.meta?.runEnded && n.status === "idle") return true;
   return false;
 }
 function isNodeVisibleInGraph(n){
   if(!n) return false;
-  if(isHiddenNode(n)) return showHidden;
-  return true;
+  if(n.isCluster) return true;
+  return !isHiddenNode(n);
 }
-function visibleGraphNodes(){
+function rawVisibleGraphNodes(){
   return S ? [...S.nodes.values()].filter(isNodeVisibleInGraph) : [];
+}
+// 分组：queued = 还没开工（排队等工作池位置）；active = 工作中（含中途等核查/等模型槽，节点留在原位只变淡）；
+// done = 已完成且停留期已过（含失败，叠片里单独红色一段）。兼容旧运行：开工前的“排队下载全文”视同 queued。
+function clusterBucketOf(n){
+  if(n.status === "queued" || (n.status === "waiting" && String(n.activity || "").startsWith("排队下载全文"))) return "queued";
+  if(n.status === "thinking" || n.status === "working" || n.status === "waiting") return "active";
+  if(n.status === "idle" && !n._hadWork) return "idle";
+  if(inDwell(n)) return "active";
+  return "done";
+}
+function makeOrUpdateCluster(parentId, role, members){
+  const id = `__cl__:${parentId}:${role}`;
+  let cl = clusterCache.get(id);
+  const seg = {queued:0, done:0, filtered:0, failed:0};
+  for(const m of members){
+    if(clusterBucketOf(m) === "queued") seg.queued++;
+    else if(m.status === "failed") seg.failed++;
+    else if(m.status === "filtered") seg.filtered++;
+    else seg.done++;
+  }
+  const st = seg.queued && !seg.done && !seg.filtered && !seg.failed ? "queued" : ((seg.done || seg.filtered) ? "done" : (seg.failed ? "failed" : "queued"));
+  const roleZh = CLUSTER_ROLE_NAME[role] || "Analyst";
+  const parts = [];
+  if(seg.queued) parts.push(`排队 ${seg.queued}`);
+  if(seg.done) parts.push(`完成 ${seg.done}`);
+  if(seg.filtered) parts.push(`未收录 ${seg.filtered}`);
+  if(seg.failed) parts.push(`失败 ${seg.failed}`);
+  const label = parts.join(" · ");
+  if(!cl){
+    cl = {id, isCluster:true, role, parent:parentId, clusterKind:"stack", roleZh, status:st, label, seg, members, count:members.length, _clW:52,
+          info:{}, says:[], msgs:[], log:[], calls:0, tokens:0, cost:0, lastSay:null, lastSayT:-99};
+    clusterCache.set(id, cl);
+  } else {
+    cl.status = st; cl.label = label; cl.seg = seg; cl.members = members; cl.count = members.length; cl.roleZh = roleZh;
+  }
+  return cl;
+}
+// 可见节点（含叠片）缓存：布局与力学每帧会按节点反复查询（实测一帧数百次），同一帧内结果不变。
+// 任何事件应用、开关切换、回放重建、每帧开始时作废。
+let _visCache = null;
+function invalidateVis(){ _visCache = null; }
+function visibleGraphNodes(){
+  if(_visCache) return _visCache;
+  _visCache = computeVisibleGraphNodes();
+  return _visCache;
+}
+function computeVisibleGraphNodes(){
+  const raw = rawVisibleGraphNodes();
+  if(S) for(const n of S.nodes.values()) if(ROLE[n.role]?.station) n._stack = null;
+  if(!autoCluster) return raw;
+  const groups = new Map();
+  const base = [];
+  for(const n of raw){
+    if(CLUSTER_ROLES.has(n.role) && n.parent && S.nodes.has(n.parent)){
+      const gk = n.parent + "|" + n.role;
+      let arr = groups.get(gk);
+      if(!arr){ arr = []; groups.set(gk, arr); }
+      arr.push(n);
+    } else {
+      base.push(n);
+    }
+  }
+  const out = [...base];
+  const aliveClusters = new Set();
+  for(const [gk, arr] of groups){
+    const [parentId, role] = gk.split("|");
+    const folded = [];
+    for(const n of arr){
+      const bk = clusterBucketOf(n);
+      // 按名额归组：还没拿到名额（排队）与已归还名额（完成/失败，停留期过后）收进叠片；
+      // 拿到名额到终审结束之间（含等核查、等复核、等模型槽、被驳回回应）一直单独显示
+      if(bk === "queued" || bk === "done") folded.push(n);
+      else out.push(n);
+    }
+    const par = S.nodes.get(parentId);
+    const isStation = !!(par && ROLE[par.role]?.station);
+    if(folded.length){
+      const cl = makeOrUpdateCluster(parentId, role, folded);
+      aliveClusters.add(cl.id);
+      // 父节点是调度站（PaperLead / Red Team / Verifier Hub）：收起的成员直接记在调度站方块上，不再单独出一个大球
+      if(isStation){ par._stack = cl; } else { out.push(cl); }
+    } else if(isStation && par._stack && par._stack.role === role){
+      par._stack = null;
+    }
+  }
+  for(const cid of [...clusterCache.keys()]){
+    if(!aliveClusters.has(cid)) clusterCache.delete(cid);
+  }
+  if(activeCluster && !aliveClusters.has(activeCluster)) activeCluster = null;
+  return out;
 }
 function ensureUser(){
   if(S.nodes.has("user")) return;
   const bx = Math.max(44, baseX() - Math.min(118, W * 0.14));
   const by = Math.max(36, baseY() - Math.min(62, H * 0.09));
-  S.nodes.set("user",{id:"user",role:"user",label:"You · 用户",parent:null,info:{},status:"idle",activity:"",
+  S.nodes.set("user",{id:"user",role:"user",label:"你",parent:null,info:{},status:"idle",activity:"",
     says:[],thoughts:[],msgs:[],calls:0,tokens:0,cost:0,lastSay:null,lastSayT:-99,x:bx,y:by,fx:bx,fy:by});
   S.links.push({source:"user",target:"commander"});
   structureChanged=true;
@@ -616,7 +932,7 @@ function matchPaperMeta(summary){
   for(const [k, p] of S.meta.papers){
     if(s.startsWith(k + "：") || s.startsWith(k + ":") || s.startsWith(k + " ")) return p;
   }
-  const m = s.match(/^([^：:]+?)(?:分诊证据)?[：:]/);
+  const m = s.match(/^([^：:]+?)(?:分诊证据|初筛材料)?[：:]/);
   if(m){
     const key = m[1].trim();
     if(S.meta.papers.has(key)) return S.meta.papers.get(key);
@@ -625,8 +941,11 @@ function matchPaperMeta(summary){
   return null;
 }
 function apply(e, animate){
+  _visCache = null;
   S.t = e.t;
   const d = e.data||{};
+  // 停留期结束的已完成节点：触发一次重排，让它们收回调度站
+  expireDwell();
   if(e.type==="run_start"){
     const cfg = d.config || {};
     S.meta.instruction = d.instruction || "";
@@ -648,9 +967,11 @@ function apply(e, animate){
     // 兼容旧运行：审计员直接挂 Commander，或其上级在日志里不存在时也挂到 Commander。
     let parent = e.parent;
     if(role==="gateway") parent = null;   // 网关独立于 Commander（旧运行也按此显示）
+    let roleFix = role;
+    if(role==="verifier" && e.agent==="verifier") roleFix = "verifier_solo";  // 旧运行：单个核查节点
     else if(role==="auditor_case" && (!parent || !S.nodes.has(parent))) parent = "commander";
     else if(role==="eco_auditor_case" && (!parent || !S.nodes.has(parent))) parent = "commander";
-    const n={id:e.agent, role, label:d.label, parent, info:d.info||{}, status:"idle", activity:"",
+    const n={id:e.agent, role:roleFix, label:d.label, parent, info:d.info||{}, status:"idle", activity:"",
       says:[], thoughts:[], msgs:[], log:[], calls:0, tokens:0, cost:0, born:e.t, lastSay:null, lastSayT:-99, _hadWork:false};
     S.nodes.set(e.agent, n);
     if(role==="paperlead"){
@@ -663,8 +984,17 @@ function apply(e, animate){
     const n=node(e.agent);
     if(n){
       const wasVis = isNodeVisibleInGraph(n);
+      const oldBucket = CLUSTER_ROLES.has(n.role) ? clusterBucketOf(n) : null;
+      const prevSt = n.status;
       n.status=d.status; n.activity=d.activity;
       if(["working","thinking","waiting","done"].includes(d.status)) n._hadWork = true;
+      if(["done","filtered","failed"].includes(d.status) && prevSt !== d.status){
+        n.doneT = e.t; n.slotWait = false;
+        n.doneWall = animate ? performance.now() : null;  // 跳转重建时不停留，直接收回
+        if(CLUSTER_ROLES.has(n.role)){ (S.dwell ||= new Set()).add(n.id); }
+      } else if(!["done","filtered","failed"].includes(d.status)){
+        n.doneT = null; n.doneWall = null;
+      }
       n.log.push({t:e.t, status:d.status, text:d.activity||""}); if(n.log.length>400) n.log.shift();
       if(animate && n.role==="machine" && d.status==="working" && e.t-(n._lastPulse??-9) > 0.8 && isNodeVisibleInGraph(node("gateway"))){
         n._lastPulse = e.t; pulse("gateway", n.id, "#0071e3", "dispatch");
@@ -675,6 +1005,8 @@ function apply(e, animate){
           if(draggingLink && (draggingLink.startsWith(n.id+">") || draggingLink.endsWith(">"+n.id))) draggingLink = null;
           if(hoveredLink && (hoveredLink.startsWith(n.id+">") || hoveredLink.endsWith(">"+n.id))) hoveredLink = null;
         }
+        structureChanged = true;
+      } else if(autoCluster && oldBucket && oldBucket !== clusterBucketOf(n)){
         structureChanged = true;
       }
     }
@@ -724,6 +1056,8 @@ function apply(e, animate){
       pushFeed(e.t, e.agent, "board", sm);
     }
     if(animate && e.agent!=="blackboard") pulse(e.agent, "blackboard", "#86868b", "board");
+  } else if(e.type==="slot_wait"){
+    const n=node(e.agent); if(n){ n.slotWait = !!d.wait; }
   } else if(e.type==="llm"){
     S.calls++; S.tokens += (d.in||0)+(d.out||0); S.cost = d.total_cost ?? S.cost;
     const n=node(e.agent); if(n){ n.calls++; n.tokens+=(d.in||0)+(d.out||0); n.cost+=d.cost||0; n._hadWork=true; }
@@ -750,7 +1084,7 @@ function apply(e, animate){
   } else if(e.type==="evidence"){
     S.evidence.push(d);
     if(d.target) ensurePaperMeta(d.target, "");
-    pushFeed(e.t, e.agent, "evidence", `签发 ${d.eid}（${d.label_zh}）：${d.title||""}`);
+    pushFeed(e.t, e.agent, "evidence", `收录 ${d.eid}（${plainLabelZh(d)}）：${d.title||""}`);
   } else if(e.type==="run_end"){
     S.meta.runEnded = true;
     S.meta.stopped = !!d.stopped;
@@ -759,12 +1093,14 @@ function apply(e, animate){
     const okEnd = !d.stopped && !d.error;
     if(okEnd) S.meta.reportReady = true;
     for(const n of S.nodes.values()){
-      if(["working","thinking","waiting"].includes(n.status)) n.status="idle";
+      if(["working","thinking","waiting","queued"].includes(n.status)) n.status="idle";
+      n.slotWait = false;
       // 兼容旧版运行收尾把已干活的核心节点设回 idle 的情况：实际执行过任务且正常结束的标为 done（绿色保留）；0 任务灰点保持 idle 并自动隐藏
       if(okEnd && n.status === "idle"){
         if(n.role === "commander") n.status = "done";
         else if(n.role === "gateway" && n._hadWork) n.status = "done";
-        else if(n.role === "verifier" && n.calls > 0) n.status = "done";
+        else if(n.role === "verifier_solo" && n.calls > 0) n.status = "done";
+        else if(n.role === "verifier_hub" && (n._hadWork || [...S.nodes.values()].some(x => x.parent === n.id))) n.status = "done";
         else if(n.role === "auditor" && (n.calls > 0 || n._hadWork)) n.status = "done";
         else if((n.role === "redteam" || n.role === "eco_redteam") && (n._hadWork || [...S.nodes.values()].some(x => x.parent === n.id))) n.status = "done";
       }
@@ -774,6 +1110,7 @@ function apply(e, animate){
   }
 }
 function rebuild(upto){
+  _visCache = null; GRID_SLOTS.clear();
   const keep = S ? new Map([...S.nodes].map(([k,v])=>[k,{x:v.x,y:v.y,fx:v.fx,fy:v.fy,_userPinned:v._userPinned}])) : new Map();
   S=fresh(); cursor=0;
   while(cursor<EVENTS.length && EVENTS[cursor].t<=upto){ apply(EVENTS[cursor],false); cursor++; }
@@ -798,7 +1135,13 @@ const LIVE_ALPHA_TARGET = 0;
 // 拖动按住时保持微热，让兄弟节点能持续绕分叉点让开（张角规则）；松手后回到 0
 const DRAG_ALPHA_TARGET = 0.06;
 
-function triageOffsetX(){ return W < 620 ? 48 : 62; }
+// PaperLead 与左右伙伴（Triage / EcoScout）的间距：按画布宽度与代表作数量自适应，保证三组并排时互不重叠
+function triageOffsetX(){
+  let n = 0;
+  if(S) for(const x of S.nodes.values()) if(x.role === "paperlead") n++;
+  const per = (Math.max(160, W - 60)) / Math.max(1, n);
+  return Math.max(44, Math.min(70, Math.floor((per - 72) / 2)));
+}
 function triagePartner(lead){
   if(!lead || !S) return null;
   for(const n of visibleGraphNodes()){
@@ -806,8 +1149,29 @@ function triagePartner(lead){
   }
   return null;
 }
+function ecoPartner(lead){
+  if(!lead || !S) return null;
+  for(const n of visibleGraphNodes()){
+    if(n.role === "ecoscout" && n.parent === lead.id) return n;
+  }
+  return null;
+}
+// 固定叠片：Analyst 叠片钉在 PaperLead 正上方；Auditor 叠片钉在 Red Team 左侧、Verifier 叠片钉在 Verifier Hub 左侧，均同一行
+const STACK_UP_OFF = 56, STACK_SIDE_OFF = 82;
+function anchoredStackKind(n){
+  return null;  // 大球已并入调度站方块，不再有需要固定位置的叠片（保留函数以兼容调用处）
+  if(!n || !n.isCluster || !n.parent || !S) return null;
+  const p = S.nodes.get(n.parent);
+  if(!p || !isNodeVisibleInGraph(p)) return null;
+  if(n.role === "analyst" && p.role === "paperlead") return "up";
+  if(n.role === "auditor_case" && p.role === "redteam") return "side";
+  if(n.role === "verifier" && p.role === "verifier_hub") return "side";  // Verifier 叠片钉在 Verifier Hub 左侧，避免与左侧 PaperLead 上方的叠片相撞
+  return null;
+}
+// “绑定伙伴”：Triage 水平绑在 PaperLead 正左侧，EcoScout 水平绑在正右侧（同一行、固定间距，不参与扇形与力学）；固定叠片同理
 function isBoundTriage(n){
-  if(!n || n.role !== "triage" || !n.parent || !S) return false;
+  if(anchoredStackKind(n)) return true;
+  if(!n || (n.role !== "triage" && n.role !== "ecoscout") || !n.parent || !S) return false;
   const p = S.nodes.get(n.parent);
   return !!(p && p.role === "paperlead" && isNodeVisibleInGraph(p));
 }
@@ -815,6 +1179,40 @@ function syncTriagePeers(){
   if(!S) return;
   const offX = triageOffsetX();
   for(const n of visibleGraphNodes()){
+    const ak = anchoredStackKind(n);
+    if(ak){
+      const p = S.nodes.get(n.parent);
+      if(!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+      const lim = stageLimits(n);
+      const tx = ak === "up" ? p.x : p.x - STACK_SIDE_OFF;
+      const ty = ak === "up" ? p.y - STACK_UP_OFF : p.y;
+      n.x = Math.max(lim.minX, Math.min(lim.maxX, tx));
+      n.y = Math.max(lim.minY, Math.min(lim.maxY, ty));
+      const ptx = Number.isFinite(p._treeX) ? p._treeX : p.x, pty = Number.isFinite(p._treeY) ? p._treeY : p.y;
+      n._treeX = ak === "up" ? ptx : ptx - STACK_SIDE_OFF;
+      n._treeY = ak === "up" ? pty - STACK_UP_OFF : pty;
+      n.vx = 0; n.vy = 0; n.fx = n.x; n.fy = n.y;
+      continue;
+    }
+    if(n.role === "ecoscout" && n.parent){
+      const p = S.nodes.get(n.parent);
+      if(!p || p.role !== "paperlead" || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+      const limE = stageLimits(n);
+      const want = p.x + offX;
+      if(want > limE.maxX){
+        // 右侧顶墙时把 PaperLead 同步微推向左，守住同水平线与固定间距
+        const pLim = zoneLimits(p);
+        p.x = Math.max(pLim.minX, limE.maxX - offX);
+        if(p.fx != null) p.fx = p.x;
+      }
+      n.x = Math.min(limE.maxX, p.x + offX);
+      n.y = p.y;
+      n._treeX = (Number.isFinite(p._treeX) ? p._treeX : p.x) + offX;
+      n._treeY = Number.isFinite(p._treeY) ? p._treeY : p.y;
+      n.vx = 0; n.vy = 0;
+      if(n.fx != null || p.fx != null){ n.fx = n.x; n.fy = n.y; }
+      continue;
+    }
     if(n.role !== "triage" || !n.parent) continue;
     const p = S.nodes.get(n.parent);
     if(!p || p.role !== "paperlead" || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
@@ -837,8 +1235,9 @@ function syncTriagePeers(){
 
 function nodePadX(n){
   if(!n) return 34;
+  if(n.isCluster) return 54;  // 叠片下方有两行说明文字，留足边距避免贴边被裁
   if(n.role==="blackboard") return 122;
-  if(n.role==="analyst" || n.role==="auditor_case" || n.role==="eco_auditor_case" || n.role==="eco_analyst") return 22;
+  if(n.role==="analyst" || n.role==="auditor_case" || n.role==="eco_auditor_case" || n.role==="eco_analyst" || n.role==="verifier") return 22;
   if(n.role==="redteam") return 68;
   if(n.role==="eco_redteam") return 92;
   if(n.role==="triage") return 34;
@@ -847,12 +1246,14 @@ function nodePadX(n){
 }
 function nodePadTop(n){
   if(!n) return 22;
+  if(n.isCluster) return 18;
   if(n.role==="blackboard") return 40;
   if(n.role==="auditor_case" || n.role==="eco_auditor_case") return 34;
   return 22;
 }
 function nodePadBot(n){
   if(!n) return 34;
+  if(n.isCluster) return 18;
   if(n.role==="blackboard") return 40;
   if(n.role==="auditor_case" || n.role==="eco_auditor_case") return 16;
   if(n.role==="redteam" || n.role==="eco_redteam") return 18;
@@ -890,7 +1291,7 @@ function baseY(){
 }
 
 // 节点方位归属：Commander 居中；Red Team/Auditor 朝上；PaperLead 及子代理朝下；其余辅助节点分置左/右两翼
-const WEST_ROLES = new Set(["disambiguator", "verifier"]);
+const WEST_ROLES = new Set(["disambiguator", "verifier_hub", "verifier_solo", "verifier"]);
 const EAST_ROLES = new Set(["reporter", "ecoscout"]);
 function nodeZone(n){
   if(!n) return "center";
@@ -906,7 +1307,9 @@ function nodeZone(n){
   }
   if(n.role === "auditor_case" || n.role === "eco_auditor_case") return "north_leaf";
   if(n.role === "paperlead") return "south_hub";
+  if(anchoredStackKind(n)) return "anchored";
   if(n.role === "triage") return isBoundTriage(n) ? "south_triage" : "south_leaf";
+  if(n.role === "ecoscout" && isBoundTriage(n)) return "south_eco";
   if(n.role === "analyst" || n.role === "eco_analyst") return "south_leaf";
   // 顺着 parent 链判断挂载在哪个分支下（如挂在 paperlead 下的 ecoscout 归入下方）
   let cur = n, guard = 0;
@@ -928,6 +1331,7 @@ function edgeDirection(s, t){
   if(!s || !t) return "down";
   if(s.role === "user" && t.role === "commander") return "direct";
   if(s.role === "paperlead" && t.role === "triage") return "triage_left";
+  if(anchoredStackKind(t) || (t.role === "ecoscout" && s.role === "paperlead")) return "direct";
   const z = nodeZone(t);
   if(z === "north_hub" || z === "north_leaf") return "up";
   if(z === "south_hub" || z === "south_leaf" || z === "gateway_leaf") return "down";
@@ -957,7 +1361,7 @@ function zoneLimits(n, opts){
   const st = stageLimits(n);
   if(!n) return st;
   const z = nodeZone(n);
-  if(z === "center" || z === "user" || z === "blackboard" || z === "gateway" || z === "gateway_leaf") return st;
+  if(z === "center" || z === "user" || z === "blackboard" || z === "gateway" || z === "gateway_leaf" || z === "anchored") return st;
 
   const cmd = S && S.nodes.get("commander");
   const cx = (cmd && Number.isFinite(cmd.x)) ? cmd.x : baseX();
@@ -995,6 +1399,7 @@ function zoneLimits(n, opts){
   } else if(z === "south_hub"){
     const hasKids = visibleGraphNodes().some(x => x.parent === n.id && nodeZone(x) === "south_leaf");
     if(triagePartner(n)) minX = Math.max(st.minX, triageOffsetX() + 38);
+    if(ecoPartner(n)) maxX = Math.min(st.maxX, W - triageOffsetX() - 38);
     minY = Math.max(st.minY, cy + southGapY);
     maxY = Math.min(st.maxY, botY);
     if(hasKids){
@@ -1006,6 +1411,14 @@ function zoneLimits(n, opts){
     const p = !ignoreParentRef && n.parent && S?.nodes.get(n.parent);
     const py = (p && Number.isFinite(p.y)) ? p.y : (cy + southGapY);
     const px = (p && Number.isFinite(p.x)) ? (p.x - triageOffsetX()) : st.minX;
+    minX = Math.max(st.minX, Math.min(st.maxX, px));
+    maxX = minX;
+    minY = Math.max(st.minY, Math.min(botY, py));
+    maxY = minY;
+  } else if(z === "south_eco"){
+    const p = !ignoreParentRef && n.parent && S?.nodes.get(n.parent);
+    const py = (p && Number.isFinite(p.y)) ? p.y : (cy + southGapY);
+    const px = (p && Number.isFinite(p.x)) ? (p.x + triageOffsetX()) : st.maxX;
     minX = Math.max(st.minX, Math.min(st.maxX, px));
     maxX = minX;
     minY = Math.max(st.minY, Math.min(botY, py));
@@ -1046,12 +1459,45 @@ function clampNodeToStage(n, stageOnly){
   else if(n.y > lim.maxY){ n.y = lim.maxY; if(n.vy > 0) n.vy = 0; }
 }
 
-const CMD_ORDER = {disambiguator:0, verifier:1, redteam:2, eco_redteam:2.5, auditor:2, auditor_case:2, eco_auditor_case:2.5, paperlead:3, ecoscout:4, reporter:5, gateway:6};
+const CMD_ORDER = {disambiguator:0, verifier_hub:1, verifier_solo:1, verifier:1, redteam:2, eco_redteam:2.5, auditor:2, auditor_case:2, eco_auditor_case:2.5, paperlead:3, ecoscout:4, reporter:5, gateway:6};
 
 // 四向方位引导位：Commander 居中；Red Team/Auditor 朝上开；PaperLead 与子代理朝下开；其余辅助节点约束在左右两翼
+// 网格分层：叶子节点（Analyst / Auditor 等）按“一层排满再排下一层”的固定格位摆放。
+// 每个节点第一次出现时领一个最小的空格位并一直保留，别的节点进出时它不挪位置，避免整片跳动。
+const GRID_SLOTS = new Map();  // 父节点 id -> Map(节点 id -> 格位号)
+let COMPACT = false;           // 缩放到 0.8 以下时隐藏状态行
+let LEAF_K = 1;                // 成员节点缩放：同时显示的成员越多越小（20 个以内 1.0，约 70 个以上 0.6），减少后自动变回去
+const GRID_LEAF_ROLES = new Set(["analyst", "auditor_case", "verifier", "eco_analyst", "eco_auditor_case"]);
+function gridSlots(pid, kids){
+  let m = GRID_SLOTS.get(pid);
+  if(!m){ m = new Map(); GRID_SLOTS.set(pid, m); }
+  const ids = new Set(kids.map(c => c.id));
+  for(const id of [...m.keys()]) if(!ids.has(id)) m.delete(id);
+  const used = new Set(m.values());
+  let next = 0;
+  for(const c of kids){
+    if(m.has(c.id)) continue;
+    while(used.has(next)) next++;
+    m.set(c.id, next); used.add(next);
+  }
+  return m;
+}
+// 稳定的组宽权重：按该父节点下出现过的全部同类节点数（含排队、已收起），只在分派时增长，不随状态跳变
+function everKids(pid){
+  let k = 0;
+  if(S) for(const n of S.nodes.values()) if(n.parent === pid && GRID_LEAF_ROLES.has(n.role)) k++;
+  return k;
+}
+
 function computeTreeGuides(){
   if(!S || !S.nodes.size || W < 40 || H < 40) return;
   const vis = visibleGraphNodes();
+  for(const n of vis) n._grid = false;
+  const nLeaf = vis.filter(n => !n.isCluster && GRID_LEAF_ROLES.has(n.role)).length;
+  LEAF_K = Math.round(Math.max(0.6, Math.min(1, 1 - Math.max(0, nLeaf - 20) / 125)) * 25) / 25;  // 按 0.04 取整，避免细小抖动
+  COMPACT = LEAF_K < 0.8;
+  const GSP = Math.max(28, Math.round(46 * LEAF_K));                                   // 同层横向间距
+  const GROW = COMPACT ? Math.max(26, Math.round(40 * LEAF_K)) : Math.max(36, Math.round(46 * LEAF_K));  // 层间距
   const visSet = new Set(vis.map(n => n.id));
   const kidsMap = new Map();
   let maxDepth = 1;
@@ -1075,6 +1521,7 @@ function computeTreeGuides(){
       arr.sort((a,b)=>{
         if(a.role==="triage" && b.role!=="triage") return -1;
         if(b.role==="triage" && a.role!=="triage") return 1;
+        if(!!a.isCluster !== !!b.isCluster) return a.isCluster ? 1 : -1;  // 叠片固定在扇形最末端
         return a.id.localeCompare(b.id, undefined, {numeric:true});
       });
     }
@@ -1179,25 +1626,30 @@ function computeTreeGuides(){
         });
       }
       // Red Team / Eco Red Team 下属独立审计员：在各自方盒子上方朝上反拱扇弧展开
-      const groups = hubs.map(p => ({p, kids: kidsMap.get(p.id) || []})).filter(g => g.kids.length > 0);
+      const groups = hubs.map(p => ({p, kids: (kidsMap.get(p.id) || []).filter(c => !isBoundTriage(c))})).filter(g => g.kids.length > 0);
+      const upW = new Map(groups.map(g => [g.p.id, Math.max(g.kids.length, Math.sqrt(everKids(g.p.id)) * 3)]));
+      const totalUpW = groups.reduce((s, g) => s + upW.get(g.p.id), 0);
       const totalUp = groups.reduce((s, g) => s + g.kids.length, 0);
       if(totalUp > 0){
         const gap = groups.length > 1 ? Math.max(26, Math.min(54, northSpanW * 0.07)) : 0;
-        const maxPerW = Math.min(northSpanW, Math.max(180, totalUp * 64 + gap * (groups.length - 1)));
+        const maxPerW = Math.min(northSpanW, Math.max(180, totalUpW * GSP + gap * (groups.length - 1)));
         const spanW = Math.max(120, maxPerW - gap * (groups.length - 1));
         let gx = Math.max(northLeft, Math.min(northRight - maxPerW, cxRoot - maxPerW * 0.5));
         for(const g of groups){
-          const gw = spanW * (g.kids.length / totalUp);
-          const k = g.kids.length;
-          const archRise = k >= 4 ? Math.min(34, upSpace * 0.12) : (k >= 2 ? 12 : 0);
-          const leafBaseY = Math.max(topY + 20, g.p._treeY - Math.max(82, Math.min(138, upSpace * 0.44)));
-          for(let j=0; j<k; j++){
-            const c = g.kids[j];
-            const frac = (j + 0.5) / k;
-            const rawX = gx + frac * gw;
-            const u = k === 1 ? 0 : (j / (k - 1)) * 2 - 1; // [-1, 1]
-            const rawY = leafBaseY - (1 - u * u) * archRise;
+          const gw = spanW * (upW.get(g.p.id) / totalUpW);
+          // 网格分层（朝上）：每层按固定间距排满再往上加一层；格位稳定，进出不挤动别人
+          const perRow = Math.max(3, Math.floor(gw / GSP));
+          const slots = gridSlots(g.p.id, g.kids);
+          const nRows = Math.floor(Math.max(0, ...slots.values()) / perRow) + 1;
+          const baseY = g.p._treeY - Math.max(70, Math.min(110, upSpace * 0.36));
+          const rowGap = nRows > 1 ? Math.max(22, Math.min(GROW, (baseY - (topY + 16)) / (nRows - 1))) : 0;
+          const cellW = gw / perRow;
+          for(const c of g.kids){
+            const sl = slots.get(c.id), row = Math.floor(sl / perRow), col = sl % perRow;
+            const rawX = gx + (col + 0.5) * cellW;
+            const rawY = baseY - row * rowGap;
             const lim = zoneLimits(c, {ignoreParentRef: true});
+            c._grid = true;
             c._treeX = Math.max(lim.minX, Math.min(lim.maxX, rawX));
             c._treeY = Math.max(lim.minY, Math.min(Math.min(lim.maxY, g.p._treeY - 54), rawY));
           }
@@ -1229,20 +1681,25 @@ function computeTreeGuides(){
   if(southD1.length){
     const fanKidsOf = p => (kidsMap.get(p.id) || []).filter(c => !isBoundTriage(c));
     const w1 = southD1.map(n => {
-      const k = fanKidsOf(n).length;
+      const k = Math.max(fanKidsOf(n).length, Math.round(Math.sqrt(everKids(n.id)) * 3));
       return k > 0 ? Math.max(1.6, Math.min(4.8, 1.1 + Math.sqrt(k) * 0.72)) : 1.0;
     });
     const sumW1 = w1.reduce((a,b)=>a+b, 0);
     const groups = southD1.map(p => ({p, kids: fanKidsOf(p)})).filter(g => g.kids.length > 0);
     const hasD2 = groups.length > 0;
     const hasDeepEco = vis.some(n => n.role === "eco_analyst");
-    const hubY = cyRoot + Math.max(66, Math.min(hasDeepEco ? 88 : 112, downSpace * (hasDeepEco ? 0.27 : (hasD2 ? 0.35 : 0.48))));
+    const hasUpStack = vis.some(n => anchoredStackKind(n) === "up");
+    const hubY = cyRoot + Math.max(hasUpStack ? 108 : 66, Math.min(hasDeepEco ? 88 : 112, downSpace * (hasDeepEco ? 0.27 : (hasD2 ? 0.35 : 0.48))));
     const triOff = triageOffsetX();
+    const hasEcoPeer = southD1.some(n => ecoPartner(n));
     let curX = padSide + (southD1.some(n => triagePartner(n)) ? Math.min(36, triOff * 0.55) : 0);
-    const southUsableW = Math.max(140, W - padSide - curX);
+    const southUsableW = Math.max(140, W - padSide - curX - (hasEcoPeer ? Math.min(36, triOff * 0.55) : 0));
+    // 每个 PaperLead 至少分到“左 Triage + 自身 + 右 EcoScout”所需宽度，其余宽度再按子树规模加权分配；放不下时均分
+    const minCell = (southD1.some(n => triagePartner(n)) ? triOff : 0) + (hasEcoPeer ? triOff : 0) + 64;
+    const spare = southUsableW - minCell * southD1.length;
     for(let i=0; i<southD1.length; i++){
       const n = southD1[i];
-      const cellW = southUsableW * (w1[i] / sumW1);
+      const cellW = spare > 0 ? (minCell + spare * (w1[i] / sumW1)) : (southUsableW / southD1.length);
       const rawX = (southD1.length === 1) ? Math.max(cxRoot, curX + triOff * 0.4) : (curX + cellW / 2 + treeOffset.x * 0.35);
       const lim = zoneLimits(n);
       n._treeX = Math.max(lim.minX, Math.min(lim.maxX, rawX));
@@ -1250,6 +1707,8 @@ function computeTreeGuides(){
       curX += cellW;
     }
 
+    const dW = new Map(groups.map(g => [g.p.id, Math.max(g.kids.length, Math.sqrt(everKids(g.p.id)) * 3, 1)]));
+    const totalDW = groups.reduce((s, g) => s + dW.get(g.p.id), 0);
     const totalD2 = groups.reduce((s, g) => s + g.kids.length, 0);
     if(totalD2 > 0){
       const gap = groups.length > 1 ? Math.max(18, Math.min(44, usableW * 0.045)) : 0;
@@ -1257,21 +1716,34 @@ function computeTreeGuides(){
       let gx = padSide;
       const groupCenters = new Map();
       for(const g of groups){
-        const gw = spanW * (g.kids.length / totalD2);
+        const gw = spanW * (dW.get(g.p.id) / totalDW);
         const k = g.kids.length;
         const centerX = gx + gw / 2 + treeOffset.x * 0.35;
         groupCenters.set(g.p.id, centerX);
         const archDip = k >= 5 ? Math.min(28, downSpace * 0.09) : (k >= 2 ? 8 : 0);
-        const leafBaseY = Math.min(
-          botY - (hasDeepEco ? 56 : 12) - archDip,
-          g.p._treeY + Math.max(62, Math.min(hasDeepEco ? 88 : 144, downSpace * (hasDeepEco ? 0.30 : 0.46)))
-        );
+        // 网格分层（朝下）：每层按固定间距排满再往下加一层；格位稳定，进出不挤动别人
+        const gridKids = g.kids.filter(c => !c.isCluster && c.role !== "ecoscout");
+        const perRow = Math.max(3, Math.floor(gw / GSP));
+        const slots = gridSlots(g.p.id, gridKids);
+        const nRows = gridKids.length ? Math.floor(Math.max(0, ...slots.values()) / perRow) + 1 : 1;
+        const ecoUnder = !!(ecoPartner(g.p) && (kidsMap.get(ecoPartner(g.p).id) || []).length);
+        const leafBaseY = g.p._treeY + (ecoUnder ? Math.max(80, Math.min(96, downSpace * 0.3)) : Math.max(56, Math.min(100, downSpace * 0.3)));
+        const rowGap = nRows > 1 ? Math.max(22, Math.min(GROW, (botY - 12 - leafBaseY) / (nRows - 1))) : 0;
+        const cellW = gw / perRow;
         for(let j=0; j<k; j++){
           const c = g.kids[j];
-          const frac = (j + 0.5) / k;
-          const rawX = gx + frac * gw + treeOffset.x * 0.35;
-          const u = k === 1 ? 0 : (j / (k - 1)) * 2 - 1;
-          const rawY = leafBaseY + (1 - u * u) * archDip;
+          let rawX, rawY;
+          if(slots.has(c.id)){
+            const sl = slots.get(c.id), row = Math.floor(sl / perRow), col = sl % perRow;
+            rawX = gx + (col + 0.5) * cellW + treeOffset.x * 0.35;
+            rawY = leafBaseY + row * rowGap;
+            c._grid = true;
+          } else {
+            const frac = (j + 0.5) / k;
+            const u = k === 1 ? 0 : (j / (k - 1)) * 2 - 1;
+            rawX = gx + frac * gw + treeOffset.x * 0.35;
+            rawY = leafBaseY + (1 - u * u) * archDip;
+          }
           const lim = zoneLimits(c, {ignoreParentRef: true});
           c._treeX = Math.max(lim.minX, Math.min(lim.maxX, rawX));
           c._treeY = Math.max(Math.max(lim.minY, g.p._treeY + 50), Math.min(lim.maxY, rawY));
@@ -1294,7 +1766,7 @@ function computeTreeGuides(){
         }
         gx += gw + gap;
       }
-      const minGapX = Math.max(triOff + 48, Math.min(130, usableW / Math.max(southD1.length, 2)));
+      const minGapX = Math.max(triOff * (hasEcoPeer ? 2 : 1) + 48, Math.min(130 + (hasEcoPeer ? triOff : 0), usableW / Math.max(southD1.length, 2)));
       for(let i=0; i<southD1.length; i++){
         const n = southD1[i];
         if(!groupCenters.has(n.id)) continue;
@@ -1305,12 +1777,27 @@ function computeTreeGuides(){
         if(lo <= hi) n._treeX = Math.max(lo, Math.min(hi, target));
       }
     }
-    // 水平绑定 Triage 引导位（与对应 PaperLead 严格同行）
+    // 水平绑定 Triage（正左）与 EcoScout（正右）引导位，与对应 PaperLead 严格同行；EcoAnalyst 在 EcoScout 下方小扇形铺开
     for(const n of southD1){
       const tp = triagePartner(n);
       if(tp){
         tp._treeX = Math.max(stageLimits(tp).minX, n._treeX - triOff);
         tp._treeY = n._treeY;
+      }
+      const ep = ecoPartner(n);
+      if(ep){
+        ep._treeX = Math.min(stageLimits(ep).maxX, n._treeX + triOff);
+        ep._treeY = n._treeY;
+        const ecoKids = kidsMap.get(ep.id) || [];
+        const ek = ecoKids.length;
+        const ecoSpan = Math.min(Math.max(70, ek * 42), 170);
+        for(let ej=0; ej<ek; ej++){
+          const ec = ecoKids[ej];
+          const ef = ek === 1 ? 0 : (ej / (ek - 1) - 0.5);
+          const elim = zoneLimits(ec, {ignoreParentRef: true});
+          ec._treeX = Math.max(elim.minX, Math.min(elim.maxX, ep._treeX + 18 + ef * ecoSpan));
+          ec._treeY = Math.max(elim.minY, Math.min(elim.maxY, ep._treeY + 48));
+        }
       }
     }
   }
@@ -1367,7 +1854,7 @@ function siblingHorizontalSeparationForce(){
     const byGroup = new Map();
     let totalUp = 0, totalDown = 0;
     for(const n of nodes){
-      if(n.role==="blackboard" || !n.parent || !Number.isFinite(n.x) || isBoundTriage(n)) continue;
+      if(n.role==="blackboard" || !n.parent || !Number.isFinite(n.x) || isBoundTriage(n) || n._grid) continue;
       const p = S.nodes.get(n.parent);
       if(!p) continue;
       const dir = edgeDirection(p, n);
@@ -1563,27 +2050,28 @@ function resize(snapNow){
 const sim=d3.forceSimulation()
   .alphaDecay(0.03)
   .velocityDecay(0.44)
-  .force("charge", d3.forceManyBody().strength(n=>n.role==="analyst"||n.role==="auditor_case" ? -130 : -280).distanceMax(320))
-  .force("collide", d3.forceCollide(n=>n.role==="blackboard" ? 66 : (ROLE[n.role]?.r||8) + 16).iterations(2))
+  .force("charge", d3.forceManyBody().strength(n=>n._grid ? -18 : (n.role==="analyst"||n.role==="auditor_case"||n.role==="verifier" ? -130 : -280)).distanceMax(320))
+  .force("collide", d3.forceCollide(n=>n.role==="blackboard" ? 66 : n.isCluster ? (Math.ceil((n._clW||86)/2) + 22) : n._grid ? Math.max(10, 16 * LEAF_K) : (ROLE[n.role]?.r||8) + 18).iterations(3))
   .force("link", d3.forceLink().id(n=>n.id)
     .distance(l=>{
       const s = l.source, t = l.target;
       if(s.role==="user" && t.role==="commander") return 64;
-      if(s.role==="paperlead" && t.role==="triage") return triageOffsetX();
+      if(s.role==="paperlead" && (t.role==="triage" || t.role==="ecoscout")) return triageOffsetX();
       if(Number.isFinite(s._treeX) && Number.isFinite(t._treeX)){
         return Math.max(52, Math.min(230, Math.hypot(t._treeX - s._treeX, t._treeY - s._treeY) * 0.90));
       }
-      return (t.role==="analyst" || t.role==="auditor_case" || t.role==="eco_auditor_case" || t.role==="eco_analyst") ? 105 : 135;
+      return (t.role==="analyst" || t.role==="auditor_case" || t.role==="eco_auditor_case" || t.role==="eco_analyst" || t.role==="verifier") ? 105 : 135;
     })
-    .strength(l => (l.source?.role==="paperlead" && l.target?.role==="triage") ? 0 : 0.14))
+    .strength(l => (l.source?.role==="paperlead" && (l.target?.role==="triage" || l.target?.role==="ecoscout")) ? 0 : (isBoundTriage(l.source) ? 0.06 : 0.14)))
   .force("x", d3.forceX(n=>Number.isFinite(n._treeX) ? n._treeX : baseX())
-    .strength(n=>(n.role==="blackboard"||n.role==="user"||n.role==="commander"||isBoundTriage(n)) ? 0 : (n.role==="analyst"||n.role==="auditor_case"||n.role==="eco_auditor_case"||n.role==="eco_analyst") ? 0.18 : 0.24))
+    .strength(n=>(n.role==="blackboard"||n.role==="user"||n.role==="commander"||isBoundTriage(n)) ? 0 : n._grid ? 0.32 : (n.role==="analyst"||n.role==="auditor_case"||n.role==="eco_auditor_case"||n.role==="eco_analyst") ? 0.18 : 0.24))
   .force("y", d3.forceY(n=>Number.isFinite(n._treeY) ? n._treeY : (baseY() + (n.depth||0)*140))
     .strength(n=>(n.role==="blackboard"||n.role==="user"||n.role==="commander"||isBoundTriage(n)) ? 0 : (n.depth >= 2) ? 0.48 : 0.56))
   .force("sibSep", siblingHorizontalSeparationForce())
   .force("fan", fanAngleForce())
   .force("bounds", softBoundsAndBoardForce())
   .on("tick", ()=>{
+    lastTickTs = performance.now();
     for(const n of sim.nodes()) if(!isBoundTriage(n)) clampNodeToStage(n);
     syncTriagePeers();
     draw();
@@ -1669,11 +2157,16 @@ function syncSim(){
   const visLinks = S.links
     .filter(l => visSet.has(l.source) && visSet.has(l.target))
     .map(l => ({source:l.source, target:l.target}));
+  for(const n of nodes){
+    if(n.isCluster && n.parent && visSet.has(n.parent)){
+      visLinks.push({source:n.parent, target:n.id});
+    }
+  }
   sim.nodes(nodes);
   sim.force("link").links(visLinks);
   refreshSimForces();
   // 结构变化只做温和加温（旧值 0.46 会让整棵树每次新增节点都大幅重排），随后自然冷却停稳
-  sim.alpha(Math.max(sim.alpha(), 0.32)).alphaTarget(LIVE_ALPHA_TARGET).restart();
+  sim.alpha(Math.max(sim.alpha(), (playing || live) ? 0.14 : 0.32)).alphaTarget(LIVE_ALPHA_TARGET).restart();
   structureChanged=false;
 }
 
@@ -1716,8 +2209,9 @@ function makeNodeDrag(){
       } else if(gwDrag){
         moving = [n, ...visibleGraphNodes().filter(m => m.parent === "gateway")];
       } else if(n.role === "paperlead"){
-        const tp = triagePartner(n);
-        moving = tp ? [n, tp] : [n];
+        const tp = triagePartner(n), ep = ecoPartner(n);
+        const st = visibleGraphNodes().filter(m => m.parent === n.id && anchoredStackKind(m));
+        moving = [n, ...(tp ? [tp] : []), ...(ep ? [ep] : []), ...st];
       } else if(isBoundTriage(n)){
         const pl = S.nodes.get(n.parent);
         moving = pl ? [pl, n] : [n];
@@ -1805,8 +2299,10 @@ function makeNodeDrag(){
       if(moved) sim.alpha(Math.max(sim.alpha(), 0.1)).alphaTarget(LIVE_ALPHA_TARGET).restart();
       else sim.alphaTarget(LIVE_ALPHA_TARGET);
       if(!moved){
-        if(n.role==="blackboard"){ tab="board"; renderPanel(true); }
-        else openConv(n.id);
+        if(n.role==="blackboard"){ activeCluster = null; openConv("blackboard"); }
+        else if(n.isCluster){ openCluster(n.id); }
+        else if(ROLE[n.role]?.station && n._stack && clusterCache.has(n._stack.id)){ openCluster(n._stack.id); }
+        else { activeCluster = null; openConv(n.id); }
       }
       draw();
     });
@@ -1881,9 +2377,20 @@ function makeLinkDrag(){
 const nodeDrag = makeNodeDrag();
 const linkDrag = makeLinkDrag();
 
+// 中途等待写明在等什么：复核中 / 等核查 / 等模型槽
+function waitLabel(n){
+  if(n.slotWait && (n.status === "thinking" || n.status === "working" || n.status === "waiting")) return "等槽";
+  if(n.status === "waiting"){
+    const a = String(n.activity || "");
+    if(a.includes("复核")) return "复核中";
+    if(a.includes("核查")) return "等核查";
+  }
+  return ST[n.status] || "";
+}
 function shortName(n){
   if(n.role==="analyst") return "A"+n.id.split("-")[1];
   if(n.role==="auditor_case") return "R"+n.id.split("-")[1];
+  if(n.role==="verifier") return "V"+(n.id.split("-")[1]||"");
   if(n.role==="eco_auditor_case") return "ER"+(n.id.split("-")[2]||n.id.split("-").pop());
   if(n.role==="eco_analyst"){
     const ps = n.id.split("-");
@@ -1896,6 +2403,10 @@ function shortName(n){
 
 // 计算斜线准确停在子节点外框边缘的接入坐标（圆形按圆周截断，圆角方框按方框边截断，菱形按曼哈顿边截断）
 function edgeClipToNode(fromX, fromY, n){
+  if(n.isCluster){  // 叠片按外圈分段环（半径约 19）截断
+    const dx = n.x - fromX, dy = n.y - fromY, dist = Math.hypot(dx, dy) || 1;
+    return [n.x - dx / dist * 19.5, n.y - dy / dist * 19.5];
+  }
   const r = (ROLE[n.role]?.r || 8) + 0.5;
   const dx = n.x - fromX, dy = n.y - fromY;
   const dist = Math.hypot(dx, dy);
@@ -1984,7 +2495,7 @@ function fanAngleForce(){
     if(!S || !S.nodes.size || dragWhole) return;
     const groups = new Map();
     for(const n of nodes){
-      if(n.role === "blackboard" || !n.parent || !Number.isFinite(n.x) || isBoundTriage(n)) continue;
+      if(n.role === "blackboard" || !n.parent || !Number.isFinite(n.x) || isBoundTriage(n) || n._grid) continue;
       const p = S.nodes.get(n.parent);
       if(!p || !Number.isFinite(p.x)) continue;
       const dir = edgeDirection(p, n);
@@ -2342,32 +2853,35 @@ function draw(){
 
   en.each(function(n){
     const g = d3.select(this);
-    if(n.role==="blackboard"){
+    if(n.isCluster){
+      // 叠片：三张错开的圆片 + 外圈分段环（排队灰 / 完成绿 / 失败红）+ 中间总数 + 下方说明
+      g.append("circle").attr("class","cl-back").attr("cx",7).attr("cy",-6).attr("r",13);
+      g.append("circle").attr("class","cl-back").attr("cx",3.5).attr("cy",-3).attr("r",13);
+      g.append("circle").attr("class","cl-face core").attr("r",14);
+      g.append("g").attr("class","cl-ring");
+      g.append("text").attr("class","cl-num").attr("text-anchor","middle").attr("y",4);
+      g.append("text").attr("class","nm cl-role").attr("text-anchor","middle").attr("y",33);
+      g.append("text").attr("class","st cl-sub").attr("text-anchor","middle").attr("y",45);
+      g.append("circle").attr("class","pin-dot").attr("cx",18).attr("cy",-16).attr("r",2);
+    } else if(n.role==="blackboard"){
       const Wb=236, Hb=72, x0=-Wb/2, y0=-Hb/2;
       g.append("rect").attr("class","bb-card").attr("x",x0).attr("y",y0).attr("width",Wb).attr("height",Hb).attr("rx",14).attr("filter","url(#bbShadow)");
       // 简笔看板小图标
       g.append("path").attr("d","M-104,-22 h9 a1.5,1.5 0 0 1 1.5,1.5 v8 a1.5,1.5 0 0 1 -1.5,1.5 h-9 a1.5,1.5 0 0 1 -1.5,-1.5 v-8 a1.5,1.5 0 0 1 1.5,-1.5 Z M-103,-18.5 h7 M-103,-15.5 h4.5")
         .attr("fill","none").attr("stroke","#6e6e73").attr("stroke-width","1.1").attr("stroke-linecap","round");
-      g.append("text").attr("class","bb-head").attr("x",-88).attr("y",-13).text("告示板");
-      g.append("text").attr("class","bb-tag").attr("x",104).attr("y",-13.5).attr("text-anchor","end").text("Blackboard");
+      g.append("text").attr("class","bb-head").attr("x",-88).attr("y",-13).text("Blackboard");
+      g.append("text").attr("class","bb-tag").attr("x",104).attr("y",-13.5).attr("text-anchor","end").text("0 条写入");
       g.append("line").attr("class","bb-sep").attr("x1",x0+12).attr("y1",-4).attr("x2",x0+Wb-12).attr("y2",-4);
-      const cols = [
-        {k:"ev", lbl:"证据", x:-88},
-        {k:"dr", lbl:"草稿", x:-44},
-        {k:"fl", lbl:"过滤", x:0},
-        {k:"un", lbl:"存疑", x:44},
-        {k:"pe", lbl:"人物", x:88},
-      ];
-      for(const col of cols){
-        g.append("text").attr("class",`bb-num bb-v-${col.k}`).attr("x",col.x).attr("y",14).attr("text-anchor","middle").text("0");
-        g.append("text").attr("class","bb-lbl").attr("x",col.x).attr("y",27).attr("text-anchor","middle").text(col.lbl);
-      }
+      // 最近一条写入：谁写的 + 写了什么
+      g.append("text").attr("class","bb-by").attr("x",-104).attr("y",13).text("");
+      g.append("text").attr("class","bb-txt").attr("x",-104).attr("y",27).text("等待写入");
     } else if((ROLE[n.role]?.kind)==="filter"){
       // 模型筛选器（Triage）：圆角菱形 ◇，区别于圆形智能体与方形代码模块
       const r=ROLE[n.role]?.r||9.5;
       const s=r*0.84;
-      g.append("rect").attr("class","halo").attr("x",-s-4.5).attr("y",-s-4.5).attr("width",2*s+9).attr("height",2*s+9).attr("rx",5).attr("transform","rotate(45)");
-      g.append("rect").attr("class","ring").attr("x",-s-1.8).attr("y",-s-1.8).attr("width",2*s+3.6).attr("height",2*s+3.6).attr("rx",3.2).attr("transform","rotate(45)");
+      // 旋转放在外层组上：光晕与外环的呼吸动画用 CSS transform:scale，直接写在 rect 上会覆盖 rotate(45)，菱形会变回方形
+      g.append("g").attr("transform","rotate(45)").append("rect").attr("class","halo").attr("x",-s-4.5).attr("y",-s-4.5).attr("width",2*s+9).attr("height",2*s+9).attr("rx",5);
+      g.append("g").attr("transform","rotate(45)").append("rect").attr("class","ring").attr("x",-s-1.8).attr("y",-s-1.8).attr("width",2*s+3.6).attr("height",2*s+3.6).attr("rx",3.2);
       g.append("rect").attr("class","core").attr("x",-s).attr("y",-s).attr("width",2*s).attr("height",2*s).attr("rx",2.5).attr("fill","#fff").attr("stroke-width",1.5).attr("transform","rotate(45)");
       g.append("circle").attr("class","dot").attr("r",Math.max(2.2,r*0.26));
       g.append("circle").attr("class","pin-dot").attr("cx",r+3).attr("cy",-r-2).attr("r",2);
@@ -2379,7 +2893,12 @@ function draw(){
       g.append("rect").attr("class","halo").attr("x",-r-6).attr("y",-r-6).attr("width",2*r+12).attr("height",2*r+12).attr("rx",n.role==="user"?r+6:7);
       g.append("rect").attr("class","ring").attr("x",-r-2).attr("y",-r-2).attr("width",2*r+4).attr("height",2*r+4).attr("rx",n.role==="user"?r+2:3.5);
       g.append("rect").attr("class","core").attr("x",-r).attr("y",-r).attr("width",2*r).attr("height",2*r).attr("rx",n.role==="user"?r:3.5).attr("fill","#fff").attr("stroke-width",1.5);
-      g.append("circle").attr("class","dot").attr("r",Math.max(2,r*0.32));
+      g.append("circle").attr("class","dot").attr("r",Math.max(2, ROLE[n.role]?.station ? 3.2 : r*0.32));
+      if(ROLE[n.role]?.station){
+        // 调度站：方块中间显示收起的成员数，底部一条分段色条（排队灰 / 完成绿 / 失败红）
+        g.append("text").attr("class","stn-num").attr("text-anchor","middle").attr("y",3.6);
+        g.append("g").attr("class","stn-bar");
+      }
       g.append("circle").attr("class","pin-dot").attr("cx",r+3).attr("cy",-r-2).attr("r",2);
       if(n.role==="redteam" || n.role==="eco_redteam"){
         // Red Team 与 Eco Red Team 方盒子外形完全一致、仅命名区分；上下均有干线，名称与状态置右侧避免被干线压住
@@ -2424,8 +2943,32 @@ function draw(){
   ns.exit().remove();
 
   const all = en.merge(ns);
-  all.attr("transform",n=>`translate(${n.x},${n.y})`)
-    .classed("busy",n=>n.status==="working"||n.status==="thinking"||n.status==="waiting")
+  svg.classed("compact", COMPACT);
+  all.filter(n => ROLE[n.role]?.station).each(function(n){
+    const g = d3.select(this), r = ROLE[n.role].r, cl = n._stack;
+    const seg = cl ? cl.seg : null;
+    const tot = cl ? cl.count : 0;
+    g.select(".stn-num").text(tot ? (tot > 999 ? "999+" : tot) : "");
+    g.select(".dot").style("display", tot ? "none" : null);
+    g.classed("has-stack", !!tot);
+    const parts = seg ? [["q", seg.queued, "#aeaeb2"], ["d", seg.done, "#34c759"], ["x", seg.filtered || 0, "#d1d1d6"], ["f", seg.failed, "#ff3b30"]].filter(x => x[1] > 0) : [];
+    const sum = Math.max(1, parts.reduce((a, x) => a + x[1], 0));
+    const bw = 2 * r - 8; let x0 = -r + 4;
+    const bars = parts.map(([k, v, c]) => { const w = bw * v / sum; const o = {k, c, x:x0, w}; x0 += w; return o; });
+    const sel = g.select(".stn-bar").selectAll("rect").data(bars, d => d.k);
+    sel.exit().remove();
+    sel.enter().append("rect").attr("height", 2.6).attr("rx", 1.3).attr("y", r - 6.5)
+      .merge(sel).attr("x", d => d.x).attr("width", d => Math.max(1.5, d.w - 0.8)).attr("fill", d => d.c);
+  });
+  all.attr("transform",n=>{
+    if(!n._grid) return `translate(${n.x},${n.y})`;
+    n._k = n._k == null ? LEAF_K : n._k + (LEAF_K - n._k) * 0.3;   // 缩放平滑过渡
+    if(Math.abs(n._k - LEAF_K) < 0.005) n._k = LEAF_K;
+    return n._k === 1 ? `translate(${n.x},${n.y})` : `translate(${n.x},${n.y}) scale(${n._k.toFixed(3)})`;
+  })
+    .classed("grid-leaf", n=>!!n._grid)
+    .classed("busy",n=>n.status==="working"||n.status==="thinking")
+    .classed("is-wait",n=>!n.isCluster && (n.status==="waiting" || !!n.slotWait))
     .classed("sel",n=>n.id===selected)
     .classed("in-sub",n=>subIds.has(n.id))
     .classed("hi", n=>!!hi && hi.hiNodes.has(n.id) && n.id!==selected)
@@ -2435,13 +2978,33 @@ function draw(){
 
   all.each(function(n){
     const g=d3.select(this);
+    if(n.isCluster){
+      const seg = n.seg || {queued:0, done:n.count||0, failed:0};
+      const tot = Math.max(1, seg.queued + seg.done + (seg.filtered || 0) + seg.failed);
+      const parts = [["queued", seg.queued, "#aeaeb2"], ["done", seg.done, "#34c759"], ["filtered", seg.filtered || 0, "#d1d1d6"], ["failed", seg.failed, "#ff3b30"]].filter(x => x[1] > 0);
+      const arc = d3.arc().innerRadius(16.4).outerRadius(18.6).cornerRadius(1.1);
+      let a0 = 0;
+      const gap = parts.length > 1 ? 0.06 : 0;
+      const arcs = parts.map(([k, v, c]) => { const a1 = a0 + (v / tot) * Math.PI * 2; const r = {k, c, s:a0 + gap/2, e:a1 - gap/2}; a0 = a1; return r; });
+      const sel = g.select(".cl-ring").selectAll("path").data(arcs, d => d.k);
+      sel.exit().remove();
+      sel.enter().append("path").merge(sel).attr("fill", d => d.c).attr("d", d => arc({startAngle:d.s, endAngle:Math.max(d.s + 0.001, d.e)}));
+      g.select(".cl-face").attr("stroke", seg.done ? "#bfe8c9" : "#d8d8dd");
+      g.select(".cl-num").text(n.count);
+      g.select(".cl-role").text(n.roleZh || "节点");
+      g.select(".cl-sub").text(n.label);
+      return;
+    }
     if(n.role==="blackboard"){
-      const c=S.counts;
-      g.select(".bb-v-ev").text(c.evidence).style("fill", c.evidence>0 ? "var(--green)" : "var(--fg)");
-      g.select(".bb-v-dr").text(c.drafts);
-      g.select(".bb-v-fl").text(c.filtered);
-      g.select(".bb-v-un").text(c.uncertain).style("fill", c.uncertain>0 ? "var(--amber)" : "var(--fg)");
-      g.select(".bb-v-pe").text(c.persons);
+      const L = S.boardLog, last = L[L.length - 1];
+      g.select(".bb-tag").text(`${L.length} 条写入`);
+      if(last){
+        const by = node(last.by) ? shortName(node(last.by)) : (last.by || "");
+        const txt = plainText(last.text || "");
+        g.select(".bb-by").text(`${by} · ${fmtT(last.t)}`);
+        fitSvgText(g.select(".bb-txt").node(), txt, 210);
+      }
+      g.classed("bb-fresh", !!last && (playing || live) && (S.t - last.t) < 1.5);
       return;
     }
     const col=ST_COLOR(n.status);
@@ -2453,13 +3016,24 @@ function draw(){
     g.select(".ring").attr("stroke",col);
     g.select(".halo").attr("fill",col);
     g.select(".nm").text(shortName(n)).attr("opacity",n.status==="filtered"?.5:1);
-    const small=["analyst","auditor_case","eco_auditor_case","eco_analyst"].includes(n.role);
-    g.select(".st").text(n.role==="user" ? (Object.values(S.questions).some(q=>!q.answered)?"待回答":"") : small && !["working","thinking","waiting"].includes(n.status) ? (n.status==="done"?"✓":"") : (ST[n.status]||""));
+    const small=["analyst","auditor_case","eco_auditor_case","eco_analyst","verifier"].includes(n.role);
+    g.select(".st").text(n.role==="user" ? (Object.values(S.questions).some(q=>!q.answered)?"待回答":"") : small && !["working","thinking","waiting"].includes(n.status) ? (n.status==="done"?"✓":"") : waitLabel(n));
     const fresh = tView - n.lastSayT < 4 && n.lastSay && (!small || n.id===selected);
-    g.select(".say").text(fresh ? (n.lastSay.length>16? n.lastSay.slice(0,16)+"…" : n.lastSay) : "").attr("opacity", fresh?1:0);
+    const sayDisp = fresh ? plainText(n.lastSay) : "";
+    g.select(".say").text(fresh ? (sayDisp.length>16? sayDisp.slice(0,16)+"…" : sayDisp) : "").attr("opacity", fresh?1:0);
   });
 }
 
+// 按像素宽度截断 SVG 文本（中英文混排时按字数截断不可靠）
+function fitSvgText(el, txt, maxW){
+  if(!el) return;
+  if(el.__full === txt) return;
+  el.__full = txt; el.textContent = txt;
+  if(el.getComputedTextLength() <= maxW) return;
+  let lo = 0, hi = txt.length;
+  while(lo < hi){ const mid = (lo + hi + 1) >> 1; el.textContent = txt.slice(0, mid) + "…"; if(el.getComputedTextLength() <= maxW) lo = mid; else hi = mid - 1; }
+  el.textContent = txt.slice(0, lo) + "…";
+}
 function pulse(a,b,color,kind){
   const A=node(a), B=node(b); if(!A||!B||A.x===undefined||B.x===undefined) return;
   const line=gFlash.append("line").attr("class","flash").attr("stroke",color).attr("opacity",kind==="board"?.35:.8)
@@ -2485,18 +3059,16 @@ document.getElementById("btnReset").onclick=()=>{
 function jumpToNode(id){
   if(!node(id)) return;
   selected = id; draggingLink = null;
-  tab = (node(id).role === "blackboard") ? "board" : "node";
+  if(node(id).role === "blackboard"){ activeCluster = null; openConv("blackboard"); draw(); return; }
+  tab = "node";
   renderPanel(true); draw();
 }
 
 /* ---------------- 最右侧停靠实时报告栏（无弹窗，展开时左图等比缩小） ---------------- */
-document.getElementById("btnReport").onclick=()=>{ toggleDock(); };
-document.getElementById("tabReportDock").onclick=()=>{ toggleDock(); };
 document.addEventListener("keydown", e=>{
   if(e.key !== "Escape") return;
   if(runPicker.classList.contains("open")){ e.preventDefault(); closeRunPicker(true); return; }
   if(netPop.classList.contains("on")){ netPop.classList.remove("on"); btnNet.classList.remove("on"); return; }
-  if(dockOpen) toggleDock(false);
 });
 
 // 支持拖动左边缘实时调宽报告栏，左侧节点图自动同步缩小
@@ -2530,14 +3102,14 @@ document.addEventListener("keydown", e=>{
   handle.addEventListener("pointercancel", end);
 })();
 
+// 实时报告不再是独立侧栏：它和引用关系图同属“引用与报告”视图，在画布内并排显示（左图右报告）
 function toggleDock(force){
   dockOpen = (typeof force === "boolean") ? force : !dockOpen;
-  const appEl = document.getElementById("app");
+  const stage = document.getElementById("stage");
   const dockEl = document.getElementById("reportDock");
-  appEl.classList.toggle("dock-open", dockOpen);
+  if(dockEl.parentElement !== stage) stage.appendChild(dockEl);
+  stage.classList.toggle("with-report", dockOpen);
   dockEl.setAttribute("aria-hidden", dockOpen ? "false" : "true");
-  document.getElementById("btnReport").classList.toggle("on", dockOpen);
-  document.getElementById("tabReportDock").classList.toggle("on", dockOpen);
   if(dockOpen){ lastRepDockSig=""; renderReportDock(true); }
   // 等网格列宽切换后立即按新宽度重新铺满左侧节点图，避免踢飞出左框
   requestAnimationFrame(()=>resize(true));
@@ -2584,15 +3156,15 @@ function reportControlsHTML(){
         ? `<span class="rep-status"><i class="rep-pulse stop"></i>运行出错停止</span>`
         : `<span class="rep-status"><i class="rep-pulse"></i>实时报告 · ${fmtT(S.t||0)}</span>`;
   const modeSeg = ready
-    ? `<div class="seg"><button class="${mode==='live'?'on':''}" onclick="setReportMode('live')">实时成长</button><button class="${mode==='final'?'on':''}" onclick="setReportMode('final')">最终原稿</button></div>`
+    ? `<div class="seg"><button class="${mode==='live'?'on':''}" onclick="setReportMode('live')">实时进展</button><button class="${mode==='final'?'on':''}" onclick="setReportMode('final')">完整报告</button></div>`
     : "";
   const extLink = ready ? `<a class="rep-btn" href="../runs/${encodeURIComponent(RUN)}/report.html" target="_blank">新窗口 ↗</a>` : "";
-  return `${statusHTML}<div class="rep-actions">${modeSeg}${extLink}<button class="rep-btn" onclick="toggleDock(false)" title="收起右侧报告栏">收起 ›</button></div>`;
+  return `${statusHTML}<div class="rep-actions">${modeSeg}${extLink}</div>`;
 }
-/* ---------------- 施引论文作者 credit ----------------
+/* ---------------- 引用论文作者信息 ----------------
  * 新运行的 evidence 带 authors_detail（每位作者：name、role 序位、h、cites、affiliation、titles[{title,year,source}]、verdict）；
  * 旧运行只有 authors 与 prestige，这里拼成同一结构。头衔属于作者团队成员，不等于本人评价。 */
-const AU_VERDICT = {confirmed:"官方名单核实", likely:"官方名单，大概率同一人", web:"网页搜索/正文核实，未经静态名单覆盖"};
+const AU_VERDICT = {confirmed:"官方名单核实", likely:"官方名单，大概率同一人", web:"网页搜索/主页核实，不在内置名单内"};
 const auNorm = s => String(s||"").toLowerCase().replace(/[^a-z0-9一-鿿\s]/g," ").replace(/\s+/g," ").trim();
 const auRole = (i, k) => k === 1 ? "唯一作者" : i === 0 ? "第一作者" : i === k - 1 ? "末位作者" : `第 ${i + 1} 作者`;
 const fmtInt = v => (v == null || v === "" || !Number.isFinite(+v)) ? "" : Number(v).toLocaleString("en-US");
@@ -2699,11 +3271,11 @@ function authorsPanelHTML(e){
   const hasNums = det.some(a => fmtInt(a.h) || fmtInt(a.cites));
   return `<div class="au-head"><div class="k">作者 · ${det.length} 位</div>${stars.length ? `<span class="pill gold">核实头衔 ${stars.length} 位</span>` : ""}</div>
     <div class="au-list">${body}</div>
-    <div class="au-note">${stars.length ? "头衔属于作者团队成员，不等于本人评价：表示这位学者参与的论文以上述方式使用了代表作。" : "这篇施引论文的作者中没有核实到头衔的学者。"}${hasNums ? " h 指数与被引取自 Semantic Scholar / OpenAlex 作者档案，档案可能合并了同名者。" : ""}</div>`;
+    <div class="au-note">${stars.length ? "头衔属于作者团队成员，不等于本人评价：表示这位学者参与的论文以上述方式使用了代表作。" : "这篇引用论文的作者中没有核实到头衔的学者。"}${hasNums ? " h 指数与被引取自 Semantic Scholar / OpenAlex 作者档案，档案可能合并了同名者。" : ""}</div>`;
 }
 function reportEvCardHTML(e, isNewest){
   const link = safeUrl(e.url) || (e.arxiv ? `https://arxiv.org/abs/${encodeURIComponent(e.arxiv)}` : "");
-  const audit = (e.audit||[]).map(h=>`第${h.round}轮 ${esc(h.verdict)}`).join(" → ");
+  const audit = (e.audit||[]).map(h=>`第${h.round}轮 ${esc(plainVerdict(h.verdict))}`).join(" → ");
   const det = authorsDetail(e);
   const stars = det.filter(a => a.star);
   const authorsHTML = formatAuthorsHTML(e, {compactStar: stars.length > 0});
@@ -2712,11 +3284,11 @@ function reportEvCardHTML(e, isNewest){
     const meta = [a.role, auNumsTxt(a), AU_VERDICT[a.verdict]].filter(Boolean).join(" · ");
     return `<div class="rep-star-row"><span class="au-star">${esc(a.name)}</span>${a.titles.map(t => titlePillHTML(t, true)).join("")}${meta ? `<span class="rep-star-meta">${esc(meta)}</span>` : ""}</div>`;
   }).join("")}<div class="au-note" style="margin-top:4px">头衔属于作者团队成员，不等于本人评价。</div></div>` : "";
-  const analystHTML = e.analyst ? `<a href="#" onclick="jumpToNode('${esc(e.analyst)}');return false;">${esc(e.analyst)}</a>` : "—";
+  const analystHTML = e.analyst ? `<a href="#" onclick="jumpToNode('${esc(e.analyst)}');return false;">${esc(plainNodeLabel(node(e.analyst)||{id:e.analyst,role:"analyst"}))}</a>` : "—";
   return `<div class="rep-ev-card ${isNewest?"newest":""}">
     <div class="rep-ev-top">
       <b>${esc(e.eid)}</b>
-      <span class="pill" style="color:var(--blue);border-color:#c6dffb">${esc(e.label_zh)}</span>
+      <span class="pill" style="color:var(--blue);border-color:#c6dffb">${esc(plainLabelZh(e))}</span>
       <span class="pill">${esc(e.non_independent||"独立引用")}</span>
       ${stars.length ? `<span class="pill gold">含核实头衔作者${stars.length > 1 ? " · " + stars.length : ""}</span>` : ""}
     </div>
@@ -2725,8 +3297,8 @@ function reportEvCardHTML(e, isNewest){
     ${starsHTML}
     <div class="rep-ev-text">${esc(e.text_zh || e.rationale || "")}</div>
     ${e.quote ? `<blockquote class="rep-quote">${esc(e.quote)}</blockquote>` : ""}
-    <div class="rep-ev-foot">位置：${esc(e.section||"—")}，段落 #${esc(e.para??"—")}｜全文 ${esc(e.n_occurrences??"—")} 处｜${esc(e.version||"—")}${link?`｜<a href="${esc(link)}" target="_blank" rel="noopener">来源</a>`:""}</div>
-    <div class="rep-ev-foot">红队审计：${audit||"—"}｜分析员：${analystHTML}</div>
+    <div class="rep-ev-foot">位置：${esc(e.section||"—")}，段落 #${esc(e.para??"—")}｜全文 ${esc(e.n_occurrences??"—")} 处｜${esc(plainText(e.version||"—"))}${link?`｜<a href="${esc(link)}" target="_blank" rel="noopener">来源</a>`:""}</div>
+    <div class="rep-ev-foot">独立复核：${audit||"—"}｜精读分析：${analystHTML}</div>
   </div>`;
 }
 function computeStageIdx(){
@@ -2741,7 +3313,7 @@ function computeStageIdx(){
 function livePulseHTML(){
   const m = S.meta;
   const stageIdx = computeStageIdx();
-  const labels = ["定位学者","选代表作","施引分诊","深读审计","撰写终稿"];
+  const labels = ["确认学者","选代表作","快速初筛","精读复核","生成报告"];
   const stepsHTML = labels.map((lb,i)=>{
     const cls = i < stageIdx ? "done" : i === stageIdx && !m.runEnded ? "cur" : "";
     return `<div class="rep-step ${cls}">${i < stageIdx ? "✓ " : ""}${lb}</div>`;
@@ -2754,14 +3326,14 @@ function livePulseHTML(){
   const activeHTML = activeNodes.length
     ? `<div class="rep-active-list">${activeNodes.map(n=>{
         const title = n.info?.paper ? `${shortName(n)} · ${n.info.paper.slice(0,26)}` : shortName(n);
-        const act = n.activity || ST[n.status] || "";
+        const act = plainText(n.activity) || ST[n.status] || "";
         return `<div class="rep-active-row">
           <i class="adot ${n.status==="waiting"?"wait":""}"></i>
           <span class="aname" onclick="jumpToNode('${esc(n.id)}')">${esc(title)}</span>
           <span class="aact">${esc(act)}</span>
         </div>`;
       }).join("")}</div>`
-    : (!m.runEnded ? `<div class="empty" style="padding:2px 0 6px;font-size:11.5px">等待智能体下一步事件…</div>` : "");
+    : (!m.runEnded ? `<div class="empty" style="padding:2px 0 6px;font-size:11.5px">等待下一步…</div>` : "");
 
   const feeds = S.liveFeed.slice(-5).reverse();
   const feedHTML = feeds.length
@@ -2769,7 +3341,7 @@ function livePulseHTML(){
         const nObj = node(f.who);
         const w = nObj ? shortName(nObj) : f.who;
         const cls = f.kind==="evidence" ? "ev" : (f.kind==="challenge"||f.kind==="escalate") ? "chg" : "";
-        return `<div class="rep-feed-row ${cls}"><span class="ft">${fmtT(f.t)}</span><span class="fw">${esc(w)}</span><span class="fx">${esc(f.text)}</span></div>`;
+        return `<div class="rep-feed-row ${cls}"><span class="ft">${fmtT(f.t)}</span><span class="fw">${esc(w)}</span><span class="fx">${esc(plainText(f.text))}</span></div>`;
       }).join("")}</div>`
     : "";
 
@@ -2777,7 +3349,7 @@ function livePulseHTML(){
   return `<div class="rep-live-box">
     <div class="rep-live-top">
       <b>${m.reportReady ? "全流程已完成" : m.stopped ? "已手动停止" : "实时监控中"}</b>
-      <span>活跃 ${busyCnt} 智能体 · ${S.calls} 次调用 · ${fmtT(S.t||0)}</span>
+      <span>活跃 ${busyCnt} 个 Agent · ${S.calls} 次调用 · ${fmtT(S.t||0)}</span>
     </div>
     <div class="rep-steps">${stepsHTML}</div>
     ${activeHTML}
@@ -2787,22 +3359,22 @@ function livePulseHTML(){
 function buildLiveReportHTML(){
   const m = S.meta;
   const c = S.counts;
-  const title = m.teacherName || "调研对象定位中…";
-  const ledeParts = [m.personNote || m.personSay || m.affiliation, m.instruction ? `指令：${m.instruction}` : ""].filter(Boolean);
+  const title = m.teacherName || "正在确认调研学者…";
+  const ledeParts = [plainText(m.personNote || m.personSay || m.affiliation), m.instruction ? `指令：${m.instruction}` : ""].filter(Boolean);
   const papers = [...m.papers.values()];
   const cmd = node("commander");
   const issuedAnalysts = new Set(S.evidence.map(e => e.analyst).filter(Boolean));
   const stageDesc = m.reportReady
-    ? `本次调研已完成，共核查 ${papers.length} 篇代表作、深读草稿 ${c.drafts} 篇、经红队审计签发正式正向证据 ${S.evidence.length} 条（存疑 ${c.uncertain} 条、过滤 ${c.filtered} 条）。点击上方「最终原稿」可查看 Reporter 落盘的完整 report.html。`
+    ? `本次调研已完成，共核查 ${papers.length} 篇代表作、精读 ${c.drafts} 篇引用论文、经独立复核收录 ${S.evidence.length} 条有效引用（有分歧 ${c.uncertain} 篇、未收录 ${c.filtered} 篇）。点击上方「完整报告」可查看最终生成的报告全文。`
     : m.stopped
-      ? `调研由用户中止，截至停止时已签发证据 ${S.evidence.length} 条。`
-      : `调研进行中（当前阶段：${esc(cmd?.activity || ST[cmd?.status] || "准备中")}）。已选代表作 ${papers.length} 篇，累计深读草稿 ${c.drafts} 篇，已签发正向证据 ${S.evidence.length} 条，调用 ${S.calls} 次。`;
+      ? `调研由用户中止，截至停止时已收录有效引用 ${S.evidence.length} 条。`
+      : `调研进行中（当前阶段：${esc(plainText(cmd?.activity) || ST[cmd?.status] || "准备中")}）。已选代表作 ${papers.length} 篇，累计精读 ${c.drafts} 篇，已收录有效引用 ${S.evidence.length} 条，模型调用 ${S.calls} 次。`;
 
   const papersHTML = papers.length ? papers.map(p=>{
     const evs = S.evidence.filter(e => e.target === p.short || (!e.target && papers.length === 1));
     const latestEid = S.evidence.length ? S.evidence[S.evidence.length - 1].eid : null;
-    const stats = [p.sources, p.citations, p.prescreen, p.triage].filter(Boolean);
-    // 汇总归属于该代表作、尚未签发证据的分析员/红队实时进展
+    const stats = [p.sources, p.citations, p.prescreen, p.triage].filter(Boolean).map(plainText);
+    // 汇总归属于该代表作、尚未收录的分析员/复核实时进展
     const relatedAnalysts = [...S.nodes.values()].filter(n=>{
       if(n.role!=="analyst") return false;
       const pn = n.parent && node(n.parent);
@@ -2818,7 +3390,7 @@ function buildLiveReportHTML(){
       if(a.status==="filtered" && (!aud || aud.status==="done")){ filteredCnt++; continue; }
       const auditing = aud && ["working","thinking","waiting"].includes(aud.status);
       const dotCol = auditing ? "var(--amber)" : ["working","thinking","waiting"].includes(a.status) ? "var(--blue)" : "var(--gray)";
-      const statTxt = auditing ? `红队：${aud.activity||ST[aud.status]}` : (a.activity || ST[a.status] || "");
+      const statTxt = auditing ? `复核：${plainText(aud.activity)||ST[aud.status]}` : (plainText(a.activity) || ST[a.status] || "");
       inFlight.push({id: auditing ? aud.id : a.id, paper: a.info?.paper || a.label || a.id, dotCol, statTxt});
     }
     const workHTML = inFlight.length
@@ -2827,56 +3399,56 @@ function buildLiveReportHTML(){
             <i class="wdot" style="background:${w.dotCol}"></i>
             <span class="wtitle">${esc(w.paper)}</span>
             <span class="wstat">${esc(w.statTxt)}</span>
-          </div>`).join("")}${inFlight.length>8?`<div class="empty" style="padding:2px 0;font-size:11px">另有 ${inFlight.length-8} 篇深读/审计中…</div>`:""}</div>`
+          </div>`).join("")}${inFlight.length>8?`<div class="empty" style="padding:2px 0;font-size:11px">另有 ${inFlight.length-8} 篇精读/复核中…</div>`:""}</div>`
       : "";
-    const filtNote = filteredCnt ? `<div class="rep-ev-foot" style="margin-top:4px">已排除非正向/背景/仅基线引用：${filteredCnt} 篇</div>` : "";
+    const filtNote = filteredCnt ? `<div class="rep-ev-foot" style="margin-top:4px">精读后未收录（背景提及、指出局限或信息不足等）：${filteredCnt} 篇</div>` : "";
     return `<div class="rep-paper">
       <div class="rep-h3">${esc(p.short)}${p.title && p.title!==p.short ? "：" + esc(p.title) : ""}</div>
-      ${stats.length ? `<div class="rep-paper-meta">${stats.map(x=>esc(x)).join("<br>")}</div>` : `<div class="rep-paper-meta">正在拉取施引论文并准备分诊…</div>`}
+      ${stats.length ? `<div class="rep-paper-meta">${stats.map(x=>esc(x)).join("<br>")}</div>` : `<div class="rep-paper-meta">正在获取引用论文并准备初筛…</div>`}
       ${workHTML}
-      ${evs.length ? evs.map(e => reportEvCardHTML(e, !m.runEnded && e.eid === latestEid)).join("") : (!inFlight.length ? `<div class="empty" style="padding:6px 0">${m.runEnded ? "本篇在核查范围内未签发正向证据。" : "等待分析员深读与红队审计签发证据…"}</div>` : "")}
+      ${evs.length ? evs.map(e => reportEvCardHTML(e, !m.runEnded && e.eid === latestEid)).join("") : (!inFlight.length ? `<div class="empty" style="padding:6px 0">${m.runEnded ? "本篇在核查范围内暂无收录的有效引用。" : "等待分析员精读与独立复核确认…"}</div>` : "")}
       ${filtNote}
     </div>`;
-  }).join("") : `<div class="empty" style="padding:8px 0">尚未选定代表作，等待 Commander 完成学者消歧与筛选…</div>`;
+  }).join("") : `<div class="empty" style="padding:8px 0">尚未选定代表作，正在确认学者身份并筛选代表作…</div>`;
 
-  const decRows = S.decisions.filter(d=>d.agent==="commander" || /降级|驳回|确认|名额|停止/.test(d.action||""));
+  const decRows = S.decisions.filter(d=>d.agent==="commander" || /降级|下调|驳回|未通过|确认|名额|停止|分歧/.test(d.action||""));
   const decHTML = decRows.length
-    ? `<ul class="rep-list">${decRows.map(d=>`<li><b>${esc(d.action)}</b>（${fmtT(d.t)}）：${esc(d.why||"")}</li>`).join("")}</ul>`
-    : `<div class="empty" style="padding:4px 0">暂无关键决策记录</div>`;
+    ? `<ul class="rep-list">${decRows.map(d=>`<li><b>${esc(plainText(d.action))}</b>（${fmtT(d.t)}）：${esc(plainText(d.why||""))}</li>`).join("")}</ul>`
+    : `<div class="empty" style="padding:4px 0">暂无关键调整记录</div>`;
 
   const qList = Object.values(S.questions);
   const humanHTML = qList.length
-    ? `<ul class="rep-list">${qList.map(q=>`<li>${esc(q.text)} → <b>${q.answered ? esc(q.answered.answer) : "等待回答…"}</b>${q.answered?.how ? `（${esc(q.answered.how)}）` : ""}</li>`).join("")}</ul>`
-    : `<div class="empty" style="padding:4px 0">本次无人工干预</div>`;
+    ? `<ul class="rep-list">${qList.map(q=>`<li>${esc(plainText(q.text))} → <b>${q.answered ? esc(q.answered.answer) : "等待回答…"}</b>${q.answered?.how ? `（${esc(q.answered.how)}）` : ""}</li>`).join("")}</ul>`
+    : `<div class="empty" style="padding:4px 0">本次无人工确认</div>`;
 
   return `<div class="rep-doc">
-    <div class="rep-kicker"><span>引用影响力调研报告 · ${m.reportReady ? "时间轴实时重建视图" : "实时成长草稿"}</span><span>${fmtT(S.t||0)}</span></div>
+    <div class="rep-kicker"><span>学者引用调研报告 · ${m.reportReady ? "过程回顾视图" : "实时进展"}</span><span>${fmtT(S.t||0)}</span></div>
     <h1 class="rep-title">${esc(title)}</h1>
-    <p class="rep-lede">${esc(ledeParts.join(" ｜ ") || "等待指令与学者消歧…")}</p>
+    <p class="rep-lede">${esc(ledeParts.join(" ｜ ") || "等待输入学者并确认身份…")}</p>
     <div class="rep-meta-grid">
       <div><b>${papers.length}</b><span>代表作</span></div>
-      <div><b>${c.drafts}</b><span>深读草稿</span></div>
-      <div><b style="color:${S.evidence.length?"var(--green)":"var(--fg)"}">${S.evidence.length}</b><span>签发证据</span></div>
-      <div><b style="color:${c.uncertain?"var(--amber)":"var(--fg)"}">${c.uncertain}</b><span>存疑</span></div>
-      <div><b>$${(S.cost||0).toFixed(3)}</b><span>模型花费</span></div>
+      <div><b>${c.drafts}</b><span>已精读</span></div>
+      <div><b style="color:${S.evidence.length?"var(--green)":"var(--fg)"}">${S.evidence.length}</b><span>有效引用</span></div>
+      <div><b style="color:${c.uncertain?"var(--amber)":"var(--fg)"}">${c.uncertain}</b><span>有分歧</span></div>
+      <div><b>$${(S.cost||0).toFixed(3)}</b><span>估算费用</span></div>
     </div>
     ${livePulseHTML()}
     <div class="rep-h2">实时进展摘要</div>
     <div class="rep-summary-box">${stageDesc}</div>
-    <div class="rep-h2">学者定位与筛选范围</div>
+    <div class="rep-h2">学者身份与筛选范围</div>
     <ul class="rep-list">
       ${m.timeWindow ? `<li>时间区间：${esc(m.timeWindow)}</li>` : ""}
-      ${m.personNote || m.personSay ? `<li>学者锁定：${esc(m.personNote || m.personSay)}</li>` : "<li>学者锁定：进行中…</li>"}
-      ${m.worksNote ? `<li>发表检索：${esc(m.worksNote)}</li>` : ""}
-      ${m.selectionSay ? `<li>代表作选定：${esc(m.selectionSay)}</li>` : ""}
-      ${m.listsNote ? `<li>${esc(m.listsNote)}</li>` : ""}
-      ${m.searchNote ? `<li>${esc(m.searchNote)}</li>` : ""}
+      ${m.personNote || m.personSay ? `<li>确认学者：${esc(plainText(m.personNote || m.personSay))}</li>` : "<li>确认学者：进行中…</li>"}
+      ${m.worksNote ? `<li>发表检索：${esc(plainText(m.worksNote))}</li>` : ""}
+      ${m.selectionSay ? `<li>代表作选定：${esc(plainText(m.selectionSay))}</li>` : ""}
+      ${m.listsNote ? `<li>${esc(plainText(m.listsNote))}</li>` : ""}
+      ${m.searchNote ? `<li>${esc(plainText(m.searchNote))}</li>` : ""}
     </ul>
-    <div class="rep-h2">各代表作与已签发证据</div>
+    <div class="rep-h2">各代表作与有效引用</div>
     ${papersHTML}
     <div class="rep-h2">关键决策记录</div>
     ${decHTML}
-    <div class="rep-h2">人工干预记录</div>
+    <div class="rep-h2">人工确认记录</div>
     ${humanHTML}
   </div>`;
 }
@@ -2910,15 +3482,30 @@ function renderReportDock(force){
 }
 
 /* ---------------- panel ---------------- */
+// 右侧标签分两层：对话 / 引用清单 / 看板 是整次运行的视图；“节点”是图上选中对象的详情，
+// 只在打开了节点或成员清单时出现，标签上直接写对象名（分隔线隔开）
+function syncNodeTab(){
+  const nb = document.querySelector('.tab[data-tab="node"]');
+  if(!nb) return;
+  const cl = activeCluster && clusterCache.get(activeCluster);
+  const nd = !cl && activeConv && node(activeConv);
+  const name = cl ? `${plainNodeLabel(node(cl.parent)) || ""} · ${cl.roleZh} 清单` : (nd ? plainNodeLabel(nd) : "");
+  nb.style.display = name ? "" : "none";
+  const txt = name.length > 22 ? name.slice(0, 21) + "…" : name;
+  if(nb.textContent !== txt) nb.textContent = txt;
+  nb.title = name;
+  if(!name && tab === "node") tab = "chat";
+}
 function renderPanel(force){
+  syncNodeTab();
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   renderReportDock(force);
   const p=document.getElementById("pane");
-  if(!force && p.matches(":hover") && tab!=="board") return;
+  if(!force && p.matches(":hover") && !(tab==="node" && activeConv==="blackboard")) return;
   if(tab==="chat"){ renderChat(); return; }
   document.getElementById("composer").style.display="none";
   if(tab==="evidence") p.innerHTML=evidenceHTML();
-  else if(tab==="board") p.innerHTML=boardHTML();
+  else if(tab==="board"){ tab="chat"; renderChat(); return; }
   else {
     // 节点对话：保留滚动位置（在底部时跟随新消息）与已展开的折叠块
     const key = (activeConv||"") + "|" + (convThread[activeConv]||"all");
@@ -2931,14 +3518,14 @@ function renderPanel(force){
 }
 function evidenceHTML(){
   if(evSel){ const e=S.evidence.find(x=>x.eid===evSel) || EVENTS.filter(x=>x.type==="evidence").map(x=>x.data).find(x=>x.eid===evSel); if(e) return evDetail(e); }
-  if(!S.evidence.length) return `<div class="empty">尚未签发证据。正向结论需通过红队审计后才会出现在这里。</div>`;
+  if(!S.evidence.length) return `<div class="empty">暂无有效引用</div>`;
   return S.evidence.map(e=>{
     const det = authorsDetail(e);
     const stars = det.filter(a => a.star);
     const authorsHTML = formatAuthorsHTML(e, {linkTitles: false, showH: true});
     const meta = [e.section, e.year].filter(Boolean).join(" · ");
     return `<div class="item ev" data-eid="${esc(e.eid)}">
-    <div><b>${esc(e.eid)}</b>　<span class="pill">${esc(e.label_zh)}</span> ${stars.length?`<span class="pill gold">含核实头衔作者${stars.length>1?" · "+stars.length:""}</span>`:""} ${e.non_independent?'<span class="pill">非独立</span>':''}</div>
+    <div><b>${esc(e.eid)}</b>　<span class="pill">${esc(plainLabelZh(e))}</span> ${stars.length?`<span class="pill gold">含核实头衔作者${stars.length>1?" · "+stars.length:""}</span>`:""} ${e.non_independent?'<span class="pill">非独立引用</span>':''}</div>
     <div class="t">${esc(e.title)}</div>
     ${authorsHTML?`<div class="ev-au">${authorsHTML}</div>`:""}
     ${stars.length?`<div class="au-note" style="margin-top:3px">头衔属于作者团队成员，不等于本人评价</div>`:""}
@@ -2956,55 +3543,39 @@ function evDetail(e){
   const link = safeUrl(e.url) || (e.arxiv ? `https://arxiv.org/abs/${encodeURIComponent(e.arxiv)}` : "");
   const yv = [e.year, e.venue].filter(Boolean).join("，");
   const authorsPanel = authorsPanelHTML(e);
-  const analystHTML = e.analyst ? `<a href="#" onclick="jumpToNode('${esc(e.analyst)}');return false;">${esc(e.analyst)}</a>` : "—";
-  return `<button class="back" onclick="evSel=null;renderPanel(true)">‹ 全部证据</button>
-  <h3>${esc(e.eid)} · ${esc(e.label_zh)}</h3><div style="margin-top:4px">${esc(e.title)}${yv ? `（${esc(yv)}）` : ""}</div>
-  <div class="k">原文（高亮为短引）</div><div class="quote">${highlight(e.paragraph,e.quote)}</div>
+  const analystHTML = e.analyst ? `<a href="#" onclick="jumpToNode('${esc(e.analyst)}');return false;">${esc(plainNodeLabel(node(e.analyst)||{id:e.analyst,role:"analyst"}))}</a>` : "—";
+  return `<button class="back" onclick="evSel=null;renderPanel(true)">‹ 返回引用清单</button>
+  <h3>${esc(e.eid)} · ${esc(plainLabelZh(e))}</h3><div style="margin-top:4px">${esc(e.title)}${yv ? `（${esc(yv)}）` : ""}</div>
+  <div class="k">原文段落（高亮为摘录）</div><div class="quote">${highlight(e.paragraph,e.quote)}</div>
   <div class="row"><span>位置</span><span>${esc(e.section||"—")} · 段落 #${esc(e.para??"—")}</span></div>
   <div class="row"><span>全文引用处</span><span>${esc(e.n_occurrences??"—")} 处</span></div>
-  <div class="row"><span>所读版本</span><span>${esc(e.version||"—")}</span></div>
+  <div class="row"><span>所读版本</span><span>${esc(plainText(e.version||"—"))}</span></div>
   <div class="row"><span>来源</span><span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">打开 ↗</a>` : "—"}</span></div>
   <div class="row"><span>独立性</span><span>${esc(e.non_independent||"独立引用")}</span></div>
   ${authorsPanel}
-  <div class="k">分析员理由</div><div>${esc(e.rationale||"—")}</div>
-  <div class="k">红队审计</div>${(e.audit||[]).map(h=>`<div class="item">第 ${esc(h.round)} 轮：<b>${esc(h.verdict)}</b>　${esc(h.reason||"")}${h.deterministic?.length?`<br><span class="k">逐字核对：${esc(h.deterministic.join("；"))}</span>`:""}</div>`).join("")||'<div class="empty" style="padding:6px 0">暂无</div>'}
-  <div class="k">派发理由</div><div>${esc(e.pick_reason||"—")}</div>
-  <div class="k">分析员</div><div>${analystHTML}</div>`;
+  <div class="k">判定理由</div><div>${esc(e.rationale||"—")}</div>
+  <div class="k">独立复核记录</div>${(e.audit||[]).map(h=>`<div class="item">第 ${esc(h.round)} 轮：<b>${esc(plainVerdict(h.verdict))}</b>　${esc(plainText(h.reason||""))}${h.deterministic?.length?`<br><span class="k">原文核对：${esc(plainText(h.deterministic.join("；")))}</span>`:""}</div>`).join("")||'<div class="empty" style="padding:6px 0">暂无</div>'}
+  <div class="k">入选精读原因</div><div>${esc(plainText(e.pick_reason||"—"))}</div>
+  <div class="k">精读分析节点</div><div>${analystHTML}</div>`;
 }
 
 function decisionTone(act){
   const s = String(act || "");
-  if(/(签发|通过|锁定|确认)/.test(s)) return "tone-green";
-  if(/(驳回|降级|拦截|拒绝|排除|过滤)/.test(s)) return "tone-red";
-  if(/(补查|核验|扩读|派发|选定|分诊|增补)/.test(s)) return "tone-blue";
-  if(/(存疑|等待|复核|争论)/.test(s)) return "tone-amber";
+  if(/(签发|收录|通过|锁定|确认)/.test(s)) return "tone-green";
+  if(/(驳回|未通过|降级|下调|拦截|拒绝|排除|过滤)/.test(s)) return "tone-red";
+  if(/(补查|核验|核查|扩读|派发|分配|选定|分诊|初筛|增补|追加)/.test(s)) return "tone-blue";
+  if(/(存疑|分歧|等待|复核|争论|保护|超时)/.test(s)) return "tone-amber";
   return "tone-gray";
 }
 function boardCategory(b){
   const k = String(b.key||"") + " " + String(b.text||"");
-  if(/(evidence|audit|draft|uncertain|filter|person|证据|审计|草稿|存疑|过滤|核验|头衔)/.test(k)) return "evidence";
+  if(/(evidence|audit|draft|uncertain|filter|person|证据|收录|审计|复核|草稿|精读|存疑|分歧|过滤|核验|核查|头衔)/.test(k)) return "evidence";
   return "ops";
 }
 function boardHTML(){
-  const c = S.counts;
-  const totalOut = (c.evidence||0) + (c.uncertain||0) + (c.filtered||0);
-  const pEv = totalOut ? (c.evidence / totalOut * 100) : 0;
-  const pUn = totalOut ? (c.uncertain / totalOut * 100) : 0;
-  const pFl = totalOut ? (c.filtered / totalOut * 100) : 0;
-
-  const decCards = S.decisions.slice().reverse().slice(0,14).map(d=>`
-    <div class="dec-card ${decisionTone(d.action)}">
-      <div class="dec-top">
-        <span class="dec-act">${esc(d.action)}</span>
-        <span class="pill click" onclick="jumpToNode('${esc(d.agent)}')">${esc(shortName(node(d.agent)||{id:d.agent,role:""}))}</span>
-        <span class="dec-ts">${fmtT(d.t)}</span>
-      </div>
-      ${d.why ? `<div class="dec-why">${esc(d.why)}</div>` : ""}
-    </div>`).join("") || `<div class="empty" style="padding:8px 0">暂无由中间证据触发的关键决策</div>`;
-
   const logs = S.boardLog.slice().reverse().filter(b=> boardFilter==="all" || boardCategory(b)===boardFilter).slice(0,36);
   const logHtml = logs.length ? `<div class="timeline">` + logs.map(b=>{
-    const cls = /(evidence|证据)/.test((b.key||"")+(b.text||"")) ? "tl-ev" : /(audit|draft|person|核验|审计)/.test((b.key||"")+(b.text||"")) ? "tl-audit" : "";
+    const cls = /(evidence|证据|收录)/.test((b.key||"")+(b.text||"")) ? "tl-ev" : /(audit|draft|person|核验|核查|审计|复核)/.test((b.key||"")+(b.text||"")) ? "tl-audit" : "";
     const nObj = node(b.by);
     const byName = nObj ? shortName(nObj) : b.by;
     return `<div class="tl-item ${cls}">
@@ -3012,43 +3583,21 @@ function boardHTML(){
         <span class="pill click" onclick="jumpToNode('${esc(b.by)}')">${esc(byName)}</span>
         <span class="tl-ts">${fmtT(b.t)}</span>
       </div>
-      <div class="tl-text">${esc(b.text)}</div>
+      <div class="tl-text">${esc(plainText(b.text))}</div>
     </div>`;
-  }).join("") + `</div>` : `<div class="empty" style="padding:8px 0">当前筛选下暂无写入记录</div>`;
+  }).join("") + `</div>` : `<div class="empty" style="padding:8px 0">当前筛选下暂无进展记录</div>`;
 
   return `
     <div class="bb-head-panel">
-      <h3>告示板</h3>
-      <span class="sub-meta">${S.boardLog.length} 条记录 · ${S.decisions.length} 次决策</span>
+      <h3>Blackboard</h3>
+      <span class="sub-meta">${S.boardLog.length} 条写入</span>
     </div>
-    <div class="bb-card-panel">
-      <div class="bb-stats">
-        <div class="bb-stat accent-ev"><b>${c.evidence}</b><span>正式证据</span></div>
-        <div class="bb-stat"><b>${c.drafts}</b><span>深读草稿</span></div>
-        <div class="bb-stat"><b>${c.persons}</b><span>人物核验</span></div>
-        <div class="bb-stat"><b>${c.filtered}</b><span>已过滤</span></div>
-        <div class="bb-stat ${c.uncertain>0?'accent-unc':''}"><b>${c.uncertain}</b><span>存疑</span></div>
-        <div class="bb-stat accent-dec"><b>${S.decisions.length}</b><span>关键决策</span></div>
-      </div>
-      <div class="bb-bar-wrap">
-        <div class="bb-bar">
-          ${totalOut ? `<i style="width:${pEv}%;background:var(--green)"></i><i style="width:${pUn}%;background:var(--amber)"></i><i style="width:${pFl}%;background:#d2d2d7"></i>` : ""}
-        </div>
-        <div class="bb-bar-legend">
-          <span><i class="dot" style="background:var(--green)"></i>证据 ${c.evidence}</span>
-          <span><i class="dot" style="background:var(--amber)"></i>存疑 ${c.uncertain}</span>
-          <span><i class="dot" style="background:#c7c7cc"></i>过滤 ${c.filtered}</span>
-        </div>
-      </div>
-    </div>
-    <div class="sec-head"><div class="k">关键决策（由中间证据触发）</div></div>
-    <div class="dec-list">${decCards}</div>
     <div class="sec-head">
-      <div class="k">黑板动态</div>
+      <div class="k">写入记录</div>
       <div class="seg">
         <button class="${boardFilter==='all'?'on':''}" onclick="boardFilter='all';renderPanel(true)">全部</button>
-        <button class="${boardFilter==='evidence'?'on':''}" onclick="boardFilter='evidence';renderPanel(true)">证据审计</button>
-        <button class="${boardFilter==='ops'?'on':''}" onclick="boardFilter='ops';renderPanel(true)">调度取数</button>
+        <button class="${boardFilter==='evidence'?'on':''}" onclick="boardFilter='evidence';renderPanel(true)">复核与收录</button>
+        <button class="${boardFilter==='ops'?'on':''}" onclick="boardFilter='ops';renderPanel(true)">检索与进度</button>
       </div>
     </div>
     ${logHtml}`;
@@ -3056,31 +3605,31 @@ function boardHTML(){
 
 function nodeHTML(){
   const n = selected && node(selected);
-  if(!n) return `<div class="empty">点击图中的任意节点，查看节点职责、运行状态、通信记录与决策轨迹。</div>`;
+  if(!n) return `<div class="empty">未选中节点</div>`;
   const kind = ROLE[n.role]?.kind || "agent";
   const kindText = KIND_LABEL[kind] || "节点";
   const kids = [...S.nodes.values()].filter(x=>x.parent===n.id && x.role!=="blackboard").length;
   const info = n.info||{};
   const argue = n.msgs.filter(m=>["challenge","rebuttal","escalate"].includes(m.kind));
-  const counterpart = m => m.from===n.id ? `→ ${m.to}` : `← ${m.from}`;
+  const counterpart = m => m.from===n.id ? `→ ${peerName(m.to)}` : `← ${peerName(m.from)}`;
   const showModel = kind==="agent" || kind==="filter" || n.calls>0;
   return `
   <div class="head-row">
-    <h3>${esc(n.label||n.id)}</h3>
+    <h3>${esc(plainNodeLabel(n))}</h3>
     <span class="kind-badge ${kind}">${kindText}</span>
   </div>
   <div class="k" style="margin-top:4px;margin-bottom:10px;line-height:1.5">${esc(nodeDesc(n))}</div>
   <div class="row"><span>状态</span><span style="color:${ST_COLOR(n.status)}">${ST[n.status]||n.status}</span></div>
-  <div class="row"><span>正在做</span><span>${esc(n.activity||"—")}</span></div>
-  <div class="row"><span>上级</span><span>${n.parent?`<a href="#" onclick="jumpToNode('${esc(n.parent)}');return false;">${esc(n.parent)}</a>`:"—"}</span></div>
-  <div class="row"><span>${kind==="agent"?"派生下级":"挂载下级"}</span><span>${kids}</span></div>
+  <div class="row"><span>正在做</span><span>${esc(plainText(n.activity||"—"))}</span></div>
+  <div class="row"><span>上级</span><span>${n.parent?`<a href="#" onclick="jumpToNode('${esc(n.parent)}');return false;">${esc(peerName(n.parent))}</a>`:"—"}</span></div>
+  <div class="row"><span>下级节点</span><span>${kids}</span></div>
   ${showModel?`<div class="row"><span>模型调用 / tokens</span><span>${n.calls} / ${n.tokens.toLocaleString()}</span></div>`:""}
-  ${info.paper?`<div class="k">${kind==="service"?"负责的代表作":"负责的施引论文"}</div><div>${esc(info.paper)}（${info.year||""}${info.venue?"，"+esc(info.venue):""}）</div>`:""}
-  ${info.pick_reason?`<div class="k">派发依据</div><div>${esc(info.pick_reason)}</div>`:""}
-  ${argue.length?`<div class="k">争论（${argue.length}）</div>`+argue.map(m=>`<div class="msg ${m.kind}"><div class="who">${fmtT(m.t)}　${MSG_ZH[m.kind]||m.kind}　${counterpart(m)}</div>${esc(m.text)}</div>`).join(""):""}
-  <div class="k">动态输出</div>${n.says.slice().reverse().slice(0,12).map(s=>`<div class="say-line"><span class="ts">${fmtT(s.t)}</span>${esc(s.text)}</div>`).join("")||'<div class="empty" style="padding:6px 0">暂无</div>'}
+  ${info.paper?`<div class="k">${kind==="service"?"负责的代表作":"正在分析的论文"}</div><div>${esc(info.paper)}（${info.year||""}${info.venue?"，"+esc(info.venue):""}）</div>`:""}
+  ${info.pick_reason?`<div class="k">入选精读原因</div><div>${esc(plainText(info.pick_reason))}</div>`:""}
+  ${argue.length?`<div class="k">复核讨论（${argue.length}）</div>`+argue.map(m=>`<div class="msg ${m.kind}"><div class="who">${fmtT(m.t)}　${MSG_ZH[m.kind]||m.kind}　${esc(counterpart(m))}</div>${esc(plainText(m.text))}</div>`).join(""):""}
+  <div class="k">工作进展</div>${n.says.slice().reverse().slice(0,12).map(s=>`<div class="say-line"><span class="ts">${fmtT(s.t)}</span>${esc(plainText(s.text))}</div>`).join("")||'<div class="empty" style="padding:6px 0">暂无</div>'}
   ${n.thoughts.length?`<div class="k">最近推理摘录</div><div class="thought">${esc(n.thoughts[n.thoughts.length-1].text)}</div>`:""}
-  <div class="k">通信记录</div>${n.msgs.slice().reverse().slice(0,20).map(m=>`<div class="msg ${m.kind}"><div class="who">${fmtT(m.t)}　${MSG_ZH[m.kind]||m.kind}　${counterpart(m)}</div>${esc(m.text)}</div>`).join("")||'<div class="empty" style="padding:6px 0">暂无</div>'}`;
+  <div class="k">通信记录</div>${n.msgs.slice().reverse().slice(0,20).map(m=>`<div class="msg ${m.kind}"><div class="who">${fmtT(m.t)}　${MSG_ZH[m.kind]||m.kind}　${esc(counterpart(m))}</div>${esc(plainText(m.text))}</div>`).join("")||'<div class="empty" style="padding:6px 0">暂无</div>'}`;
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab; if(tab!=="evidence") evSel=null; renderPanel(true);});
 
@@ -3128,7 +3677,7 @@ function peerName(id){
   if(id === "user") return "你";
   const p = node(id);
   if(!p) return id;
-  if(["analyst","auditor_case","eco_auditor_case","eco_analyst","machine","paperlead"].includes(p.role)) return shortName(p);
+  if(["analyst","auditor_case","eco_auditor_case","eco_analyst","verifier","machine","paperlead"].includes(p.role)) return shortName(p);
   return ROLE[p.role]?.name || p.label || id;
 }
 function convThreads(n){
@@ -3162,7 +3711,8 @@ function fmtArgs(a){
 function msgBubble(n, m, i){
   const me = m.from === n.id;
   const hd = `${fmtT(m.t)} · ${MSG_ZH[m.kind] || m.kind} · ${me ? "发给 " + peerName(m.to) : peerName(m.from)}`;
-  return longBubble(me ? "me" : "them", hd, m.full || m.text, `${n.id}|m${i}`, m.kind);
+  const body = (m.from === "user") ? (m.full || m.text) : plainText(m.full || m.text);
+  return longBubble(me ? "me" : "them", hd, body, `${n.id}|m${i}`, m.kind);
 }
 function txThreadHTML(n){
   const c = TX[txKey(n.id)];
@@ -3190,7 +3740,7 @@ function convBodyHTML(n, th){
   const cut = tCut();
   if(th === "model") return txThreadHTML(n);
   if(th === "log"){
-    const rows = (n.log || []).filter(x => x.t <= cut).map(x => `<div class="sysline"><b>${fmtT(x.t)} · ${esc(ST[x.status] || x.status)}</b>${x.text ? "　" + esc(x.text) : ""}</div>`);
+    const rows = (n.log || []).filter(x => x.t <= cut).map(x => `<div class="sysline"><b>${fmtT(x.t)} · ${esc(ST[x.status] || x.status)}</b>${x.text ? "　" + esc(plainText(x.text)) : ""}</div>`);
     return rows.join("") || `<div class="conv-note">暂无</div>`;
   }
   if(th.startsWith("peer:")){
@@ -3204,24 +3754,69 @@ function convBodyHTML(n, th){
   (n.says || []).forEach(x => {
     if(x.t > cut) return;
     const txt = String(x.text || "").trim();
-    // 兼容历史运行去重：同 1.5 s 内若已存在同文案的 decision_trace（如 读章节/补读上下文/身份核验），跳过重复的 自述
+    // 兼容历史运行去重：同 1.5 s 内若已存在同文案的 decision_trace（如 读章节/补读上下文/身份核验），跳过重复的进展记录
     if(txt && decs.some(d => Math.abs(d.t - x.t) <= 1.5 && String(d.why || "").trim() === txt)) return;
-    items.push({t:x.t, h:`<div class="sysline"><b>${fmtT(x.t)} · 自述</b>　${esc(x.text)}</div>`});
+    items.push({t:x.t, h:`<div class="sysline"><b>${fmtT(x.t)} · 进展</b>　${esc(plainText(x.text))}</div>`});
   });
-  decs.forEach(d => { items.push({t:d.t, h:`<div class="sysline"><b>${fmtT(d.t)} · ${esc(d.action || "决策")}</b>　${esc(d.why || "")}</div>`}); });
-  (S.boardLog || []).forEach(x => { if(x.by === n.id && x.t <= cut) items.push({t:x.t, h:`<div class="sysline"><b>${fmtT(x.t)} · 写入告示板</b>　${esc(x.text || "")}</div>`}); });
+  decs.forEach(d => { items.push({t:d.t, h:`<div class="sysline"><b>${fmtT(d.t)} · ${esc(plainText(d.action || "决策"))}</b>　${esc(plainText(d.why || ""))}</div>`}); });
+  (S.boardLog || []).forEach(x => { if(x.by === n.id && x.t <= cut) items.push({t:x.t, h:`<div class="sysline"><b>${fmtT(x.t)} · 写入看板</b>　${esc(plainText(x.text || ""))}</div>`}); });
   items.sort((a, b) => a.t - b.t);
-  const tail = hasModel(n) ? `<div class="conv-note">模型的完整输入、回复、推理和工具调用在“与模型”里。</div>` : "";
+  const tail = hasModel(n) ? `<div class="conv-note">模型的完整输入、回复、推理和工具调用可在「与模型」中查看。</div>` : "";
   return (items.map(x => x.h).join("") || `<div class="conv-note">暂无</div>`) + tail;
 }
+function openCluster(cid){
+  if(!clusterCache.has(cid)) return;
+  activeCluster = cid; lastCluster = cid; selected = cid; tab = "node"; clusterQuery = "";
+  renderPanel(true); draw();
+}
+function clusterPaneHTML(cl){
+  const p = S?.nodes.get(cl.parent);
+  const pName = p ? shortName(p) : cl.parent;
+  const roleZh = CLUSTER_ROLE_NAME[cl.role] || "Analyst";
+  const bucketZh = cl.label || "";
+  const q = (clusterQuery || "").trim().toLowerCase();
+  const order = m => clusterBucketOf(m) === "queued" ? 0 : (m.status === "failed" ? 1 : 2);
+  const list = [...(cl.members || [])].sort((a, b) => order(a) - order(b)).filter(m => {
+    if(!q) return true;
+    const hay = `${shortName(m)} ${m.id} ${m.info?.paper || ""} ${m.info?.pick_reason || ""} ${m.activity || ""}`.toLowerCase();
+    return hay.includes(q);
+  });
+  const shown = list.slice(0, 120);
+  const rows = shown.map(m => {
+    const title = m.info?.paper || plainNodeLabel(m);
+    const queued = clusterBucketOf(m) === "queued";
+    const meta = queued ? `排队中${m.info?.triage?.priority != null ? " · 初筛评分 " + m.info.triage.priority : ""}`
+      : (m.calls ? `${m.calls} 次调用 · ${m.activity || ST[m.status] || m.status}` : (m.activity || ST[m.status] || m.status));
+    return `<div class="cl-row" data-open-from-cluster="${esc(m.id)}">
+      <i style="background:${ST_COLOR(m.status)}"></i>
+      <div class="cl-main">
+        <div class="cl-top"><span class="cl-id">${esc(shortName(m))}</span><span class="cl-meta">${esc(meta)}</span></div>
+        <div class="cl-title">${esc(title)}</div>
+      </div>
+    </div>`;
+  }).join("") || `<div class="empty">没有匹配的节点。</div>`;
+  const moreNote = list.length > shown.length ? `<div class="conv-note">显示前 ${shown.length} / ${list.length} 项</div>` : "";
+  return `<div class="conv-head">
+    <div class="head-row"><h3 style="margin:0">${esc(pName)} · ${esc(roleZh)}</h3><span class="kind-badge agent">${esc(bucketZh)}</span></div>
+    ${p ? `<button class="tool-btn" style="margin-top:6px" data-open="${esc(p.id)}">查看 ${esc(pName)} 自己的对话</button>` : ""}
+  </div>
+  <input id="clSearch" class="cl-search" type="search" placeholder="搜索编号或标题" value="${esc(clusterQuery)}">
+  <div class="cl-list">${rows}</div>${moreNote}`;
+}
 function convHTML(){
+  if(activeCluster && clusterCache.has(activeCluster)){
+    return clusterPaneHTML(clusterCache.get(activeCluster));
+  }
+  if(activeConv === "blackboard" && node("blackboard")) return boardHTML();
   if(!openConvs.length || !activeConv || !node(activeConv)){
-    return `<div class="empty">点击图中的任意节点，打开它的对话窗口。可以同时打开多个节点，在上方切换。</div>`;
+    return `<div class="empty">未选中节点</div>`;
   }
   const n = node(activeConv);
+  const backBtn = (lastCluster && clusterCache.has(lastCluster))
+    ? `<button class="cl-back" data-back-cluster="${esc(lastCluster)}">← 返回分组清单（${esc(clusterCache.get(lastCluster).label)}）</button>` : "";
   const chips = openConvs.filter(id => node(id)).map(id => {
     const x = node(id);
-    return `<span class="conv-chip ${id===activeConv?"on":""}" data-conv="${esc(id)}"><i style="background:${ST_COLOR(x.status)}"></i><span class="nm">${esc(x.role==="analyst"||x.role==="auditor_case" ? shortName(x) + " · " + (x.info?.paper || x.label || "") : (x.label || x.id))}</span><button class="x" data-close="${esc(id)}" title="关闭">×</button></span>`;
+    return `<span class="conv-chip ${id===activeConv?"on":""}" data-conv="${esc(id)}"><i style="background:${ST_COLOR(x.status)}"></i><span class="nm">${esc(x.role==="analyst"||x.role==="auditor_case" ? shortName(x) + " · " + (x.info?.paper || plainNodeLabel(x)) : plainNodeLabel(x))}</span><button class="x" data-close="${esc(id)}" title="关闭">×</button></span>`;
   }).join("");
   const kind = ROLE[n.role]?.kind || "agent";
   const info = n.info || {};
@@ -3230,15 +3825,15 @@ function convHTML(){
   if(!th.some(t => t.k === cur)) cur = "all";
   const tabsH = th.map(t => `<button class="${t.k===cur?"on":""}" data-thread="${esc(t.k)}">${esc(t.label)}${t.cnt!=null?`<em>${t.cnt}</em>`:""}</button>`).join("");
   const metaBits = [
-    `<span style="color:${ST_COLOR(n.status)}">● ${esc(ST[n.status] || n.status)}</span>${n.activity ? "　" + esc(n.activity) : ""}${isHiddenNode(n) ? "　（图中已隐藏）" : ""}`,
+    `<span style="color:${ST_COLOR(n.status)}">● ${esc(ST[n.status] || n.status)}</span>${n.activity ? "　" + esc(plainText(n.activity)) : ""}${isHiddenNode(n) ? "　（图中已隐藏）" : ""}`,
     n.parent ? `上级：<a href="#" data-open="${esc(n.parent)}">${esc(peerName(n.parent))}</a>` : "",
     hasModel(n) ? `模型调用 <b>${n.calls}</b> 次 · ${n.tokens.toLocaleString()} tokens` : "",
-    info.paper ? `${kind==="service"?"负责的代表作":"负责的施引论文"}：${esc(info.paper)}${info.year?`（${info.year}${info.venue?"，"+esc(info.venue):""}）`:""}` : "",
-    info.pick_reason ? `派发依据：${esc(info.pick_reason)}` : "",
+    info.paper ? `${kind==="service"?"负责的代表作":"正在分析的论文"}：${esc(info.paper)}${info.year?`（${info.year}${info.venue?"，"+esc(info.venue):""}）`:""}` : "",
+    info.pick_reason ? `入选精读原因：${esc(plainText(info.pick_reason))}` : "",
   ].filter(Boolean).map(x => `<div>${x}</div>`).join("");
-  return `<div class="conv-tabs">${chips}</div>
+  return `${backBtn}<div class="conv-tabs">${chips}</div>
   <div class="conv-head">
-    <div class="head-row"><h3 style="margin:0">${esc(n.label || n.id)}</h3><span class="kind-badge ${kind}">${KIND_LABEL[kind] || "节点"}</span></div>
+    <div class="head-row"><h3 style="margin:0">${esc(plainNodeLabel(n))}</h3><span class="kind-badge ${kind}">${KIND_LABEL[kind] || "节点"}</span></div>
     <div class="meta">${esc(nodeDesc(n))}</div>
     <div class="meta">${metaBits}</div>
   </div>
@@ -3248,14 +3843,25 @@ function convHTML(){
 (function(){
   const pane = document.getElementById("pane");
   pane.addEventListener("click", ev => {
-    const t = ev.target.closest("[data-close],[data-conv],[data-thread],[data-open],[data-eid]");
+    const t = ev.target.closest("[data-close],[data-conv],[data-thread],[data-open],[data-eid],[data-open-from-cluster],[data-back-cluster]");
     if(!t) return;
     if(t.dataset.eid){ evSel = t.dataset.eid; renderPanel(true); return; }
     ev.preventDefault();
+    if(t.dataset.backCluster){ openCluster(t.dataset.backCluster); return; }
+    if(t.dataset.openFromCluster){ activeCluster = null; openConv(t.dataset.openFromCluster); draw(); return; }
     if(t.dataset.close){ ev.stopPropagation(); closeConv(t.dataset.close); return; }
-    if(t.dataset.conv){ activeConv = t.dataset.conv; selected = activeConv; loadTX(activeConv, false); renderPanel(true); draw(); return; }
+    if(t.dataset.conv){ activeCluster = null; activeConv = t.dataset.conv; selected = activeConv; loadTX(activeConv, false); renderPanel(true); draw(); return; }
     if(t.dataset.thread){ convThread[activeConv] = t.dataset.thread; renderPanel(true); return; }
-    if(t.dataset.open){ openConv(t.dataset.open); draw(); }
+    if(t.dataset.open){ activeCluster = null; openConv(t.dataset.open); draw(); }
+  });
+  pane.addEventListener("input", ev => {
+    if(ev.target && ev.target.id === "clSearch"){
+      clusterQuery = ev.target.value || "";
+      const pos = ev.target.selectionStart;
+      renderPanel(true);
+      const el = document.getElementById("clSearch");
+      if(el){ el.focus(); if(pos != null) el.setSelectionRange(pos, pos); }
+    }
   });
   pane.addEventListener("toggle", ev => {
     const d = ev.target;
@@ -3263,19 +3869,33 @@ function convHTML(){
   }, true);
 })();
 
-/* ---------------- 已隐藏的节点 ---------------- */
-const btnHidden = document.getElementById("btnHidden");
-function syncHiddenBtn(){
-  const k = S ? [...S.nodes.values()].filter(isHiddenNode).length : 0;
-  const txt = showHidden ? `收起已隐藏的节点 ${k}` : `已隐藏的节点 ${k}`;
-  if(btnHidden.textContent !== txt) btnHidden.textContent = txt;
-  btnHidden.classList.toggle("on", showHidden);
+/* ---------------- 自动聚合切换 ---------------- */
+const btnCluster = document.getElementById("btnCluster");
+function syncClusterBtn(){
+  if(!btnCluster) return;
+  const nCl = clusterCache.size;
+  const collapsed = [...clusterCache.values()].reduce((s, c) => s + c.count, 0);
+  const txt = autoCluster ? "展开成员" : "收起成员";
+  if(btnCluster.textContent !== txt) btnCluster.textContent = txt;
+  btnCluster.title = autoCluster ? `Hub 里收着 ${collapsed} 个排队中或已做完的成员；点此全部展开成单独节点（节点多时会拥挤）` : "把排队中和已做完的成员收回 Hub";
+  btnCluster.classList.toggle("on", !autoCluster);
 }
-btnHidden.onclick = () => { showHidden = !showHidden; structureChanged = true; syncSim(); syncHiddenBtn(); draw(); };
+if(btnCluster){
+  btnCluster.onclick = () => {
+    if(autoCluster){
+      const rawN = rawVisibleGraphNodes().length;
+      if(rawN > 120 && !window.confirm(`当前共有 ${rawN} 个可见节点，展开全部可能导致画布拥挤与卡顿，是否继续展开？`)) return;
+    }
+    autoCluster = !autoCluster; _visCache = null;
+    if(!autoCluster) activeCluster = null;
+    structureChanged = true; syncSim(); syncClusterBtn(); draw();
+    if(tab === "node") renderPanel(true);
+  };
+}
 
-/* ---------------- 引用影响力关系图谱（Stage 内嵌 iframe） ---------------- */
+
+/* ---------------- 引用影响力关系图谱（画布内嵌 iframe） ---------------- */
 const btnCiterGraph = document.getElementById("btnCiterGraph"),
-      btnCiterPop   = document.getElementById("btnCiterPop"),
       citerIframe   = document.getElementById("citerIframe");
 let citerMode = false;
 
@@ -3285,13 +3905,13 @@ function toggleCiterMode(){
   const legend = document.querySelector("#stage > .legend");
   const btnResetEl = document.getElementById("btnReset");
   btnCiterGraph.classList.toggle("on", citerMode);
-  btnCiterGraph.textContent = citerMode ? "返回拓扑" : "引用图谱";
-  btnCiterGraph.title = citerMode ? "切回 Agent 拓扑网图" : "切换到引用影响力关系图谱（Stage 内嵌）";
+  document.getElementById("viewSwarm")?.classList.toggle("on", !citerMode);
   citerIframe.style.display = citerMode ? "block" : "none";
   if(svg) svg.style.display = citerMode ? "none" : "block";
   if(legend) legend.style.display = citerMode ? "none" : "flex";
-  if(btnHidden) btnHidden.style.display = citerMode ? "none" : "";
+  if(btnCluster) btnCluster.style.display = citerMode ? "none" : "";
   if(btnResetEl) btnResetEl.style.display = citerMode ? "none" : "";
+  toggleDock(citerMode);
   if(citerMode) syncCiterRun();
 }
 function syncCiterRun(){
@@ -3299,9 +3919,34 @@ function syncCiterRun(){
   const id = citerIframe?.contentWindow;
   if(!id || !RUN) return;
   id.postMessage({type:"scholar-swarm:run", runId: RUN}, "*");
+  pushCiterLive(true);
 }
-btnCiterGraph.onclick = toggleCiterMode;
-btnCiterPop.onclick = () => window.open("/console/citer-graph.html" + (RUN ? "?run=" + encodeURIComponent(RUN) : ""), "_blank");
+// 引用图实时：把“当前时刻以前”收录的引用推给内嵌引用图（运行中、回放中都适用）；运行结束后引用图改读最终文件
+let lastCiterPush = 0, lastCiterSig = "";
+function citerLivePayload(){
+  const all = [...S.nodes.values()];
+  const papers = all.filter(n => n.role === "paperlead").map(l => {
+    const short = String(l.label || "").replace(/^代表作 · /, "").replace(/^PaperLead · /, "").trim();
+    const meta = S.meta.papers.get(short) || {};
+    const deep = all.filter(k => k.parent === l.id && k.role === "analyst" && ["done", "filtered", "failed"].includes(k.status)).length;
+    return {short, title: meta.title || l.info?.paper || short, deep_read: deep, issued: S.evidence.filter(e => e.target === short).length};
+  });
+  return {type: "scholar-swarm:live", runId: RUN, ended: !!S.meta.runEnded, evidence: S.evidence,
+          cov: {papers, teacher: {name: S.meta.teacherName || "", aliases: []}, filtered: []}};
+}
+function pushCiterLive(force){
+  if(!citerMode || !S || !RUN || !citerIframe?.contentWindow) return;
+  const now = performance.now();
+  if(!force && now - lastCiterPush < 1000) return;
+  lastCiterPush = now;
+  const pl = citerLivePayload();
+  const sig = `${pl.runId}|${pl.evidence.length}|${pl.ended}|${pl.cov.papers.map(p => p.short + ":" + p.deep_read).join(",")}`;
+  if(!force && sig === lastCiterSig) return;
+  lastCiterSig = sig;
+  citerIframe.contentWindow.postMessage(pl, "*");
+}
+btnCiterGraph.onclick = () => { if(!citerMode) toggleCiterMode(); };
+document.getElementById("viewSwarm").onclick = () => { if(citerMode) toggleCiterMode(); };
 // iframe 就绪同步或发来"返回拓扑"请求
 window.addEventListener("message", ev => {
   if(!ev.data) return;
@@ -3341,7 +3986,7 @@ function netRender(){
   const d = NETDRAFT, rh = d.remote_host || "远程机器";
   const rows = Object.entries(NETCFG.routes).map(([k, lbl]) => `<div class="net-row"><div class="lbl">${esc(lbl)}${k==="arxiv"?"<small>始终只走一台机器、全局单连接；失败不换机器</small>":""}</div>
     <div class="seg" data-route="${esc(k)}"><button data-v="local" class="${d.routes[k]==="local"?"on":""}">本机</button><button data-v="remote" class="${d.routes[k]==="remote"?"on":""}" ${d.remote_host?"":"disabled"}>${esc(rh)}</button></div></div>`).join("");
-  netPop.innerHTML = `<h4>网络路由</h4><div class="sub">每类下载走哪台机器。保存后从下一次运行生效。</div>${rows}
+  netPop.innerHTML = `<h4>下载设置</h4><div class="sub">下次调研生效</div>${rows}
     <div class="net-row"><div class="lbl">失败时改用另一台<small>arXiv 除外</small></div><input type="checkbox" id="netFb" ${d.fallback?"checked":""}></div>
     <div class="net-row"><div class="lbl">远程机器<small>~/.ssh/config 里的主机名；留空 = 只用本机</small></div><input type="text" id="netHost" value="${esc(d.remote_host||"")}" placeholder="留空则全走本机"></div>
     <div class="net-fixed">始终在本机：${esc(NETCFG.fixed_local||"")}</div>
@@ -3388,8 +4033,9 @@ function startNewChat(){
   tab = "chat";
   resetChatStream("new");
   const box = document.getElementById("cmd");
-  if(box) box.focus();
+  if(box){ box.focus(); box.classList.add("attn"); setTimeout(() => box.classList.remove("attn"), 1600); }
 }
+document.getElementById("btnNewRun").onclick = () => startNewChat();
 function returnToRunChat(){
   if(!RUN) return;
   resetChatStream("run");
@@ -3441,22 +4087,23 @@ function renderChat(forceScroll){
       const opts=(c.options||[]).map(o=>`<button class="opt" ${can?"":"disabled"} onclick='answerQ(${JSON.stringify(c.run_id)},${JSON.stringify(c.qid)},${JSON.stringify(o.id)},${JSON.stringify(o.label)})'>
           <b>${esc(o.label)}</b>${(o.papers||[]).length?`<span class="ops">${(o.papers||[]).map(x=>"· "+esc(x)).join("<br>")}</span>`:""}</button>`).join("");
       const other=can?`<button class="opt" onclick="document.getElementById('cmd').focus()"><b>都不是 / 我来描述</b><span class="ops">直接在下面打字：方向、合作者、代表作或主页都行</span></button>`:"";
-      return `<div class="bubble commander"><div class="who">Commander · ${hm(c.ts)} · 需要你确认</div>${esc(c.text)}
-        ${c.why?`<div class="k" style="margin:4px 0">${esc(c.why)}</div>`:""}${opts}${other}
+      return `<div class="bubble commander"><div class="who">总控 · ${hm(c.ts)} · 需要你确认</div>${esc(plainText(c.text))}
+        ${c.why?`<div class="k" style="margin:4px 0">${esc(plainText(c.why))}</div>`:""}${opts}${other}
         <div class="k" style="margin:2px 0">${can?`${Math.round((c.timeout||600)/60)} 分钟内不回答按默认继续`:"已回答或已失效"}</div></div>`; }
     const extra = c.report ? ` <a href="${esc(c.report)}" target="_blank">打开报告</a>` : "";
     const tsTxt = hm(c.ts);
-    return `<div class="bubble ${c.who==="user"?"user":"commander"}${c.kind==="note"?" note":""}"><div class="who">${c.who==="user"?"你":"Commander"}${tsTxt ? " · " + tsTxt : ""}</div>${esc(c.text)}${extra}</div>`;
+    const bodyTxt = c.who==="user" ? c.text : plainText(c.text);
+    return `<div class="bubble ${c.who==="user"?"user":"commander"}${c.kind==="note"?" note":""}"><div class="who">${c.who==="user"?"你":"Commander"}${tsTxt ? " · " + tsTxt : ""}</div>${esc(bodyTxt)}${extra}</div>`;
   }).join("");
   const emptyMsg = rid
-    ? `当前为「${esc(runTitle(runMeta))}」的专属 Commander 对话窗口。可以直接追问本次调研的证据、代表作或统计，或说“帮我查某某老师”新建独立调研。`
-    : `新调研主对话窗口。直接说“帮我查一下上海交通大学的某某老师”即可创建独立调研任务和专属对话窗口。`;
+    ? `追问本次调研，或输入新学者开始调研`
+    : `输入要调研的学者`;
   p.innerHTML = ctxBar + bgBanner + (items || (!sending ? `<div class="empty">${emptyMsg}</div>` : "")) +
     (sending ? `<div class="bubble commander"><div class="who">Commander</div>…</div>` : "");
   p.scrollTop = atBottom ? p.scrollHeight : prevTop;
   const waitingQ = CHAT.some(c=>c.kind==="question" && qOpen(c));
   document.getElementById("cmd").placeholder = waitingQ
-    ? "回答 Commander 的问题，或直接描述你要找的人…"
+    ? "回答总控的确认问题，或直接描述你要找的学者…"
     : rid ? "追问本次调研结果，或输入新学者开启独立调研…" : "例如：帮我查一下上海交通大学的俞凯老师";
 }
 async function pollChat(){
@@ -3535,7 +4182,7 @@ pollState(); pollChat(); setInterval(pollState,700); setInterval(pollChat,700);
 
 /* ---------------- header & timeline ---------------- */
 function renderHeader(){
-  const agents = visibleGraphNodes().filter(isAgent);
+  const agents = rawVisibleGraphNodes().filter(isAgent);
   const active = agents.filter(n=>["working","thinking","waiting"].includes(n.status)).length;
   mAgents.textContent = agents.length;
   mActive.textContent = active;
@@ -3543,7 +4190,7 @@ function renderHeader(){
   mTokens.textContent = S.tokens>=1e6?(S.tokens/1e6).toFixed(2)+"M":S.tokens>=1e3?(S.tokens/1e3).toFixed(1)+"k":S.tokens;
   mCost.textContent = "$"+(S.cost||0).toFixed(3);
   mEv.textContent = S.evidence.length;
-  syncHiddenBtn();
+  syncClusterBtn();
   const T = EVENTS.length?EVENTS[EVENTS.length-1].t:0;
   tlabel.textContent = `${fmtT(Math.max(0,Math.min(tView,T)))} / ${fmtT(T)}`;
   if(!scrubbing) scrub.value = T?Math.round(tView/T*1000):0;
@@ -3557,8 +4204,13 @@ const liveB=document.getElementById("live");
 function liveBtn(){ liveB.classList.toggle("on",live); }
 liveB.onclick=()=>{ live=!live; if(live){ playing=false; play.textContent="▶︎"; const T=EVENTS.length?EVENTS[EVENTS.length-1].t:0; while(cursor<EVENTS.length){apply(EVENTS[cursor],false);cursor++;} tView=T; syncSim(); renderPanel(true); renderHeader(); } liveBtn(); };
 
+let lastSyncTs = 0, lastTickTs = 0, lastKeyPanel = 0;
 function frame(ts){
   const dt=lastFrame?(ts-lastFrame)/1000:0; lastFrame=ts;
+  _visCache = null;
+  // 没有新事件时也要让停留期到期的节点收回（运行收尾、暂停时）
+  if(expireDwell() && !(playing || live)){ syncSim(); draw(); }
+  pushCiterLive(false);
   if(playing){ const T=EVENTS.length?EVENTS[EVENTS.length-1].t:0; tView=Math.min(tView+dt*speed, ended?T:Infinity); }
   if(live){ tView=EVENTS.length?EVENTS[EVENTS.length-1].t:0; }
   if(playing||live){
@@ -3569,12 +4221,15 @@ function frame(ts){
         || (ev.type==="board" && (ev.data?.key==="report" || ev.data?.key==="evidence"))) keyHit=true;
       apply(ev,true); cursor++; n++;
     }
-    if(structureChanged) syncSim();
+    // 结构变化合并处理：回放时状态事件很密，最多每 160 ms 重排一次，避免每帧都重算布局与重启力学
+    if(structureChanged && (ts - lastSyncTs > 160 || !playing)){ syncSim(); lastSyncTs = ts; }
     // 模拟冷却停表后不再每 tick 重画：有新事件（状态/计数变化）或气泡文字到期时补画一次，不改变坐标
-    if(n || ts - lastDrawTs > 400) draw();
+    // 力学还在运动时 tick 每帧都会重画，这里不再重复画（实测此前每帧画两次）
+    if((n || ts - lastDrawTs > 400) && performance.now() - lastTickTs > 40) draw();
     if(playing && cursor>=EVENTS.length && ended){ playing=false; play.textContent="▶︎"; keyHit=true; }
-    if(keyHit) renderPanel(true);
-    else if(n) renderPanelThrottled();
+    // 关键事件（决策、证据等）在回放中很密：右侧面板最多每 250 ms 整体重绘一次；结束、提问等立即重绘
+    if(keyHit && (ts - lastKeyPanel > 250 || !playing || cursor >= EVENTS.length)){ lastKeyPanel = ts; renderPanel(true); }
+    else if(n || keyHit) renderPanelThrottled();
     renderHeader();
   }
   requestAnimationFrame(frame);
@@ -3611,7 +4266,7 @@ function runState(x){
   if(s === "running") return {cls:"running", dot:"running", tag:"运行中"};
   if(s === "stopped") return {cls:"", dot:"", tag:"已停止"};
   if(s === "failed") return {cls:"failed", dot:"failed", tag:"中断"};
-  if(x.evidence != null) return {cls:"ev", dot:"done", tag:`${x.evidence} 条证据`};
+  if(x.evidence != null) return {cls:"ev", dot:"done", tag:`${x.evidence} 条有效引用`};
   return {cls:"", dot:s === "done" ? "done" : "", tag:s === "done" ? "已完成" : ""};
 }
 function runTitle(x){ return x.instruction || x.teacher || x.paper || x.run_id; }
@@ -3733,6 +4388,7 @@ async function openRun(id){
   reportMode="live"; lastRepDockSig="";
   treeOffset={x:0, y:0}; bbPinned=false; gwOffset={x:0, y:0}; dragFixed=new Set(); dragWhole=false;
   openConvs=[]; activeConv=null; convThread={}; convOpen=new Set(); TX={};
+  clusterCache.clear(); activeCluster=null; lastCluster=null; clusterQuery="";
   gBus.selectAll("*").remove(); gNodes.selectAll("*").remove(); gLinks.selectAll("*").remove();
   pollChat();
   await poll(true);

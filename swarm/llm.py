@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import random
 import time
@@ -57,14 +58,31 @@ class Ledger:
         return self.total["list_cost"] / self.budget if self.budget else 0.0
 
 
+SLOT_WAIT_NOTE_S = 2.0  # 排队等槽超过这么久才在图上标出来
+
+
 class LLM:
-    def __init__(self, ledger: Ledger, board, concurrency: int = 10, model: str | None = None, timeout_s: float | None = 300):
+    PRIORITY_ROLES = frozenset({"verifier", "commander"})
+    NO_SLOT_NOTE_ROLES = frozenset({"triage"})  # 初筛是汇总节点、调用极多，不发“排队等槽”事件
+
+    def __init__(self, ledger: Ledger, board, concurrency: int = 10, model: str | None = None,
+                 timeout_s: float | None = 300, priority_concurrency: int = 0):
         self.key, self.base_url, self.model, self.thinking_mode = _llm_config(model)
         self.ledger = ledger
         self.board = board
         self.timeout_s = None if timeout_s in (None, 0) else float(timeout_s)
-        self.sem = asyncio.Semaphore(concurrency)
-        self.client = httpx.AsyncClient(timeout=httpx.Timeout(self.timeout_s or 300.0, connect=30.0))
+        conc = max(1, int(concurrency or 10))
+        p_conc = max(0, int(priority_concurrency or 0))
+        if p_conc > 0 and conc > p_conc:
+            self.pri_sem = asyncio.Semaphore(p_conc)
+            self.sem = asyncio.Semaphore(conc - p_conc)
+            self.split_slots = (p_conc, conc - p_conc)
+        else:
+            self.sem = asyncio.Semaphore(conc)
+            self.pri_sem = self.sem
+            self.split_slots = (0, conc)
+        limits = httpx.Limits(max_connections=max(60, conc * 2), max_keepalive_connections=max(40, conc + 10))
+        self.client = httpx.AsyncClient(timeout=httpx.Timeout(self.timeout_s or 300.0, connect=30.0), limits=limits)
         self.inflight = 0
         self._drop_thinking_param = False
 
@@ -103,7 +121,8 @@ class LLM:
         if "opencode.ai" in self.base_url.lower():
             headers["x-opencode-session"] = session or str(uuid.uuid4())
         last_err = None
-        async with self.sem:
+        slot = self.pri_sem if role in self.PRIORITY_ROLES else self.sem
+        async with self._slot(slot, None if role in self.NO_SLOT_NOTE_ROLES else agent):
             self.inflight += 1
             try:
                 for attempt in range(tries):
@@ -168,6 +187,24 @@ class LLM:
             finally:
                 self.inflight -= 1
         raise RuntimeError(f"LLM 调用失败：{last_err}")
+
+    @contextlib.asynccontextmanager
+    async def _slot(self, slot: asyncio.Semaphore, agent: str):
+        """占用一个模型槽；排队超过 SLOT_WAIT_NOTE_S 秒才发 slot_wait 事件（前端把节点标成“排队等槽”），拿到槽后再发一次解除。"""
+        waited = False
+        try:
+            await asyncio.wait_for(slot.acquire(), timeout=SLOT_WAIT_NOTE_S)
+        except asyncio.TimeoutError:
+            waited = agent is not None
+            if waited:
+                self.board.emit("slot_wait", agent, {"wait": True})
+            await slot.acquire()
+        try:
+            if waited:
+                self.board.emit("slot_wait", agent, {"wait": False})
+            yield
+        finally:
+            slot.release()
 
     async def json_call(self, system: str, user: str, *, agent: str, role: str, thinking=False,
                         max_tokens=3000, session=None, json_tries: int = 2) -> dict:

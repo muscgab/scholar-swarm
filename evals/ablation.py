@@ -97,7 +97,7 @@ def ablation(run_dir: Path) -> dict:
     pick = Counter()
     for e in evs:
         pr = e.get("pick_reason") or ""
-        if "大牛保底" in pr:
+        if "大牛保底" in pr or "知名学者优先" in pr:
             pick["大牛保底"] += 1
         elif "随机抽查" in pr:
             pick["随机抽查"] += 1

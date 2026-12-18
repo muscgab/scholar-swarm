@@ -29,7 +29,7 @@ from .sources import fetch_pdf
 ROOT = Path(__file__).resolve().parent.parent
 NETWORK_FILE = ROOT / "configs" / "network.json"
 GCS_ARXIV = "https://storage.googleapis.com/storage/v1/b/arxiv-dataset/o"
-ROUTES = {"gcs": "GCS 上的 arXiv PDF", "oa_pdf": "其他开放 PDF（ACL、出版商）", "arxiv": "arXiv（export HTML / PDF）"}
+ROUTES = {"gcs": "arXiv 公开镜像 PDF（GCS）", "oa_pdf": "其他公开论文 PDF（ACL、出版商等）", "arxiv": "arXiv 原文（HTML / PDF）"}
 MACHINES = ("local", "remote")
 DEFAULT_NETWORK = {"remote_host": None, "routes": {"gcs": "local", "oa_pdf": "local", "arxiv": "local"},
                    "fallback": True}
@@ -199,7 +199,7 @@ class Gateway:
 
     # ---------------------------------------------------------------- 节点与状态
     def label(self, m: str) -> str:
-        return "本机" if m == "local" else (self.remote_host or "远程机器")
+        return "本机" if m == "local" else "远程机器"  # 隐私：运行数据不写 SSH 主机别名
 
     def route_text(self) -> str:
         parts = [f"{ROUTES[k]} → {self.label(v)}" for k, v in self.routes.items()]
@@ -207,19 +207,19 @@ class Gateway:
 
     def spawn_nodes(self):
         b = self.b
-        b.spawn("gateway", "gateway", "Gateway · 数据网关", parent=None,
-                info={"desc": "代码服务（不是智能体），独立于 Commander：所有联网下载都经过它，按路由分给两台机器，按主机限速、退避、缓存",
-                      "routes": self.routes, "remote_host": self.remote_host, "fallback": self.fallback})
+        b.spawn("gateway", "gateway", "下载调度", parent=None,
+                info={"desc": "独立管理所有联网下载，按设置分配给本机或远程机器，自动限速、重试与缓存",
+                      "routes": self.routes, "remote": bool(self.remote_host), "fallback": self.fallback})
         mine = [ROUTES[k] for k, v in self.routes.items() if v == "local"]
         b.spawn("machine-local", "machine", "本机", parent="gateway",
-                info={"desc": "这台电脑：查论文信息（OpenAlex / S2）、模型调用、GitHub / HF、网页搜索（本地 .env / 环境变量中的 API Key，只在本机使用）"
+                info={"desc": "这台电脑：查论文信息（OpenAlex / Semantic Scholar）、模型调用、GitHub / Hugging Face、网页搜索（本地 .env / 环境变量中的 API Key，只在本机使用）"
                               + ("；另负责：" + "、".join(mine) if mine else ""), "machine": "local"})
         if self.remote_host:
             theirs = [ROUTES[k] for k, v in self.routes.items() if v == "remote"]
-            b.spawn("machine-remote", "machine", self.remote_host, parent="gateway",
-                    info={"desc": f"远程机器 {self.remote_host}（经 SSH）：" + ("、".join(theirs) if theirs else "当前没有分配任务，仅作失败时的备用"),
+            b.spawn("machine-remote", "machine", "远程机器", parent="gateway",
+                    info={"desc": "远程机器（经 SSH）：" + ("、".join(theirs) if theirs else "当前没有分配任务，仅作失败时的备用"),
                           "machine": "remote"})
-        b.write("gateway", "network", "网络路由：" + self.route_text())
+        b.write("gateway", "network", "下载分配：" + self.route_text())
         self.spawned = True
 
     def _mstat(self, m: str, st: str, txt: str):
@@ -246,7 +246,7 @@ class Gateway:
         ax = getattr(self.arxiv, "stats", {})
         b.write("gateway", "network_stats",
                 f"本机下载：成功 {self.counts['local']['ok']}，失败 {self.counts['local']['fail']}；"
-                + (f"{self.remote_host} 批量通道：发出 {st.get('sent', 0)}，成功 {st.get('ok', 0)}，失败 {st.get('fail', 0)}"
+                + (f"远程机器批量通道：发出 {st.get('sent', 0)}，成功 {st.get('ok', 0)}，失败 {st.get('fail', 0)}"
                    f"（排队超时 {st.get('queued_timeout', 0)}，下载超时 {st.get('download_timeout', 0)}）；" if self.bulk else "")
                 + f"arXiv 通道（{self.label(self.arxiv_machine)}）：发出 {ax.get('sent', 0)}，成功 {ax.get('ok', 0)}，取消 {ax.get('cancelled', 0)}")
         for m, nid in (("local", "machine-local"), ("remote", "machine-remote")):

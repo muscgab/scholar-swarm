@@ -20,9 +20,256 @@ S2 = "https://api.semanticscholar.org/graph/v1"
 CIT_FIELDS = "contexts,intents,isInfluential,title,year,venue,externalIds,authors,openAccessPdf,publicationDate"
 
 
+_TITLE_STOP = {"a", "an", "the", "of", "for", "in", "on", "to", "with", "and", "via", "by", "from", "using", "based", "toward", "towards"}
+_QUOTE_DASH_RE = re.compile(r"[\u2018\u2019\u201c\u201d\u2010-\u2015\u2212`'\"’‘“”]+")
+_ARXIV_DOI_RE = re.compile(r"10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.I)
+
+
 def norm_title(t: str) -> str:
-    t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+    s = _QUOTE_DASH_RE.sub(" ", t or "")
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def norm_arxiv_id(ax: str | None, doi: str | None = None) -> str:
+    """提取去版本号的规范化 arXiv ID（如 '2509.22727v2' -> '2509.22727'），兼从 arXiv DOI 反推。"""
+    s = (ax or "").strip().lower()
+    if s:
+        s = re.sub(r"^arxiv:\s*", "", s)
+        s = re.sub(r"v\d+$", "", s)
+        return s
+    d = (doi or "").strip().lower()
+    m = _ARXIV_DOI_RE.search(d)
+    return m.group(1).lower() if m else ""
+
+
+def norm_doi_id(doi: str | None) -> str:
+    """规范化非 arXiv 的正式 DOI，用于跨版本强标识去重。"""
+    d = (doi or "").strip().lower()
+    d = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", d)
+    if not d or _ARXIV_DOI_RE.search(d):
+        return ""
+    return d
+
+
+def _subtitle_key(title: str) -> str:
+    """提取 'ShortName: Full Subtitle ...' 中的冒号后副标题（用于识别预印本加简称前缀 vs 正式版去前缀）。"""
+    raw = (title or "").strip()
+    if ":" not in raw:
+        return ""
+    head, rest = raw.split(":", 1)
+    head_words = norm_title(head).split()
+    sub = norm_title(rest)
+    if 1 <= len(head_words) <= 4 and len(sub) >= 24 and len(sub.split()) >= 4:
+        return sub
+    return ""
+
+
+def _title_content_words(t: str) -> set[str]:
+    return {w for w in norm_title(t).split() if len(w) >= 3 and w not in _TITLE_STOP}
+
+
+def _author_surnames(p: dict) -> set[str]:
+    out: set[str] = set()
+    for a in (p.get("authors") or []):
+        nm = a.get("name") if isinstance(a, dict) else str(a or "")
+        s = unicodedata.normalize("NFKD", nm or "").encode("ascii", "ignore").decode().lower()
+        toks = re.findall(r"[a-z]+", s)
+        if toks and len(toks[-1]) >= 2:
+            out.add(toks[-1])
+    return out
+
+
+def _is_formal_venue(venue: str | None) -> bool:
+    v = (venue or "").strip().lower()
+    if not v:
+        return False
+    return not any(k in v for k in ("arxiv", "biorxiv", "medrxiv", "preprint", "corr", "hal"))
+
+
+def _paper_richness(it: dict) -> tuple:
+    p = it.get("citingPaper") or {}
+    ext = p.get("externalIds") or {}
+    has_pdf = bool((p.get("openAccessPdf") or {}).get("url"))
+    return (
+        bool(it.get("contexts")),
+        bool(ext.get("ArXiv")) or has_pdf,
+        _is_formal_venue(p.get("venue")),
+        len(it.get("contexts") or []),
+        len(p.get("authors") or []),
+        bool(p.get("title")),
+    )
+
+
+def _merge_citation_pair(keep: dict, drop: dict) -> dict:
+    """把两条同篇不同版本记录合并到 keep：补齐正式 venue/ArXiv/DOI/PDF、合并 S2 原句并记录归并版本。"""
+    kp = keep.setdefault("citingPaper", {})
+    dp = drop.get("citingPaper") or {}
+    # 若 keep 是预印本/空 venue 而 drop 有正式发表 venue，提升 venue（保留 arXiv/contexts 优势）
+    if not _is_formal_venue(kp.get("venue")) and _is_formal_venue(dp.get("venue")):
+        kp["venue"] = dp.get("venue")
+        if dp.get("year") and (not kp.get("year") or int(dp["year"]) >= int(kp["year"])):
+            kp["year"] = dp["year"]
+    if not kp.get("year") and dp.get("year"):
+        kp["year"] = dp["year"]
+    # 合并 externalIds
+    kext = kp.setdefault("externalIds", {}) or {}
+    dext = dp.get("externalIds") or {}
+    for k in ("ArXiv", "DOI", "OpenAlex"):
+        if not kext.get(k) and dext.get(k):
+            kext[k] = dext[k]
+    # 若 keep 的 DOI 是 arXiv DOI 而 drop 有正式 DOI，替换为正式 DOI（保留 ArXiv 字段）
+    if kext.get("DOI") and _ARXIV_DOI_RE.search(str(kext["DOI"])) and dext.get("DOI") and not _ARXIV_DOI_RE.search(str(dext["DOI"])):
+        if not kext.get("ArXiv"):
+            ax = norm_arxiv_id(None, str(kext["DOI"]))
+            if ax:
+                kext["ArXiv"] = ax
+        kext["DOI"] = dext["DOI"]
+    kp["externalIds"] = kext
+    if not (kp.get("openAccessPdf") or {}).get("url") and (dp.get("openAccessPdf") or {}).get("url"):
+        kp["openAccessPdf"] = dp["openAccessPdf"]
+    # 合并 contexts 去重
+    ctxs = list(keep.get("contexts") or [])
+    seen_c = {norm_title(c) for c in ctxs if c}
+    for c in (drop.get("contexts") or []):
+        nc = norm_title(c)
+        if nc and nc not in seen_c:
+            seen_c.add(nc)
+            ctxs.append(c)
+    keep["contexts"] = ctxs
+    # 若 keep 作者缺 authorId 或数量少，补作者信息（仅当 keep 为空时）
+    if not kp.get("authors") and dp.get("authors"):
+        kp["authors"] = dp["authors"]
+    # 源标记
+    ks, ds = keep.get("_src"), drop.get("_src")
+    if ks and ds and ks != ds:
+        keep["_src"] = "both"
+    # 记录被归并的别名版本，供覆盖统计/追溯
+    vers = keep.setdefault("_merged_versions", [])
+    dt = (dp.get("title") or "").strip()
+    if dt and norm_title(dt) != norm_title(kp.get("title")):
+        entry = {"title": dt, "year": dp.get("year"), "venue": dp.get("venue")}
+        if entry not in vers:
+            vers.append(entry)
+    for mv in (drop.get("_merged_versions") or []):
+        if mv not in vers:
+            vers.append(mv)
+    return keep
+
+
+def _is_near_version_dup(p1: dict, p2: dict) -> bool:
+    """判断是否同篇跨版本（预印本加简称前缀 vs 会议正式版，或副标题微调的同作者同工作）。"""
+    y1, y2 = p1.get("year"), p2.get("year")
+    if y1 and y2 and abs(int(y1) - int(y2)) > 2:
+        return False
+    a1, a2 = _author_surnames(p1), _author_surnames(p2)
+    if not a1 or not a2:
+        return False
+    inter_a = len(a1 & a2)
+    min_a = min(len(a1), len(a2))
+    if inter_a / min_a < 0.6:
+        return False
+    if min_a >= 2 and inter_a < 2:
+        return False
+    t1, t2 = p1.get("title") or "", p2.get("title") or ""
+    nt1, nt2 = norm_title(t1), norm_title(t2)
+    if not nt1 or not nt2:
+        return False
+    sub1, sub2 = _subtitle_key(t1), _subtitle_key(t2)
+    if (sub1 and (sub1 == nt2 or (sub2 and sub1 == sub2))) or (sub2 and sub2 == nt1):
+        return True
+    # 高核心词重合（须 >= 5 个实词重叠且覆盖较短标题 >= 85%）
+    w1, w2 = _title_content_words(t1), _title_content_words(t2)
+    if w1 and w2:
+        inter_w = len(w1 & w2)
+        if inter_w >= 5 and inter_w / min(len(w1), len(w2)) >= 0.85:
+            return True
+    return False
+
+
+def _dedupe_pool(rows: list[dict]) -> tuple[list[dict], int]:
+    """统一多键跨版本去重：ArXiv ID → 正式 DOI → 规范化标题/去空格标题 → 同作者副标题/高重合近重复。"""
+    kept: list[dict] = []
+    by_ax: dict[str, int] = {}
+    by_doi: dict[str, int] = {}
+    by_title: dict[str, int] = {}
+    by_squash: dict[str, int] = {}
+    by_sub: dict[str, list[int]] = {}
+    by_word: dict[str, list[int]] = {}
+
+    def _register_keys(idx: int, it: dict):
+        p = it.get("citingPaper") or {}
+        ext = p.get("externalIds") or {}
+        ax = norm_arxiv_id(ext.get("ArXiv"), ext.get("DOI"))
+        doi = norm_doi_id(ext.get("DOI"))
+        nt = norm_title(p.get("title"))
+        sq = nt.replace(" ", "")
+        sub = _subtitle_key(p.get("title") or "")
+        if ax:
+            by_ax[ax] = idx
+        if doi:
+            by_doi[doi] = idx
+        if nt:
+            by_title[nt] = idx
+        if len(sq) >= 20:
+            by_squash[sq] = idx
+        if sub:
+            by_sub.setdefault(sub, []).append(idx)
+        for w in _title_content_words(p.get("title") or ""):
+            if len(w) >= 4:
+                by_word.setdefault(w, []).append(idx)
+
+    for raw_it in rows:
+        p = raw_it.get("citingPaper") or {}
+        nt = norm_title(p.get("title"))
+        if not nt:
+            continue
+        ext = p.get("externalIds") or {}
+        ax = norm_arxiv_id(ext.get("ArXiv"), ext.get("DOI"))
+        doi = norm_doi_id(ext.get("DOI"))
+        sq = nt.replace(" ", "")
+        sub = _subtitle_key(p.get("title") or "")
+
+        hit_idx: int | None = None
+        if ax and ax in by_ax:
+            hit_idx = by_ax[ax]
+        elif doi and doi in by_doi:
+            hit_idx = by_doi[doi]
+        elif nt in by_title:
+            hit_idx = by_title[nt]
+        elif len(sq) >= 20 and sq in by_squash:
+            hit_idx = by_squash[sq]
+        else:
+            # 候选近重复：用副标题索引 + 最稀有内容词缩小比对范围
+            cand_idxs: set[int] = set()
+            if sub and sub in by_sub:
+                cand_idxs.update(by_sub[sub])
+            if nt in by_sub:
+                cand_idxs.update(by_sub[nt])
+            words = sorted((w for w in _title_content_words(p.get("title") or "") if len(w) >= 4 and w in by_word),
+                           key=lambda w: len(by_word[w]))
+            for w in words[:4]:
+                if len(by_word[w]) <= 40:
+                    cand_idxs.update(by_word[w])
+            for ci in cand_idxs:
+                if _is_near_version_dup(kept[ci].get("citingPaper") or {}, p):
+                    hit_idx = ci
+                    break
+
+        if hit_idx is not None:
+            old = kept[hit_idx]
+            if _paper_richness(raw_it) > _paper_richness(old):
+                merged_it = _merge_citation_pair(dict(raw_it), old)
+            else:
+                merged_it = _merge_citation_pair(old, raw_it)
+            kept[hit_idx] = merged_it
+            _register_keys(hit_idx, merged_it)
+        else:
+            idx = len(kept)
+            kept.append(dict(raw_it))
+            _register_keys(idx, kept[idx])
+
+    return kept, len(rows) - len(kept)
 
 
 async def s2_paper(net: Net, pid: str, with_status: bool = False):
@@ -62,18 +309,8 @@ async def s2_authors(net: Net, ids: list[str]) -> dict[str, dict]:
 
 
 def dedupe_citations(rows: list[dict]) -> tuple[list[dict], int]:
-    """按规范化标题合并同一论文的不同版本，优先保留带 arXiv 号、带语境的那条。"""
-    best: dict[str, dict] = {}
-    for it in rows:
-        p = it.get("citingPaper") or {}
-        key = norm_title(p.get("title"))
-        if not key:
-            continue
-        score = (bool((p.get("externalIds") or {}).get("ArXiv")), len(it.get("contexts") or []))
-        if key not in best or score > best[key]["_score"]:
-            best[key] = it | {"_score": score}
-    merged = list(best.values())
-    return merged, len(rows) - len(merged)
+    """按 ArXiv ID、正式 DOI、规范化标题与同作者跨版本近重复合并同一论文的不同版本。"""
+    return _dedupe_pool(rows)
 
 
 async def arxiv_html(net: Net, arxiv_id: str):
@@ -151,6 +388,20 @@ async def hf_models(net: Net, query: str) -> list | None:
     r = await net.fetch("https://huggingface.co/api/models", params={"search": query, "limit": 20},
                         max_tries=3, per_try_timeout=20.0, total_timeout=60.0)
     return r.data if isinstance(r.data, list) else None
+
+
+async def hf_spaces_count(net: Net, query: str) -> int | None:
+    """名称含检索词的 Hugging Face Spaces 数（最多统计 100 个）。"""
+    r = await net.fetch("https://huggingface.co/api/spaces", params={"search": query, "limit": 100},
+                        max_tries=3, per_try_timeout=20.0, total_timeout=60.0)
+    return len(r.data) if isinstance(r.data, list) else None
+
+
+async def hf_derived_count(net: Net, model_id: str) -> int | None:
+    """以某模型为 base_model 的派生模型数（最多统计 100 个）。"""
+    r = await net.fetch("https://huggingface.co/api/models", params={"filter": f"base_model:{model_id}", "limit": 100},
+                        max_tries=3, per_try_timeout=20.0, total_timeout=60.0)
+    return len(r.data) if isinstance(r.data, list) else None
 
 
 # ---------------- OpenAlex：作者消歧与发表列表 ----------------
@@ -299,35 +550,20 @@ def oa_to_citation(w: dict) -> dict:
 
 
 def merge_sources(s2_rows: list[dict], oa_rows: list[dict]) -> tuple[list[dict], int, dict]:
-    """S2 与 OpenAlex 按规范化标题合并：两边都有的保留 S2 条目（有原句、S2 作者号），缺的 arXiv 号 / 开放 PDF 用 OpenAlex 补。"""
-    merged, dup = dedupe_citations(s2_rows)
-    by = {norm_title(it["citingPaper"].get("title")): it for it in merged}
-    for it in merged:
-        it["_src"] = "s2"
-    both = oa_only = 0
-    for o in oa_rows:
-        key = norm_title(o["citingPaper"].get("title"))
-        if not key:
-            continue
-        if key in by:
-            it = by[key]
-            if it["_src"] == "s2":
-                it["_src"] = "both"
-                both += 1
-            ext = it["citingPaper"].setdefault("externalIds", {}) or {}
-            for k in ("ArXiv", "DOI", "OpenAlex"):
-                if not ext.get(k) and o["citingPaper"]["externalIds"].get(k):
-                    ext[k] = o["citingPaper"]["externalIds"][k]
-            it["citingPaper"]["externalIds"] = ext
-            if not (it["citingPaper"].get("openAccessPdf") or {}).get("url") and o["citingPaper"].get("openAccessPdf"):
-                it["citingPaper"]["openAccessPdf"] = o["citingPaper"]["openAccessPdf"]
-        else:
-            by[key] = o
-            merged.append(o)
-            oa_only += 1
+    """S2 与 OpenAlex 按 ArXiv ID / 正式 DOI / 规范化标题 / 跨版本近重复合并：两边都有的保留更完整记录并补齐元数据。"""
+    s2_clean = [dict(r, _src="s2") for r in s2_rows]
+    oa_clean = [dict(r, _src="openalex") for r in oa_rows]
+    s2_dedup, dup_s2 = _dedupe_pool(s2_clean)
+    oa_dedup, dup_oa = _dedupe_pool(oa_clean)
+    merged, cross_dup = _dedupe_pool(s2_dedup + oa_dedup)
+    both = sum(1 for it in merged if it.get("_src") == "both")
+    s2_only = sum(1 for it in merged if it.get("_src") == "s2")
+    oa_only = sum(1 for it in merged if it.get("_src") == "openalex")
+    cross_ver_n = sum(len(it.get("_merged_versions") or []) for it in merged)
+    total_dup = dup_s2 + dup_oa + max(0, cross_dup - both)
     stats = {"s2_rows": len(s2_rows), "oa_rows": len(oa_rows), "both": both, "oa_only": oa_only,
-             "s2_only": sum(1 for it in merged if it["_src"] == "s2"), "merged": len(merged)}
-    return merged, dup, stats
+             "s2_only": s2_only, "merged": len(merged), "cross_version_merged": cross_ver_n}
+    return merged, total_dup, stats
 
 
 async def oa_author_stats(net: Net, ids: list[str]) -> dict[str, dict]:
