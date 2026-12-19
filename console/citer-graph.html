@@ -195,8 +195,9 @@ body.in-iframe #panel{padding-top:54px}
 .lite .node:not(.t-target) .halo{animation:none;opacity:.12}
 .lite .edge-flow:not(.hl){display:none}
 
-.node{cursor:grab}
+.node{cursor:pointer}
 .node:active{cursor:grabbing}
+.node .hit{fill:transparent;pointer-events:all}
 .node .core{fill:#fff;transition:stroke-width .15s,filter .15s}
 .node .halo{pointer-events:none;transform-box:fill-box;transform-origin:center;animation:glow 3.2s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:.08;transform:scale(.94)}50%{opacity:.22;transform:scale(1.12)}}
@@ -597,6 +598,7 @@ function buildGraph(ev, cov, opts = {}){
   viewMode = "vip";
   expandedStacks = new Set();
   enabledCats = new Set(["adoption", "extension", "positive_eval", "data_reuse", "baseline"]);
+  userZoomed = false;
   selectedId = null;
   panel.classed("open", false);
   syncControlsUI();
@@ -775,6 +777,8 @@ function render(resetZoom = false, opts = {}){
 
   nodeSel.each(function(n){
     const s = d3.select(this);
+    const hitR = n.type === "target" ? 32 : (n.type === "author" ? (n.authorTier === "vip" ? 22 : 18) : (n.type === "stack" ? 22 : (n.kind === "issued" ? 22 : 14)));
+    s.append("circle").attr("class", "hit").attr("r", hitR);
     if (n.type === "target") {
       s.append("circle").attr("class", "halo").attr("r", 29).attr("fill", "#5856d6");
       s.append("rect").attr("class", "sel-ring").attr("x", -25).attr("y", -25).attr("width", 50).attr("height", 50).attr("rx", 14);
@@ -855,22 +859,38 @@ function render(resetZoom = false, opts = {}){
     .force("bounds", softBoundsForce(W, H));
   if (live) sim.alpha(grew ? 0.3 : 0.08);  // 增量更新：旧节点不动，只让新节点就位
 
-  // 弹性拖拽：拖动时拉起相邻节点弹性跟随，松手后自然回弹收敛停稳（无抖动）
+  // 弹性拖拽：超过 8px 屏幕死区才激活拖拽与力导向，轻点节点绝不位移/抖动
+  const DRAG_THRESHOLD = 8;
   nodeSel.call(d3.drag()
+    .clickDistance(DRAG_THRESHOLD)
     .on("start", (ev, n) => {
-      if (!ev.active) sim.alphaTarget(0.28).restart();
+      const se = ev.sourceEvent;
+      n._dragSX = se ? se.clientX : ev.x;
+      n._dragSY = se ? se.clientY : ev.y;
+      n._dragging = false;
       n._wasPinned = (n.fx != null);
-      n.fx = n.x; n.fy = n.y;
     })
     .on("drag", (ev, n) => {
+      if (!n._dragging) {
+        const se = ev.sourceEvent;
+        const dist = se
+          ? Math.hypot(se.clientX - n._dragSX, se.clientY - n._dragSY)
+          : Math.hypot(ev.x - n.x, ev.y - n.y);
+        if (dist < DRAG_THRESHOLD) return;
+        n._dragging = true;
+        sim.alphaTarget(0.28).restart();
+      }
       n.fx = ev.x; n.fy = ev.y;
     })
     .on("end", (ev, n) => {
-      if (!ev.active) sim.alphaTarget(0);
-      if (!n._wasPinned) { n.fx = null; n.fy = null; }
+      if (n._dragging) {
+        if (!ev.active) sim.alphaTarget(0);
+        if (!n._wasPinned) { n.fx = null; n.fy = null; }
+      }
+      n._dragging = false;
     }));
 
-  let fittedOnce = false;
+  let fittedOnce = false, cachedLegH = null;
   function fitView(animate = true, onlyIfOff = false){
     if (!nodes.length || !zoomBehavior) return;
     const cw = wrap.clientWidth, ch = wrap.clientHeight;
@@ -888,8 +908,11 @@ function render(resetZoom = false, opts = {}){
     if (!Number.isFinite(minX) || !Number.isFinite(maxX)) return;
     const bw = Math.max(120, maxX - minX);
     const bh = Math.max(120, maxY - minY);
-    const legEl = document.getElementById("legend");
-    const legH = legEl ? Math.ceil(legEl.getBoundingClientRect().height) : 64;
+    if (cachedLegH == null) {
+      const legEl = document.getElementById("legend");
+      cachedLegH = legEl ? Math.ceil(legEl.getBoundingClientRect().height) : 64;
+    }
+    const legH = cachedLegH;
     const padL = 28, padR = 28, padT = 68, padB = Math.max(92, legH + 30);
     const availW = Math.max(180, cw - padL - padR);
     const availH = Math.max(160, ch - padT - padB);
@@ -918,22 +941,31 @@ function render(resetZoom = false, opts = {}){
 
   let tickNo = 0;
   sim.on("tick", () => {
+    if (document.hidden) return;
     tickNo++;
     linkBase
       .attr("x1", e => e.source.x).attr("y1", e => e.source.y)
       .attr("x2", e => e.target.x).attr("y2", e => e.target.y);
-    linkFlow
-      .attr("x1", e => e.source.x).attr("y1", e => e.source.y)
-      .attr("x2", e => e.target.x).attr("y2", e => e.target.y);
+    if (!isMega) {
+      linkFlow
+        .attr("x1", e => e.source.x).attr("y1", e => e.source.y)
+        .attr("x2", e => e.target.x).attr("y2", e => e.target.y);
+    }
     nodeSel.attr("transform", n => `translate(${n.x.toFixed(2)},${n.y.toFixed(2)})`);
     // 大簇不在 end 前干等：第 35 tick 立即无动画纳入安全框，第 85 tick 平滑微调一次
     if (!live && (tickNo === 35 || tickNo === 85) && wrap.clientWidth >= 60 && wrap.clientHeight >= 60) {
-      fitView(tickNo === 85);
+      fitView(tickNo === 85, !resetZoom);
     }
   }).on("end", () => {
+    if (isMega) {
+      // 轻量模式停表后再同步一次流光边端点，确保选中节点高亮连线时位置准确
+      linkFlow
+        .attr("x1", e => e.source.x).attr("y1", e => e.source.y)
+        .attr("x2", e => e.target.x).attr("y2", e => e.target.y);
+    }
     if ((!live || grew > 0) && wrap.clientWidth >= 60 && wrap.clientHeight >= 60) {
       fittedOnce = true;
-      fitView(true, live);
+      fitView(true, live || !resetZoom);
     }
   });
 
@@ -950,12 +982,22 @@ function render(resetZoom = false, opts = {}){
     svg.call(zoomBehavior.transform, d3.zoomIdentity);
   }
 
-  svg.on("click", () => {
-    const wasOpen = panel.classed("open");
+  svg.on("click", ev => {
+    if (ev.defaultPrevented) return;
+    const [mx, my] = d3.pointer(ev, svg.node());
+    const tr = d3.zoomTransform(svg.node());
+    let best = null, bestD = Infinity;
+    for (const n of nodes) {
+      if (n.type === "stack" || !Number.isFinite(n.x) || !Number.isFinite(n.y)) continue;
+      const sx = n.x * tr.k + tr.x, sy = n.y * tr.k + tr.y;
+      const d = Math.hypot(mx - sx, my - sy);
+      const hitScreenR = Math.max(24, (n.type === "target" ? 32 : 22) * tr.k);
+      if (d <= hitScreenR && d < bestD) { bestD = d; best = n; }
+    }
+    if (best) { selectNode(best); return; }
     selectedId = null;
     panel.classed("open", false);
     clearHighlight();
-    if (wasOpen) setTimeout(() => fitView(true), 40);
   });
 
   if (selectedId && nodeById.has(selectedId)) {
@@ -1023,11 +1065,7 @@ function moveTip(ev){
 }
 
 function showDetail(n){
-  const wasOpen = panel.classed("open");
   panel.classed("open", true);
-  if (!wasOpen && window.__CITER__ && window.__CITER__.fitView) {
-    setTimeout(() => window.__CITER__.fitView(true), 40);
-  }
   const closeBtn = `<button class="panel-close" id="btnClosePanel" title="关闭详情">×</button>`;
   if (n.type === "target") {
     const focused = focusTarget === n.short;
@@ -1109,7 +1147,6 @@ function showDetail(n){
     selectedId = null;
     panel.classed("open", false);
     clearHighlight();
-    if (window.__CITER__ && window.__CITER__.fitView) setTimeout(() => window.__CITER__.fitView(true), 40);
   };
 }
 
@@ -1172,22 +1209,27 @@ if (clearFocusBtn) clearFocusBtn.addEventListener("click", () => {
 let resizeTimer = null;
 if (typeof ResizeObserver !== "undefined") {
   let prevVisible = false;
+  let prevPanelOpen = false;
   new ResizeObserver(() => {
     const wrapEl = document.getElementById("canvasWrap");
     const vis = wrapEl && wrapEl.clientWidth >= 60 && wrapEl.clientHeight >= 60;
     if (!vis) { prevVisible = false; return; }
     const justShown = !prevVisible;
+    const panelOpen = panel.classed("open");
+    const panelToggled = !justShown && panelOpen !== prevPanelOpen;
     prevVisible = true;
+    prevPanelOpen = panelOpen;
+    if (panelToggled) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (window.__CITER__ && window.__CITER__.fitView) window.__CITER__.fitView(!justShown);
+      if (window.__CITER__ && window.__CITER__.fitView) window.__CITER__.fitView(!justShown, !justShown || userZoomed);
     }, justShown ? 30 : 90);
   }).observe(document.getElementById("canvasWrap"));
 }
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    if (window.__CITER__ && window.__CITER__.fitView) window.__CITER__.fitView(true);
+    if (window.__CITER__ && window.__CITER__.fitView) window.__CITER__.fitView(true, true);
   }, 120);
 });
 

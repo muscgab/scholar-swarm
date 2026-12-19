@@ -3,9 +3,15 @@ from __future__ import annotations
 
 import html as htmllib
 import json
+import logging
+import os
+import pickle
 import re
 import time
+
+log = logging.getLogger(__name__)
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 from .net import Net
@@ -14,6 +20,15 @@ ROOT = Path(__file__).resolve().parent.parent
 LIST_DIR = ROOT / "data" / "lists"
 MANUAL_DIR = ROOT / "data" / "lists_manual"  # 用户手动下载的官方名录原始文件（本地保留，不进仓库）
 EXTRA_DIR = ROOT / "data" / "lists_extra"  # 由 scripts/lists/ 生成的补充名单（官网全量、Wikidata、维基列表页）
+CACHE_PKL = ROOT / "cache" / "prestige_index.pkl"
+_PKL_VER = 2
+
+_CJK_RX = re.compile(r"[\u4e00-\u9fff·]{2,6}")
+_PAREN_RX = re.compile(r"\(.*?\)")
+_NON_NAME_RX = re.compile(r"[^a-z\s\-]")
+_HYPHEN_GIVEN_RX = re.compile(r"^[A-Za-z]{1,6}-[A-Za-z]{1,6}\s+")
+_NON_ALPHA_RX = re.compile(r"[^a-z]")
+_NON_WORD_RX = re.compile(r"\W+")
 
 # 每个来源：(抓取 URL, 报告中给人点击核对的页面 URL, 抓取类型 text/json)
 SOURCES: dict[str, tuple[str, str, str]] = {
@@ -148,15 +163,16 @@ except ImportError:  # pragma: no cover
 
 
 def _is_cjk_name(s: str) -> bool:
-    s = (s or "").strip()
-    return bool(s) and bool(re.fullmatch(r"[\u4e00-\u9fff·]{2,6}", s))
+    if not s:
+        return False
+    s = s.strip()
+    return bool(s) and bool(_CJK_RX.fullmatch(s))
 
 
-def zh_pinyin_aliases(zh_name: str) -> list[str]:
-    """中文姓名 → 英文论文常见署名形式（Given Family / G1 G2 Family / Family Given）。"""
-    s = (zh_name or "").strip().replace("·", "")
-    if not _is_cjk_name(s) or _lazy_pinyin is None:
-        return []
+@lru_cache(maxsize=16384)
+def _zh_pinyin_aliases_cached(s: str) -> tuple[str, ...]:
+    if not s or not _CJK_RX.fullmatch(s) or _lazy_pinyin is None:
+        return ()
     if len(s) >= 3 and s[:2] in _COMPOUND_SURNAMES:
         fam = _COMPOUND_SURNAMES[s[:2]]
         given_chars = s[2:]
@@ -164,11 +180,11 @@ def zh_pinyin_aliases(zh_name: str) -> list[str]:
         fam = _POLY_SURNAMES.get(s[0]) or _lazy_pinyin(s[0], style=_PPStyle.NORMAL)[0]
         given_chars = s[1:]
     if not given_chars:
-        return []
-    gp = [re.sub(r"[^a-z]", "", p.lower()) for p in _lazy_pinyin(given_chars, style=_PPStyle.NORMAL)]
+        return ()
+    gp = [_NON_ALPHA_RX.sub("", p.lower()) for p in _lazy_pinyin(given_chars, style=_PPStyle.NORMAL)]
     gp = [p for p in gp if p]
     if not gp:
-        return []
+        return ()
     fam_cands = [fam]
     if fam == "lv":
         fam_cands.append("lu")
@@ -188,16 +204,31 @@ def zh_pinyin_aliases(zh_name: str) -> list[str]:
             for cand in (f"{''.join(gp2)} {f}", f"{' '.join(gp2)} {f}"):
                 if cand not in out:
                     out.append(cand)
-    return out
+    return tuple(out)
 
 
+def zh_pinyin_aliases(zh_name: str) -> list[str]:
+    """中文姓名 → 英文论文常见署名形式（Given Family / G1 G2 Family / Family Given）。"""
+    s = (zh_name or "").strip().replace("·", "")
+    return list(_zh_pinyin_aliases_cached(s))
+
+
+@lru_cache(maxsize=65536)
 def norm_name(n: str) -> str:
-    s = (n or "").strip()
-    if _is_cjk_name(s):
-        return s
-    n = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
-    n = re.sub(r"\(.*?\)", " ", n)
-    return " ".join(re.sub(r"[^a-z\s\-]", " ", n).replace("-", " ").split())
+    if not n:
+        return ""
+    s = n.strip()
+    if not s:
+        return ""
+    if s.isascii():
+        low = s.lower()
+    else:
+        if _CJK_RX.fullmatch(s):
+            return s
+        low = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    if "(" in low:
+        low = _PAREN_RX.sub(" ", low)
+    return " ".join(_NON_NAME_RX.sub(" ", low).replace("-", " ").split())
 
 
 def name_keys(n: str, aliases: list[str] | None = None) -> set[str]:
@@ -205,11 +236,11 @@ def name_keys(n: str, aliases: list[str] | None = None) -> set[str]:
     keys: set[str] = set()
     if _is_cjk_name(n):
         keys.add(n.strip())
-        for al in zh_pinyin_aliases(n):
+        for al in _zh_pinyin_aliases_cached(n.strip().replace("·", "")):
             keys.add(norm_name(al))
     else:
         raw = (n or "").strip()
-        has_hyphen_given = bool(re.match(r"^[A-Za-z]{1,6}-[A-Za-z]{1,6}\s+", raw))
+        has_hyphen_given = ("-" in raw) and bool(_HYPHEN_GIVEN_RX.match(raw))
         t = norm_name(raw).split()
         if t:
             keys.add(" ".join(t))
@@ -218,16 +249,18 @@ def name_keys(n: str, aliases: list[str] | None = None) -> set[str]:
             # 仅在非连字符中文双字名时，允许省略真正的英文中间名/中间名缩写（如 Christopher D. Manning）
             if len(t) >= 3 and not has_hyphen_given and (len(t[1]) == 1 or len(t[0]) >= 5):
                 keys.add(f"{t[0]} {t[-1]}")
-    for al in (aliases or []):
-        if not al:
-            continue
-        if _is_cjk_name(al):
-            keys.add(al.strip())
-        else:
-            k = norm_name(al)
-            if k:
-                keys.add(k)
-    return {k for k in keys if k}
+    if aliases:
+        for al in aliases:
+            if not al:
+                continue
+            if _is_cjk_name(al):
+                keys.add(al.strip())
+            else:
+                k = norm_name(al)
+                if k:
+                    keys.add(k)
+    keys.discard("")
+    return keys
 
 
 def is_abbrev_name(n: str) -> bool:
@@ -244,11 +277,11 @@ def abbrev_keys(n: str, aliases: list[str] | None = None) -> set[str]:
     out: set[str] = set()
     cands = [n] + list(aliases or [])
     if _is_cjk_name(n):
-        cands.extend(zh_pinyin_aliases(n))
+        cands.extend(_zh_pinyin_aliases_cached(n.strip().replace("·", "")))
     for s in cands:
         if not s or _is_cjk_name(s):
             continue
-        raw = re.sub(r"\(.*?\)", " ", s).strip()
+        raw = _PAREN_RX.sub(" ", s).strip() if "(" in s else s.strip()
         raw_parts = raw.split()
         toks = norm_name(raw).split()
         if len(toks) < 2:
@@ -1015,11 +1048,75 @@ def _parse_manual(title: str, path: Path) -> list[dict]:
     return uniq
 
 
+class _CachedLists(dict):
+    """携带已构建索引的名单字典：命中二进制缓存时 PrestigeIndex 零开销复用，避免重复建索引。"""
+    __slots__ = ("_prebuilt", "_fp")
+
+    def __init__(self, data: dict, prebuilt=None, fp=None):
+        super().__init__(data)
+        self._prebuilt = prebuilt
+        self._fp = fp
+
+
+def _sources_fingerprint() -> tuple | None:
+    """计算所有已缓存名单 JSON 的 (相对路径, mtime_ns, size) 指纹；若有主名单缺失返回 None。"""
+    items: list[tuple[str, int, int]] = []
+    for title in SOURCES:
+        f = LIST_DIR / (_NON_WORD_RX.sub("_", title).strip("_") + ".json")
+        try:
+            st = f.stat()
+        except OSError:
+            return None
+        if st.st_size < 16:
+            return None
+        items.append((f"lists/{f.name}", st.st_mtime_ns, st.st_size))
+    if EXTRA_DIR.exists():
+        for f in sorted(EXTRA_DIR.glob("*.json")):
+            try:
+                st = f.stat()
+                items.append((f"extra/{f.name}", st.st_mtime_ns, st.st_size))
+            except OSError:
+                pass
+    return (_PKL_VER, _lazy_pinyin is not None, tuple(items))
+
+
+def _load_pkl_cache(fp: tuple):
+    if not CACHE_PKL.exists():
+        return None
+    try:
+        with CACHE_PKL.open("rb") as fh:
+            obj = pickle.load(fh)
+        if isinstance(obj, dict) and obj.get("fp") == fp:
+            return obj
+    except Exception:  # noqa
+        return None
+    return None
+
+
+def _save_pkl_cache(fp: tuple, lists: dict, idx: dict, abbrev_idx: dict) -> None:
+    try:
+        CACHE_PKL.parent.mkdir(parents=True, exist_ok=True)
+        tmp = CACHE_PKL.with_suffix(f".tmp.{os.getpid()}")
+        with tmp.open("wb") as fh:
+            pickle.dump({"fp": fp, "lists": dict(lists), "idx": idx, "abbrev_idx": abbrev_idx},
+                        fh, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, CACHE_PKL)
+    except Exception as exc:  # noqa
+        log.debug("failed to write prestige pickle cache %s: %r", CACHE_PKL, exc)
+
+
 async def build_lists(net: Net, refresh: bool = False) -> dict:
     LIST_DIR.mkdir(parents=True, exist_ok=True)
+    if not refresh:
+        fp = _sources_fingerprint()
+        if fp is not None:
+            cached_pkl = _load_pkl_cache(fp)
+            if cached_pkl is not None:
+                return _CachedLists(cached_pkl["lists"],
+                                    prebuilt=(cached_pkl["idx"], cached_pkl["abbrev_idx"]), fp=fp)
     res = {}
     for title, (fetch_url, display_url, kind) in SOURCES.items():
-        f = LIST_DIR / (re.sub(r"\W+", "_", title).strip("_") + ".json")
+        f = LIST_DIR / (_NON_WORD_RX.sub("_", title).strip("_") + ".json")
         if f.exists() and not refresh:
             try:
                 cached = json.loads(f.read_text(encoding="utf-8"))
@@ -1050,7 +1147,7 @@ async def build_lists(net: Net, refresh: bool = False) -> dict:
         if res[title].get("entries"):
             f.write_text(json.dumps(res[title], ensure_ascii=False, indent=1), encoding="utf-8")
     _merge_extras(res)
-    return res
+    return _CachedLists(res, prebuilt=None, fp=_sources_fingerprint())
 
 
 def _merge_extras(res: dict) -> None:
@@ -1077,10 +1174,11 @@ def _merge_extras(res: dict) -> None:
         for e in cur["entries"]:
             for k in name_keys(e["name"], e.get("aliases")):
                 have.setdefault(k, []).append(e)
+        have_keys = have.keys()
         add = []
         for e in ents:
             ks = name_keys(e["name"], e.get("aliases"))
-            ov = ks & have.keys()
+            ov = ks & have_keys
             if not ov:
                 add.append(e)
                 continue
@@ -1104,55 +1202,84 @@ def _merge_extras(res: dict) -> None:
 class PrestigeIndex:
     def __init__(self, lists: dict):
         self.lists = lists
-        self.idx: dict[str, list[dict]] = {}
-        self.abbrev_idx: dict[str, list[dict]] = {}
+        self._match_cache: dict[tuple[str, bool, int], tuple[dict, ...]] = {}
+        prebuilt = getattr(lists, "_prebuilt", None)
+        if prebuilt is not None:
+            self.idx, self.abbrev_idx = prebuilt
+            return
+        idx: dict[str, list[dict]] = {}
+        abbrev_idx: dict[str, list[dict]] = {}
         covered: dict[str, set[str]] = {}
         for full, sub in SUPERSEDES.items():
             if full in lists and sub in lists:
                 covered[sub] = {k for e in lists[full].get("entries", []) for k in name_keys(e["name"], e.get("aliases"))}
         for title, L in lists.items():
+            src = L["source"]
+            title_no_abbrev = title in NO_ABBREV_LISTS
+            cov_set = covered.get(title)
             for e in L.get("entries", []):
-                rec = e | {"list": title, "source": L["source"]}
-                if title in covered and name_keys(e["name"], e.get("aliases")) & covered[title]:
+                rec = e | {"list": title, "source": src}
+                nm = e["name"]
+                als = e.get("aliases")
+                ks = name_keys(nm, als)
+                if cov_set is not None and not ks.isdisjoint(cov_set):
                     # 全量名录已收此人：全名键不重复建，但保留旧子名单的缩写键（全量补充名单只按全名比对）
-                    for ak in abbrev_keys(e["name"], e.get("aliases")):
-                        self.abbrev_idx.setdefault(ak, []).append(rec)
+                    for ak in abbrev_keys(nm, als):
+                        abbrev_idx.setdefault(ak, []).append(rec)
                     continue
-                full_only = title in NO_ABBREV_LISTS or bool(e.get("full_name_only"))
-                for k in name_keys(e["name"], e.get("aliases")):
-                    if full_only and len(k.split()[0]) == 1:
+                full_only = title_no_abbrev or bool(e.get("full_name_only"))
+                for k in ks:
+                    if full_only and (len(k) < 2 or k[1] == " "):
                         continue  # 名录里本身写成缩写的（如 “C. S. Wu” 生成的 “c wu”）也不参与比对
-                    self.idx.setdefault(k, []).append(rec)
+                    idx.setdefault(k, []).append(rec)
                 if full_only:
                     continue
-                for ak in abbrev_keys(e["name"], e.get("aliases")):
-                    self.abbrev_idx.setdefault(ak, []).append(rec)
+                for ak in abbrev_keys(nm, als):
+                    abbrev_idx.setdefault(ak, []).append(rec)
+        self.idx = idx
+        self.abbrev_idx = abbrev_idx
+        fp = getattr(lists, "_fp", None)
+        if fp is not None:
+            _save_pkl_cache(fp, lists, idx, abbrev_idx)
 
     def match(self, name: str, *, allow_abbrev: bool = True, max_abbrev_hits: int = 3) -> list[dict]:
-        hits, seen = [], set()
+        ck = (name, allow_abbrev, max_abbrev_hits)
+        cached = self._match_cache.get(ck)
+        if cached is not None:
+            return list(cached)
+        hits: list[dict] = []
+        seen: set[tuple] = set()
+        idx = self.idx
         for k in name_keys(name):
-            for e in self.idx.get(k, []):
+            ents = idx.get(k)
+            if not ents:
+                continue
+            for e in ents:
                 key = (e["list"], e["name"], e.get("year"))
                 if key not in seen:
                     seen.add(key)
                     hits.append(e)
-        if hits or not allow_abbrev or not is_abbrev_name(name):
-            return hits
-        # 二级缩写检索（如 M. Gales / S. Young / D. Povey / K. Livescu）：
-        # 先按人名去重统计候选人数，候选超过 max_abbrev_hits（如 J. Wang / L. Chen 等大姓缩写）不触发以防误报。
-        cand_by_person: dict[str, list[dict]] = {}
-        for ak in abbrev_keys(name):
-            for e in self.abbrev_idx.get(ak, []):
-                pk = norm_name(e["name"])
-                cand_by_person.setdefault(pk, []).append(e)
-        if not cand_by_person or len(cand_by_person) > max_abbrev_hits:
-            return []
-        for entries in cand_by_person.values():
-            for e in entries:
-                key = (e["list"], e["name"], e.get("year"))
-                if key not in seen:
-                    seen.add(key)
-                    hits.append(e | {"abbrev_match": True})
+        if not hits and allow_abbrev and is_abbrev_name(name):
+            # 二级缩写检索（如 M. Gales / S. Young / D. Povey / K. Livescu）：
+            # 先按人名去重统计候选人数，候选超过 max_abbrev_hits（如 J. Wang / L. Chen 等大姓缩写）不触发以防误报。
+            cand_by_person: dict[str, list[dict]] = {}
+            aidx = self.abbrev_idx
+            for ak in abbrev_keys(name):
+                ents = aidx.get(ak)
+                if not ents:
+                    continue
+                for e in ents:
+                    pk = norm_name(e["name"])
+                    cand_by_person.setdefault(pk, []).append(e)
+            if cand_by_person and len(cand_by_person) <= max_abbrev_hits:
+                for entries in cand_by_person.values():
+                    for e in entries:
+                        key = (e["list"], e["name"], e.get("year"))
+                        if key not in seen:
+                            seen.add(key)
+                            hits.append(e | {"abbrev_match": True})
+        if len(self._match_cache) < 32768:
+            self._match_cache[ck] = tuple(hits)
         return hits
 
     def stats(self) -> dict:

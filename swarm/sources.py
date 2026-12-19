@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+from functools import lru_cache
 import html as htmllib
 import ipaddress
 import json
@@ -20,38 +21,52 @@ S2 = "https://api.semanticscholar.org/graph/v1"
 CIT_FIELDS = "contexts,intents,isInfluential,title,year,venue,externalIds,authors,openAccessPdf,publicationDate"
 
 
-_TITLE_STOP = {"a", "an", "the", "of", "for", "in", "on", "to", "with", "and", "via", "by", "from", "using", "based", "toward", "towards"}
+_TITLE_STOP = frozenset({"a", "an", "the", "of", "for", "in", "on", "to", "with", "and", "via", "by", "from", "using", "based", "toward", "towards"})
 _QUOTE_DASH_RE = re.compile(r"[\u2018\u2019\u201c\u201d\u2010-\u2015\u2212`'\"’‘“”]+")
 _ARXIV_DOI_RE = re.compile(r"10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.I)
+_NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
+_ARXIV_PREF_RE = re.compile(r"^arxiv:\s*")
+_ARXIV_VER_RE = re.compile(r"v\d+$")
+_DOI_URL_RE = re.compile(r"^https?://(?:dx\.)?doi\.org/")
+_ALPHA_RE = re.compile(r"[a-z]+")
+
+
+@lru_cache(maxsize=32768)
+def _norm_title_cached(t: str) -> str:
+    s = _QUOTE_DASH_RE.sub(" ", t)
+    if not s.isascii():
+        s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return _NON_ALNUM_RE.sub(" ", s.lower()).strip()
 
 
 def norm_title(t: str) -> str:
-    s = _QUOTE_DASH_RE.sub(" ", t or "")
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return _norm_title_cached(t) if t else ""
 
 
+@lru_cache(maxsize=16384)
 def norm_arxiv_id(ax: str | None, doi: str | None = None) -> str:
     """提取去版本号的规范化 arXiv ID（如 '2509.22727v2' -> '2509.22727'），兼从 arXiv DOI 反推。"""
     s = (ax or "").strip().lower()
     if s:
-        s = re.sub(r"^arxiv:\s*", "", s)
-        s = re.sub(r"v\d+$", "", s)
+        s = _ARXIV_PREF_RE.sub("", s)
+        s = _ARXIV_VER_RE.sub("", s)
         return s
     d = (doi or "").strip().lower()
     m = _ARXIV_DOI_RE.search(d)
     return m.group(1).lower() if m else ""
 
 
+@lru_cache(maxsize=16384)
 def norm_doi_id(doi: str | None) -> str:
     """规范化非 arXiv 的正式 DOI，用于跨版本强标识去重。"""
     d = (doi or "").strip().lower()
-    d = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", d)
+    d = _DOI_URL_RE.sub("", d)
     if not d or _ARXIV_DOI_RE.search(d):
         return ""
     return d
 
 
+@lru_cache(maxsize=16384)
 def _subtitle_key(title: str) -> str:
     """提取 'ShortName: Full Subtitle ...' 中的冒号后副标题（用于识别预印本加简称前缀 vs 正式版去前缀）。"""
     raw = (title or "").strip()
@@ -65,18 +80,31 @@ def _subtitle_key(title: str) -> str:
     return ""
 
 
+@lru_cache(maxsize=16384)
+def _title_content_words_frozen(t: str) -> frozenset[str]:
+    return frozenset(w for w in norm_title(t).split() if len(w) >= 3 and w not in _TITLE_STOP)
+
+
 def _title_content_words(t: str) -> set[str]:
-    return {w for w in norm_title(t).split() if len(w) >= 3 and w not in _TITLE_STOP}
+    return set(_title_content_words_frozen(t or ""))
+
+
+@lru_cache(maxsize=32768)
+def _surname_from_name(nm: str) -> str:
+    if not nm:
+        return ""
+    s = nm if nm.isascii() else unicodedata.normalize("NFKD", nm).encode("ascii", "ignore").decode()
+    toks = _ALPHA_RE.findall(s.lower())
+    return toks[-1] if (toks and len(toks[-1]) >= 2) else ""
 
 
 def _author_surnames(p: dict) -> set[str]:
     out: set[str] = set()
     for a in (p.get("authors") or []):
         nm = a.get("name") if isinstance(a, dict) else str(a or "")
-        s = unicodedata.normalize("NFKD", nm or "").encode("ascii", "ignore").decode().lower()
-        toks = re.findall(r"[a-z]+", s)
-        if toks and len(toks[-1]) >= 2:
-            out.add(toks[-1])
+        sn = _surname_from_name(nm or "")
+        if sn:
+            out.add(sn)
     return out
 
 
@@ -157,13 +185,18 @@ def _merge_citation_pair(keep: dict, drop: dict) -> dict:
     return keep
 
 
-def _is_near_version_dup(p1: dict, p2: dict) -> bool:
-    """判断是否同篇跨版本（预印本加简称前缀 vs 会议正式版，或副标题微调的同作者同工作）。"""
-    y1, y2 = p1.get("year"), p2.get("year")
-    if y1 and y2 and abs(int(y1) - int(y2)) > 2:
+def _paper_dedupe_feat(p: dict) -> tuple:
+    t = p.get("title") or ""
+    y = p.get("year")
+    return (int(y) if y else None, _author_surnames(p), norm_title(t), _subtitle_key(t), _title_content_words_frozen(t))
+
+
+def _is_near_version_dup_feat(f1: tuple, f2: tuple) -> bool:
+    y1, a1, nt1, sub1, w1 = f1
+    y2, a2, nt2, sub2, w2 = f2
+    if y1 and y2 and abs(y1 - y2) > 2:
         return False
-    a1, a2 = _author_surnames(p1), _author_surnames(p2)
-    if not a1 or not a2:
+    if not a1 or not a2 or not nt1 or not nt2:
         return False
     inter_a = len(a1 & a2)
     min_a = min(len(a1), len(a2))
@@ -171,15 +204,8 @@ def _is_near_version_dup(p1: dict, p2: dict) -> bool:
         return False
     if min_a >= 2 and inter_a < 2:
         return False
-    t1, t2 = p1.get("title") or "", p2.get("title") or ""
-    nt1, nt2 = norm_title(t1), norm_title(t2)
-    if not nt1 or not nt2:
-        return False
-    sub1, sub2 = _subtitle_key(t1), _subtitle_key(t2)
     if (sub1 and (sub1 == nt2 or (sub2 and sub1 == sub2))) or (sub2 and sub2 == nt1):
         return True
-    # 高核心词重合（须 >= 5 个实词重叠且覆盖较短标题 >= 85%）
-    w1, w2 = _title_content_words(t1), _title_content_words(t2)
     if w1 and w2:
         inter_w = len(w1 & w2)
         if inter_w >= 5 and inter_w / min(len(w1), len(w2)) >= 0.85:
@@ -187,9 +213,15 @@ def _is_near_version_dup(p1: dict, p2: dict) -> bool:
     return False
 
 
+def _is_near_version_dup(p1: dict, p2: dict) -> bool:
+    """判断是否同篇跨版本（预印本加简称前缀 vs 会议正式版，或副标题微调的同作者同工作）。"""
+    return _is_near_version_dup_feat(_paper_dedupe_feat(p1), _paper_dedupe_feat(p2))
+
+
 def _dedupe_pool(rows: list[dict]) -> tuple[list[dict], int]:
     """统一多键跨版本去重：ArXiv ID → 正式 DOI → 规范化标题/去空格标题 → 同作者副标题/高重合近重复。"""
     kept: list[dict] = []
+    kept_feats: list[tuple] = []
     by_ax: dict[str, int] = {}
     by_doi: dict[str, int] = {}
     by_title: dict[str, int] = {}
@@ -197,14 +229,15 @@ def _dedupe_pool(rows: list[dict]) -> tuple[list[dict], int]:
     by_sub: dict[str, list[int]] = {}
     by_word: dict[str, list[int]] = {}
 
-    def _register_keys(idx: int, it: dict):
+    def _register_keys(idx: int, it: dict, feat: tuple | None = None):
         p = it.get("citingPaper") or {}
         ext = p.get("externalIds") or {}
         ax = norm_arxiv_id(ext.get("ArXiv"), ext.get("DOI"))
         doi = norm_doi_id(ext.get("DOI"))
-        nt = norm_title(p.get("title"))
+        if feat is None:
+            feat = _paper_dedupe_feat(p)
+        _, _, nt, sub, wset = feat
         sq = nt.replace(" ", "")
-        sub = _subtitle_key(p.get("title") or "")
         if ax:
             by_ax[ax] = idx
         if doi:
@@ -215,20 +248,23 @@ def _dedupe_pool(rows: list[dict]) -> tuple[list[dict], int]:
             by_squash[sq] = idx
         if sub:
             by_sub.setdefault(sub, []).append(idx)
-        for w in _title_content_words(p.get("title") or ""):
+        for w in wset:
             if len(w) >= 4:
                 by_word.setdefault(w, []).append(idx)
 
     for raw_it in rows:
         p = raw_it.get("citingPaper") or {}
-        nt = norm_title(p.get("title"))
+        raw_t = p.get("title") or ""
+        nt = norm_title(raw_t)
         if not nt:
             continue
         ext = p.get("externalIds") or {}
         ax = norm_arxiv_id(ext.get("ArXiv"), ext.get("DOI"))
         doi = norm_doi_id(ext.get("DOI"))
         sq = nt.replace(" ", "")
-        sub = _subtitle_key(p.get("title") or "")
+        sub = _subtitle_key(raw_t)
+        wset = _title_content_words_frozen(raw_t)
+        cur_feat: tuple | None = None
 
         hit_idx: int | None = None
         if ax and ax in by_ax:
@@ -240,21 +276,23 @@ def _dedupe_pool(rows: list[dict]) -> tuple[list[dict], int]:
         elif len(sq) >= 20 and sq in by_squash:
             hit_idx = by_squash[sq]
         else:
-            # 候选近重复：用副标题索引 + 最稀有内容词缩小比对范围
             cand_idxs: set[int] = set()
             if sub and sub in by_sub:
                 cand_idxs.update(by_sub[sub])
             if nt in by_sub:
                 cand_idxs.update(by_sub[nt])
-            words = sorted((w for w in _title_content_words(p.get("title") or "") if len(w) >= 4 and w in by_word),
+            words = sorted((w for w in wset if len(w) >= 4 and w in by_word),
                            key=lambda w: len(by_word[w]))
             for w in words[:4]:
                 if len(by_word[w]) <= 40:
                     cand_idxs.update(by_word[w])
-            for ci in cand_idxs:
-                if _is_near_version_dup(kept[ci].get("citingPaper") or {}, p):
-                    hit_idx = ci
-                    break
+            if cand_idxs:
+                y = p.get("year")
+                cur_feat = (int(y) if y else None, _author_surnames(p), nt, sub, wset)
+                for ci in cand_idxs:
+                    if _is_near_version_dup_feat(kept_feats[ci], cur_feat):
+                        hit_idx = ci
+                        break
 
         if hit_idx is not None:
             old = kept[hit_idx]
@@ -263,11 +301,18 @@ def _dedupe_pool(rows: list[dict]) -> tuple[list[dict], int]:
             else:
                 merged_it = _merge_citation_pair(old, raw_it)
             kept[hit_idx] = merged_it
-            _register_keys(hit_idx, merged_it)
+            mfeat = _paper_dedupe_feat(merged_it.get("citingPaper") or {})
+            kept_feats[hit_idx] = mfeat
+            _register_keys(hit_idx, merged_it, mfeat)
         else:
             idx = len(kept)
-            kept.append(dict(raw_it))
-            _register_keys(idx, kept[idx])
+            item_copy = dict(raw_it)
+            kept.append(item_copy)
+            if cur_feat is None:
+                y = p.get("year")
+                cur_feat = (int(y) if y else None, _author_surnames(p), nt, sub, wset)
+            kept_feats.append(cur_feat)
+            _register_keys(idx, item_copy, cur_feat)
 
     return kept, len(rows) - len(kept)
 
@@ -645,15 +690,23 @@ async def validate_public_url(url: str) -> tuple[bool, str]:
     return True, ""
 
 
+_HTML_TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_HTML_HREF_RE = re.compile(r'href\s*=\s*["\']([^"\'#]{2,400})["\']', re.I)
+_HTML_NOISE_RE = re.compile(r"<(?:script|style|noscript|svg|template|iframe)[^>]*>.*?</(?:script|style|noscript|svg|template|iframe)>", re.S | re.I)
+_HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+_HTML_BLOCK_RE = re.compile(r"</?(?:p|div|br|li|tr|h[1-6]|section|article|blockquote|dt|dd|header|footer|nav|aside)[^>]*>", re.I)
+
+
 def _html_to_text_and_links(raw: str, base_url: str, max_chars: int) -> tuple[str, str, list[str], bool]:
     """清洗 HTML，返回 (title, text, public_links, truncated)。"""
-    tm = re.search(r"<title[^>]*>(.*?)</title>", raw, flags=re.S | re.I)
-    title = " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", tm.group(1))).split())[:200] if tm else ""
+    tm = _HTML_TITLE_RE.search(raw)
+    title = " ".join(htmllib.unescape(_HTML_TAG_RE.sub(" ", tm.group(1))).split())[:200] if tm else ""
     # 提取页面内显式链接（供 Verifier 继续顺链核查个人主页/奖项页）
     links: list[str] = []
     seen_l: set[str] = set()
-    for href in re.findall(r'href\s*=\s*["\']([^"\'#]{2,400})["\']', raw, flags=re.I):
-        h = htmllib.unescape(href).strip()
+    for m in _HTML_HREF_RE.finditer(raw):
+        h = htmllib.unescape(m.group(1)).strip()
         if not h or h.startswith(("javascript:", "mailto:", "tel:", "data:")):
             continue
         absu = urllib.parse.urljoin(base_url, h).split("#", 1)[0]
@@ -668,12 +721,10 @@ def _html_to_text_and_links(raw: str, base_url: str, max_chars: int) -> tuple[st
             if len(links) >= 60:
                 break
     # 剥离脚本、样式、导航、页脚等噪音
-    body = re.sub(r"<(?:script|style|noscript|svg|template|iframe)[^>]*>.*?</(?:script|style|noscript|svg|template|iframe)>",
-                  " ", raw, flags=re.S | re.I)
-    body = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
-    body = re.sub(r"</?(?:p|div|br|li|tr|h[1-6]|section|article|blockquote|dt|dd|header|footer|nav|aside)[^>]*>",
-                  "\n", body, flags=re.I)
-    body = htmllib.unescape(re.sub(r"<[^>]+>", " ", body))
+    body = _HTML_NOISE_RE.sub(" ", raw)
+    body = _HTML_COMMENT_RE.sub(" ", body)
+    body = _HTML_BLOCK_RE.sub("\n", body)
+    body = htmllib.unescape(_HTML_TAG_RE.sub(" ", body))
     lines = [" ".join(ln.split()) for ln in body.splitlines()]
     cleaned = "\n".join(ln for ln in lines if ln)
     trunc = len(cleaned) > max_chars

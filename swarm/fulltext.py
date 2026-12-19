@@ -17,8 +17,12 @@ import hashlib
 import heapq
 import itertools
 import json
+import logging
+import os
 import time
 from pathlib import Path
+
+log = logging.getLogger(__name__)
 
 from .locate import Doc
 from .net import CACHE, UA
@@ -59,7 +63,13 @@ def save_doc(key: str, d: Doc) -> None:
     f.parent.mkdir(parents=True, exist_ok=True)
     x = {"kind": d.kind, "url": d.url, "version": d.version, "paras": d.paras, "refs": d.refs,
          "authors_block": d.authors_block, "tables": d.tables}
-    f.write_bytes(gzip.compress(json.dumps(x, ensure_ascii=False).encode()))
+    payload = gzip.compress(
+        json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),
+        compresslevel=1,
+    )
+    tmp = f.with_suffix(f".tmp.{os.getpid()}")
+    tmp.write_bytes(payload)
+    os.replace(tmp, f)
 
 
 # ---------------------------------------------------------------- 远程 arXiv 通道（单连接）
@@ -181,8 +191,8 @@ class RemoteFetcher:
             try:
                 p.kill()
                 await asyncio.wait_for(p.wait(), 5)
-            except Exception:  # noqa
-                pass
+            except Exception as exc:  # noqa
+                log.debug("remote fetcher kill cleanup error: %r", exc)
 
     async def _start(self):
         if self.dead:
@@ -593,8 +603,8 @@ class RemoteBulkFetcher:
                 self.stats["fail"] += 1
                 try:
                     await self._send({"cancel": jid})
-                except Exception:  # noqa
-                    pass
+                except Exception as exc:  # noqa
+                    log.debug("remote bulk cancel send error (jid=%s): %r", jid, exc)
                 self._report()
             return x["done"].result() if x["done"].done() else None
         except Exception as e:  # noqa
@@ -614,5 +624,5 @@ class RemoteBulkFetcher:
                 try:
                     self.proc.kill()
                     await asyncio.wait_for(self.proc.wait(), 3)
-                except Exception:  # noqa
-                    pass
+                except Exception as exc:  # noqa
+                    log.debug("remote bulk kill cleanup error: %r", exc)

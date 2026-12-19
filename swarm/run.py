@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import csv
 import json
+import logging
 import math
 import random
 import re
@@ -20,6 +21,7 @@ from urllib.parse import urlsplit
 
 from . import agents as A
 from .board import Board
+from .checkpoint import RunCheckpoint
 from .commander import Human, disambiguate, parse_instruction, select_papers
 from .llm import LLM, Ledger
 from .locate import locate, parse_arxiv_html, parse_pdf, relocate_by_sentences, split_sentences
@@ -132,6 +134,30 @@ def _item_key(it: dict) -> str:
     return cp.get("paperId") or (f"title:{norm_title(cp.get('title'))}" if cp.get("title") else f"obj:{id(it)}")
 
 
+def _find_duplicate_evidence(issued: list[dict], target_short: str, draft: dict) -> dict | None:
+    """跨版本/同句去重：若已收录列表中存在同篇不同版本或同句重复，返回命中的既有证据条目。"""
+    cur_ax = norm_arxiv_id(draft.get("arxiv"), draft.get("doi"))
+    cur_doi = norm_doi_id(draft.get("doi"))
+    cur_q = norm_title((draft.get("finding") or {}).get("quote") or "")
+    cur_au = _author_surnames({"authors": draft.get("authors") or []})
+    for prev in issued:
+        if prev.get("target") != target_short:
+            continue
+        prev_ax = norm_arxiv_id(prev.get("arxiv"), prev.get("doi"))
+        prev_doi = norm_doi_id(prev.get("doi"))
+        prev_q = norm_title(prev.get("quote") or "")
+        prev_au = _author_surnames({"authors": prev.get("authors") or []})
+        same_id = bool((cur_ax and cur_ax == prev_ax) or (cur_doi and cur_doi == prev_doi))
+        same_quote = len(cur_q) >= 40 and cur_q == prev_q and (bool(cur_au & prev_au) or not cur_au or not prev_au)
+        if same_id or same_quote:
+            prev.setdefault("merged_versions", []).append({
+                "title": draft.get("title"), "year": draft.get("year"), "venue": draft.get("venue"),
+                "arxiv": draft.get("arxiv"), "doi": draft.get("doi"),
+            })
+            return prev
+    return None
+
+
 async def _run_tasks_with_deadline(coros, deadline: float | None, grace_s: float, on_timeout):
     """并发执行 coros；绝不吞 asyncio.CancelledError。到达 deadline 时触发 on_timeout，
     给在途任务 grace_s 秒宽限期收尾，仍未结束的取消并照常返回已有结果。"""
@@ -159,10 +185,13 @@ async def _run_tasks_with_deadline(coros, deadline: float | None, grace_s: float
                 t.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
         raise
+    log = logging.getLogger(__name__)
     out = []
     for t in tasks:
         if t.done() and not t.cancelled():
             exc = t.exception()
+            if exc is not None:
+                log.error("background task failed: %r", exc, exc_info=(type(exc), exc, exc.__traceback__))
             out.append(exc if exc is not None else t.result())
         else:
             out.append(None)
@@ -170,10 +199,11 @@ async def _run_tasks_with_deadline(coros, deadline: float | None, grace_s: float
 
 
 class Session:
-    def __init__(self, cfg: dict, run_id: str, interactive: bool):
+    def __init__(self, cfg: dict, run_id: str, interactive: bool, resume_from: str | Path | None = None):
         self.cfg, self.run_id = cfg, run_id
         self.run_dir = ROOT / "runs" / run_id
         self.board = Board(self.run_dir)
+        self.ckpt = RunCheckpoint(self.run_dir, resume_from=resume_from or cfg.get("resume_from"))
         (self.run_dir / "config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
         self.ledger = Ledger(cfg.get("budget_usd"))  # None：不设花费上限，只记账
         b = self.board
@@ -223,6 +253,7 @@ class Session:
         self.board.say("commander", f"触发超时保护：{msg}。")
 
     async def close(self):
+        self.ckpt.flush()
         if self.verifier:
             self.verifier.cancel_all()
         await self.gw.close()
@@ -392,7 +423,7 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
         oa = (p.get("openAccessPdf") or {}).get("url")
         if ax:
             key = f"gcs-arxiv:{ax}"
-            d = load_doc(key)
+            d = await asyncio.to_thread(load_doc, key)
             if d:
                 return d, "GCS PDF（解析缓存）"
             b.status("gateway", "working", f"GCS arXiv PDF {ax}")
@@ -405,7 +436,7 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                     except Exception as e:  # noqa
                         return None, f"PDF 解析失败：{e!r}"[:120]
                     d.version = f"arXiv:{name.rsplit('/', 1)[-1][:-4]}（PDF，GCS 镜像）"
-                    save_doc(key, d)
+                    await asyncio.to_thread(save_doc, key, d)
                     return d, f"GCS PDF（经{S.gw.label(via)}）"
             got = await _html_arxiv(p)  # 桶里还没有（最新几周）或下载失败：取 export 的 HTML
             if got:
@@ -413,7 +444,7 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
             if oa and is_arxiv_host(urlsplit(oa).hostname):
                 oa = None  # arXiv 论文不再去 arxiv.org 取 PDF（15.5 s 一次）；export 也取不到就算无全文
         if oa:
-            d = load_doc(f"pdf:{oa}")
+            d = await asyncio.to_thread(load_doc, f"pdf:{oa}")
             if d:
                 return d, "PDF（解析缓存）"
             b.status("gateway", "working", f"PDF {oa[:60]}")
@@ -423,7 +454,7 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                     d = await asyncio.to_thread(parse_pdf, raw_pdf, final_url)
                 except Exception as e:  # noqa
                     return None, f"PDF 解析失败：{e!r}"[:120]
-                save_doc(f"pdf:{oa}", d)
+                await asyncio.to_thread(save_doc, f"pdf:{oa}", d)
                 return d, f"PDF（经{S.gw.label(via)}）"
         return None, "无全文：GCS 无、arXiv HTML 取不到、开放 PDF 下载失败或不开放"
 
@@ -432,15 +463,15 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
         ax = (p.get("externalIds") or {}).get("ArXiv")
         if ax and S.html:
             key = f"export-html:{ax}"
-            d = load_doc(key)
+            d = await asyncio.to_thread(load_doc, key)
             if d:
                 return d, "arXiv HTML（解析缓存）"
             r = await S.html.request(export_html_url(ax), prio=HTML_PRIO_DEEP)
             if r and r.get("status") == 200 and r.get("data"):
                 html = r["data"].decode("utf-8", "replace")
                 if "ltx_page_content" in html:
-                    d = parse_arxiv_html(html, export_html_url(ax))
-                    save_doc(key, d)
+                    d = await asyncio.to_thread(parse_arxiv_html, html, export_html_url(ax))
+                    await asyncio.to_thread(save_doc, key, d)
                     return d, f"arXiv HTML（export，经{S.gw.label(S.gw.arxiv_machine)}）"
         return None
 
@@ -693,6 +724,41 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                 if not it.get("_aid_no"):
                     S.analyst_no += 1
                     it["_aid_no"] = S.analyst_no
+                ikey = _item_key(it)
+                ckpt_hit = S.ckpt.get_case(tpaper["short"], ikey)
+                if ckpt_hit is not None:
+                    aid = f"analyst-{it['_aid_no']:02d}"
+                    draft = ckpt_hit["draft"]
+                    drafts.append(draft)
+                    outcome = ckpt_hit["outcome"]
+                    payload = ckpt_hit.get("payload") or {}
+                    if outcome == "issued":
+                        async with S.evlock:
+                            dup_of = _find_duplicate_evidence(S.issued, tpaper["short"], draft)
+                            if dup_of is None:
+                                ev = dict(payload, eid=f"E{len(S.issued) + 1:02d}", target=tpaper["short"], analyst=aid)
+                                S.issued.append(ev)
+                                b.evidence.append(ev)
+                        if dup_of is None:
+                            b.emit("evidence", aid, ev)
+                            b.write(aid, "evidence", f"断点复用 {ev['eid']}：{ev['label_zh']}｜{A._short(ev['title'], 40)}")
+                            b.status(aid, "done", f"断点复用 {ev['eid']}")
+                            fin[:] = ["done", f"断点复用 {ev['eid']}"]
+                        else:
+                            S.filtered.append(draft | {"final_label": "duplicate_version", "target": tpaper["short"], "duplicate_of": dup_of["eid"]})
+                            b.status(aid, "filtered", f"断点复用（重复并入 {dup_of['eid']}）")
+                            fin[:] = ["filtered", f"断点复用（并入 {dup_of['eid']}）"]
+                    elif outcome == "uncertain":
+                        S.uncertain.append(payload | {"target": tpaper["short"]})
+                        b.bump("uncertain", aid, f"断点复用存疑：{A._short(draft.get('title', ''), 40)}")
+                        b.status(aid, "filtered", "断点复用：存疑")
+                        fin[:] = ["filtered", "断点复用：存疑"]
+                    else:
+                        S.filtered.append(payload | {"target": tpaper["short"]})
+                        b.bump("filtered", aid, "断点复用：未收录")
+                        b.status(aid, "filtered", "断点复用：未收录")
+                        fin[:] = ["filtered", "断点复用：未收录"]
+                    return
                 an = A.Analyst(it["_aid_no"], pc, it, it["_tri"])
                 an.defer_final = True
                 draft = await an.run()
@@ -724,7 +790,9 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                             await S.verifier.verify(au, it["citingPaper"], an.doc, an.id, allow_web=is_pos_cand)
                 draft["authors_detail"] = author_detail(S, it["citingPaper"])
                 if lab not in A.ISSUABLE:
-                    S.filtered.append(draft | {"target": tpaper["short"]})
+                    rec = draft | {"target": tpaper["short"]}
+                    S.filtered.append(rec)
+                    S.ckpt.save_case(tpaper["short"], ikey, "filtered", draft, rec)
                     b.bump("filtered", an.id, f"未收录：{A.LABELS[lab]}")
                     fin[:] = ["filtered", f"未收录：{A.LABELS[lab]}"]
                     return
@@ -739,41 +807,25 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                     # 复核分歧交给独立的 Arbiter 终裁（每桩一个，挂在 Red Team 下）；Commander 不再判断单篇证据
                     esc = await arbiter.judge(an, draft, rv, an.id.split("-")[1])
                     if esc["decision"] == "mark_uncertain":
-                        S.uncertain.append(draft | {"audit": rv["history"], "arbitration": esc, "target": tpaper["short"]})
+                        rec = draft | {"audit": rv["history"], "arbitration": esc, "target": tpaper["short"]}
+                        S.uncertain.append(rec)
+                        S.ckpt.save_case(tpaper["short"], ikey, "uncertain", draft, rec)
                         b.bump("uncertain", esc["arbiter"], f"有分歧：{A._short(draft['title'], 40)}")
                         fin[:] = ["filtered", "复核有分歧，仲裁标为存疑"]
                         return
                     final = esc["label"]
                 if final not in A.ISSUABLE:
-                    S.filtered.append(draft | {"audit": rv["history"], "final_label": final, "target": tpaper["short"]})
+                    rec = draft | {"audit": rv["history"], "final_label": final, "target": tpaper["short"]}
+                    S.filtered.append(rec)
+                    S.ckpt.save_case(tpaper["short"], ikey, "filtered", draft, rec)
                     b.bump("filtered", rv["case"], f"复核后未收录：{A.LABELS[final]}")
                     fin[:] = ["filtered", f"复核后未收录：{A.LABELS[final]}"]
                     return
                 prestige = [{"name": a["name"], "titles": a["titles"], "role": a["role"], "verdict": a["verdict"],
                              "h": a["h"], "cites": a["cites"], "affiliation": a["affiliation"]} for a in detail if a["titles"]]
                 loc = draft.get("location") or {}
-                dup_of = None
                 async with S.evlock:
-                    cur_ax = norm_arxiv_id(draft.get("arxiv"), draft.get("doi"))
-                    cur_doi = norm_doi_id(draft.get("doi"))
-                    cur_q = norm_title(draft["finding"].get("quote") or "")
-                    cur_au = _author_surnames({"authors": draft.get("authors") or []})
-                    for prev in S.issued:
-                        if prev.get("target") != tpaper["short"]:
-                            continue
-                        prev_ax = norm_arxiv_id(prev.get("arxiv"), prev.get("doi"))
-                        prev_doi = norm_doi_id(prev.get("doi"))
-                        prev_q = norm_title(prev.get("quote") or "")
-                        prev_au = _author_surnames({"authors": prev.get("authors") or []})
-                        same_id = (cur_ax and cur_ax == prev_ax) or (cur_doi and cur_doi == prev_doi)
-                        same_quote = len(cur_q) >= 40 and cur_q == prev_q and (bool(cur_au & prev_au) or not cur_au or not prev_au)
-                        if same_id or same_quote:
-                            dup_of = prev
-                            prev.setdefault("merged_versions", []).append({
-                                "title": draft["title"], "year": draft.get("year"), "venue": draft.get("venue"),
-                                "arxiv": draft.get("arxiv"), "doi": draft.get("doi"),
-                            })
-                            break
+                    dup_of = _find_duplicate_evidence(S.issued, tpaper["short"], draft)
                     if dup_of is None:
                         ev = {"eid": f"E{len(S.issued) + 1:02d}", "target": tpaper["short"], "label": final, "label_zh": A.LABELS[final],
                               "title": draft["title"], "year": draft["year"], "venue": draft["venue"], "authors": draft["authors"],
@@ -787,12 +839,15 @@ async def run_paper(S: Session, k: int, tpaper: dict, teacher: dict):
                         S.issued.append(ev)
                         b.evidence.append(ev)
                 if dup_of is not None:
-                    S.filtered.append(draft | {"audit": rv["history"], "final_label": "duplicate_version",
-                                               "target": tpaper["short"], "duplicate_of": dup_of["eid"]})
+                    rec = draft | {"audit": rv["history"], "final_label": "duplicate_version",
+                                   "target": tpaper["short"], "duplicate_of": dup_of["eid"]}
+                    S.filtered.append(rec)
+                    S.ckpt.save_case(tpaper["short"], ikey, "filtered", draft, rec)
                     b.decision_trace(rv["case"], "跨版本去重", f"与已收录 {dup_of['eid']}（{A._short(dup_of['title'], 35)}）为同篇不同版本或同句重复，合并记录不重复计条", {})
                     b.bump("filtered", rv["case"], f"跨版本重复，已合并至 {dup_of['eid']}")
                     fin[:] = ["filtered", f"跨版本重复（并入 {dup_of['eid']}）"]
                     return
+                S.ckpt.save_case(tpaper["short"], ikey, "issued", draft, ev)
                 b.emit("evidence", rv["case"], ev)
                 b.write(rv["case"], "evidence", f"收录 {ev['eid']}：{ev['label_zh']}｜{A._short(ev['title'], 40)}")
                 fin[:] = ["done", f"已收录 {ev['eid']}：{ev['label_zh']}"]
@@ -1012,8 +1067,8 @@ def author_detail(S, paper: dict) -> list[dict]:
     return out
 
 
-async def run_session(cfg: dict, instruction: str | None, run_id: str, interactive: bool, on_session=None):
-    S = Session(cfg, run_id, interactive)
+async def run_session(cfg: dict, instruction: str | None, run_id: str, interactive: bool, on_session=None, resume_from: str | Path | None = None):
+    S = Session(cfg, run_id, interactive, resume_from=resume_from)
     if on_session:
         on_session(S)
     b = S.board
@@ -1182,7 +1237,7 @@ async def run_session(cfg: dict, instruction: str | None, run_id: str, interacti
                                                       "teacher": teacher, "instruction": S.instruction, "search": bool(S.search_key),
                                                       "uncertain_detail": [{"title": u["title"], "target": u.get("target")} for u in S.uncertain]},
                                                      ensure_ascii=False, indent=1), encoding="utf-8")
-        render_report(rd)
+        await asyncio.to_thread(render_report, rd)
         b.status("reporter", "done", "report.html 已生成")
         b.write("reporter", "report", "中文报告与引用明细表已生成")
         S.gw.finish()
@@ -1234,10 +1289,16 @@ def new_run_id(tag: str) -> str:
 
 
 if __name__ == "__main__":
-    arg = sys.argv[1]
+    args = sys.argv[1:]
+    resume_arg = None
+    if "--resume" in args:
+        i = args.index("--resume")
+        resume_arg = args[i + 1]
+        args = args[:i] + args[i + 2:]
+    arg = args[0]
     if arg.endswith(".json"):
         cfg = DEFAULTS | json.loads(Path(arg).read_text(encoding="utf-8"))
-        out = asyncio.run(run_session(cfg, None, new_run_id(cfg["run_name"]), interactive=False))
+        out = asyncio.run(run_session(cfg, None, new_run_id(cfg["run_name"]), interactive=False, resume_from=resume_arg))
     else:  # 命令行直接给一句指令：没有前端，拿不准时按默认值继续并记录
-        out = asyncio.run(run_session(dict(DEFAULTS), arg, new_run_id("ask"), interactive=False))
+        out = asyncio.run(run_session(dict(DEFAULTS), arg, new_run_id("ask"), interactive=False, resume_from=resume_arg))
     print(json.dumps(out, ensure_ascii=False))

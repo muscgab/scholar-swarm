@@ -17,9 +17,12 @@ import asyncio
 import heapq
 import itertools
 import json
+import logging
 import re
 import time
 from pathlib import Path
+
+log = logging.getLogger(__name__)
 from urllib.parse import quote, urlsplit
 
 from .fulltext import RemoteBulkFetcher, RemoteFetcher
@@ -64,8 +67,8 @@ def load_network(cfg: dict | None = None) -> dict:
     if NETWORK_FILE.exists():
         try:
             d = validate_network(json.loads(NETWORK_FILE.read_text(encoding="utf-8")))
-        except Exception:  # noqa  文件坏了就用默认值
-            pass
+        except Exception as exc:  # noqa  文件坏了就用默认值
+            log.warning("failed to parse %s, falling back to default network: %r", NETWORK_FILE, exc)
     cfg = cfg or {}
     if "html_host" in cfg and not cfg["html_host"]:  # 旧配置：html_host 为 null 表示全走本机
         d["remote_host"] = None

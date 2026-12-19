@@ -20,11 +20,18 @@ try:  # 文风复查用；writer 导入失败时附录不显示复查结果
 except Exception:  # noqa
     style_hits = bad_numbers = None
 
+_PLAIN_MEMBER_RE = re.compile(r"^(?:ieee|acm|ccf)\s+(?:senior\s+)?member\b|非\s*fellow|非\s*会士", re.I)
+_CLEAN_TITLE_RE = re.compile(r"^(.+?): (.+?): (.+)$")
+_SAFE_URL_RE = re.compile(r"^https?://", re.I)
+_SLUG_RE = re.compile(r"\s+")
+_NORM_PERSON_RE = re.compile(r"[^a-z\s]")
+_VERSION_PDF_RE = re.compile(r"^PDF：(https?://\S+)$")
+
 try:
     from .agents import is_plain_membership_title as _is_plain_member
 except Exception:  # noqa
     def _is_plain_member(title: str) -> bool:
-        return bool(re.search(r"^(?:ieee|acm|ccf)\s+(?:senior\s+)?member\b|非\s*fellow|非\s*会士", (title or "").strip(), re.I))
+        return bool(_PLAIN_MEMBER_RE.search((title or "").strip()))
 
 try:
     from .prestige import zh_pinyin_aliases as _zh_pinyin_aliases
@@ -98,9 +105,10 @@ def _num(n) -> str:
 def _clean_title(t: str | None) -> str:
     """修正元数据里偶见的标题重复（如“G3R: A … Text-to-: A … Text-to-SQL Generation”），只改显示。"""
     t = (t or "").strip()
-    m = re.match(r"^(.+?): (.+?): (.+)$", t)
-    if m and m.group(3).startswith(m.group(2).rstrip("- ").strip()):
-        return f"{m.group(1)}: {m.group(3)}"
+    if ":" in t:
+        m = _CLEAN_TITLE_RE.match(t)
+        if m and m.group(3).startswith(m.group(2).rstrip("- ").strip()):
+            return f"{m.group(1)}: {m.group(3)}"
     return t
 
 
@@ -115,11 +123,11 @@ def _short_title(t: str | None) -> str:
 
 def _safe_url(u: str | None) -> str:
     s = str(u or "").strip()
-    return s if re.match(r"^https?://", s, re.I) else ""
+    return s if _SAFE_URL_RE.match(s) else ""
 
 
 def _slug(s: str | None) -> str:
-    return re.sub(r"\s+", "-", str(s or "").strip())
+    return _SLUG_RE.sub("-", str(s or "").strip())
 
 
 def _pct(a, b) -> str:
@@ -257,7 +265,14 @@ def load(run_dir: Path) -> dict:
     style_info = (cov.get("_style") or cov.get("style") or notes.get("style_check")
                   or notes.get("_style") or notes.get("style") or notes.get("writer_style"))
     n_eco_from_papers = sum(int(((p.get("ecosystem") or {}).get("eco_auditors") or 0)) for p in (cov.get("papers") or []))
+    ev_by_target: dict[str, list] = {}
+    for e in ev:
+        ev_by_target.setdefault(e.get("target"), []).append(e)
+    filtered_by_target: dict[str, list] = {}
+    for f in filtered:
+        filtered_by_target.setdefault(f.get("target"), []).append(f)
     return {"run_dir": run_dir, "run_id": run_dir.name, "cov": cov, "ev": ev, "bb": bb, "cfg": cfg, "notes": notes,
+            "ev_by_target": ev_by_target, "filtered_by_target": filtered_by_target,
             "persons": persons, "papers": cov.get("papers") or [], "filtered": filtered, "stop": cov.get("stop") or {},
             "human": cov.get("human") or [], "ledger": cov.get("ledger") or {}, "by_role": cov.get("ledger_by_role") or {},
             "teacher": cov.get("teacher") or cfg.get("teacher") or {}, "instruction": cov.get("instruction"),
@@ -270,8 +285,10 @@ def load(run_dir: Path) -> dict:
 
 
 def _norm_person_en(name: str) -> str:
-    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
-    return " ".join(re.sub(r"[^a-z\s]", " ", s).split())
+    if not name:
+        return ""
+    s = name if name.isascii() else unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return " ".join(_NORM_PERSON_RE.sub(" ", s.lower()).split())
 
 
 def _person_merge_key(name: str) -> str:
@@ -295,6 +312,9 @@ def _clean_titles(titles: list) -> list[dict]:
 
 def _scholars(D) -> list[dict]:
     """核实头衔的学者，按人合并姓名变体（如 Helen Meng / Helen M. Meng、O. Pietquin / Olivier Pietquin），排除目标老师本人与普通学会会员。"""
+    cached = D.get("_scholars")
+    if cached is not None:
+        return cached
     people: list[dict] = []
     by_mk: dict[str, list[dict]] = {}
     rank = {"confirmed": 0, "likely": 1, "web": 2}
@@ -354,18 +374,19 @@ def _scholars(D) -> list[dict]:
                     p["papers"].append({"kind": kind, "role": a.get("role"), "x": x})
     out = [p for p in people if p["titles"]]
     out.sort(key=lambda p: (all(q["kind"] != "ev" for q in p["papers"]), rank.get(p.get("verdict"), 3), -(p.get("h") or 0)))
+    D["_scholars"] = out
     return out
 
 
 def _final_dist(D, short: str, single: bool) -> dict:
     """红队审计后的结论分布：签发证据 + 未签发的深读结果 + 存疑。"""
     d: dict[str, int] = {}
-    for e in D["ev"]:
-        if e.get("target") == short:
-            d[_key(e["label"])] = d.get(_key(e["label"]), 0) + 1
-    for f in D["filtered"]:
-        if f.get("target") == short:
-            d[_key(f.get("label"))] = d.get(_key(f.get("label")), 0) + 1
+    for e in D["ev_by_target"].get(short, ()):
+        k = _key(e["label"])
+        d[k] = d.get(k, 0) + 1
+    for f in D["filtered_by_target"].get(short, ()):
+        k = _key(f.get("label"))
+        d[k] = d.get(k, 0) + 1
     if D["uncertain_detail"] is not None:
         n_unc = sum(1 for u in D["uncertain_detail"] if u.get("target") == short)
     else:
@@ -424,7 +445,7 @@ def _dist_txt(dist: dict) -> str:
 def _version_txt(v: str | None) -> str:
     """“PDF：https://…” 显示成带链接的“PDF”，其余原样。"""
     v = str(v or "")
-    m = re.match(r"^PDF：(https?://\S+)$", v)
+    m = _VERSION_PDF_RE.match(v)
     if m and _safe_url(m.group(1)):
         return f'<a href="{esc(m.group(1))}" target="_blank">PDF</a>'
     return esc(v) or "—"
@@ -470,7 +491,7 @@ def _findings(D) -> str:
         if p.get("error"):
             items.append(f"<li><b>{esc(p.get('short'))}</b>　没有完成：{esc(p['error'])}</li>")
             continue
-        evs = [e for e in D["ev"] if e.get("target") == p["short"]]
+        evs = D["ev_by_target"].get(p["short"], [])
         pos_evs = [e for e in evs if _key(e.get("label")) in POSITIVE]
         base_evs = [e for e in evs if _key(e.get("label")) == "baseline"]
         groups: dict[str, list] = {}
@@ -599,15 +620,15 @@ def _ev_card(e) -> str:
         else:
             names.append(esc(a.get("name")))
     more = f" 等 {len(det)} 人" if len(det) > 12 else ""
-    stars = [a for a in det if _clean_titles(a.get("titles") or [])]
+    stars = [(a, ct) for a in det if (ct := _clean_titles(a.get("titles") or []))]
     star_pills = "".join(
-        f'<span class="pill star">{esc(a["name"])} · {esc((_clean_titles(a.get("titles") or [])[0] or {}).get("title"))}</span>'
-        for a in stars)
+        f'<span class="pill star">{esc(a["name"])} · {esc((ct[0] or {}).get("title"))}</span>'
+        for a, ct in stars)
     star_lines = []
-    for a in stars:
+    for a, ct in stars:
         info = [x for x in (esc(a.get("role")) if a.get("role") else "", _aff_txt(a),
                             f"h 指数 {_num(a.get('h'))}" if a.get("h") is not None else "") if x]
-        t_html = _titles_txt(_clean_titles(a.get("titles") or []))
+        t_html = _titles_txt(ct)
         star_lines.append(f"<b>{esc(a['name'])}</b>" + (f"（{'，'.join(info)}）" if info else "") + (f"：{t_html}" if t_html else ""))
     star_box = (f'<div class="st">作者团队中的头衔学者：{"；".join(star_lines)}。'
                 '<span class="small">（头衔属于作者团队成员，不代表本人评价）</span></div>') if star_lines else ""
@@ -657,7 +678,7 @@ def _paper(D, p) -> str:
     if p.get("error"):
         return f"<h3>{esc(p.get('short'))}</h3><p>没有完成：{esc(p['error'])}</p>"
     single = len(D["papers"]) == 1
-    evs = [e for e in D["ev"] if e.get("target") == p["short"]]
+    evs = D["ev_by_target"].get(p["short"], [])
     dd: dict[str, int] = {}
     for k, v in (p.get("deep_dist") or {}).items():
         dd[_key(k)] = dd.get(_key(k), 0) + v
@@ -850,7 +871,7 @@ def _filtered(D) -> str:
     multi = len(D["papers"]) > 1
     for k in sorted(by, key=lambda k: -len(by[k])):
         fs = by[k]
-        tr = ""
+        tr_list = []
         for f in fs:
             stars = [a for a in f.get("authors_detail") or [] if a.get("titles")]
             st_parts = []
@@ -861,16 +882,19 @@ def _filtered(D) -> str:
             st = "".join(st_parts)
             rat = str(f.get("rationale") or "")
             nf = "（没有取得全文）" if f.get("no_fulltext") and "缺原文" not in rat and "无全文" not in rat else ""
-            tr += (f"<tr>{('<td>' + esc(f.get('target')) + '</td>') if multi else ''}<td>{esc(_clean_title(f.get('title')))}{st}</td>"
-                   f"<td class='small'>{esc(rat)}{nf}</td></tr>")
+            tr_list.append(f"<tr>{('<td>' + esc(f.get('target')) + '</td>') if multi else ''}<td>{esc(_clean_title(f.get('title')))}{st}</td>"
+                           f"<td class='small'>{esc(rat)}{nf}</td></tr>")
         out.append(f"<details><summary>{esc(LABELS.get(k, k))}（{len(fs)} 篇）</summary><div><table><tr>{'<th>代表作</th>' if multi else ''}"
-                   f"<th>引用论文</th><th>判定理由（分析员原文）</th></tr>{tr}</table></div></details>")
+                   f"<th>引用论文</th><th>判定理由（分析员原文）</th></tr>{''.join(tr_list)}</table></div></details>")
     return "".join(out)
 
 
 def _web_counts(D) -> dict:
     """网页搜索统计：兼容新运行（status: ok / empty / failed / skipped）与旧运行（无 status）。
     同一作者失败重试最多 2 次，人数统计按作者归并最终状态（采用头衔 > 完成无头衔 > 失败/跳过未核验）。"""
+    cached = D.get("_web_counts")
+    if cached is not None:
+        return cached
     ws = D["web"]
     has_status = any("status" in r for r in ws)
     failed_persons = {p.get("name") for p in D["persons"].values() if p.get("verdict") == "search_failed" and p.get("name")}
@@ -905,8 +929,10 @@ def _web_counts(D) -> dict:
     kept_people = [nm for nm, k in by_person.items() if k == "kept"]
     none_people = [nm for nm, k in by_person.items() if k in ("none", "empty")]
     unresolved = [nm for nm, k in by_person.items() if k in ("failed", "skipped")]
-    return {"all": ws, "has_status": has_status, "has_skipped": has_skipped, "rec_kind": rec_kind,
-            "people": len(by_person), "kept": kept_people, "none": none_people, "unresolved": unresolved}
+    res = {"all": ws, "has_status": has_status, "has_skipped": has_skipped, "rec_kind": rec_kind,
+           "people": len(by_person), "kept": kept_people, "none": none_people, "unresolved": unresolved}
+    D["_web_counts"] = res
+    return res
 
 
 def _has_style_section(D) -> bool:

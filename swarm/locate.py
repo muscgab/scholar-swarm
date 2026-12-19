@@ -4,22 +4,58 @@
 """
 from __future__ import annotations
 
+import bisect
 import html as htmllib
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 SENT = "⟦CITE⟧"
 
+_RE_MATH = re.compile(r"<math.*?</math>", re.S)
+_RE_TAG = re.compile(r"<[^>]+>")
+_RE_ABBR_DOT = re.compile(r"\b(et al|e\.g|i\.e|cf|Fig|Tab|Eq|vs|resp)\.")
+_RE_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z\[(⟦])")
+_RE_ARXIV_VER = re.compile(r"/html/([\w.\-/]+?)(v\d+)?/?$")
+_RE_LTX_HEAD = re.compile(r'<h([1-6])[^>]*class="ltx_title[^"]*"[^>]*>(.*?)</h\1>', re.S)
+_RE_LTX_PARA = re.compile(r'<(p|div)[^>]*class="ltx_p"[^>]*>(.*?)</\1>', re.S)
+_RE_LTX_TABLE = re.compile(r'<figure[^>]*class="ltx_table[^"]*"[^>]*>(.*?)</figure>', re.S)
+_RE_FIGCAP = re.compile(r"<figcaption[^>]*>(.*?)</figcaption>", re.S)
+_RE_TR = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
+_RE_LTX_BIB = re.compile(r'<li[^>]*id="(bib\.bib\d+)"[^>]*>(.*?)</li>', re.S)
+_RE_HYPHEN_NL = re.compile(r"-\n(?=[a-z])")
+_RE_REF_HEAD = re.compile(r"(\d+\.?\s*)?(references|bibliography)")
+_RE_APP_HEAD = re.compile(r"(appendix|[a-h]\s+\w.{0,50})")
+_RE_SEC_HEAD = re.compile(r"(\d{1,2}(?:\.\d{1,2})*\.?)\s+([A-Z][^.]{2,60})")
+_RE_FOUR_DIGIT = re.compile(r"\d{4}")
+_RE_NUM_REF_MARK = re.compile(r"\[\d{1,3}\]\s")
+_RE_NUM_REF_SPLIT = re.compile(r"(?=\[\d{1,3}\]\s)")
+_RE_NUM_LIST_SEP = re.compile(r"[,;]")
+_RE_NUM_RANGE = re.compile(r"(\d+)\s*[–\-]\s*(\d+)")
+_RE_BRACKET_CITE = re.compile(r"\[([0-9,;\s–\-]+)\]")
+_RE_UNESCAPE = re.compile(r"\\([^A-Za-z0-9_])")
+_RE_ALNUM_DASH = re.compile(r"[A-Za-z0-9\-]+")
+_RE_FIRST_AUTH_SEP = re.compile(r"\s*;\s*|\s+and\s+|\s*&\s*", re.I)
+_RE_INITIALS = re.compile(r"(?:[A-Z]\.?\s*){1,3}")
+_RE_NON_AUTHOR_START = re.compile(r"https?://|arxiv|proceedings|conference|journal|pp\.|\d{4}", re.I)
+_RE_BIB_CONT = re.compile(r"\b(?:arXiv|Proceedings|EMNLP|ACL|AAAI|NeurIPS|ICLR|ICML|IEEE|doi:|pp\.|vol\.)\b", re.I)
+_RE_REF_YEAR_SUF = re.compile(r"\b((?:19|20)\d{2})([a-z]?)\b")
+_RE_SNORM = re.compile(r"[^a-z0-9]")
+
 
 def strip_tags(s: str) -> str:
-    s = re.sub(r"<math.*?</math>", " ", s, flags=re.S)
-    s = re.sub(r"<[^>]+>", " ", s)
-    return " ".join(htmllib.unescape(s).split())
+    if "<math" in s:
+        s = _RE_MATH.sub(" ", s)
+    if "<" in s:
+        s = _RE_TAG.sub(" ", s)
+    if "&" in s:
+        s = htmllib.unescape(s)
+    return " ".join(s.split())
 
 
 def split_sentences(text: str) -> list[str]:
-    protected = re.sub(r"\b(et al|e\.g|i\.e|cf|Fig|Tab|Eq|vs|resp)\.", lambda m: m.group(0).replace(".", "§"), text)
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z\[(⟦])", protected)
+    protected = _RE_ABBR_DOT.sub(lambda m: m.group(0).replace(".", "§"), text)
+    parts = _RE_SENT_SPLIT.split(protected)
     return [p.replace("§", ".").strip() for p in parts if p.strip()]
 
 
@@ -62,36 +98,40 @@ class Doc:
 # ---------------- arXiv HTML ----------------
 
 def parse_arxiv_html(html: str, url: str) -> Doc:
-    m = re.search(r"/html/([\w.\-/]+?)(v\d+)?/?$", url)
+    m = _RE_ARXIV_VER.search(url)
     version = f"arXiv:{m.group(1)}{m.group(2) or ''}（HTML）" if m else url
     body_start = html.find("ltx_page_content")
     bib_start = html.find('class="ltx_bibliography')
     main = html[body_start: bib_start if bib_start > 0 else len(html)]
     doc = Doc("arxiv_html", url, version)
 
-    heads = [(h.start(), int(h.group(1)), strip_tags(h.group(2)))
-             for h in re.finditer(r'<h([1-6])[^>]*class="ltx_title[^"]*"[^>]*>(.*?)</h\1>', main, re.S)]
+    # 预计算每个标题位置的章节路径，后续段落/表格用 bisect_right O(log H) 查询（原为 O(P * H)）
+    head_pos: list[int] = []
+    head_paths: list[str] = []
+    cur: dict[int, str] = {}
+    for h in _RE_LTX_HEAD.finditer(main):
+        lvl = int(h.group(1))
+        if lvl <= 1:
+            continue
+        cur = {k: v for k, v in cur.items() if k < lvl}
+        cur[lvl] = strip_tags(h.group(2))
+        head_pos.append(h.start())
+        head_paths.append(" › ".join(cur[k] for k in sorted(cur)))
 
-    def path_at(pos):
-        cur: dict[int, str] = {}
-        for p, lvl, title in heads:
-            if p > pos:
-                break
-            if lvl <= 1:
-                continue
-            cur = {k: v for k, v in cur.items() if k < lvl}
-            cur[lvl] = title
-        return " › ".join(cur[k] for k in sorted(cur))
+    def path_at(pos: int) -> str:
+        idx = bisect.bisect_right(head_pos, pos) - 1
+        return head_paths[idx] if idx >= 0 else ""
 
-    for i, pm in enumerate(re.finditer(r'<(p|div)[^>]*class="ltx_p"[^>]*>(.*?)</\1>', main, re.S)):
+    for i, pm in enumerate(_RE_LTX_PARA.finditer(main)):
         raw = pm.group(2)
         doc.paras.append({"i": i, "section": path_at(pm.start()), "raw": raw, "text": strip_tags(raw)})
-    for i, tm in enumerate(re.finditer(r'<figure[^>]*class="ltx_table[^"]*"[^>]*>(.*?)</figure>', main, re.S)):
-        cap = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", tm.group(1), re.S)
-        rows = [strip_tags(r) for r in re.findall(r"<tr[^>]*>(.*?)</tr>", tm.group(1), re.S)]
+    for i, tm in enumerate(_RE_LTX_TABLE.finditer(main)):
+        body = tm.group(1)
+        cap = _RE_FIGCAP.search(body)
+        rows = [strip_tags(r) for r in _RE_TR.findall(body)]
         doc.tables.append({"i": i, "section": path_at(tm.start()), "caption": strip_tags(cap.group(1)) if cap else "",
-                           "rows": rows, "raw": tm.group(1)})
-    for bm in re.finditer(r'<li[^>]*id="(bib\.bib\d+)"[^>]*>(.*?)</li>', html, re.S):
+                           "rows": rows, "raw": body})
+    for bm in _RE_LTX_BIB.finditer(html):
         doc.refs[bm.group(1)] = strip_tags(bm.group(2))
     a = html.find('class="ltx_authors')
     if a > 0:
@@ -118,7 +158,7 @@ def parse_pdf(data: bytes, url: str) -> Doc:
         for b in page.get_text("blocks"):
             if b[6] != 0:
                 continue
-            t = re.sub(r"-\n(?=[a-z])", "", b[4])
+            t = _RE_HYPHEN_NL.sub("", b[4])
             t = " ".join(t.split())
             if t:
                 blocks.append(t)
@@ -127,28 +167,29 @@ def parse_pdf(data: bytes, url: str) -> Doc:
     section, in_refs, refs_text = "", False, []
     for t in blocks:
         low = t.lower().strip(" .:")
-        if re.fullmatch(r"(\d+\.?\s*)?(references|bibliography)", low):
+        if _RE_REF_HEAD.fullmatch(low):
             in_refs = True
             continue
         if in_refs:
-            if re.fullmatch(r"(appendix|[a-h]\s+\w.{0,50})", low) and len(t) < 60 and not re.search(r"\d{4}", t):
+            if len(t) < 60 and _RE_APP_HEAD.fullmatch(low) and not _RE_FOUR_DIGIT.search(t):
                 in_refs = False
             else:
                 refs_text.append(t)
                 continue
-        head = re.fullmatch(r"(\d{1,2}(?:\.\d{1,2})*\.?)\s+([A-Z][^.]{2,60})", t)
-        if (head and len(t) < 70) or (low in KNOWN_HEADS):
+        if (len(t) < 70 and _RE_SEC_HEAD.fullmatch(t)) or (low in KNOWN_HEADS):
             section = t
             continue
         doc.paras.append({"i": len(doc.paras), "section": section, "raw": t, "text": t})
     rt = "\n".join(refs_text)
     # 参考文献切分：编号式 [n] 逐条；否则逐块。一块里常有多条参考文献，不能只留前 600 字（旧版这样截，
     # 列表后半段整段丢失，导致定位不到）；逐条最多留 1500 字，逐块最多留 8000 字。
-    numbered = bool(re.search(r"\[\d{1,3}\]\s", rt))
-    parts = re.split(r"(?=\[\d{1,3}\]\s)", rt) if numbered else refs_text
+    numbered = bool(_RE_NUM_REF_MARK.search(rt))
+    parts = _RE_NUM_REF_SPLIT.split(rt) if numbered else refs_text
+    cap = 1500 if numbered else 8000
     for k, ptxt in enumerate(parts):
-        if ptxt.strip():
-            doc.refs[f"ref{k}"] = ptxt.strip()[:1500 if numbered else 8000]
+        st = ptxt.strip()
+        if st:
+            doc.refs[f"ref{k}"] = st[:cap]
     doc.full_text = "\n".join(p["text"] for p in doc.paras)
     return doc
 
@@ -157,15 +198,16 @@ def parse_pdf(data: bytes, url: str) -> Doc:
 
 def _expand_nums(s: str) -> set[int]:
     out = set()
-    for part in re.split(r"[,;]", s):
+    for part in _RE_NUM_LIST_SEP.split(s):
         part = part.strip()
-        m = re.fullmatch(r"(\d+)\s*[–\-]\s*(\d+)", part)
+        if part.isdigit():
+            out.add(int(part))
+            continue
+        m = _RE_NUM_RANGE.fullmatch(part)
         if m:
             a, b = int(m.group(1)), int(m.group(2))
             if 0 < b - a < 50:
                 out.update(range(a, b + 1))
-        elif part.isdigit():
-            out.add(int(part))
     return out
 
 
@@ -185,21 +227,21 @@ def _is_short_upper(pat: str) -> bool:
 def _pat_to_regex(pat: str) -> re.Pattern:
     """把一条匹配模式编译为带合理词边界的正则（兼容已转义正则或纯文本模式）。"""
     p = (pat or "").strip()
-    raw = re.sub(r"\\([^A-Za-z0-9_])", r"\1", p)
+    raw = _RE_UNESCAPE.sub(r"\1", p)
     if _is_short_upper(raw):
         return re.compile(rf"(?<![A-Za-z0-9]){re.escape(raw)}(?![A-Za-z0-9])")
     # 对纯字母数字短词加词边界，避免短词嵌在长词中间
-    if len(raw) <= 6 and re.fullmatch(r"[A-Za-z0-9\-]+", raw):
+    if len(raw) <= 6 and _RE_ALNUM_DASH.fullmatch(raw):
         return re.compile(rf"(?<![A-Za-z0-9]){p}(?![A-Za-z0-9])", re.I)
     return re.compile(p, re.I)
 
 
 def _is_strong_pattern(pat: str, short_name: str) -> bool:
     """区分强模式（专属简称或较长标题主干）与宽模式（如仅有 3-4 个普通领域词的短语）。"""
-    raw = re.sub(r"\\([^A-Za-z0-9_])", r"\1", (pat or "").strip())
+    raw = _RE_UNESCAPE.sub(r"\1", (pat or "").strip())
     if short_name and raw.lower() == short_name.strip().lower():
         return len(raw) >= 4 or ("-" in raw) or any(ch.isdigit() for ch in raw)
-    words = re.findall(r"[A-Za-z0-9\-]+", raw)
+    words = _RE_ALNUM_DASH.findall(raw)
     if len(words) >= 5:
         return True
     if any(("-" in w and len(w) >= 5) or any(ch.isdigit() for ch in w) for w in words):
@@ -210,8 +252,9 @@ def _is_strong_pattern(pat: str, short_name: str) -> bool:
 def _filter_mention_patterns(patterns: list[str], short_name: str) -> list[str]:
     """正文“方法名或标题直接提及”检索词：保留简称与标题短语，但剔除属于更长标题尾部子串的宽泛主题词。"""
     cleaned = []
-    raws = [re.sub(r"\\([^A-Za-z0-9_])", r"\1", (p or "").strip()) for p in (patterns or []) if (p or "").strip()]
-    for p, raw in zip((p for p in (patterns or []) if (p or "").strip()), raws):
+    non_empty = [p for p in (patterns or []) if (p or "").strip()]
+    raws = [_RE_UNESCAPE.sub(r"\1", p.strip()) for p in non_empty]
+    for p, raw in zip(non_empty, raws):
         low = raw.lower()
         if low in _STOP_SHORT:
             continue
@@ -220,7 +263,7 @@ def _filter_mention_patterns(patterns: list[str], short_name: str) -> list[str]:
             len(other) > len(raw) + 4 and low in other.lower() and not other.lower().startswith(low)
             for other in raws
         )
-        if is_tail_sub and len(re.findall(r"[A-Za-z0-9\-]+", raw)) <= 4 and not _is_strong_pattern(p, short_name):
+        if is_tail_sub and len(_RE_ALNUM_DASH.findall(raw)) <= 4 and not _is_strong_pattern(p, short_name):
             continue
         cleaned.append(p)
     out = []
@@ -242,13 +285,19 @@ def _entry_num(text: str, pos: int) -> int | None:
     return max(cands)[1] if cands else None
 
 
-def _bib_like(text: str, pos: int, surnames: list[str]) -> bool:
+def _bib_like(text: str, pos: int, surname_rxs: list[re.Pattern]) -> bool:
     """标题前 300 字内出现代表作的至少两位作者姓氏（单作者时一位），说明这里是参考文献条目，不是正文引用。"""
-    if not surnames:
+    if not surname_rxs:
         return False
     win = text[max(0, pos - 300):pos]
-    hit = sum(1 for s in surnames if re.search(rf"\b{re.escape(s)}\b", win, re.I))
-    return hit >= min(2, len(surnames))
+    need = min(2, len(surname_rxs))
+    hit = 0
+    for rx in surname_rxs:
+        if rx.search(win):
+            hit += 1
+            if hit >= need:
+                return True
+    return False
 
 
 def _extract_entry_window(text: str, start: int, end: int) -> tuple[str, str]:
@@ -273,33 +322,32 @@ def _first_author_chunk(seg_pre: str) -> str:
     if not s:
         return ""
     # 按分号、and、& 先切首位作者
-    s1 = re.split(r"\s*;\s*|\s+and\s+|\s*&\s*", s, maxsplit=1, flags=re.I)[0]
+    s1 = _RE_FIRST_AUTH_SEP.split(s, maxsplit=1)[0]
     # 处理逗号：兼容 'Chen, L., Zhao, Y.'（第一个逗号后是缩写首字母）与 'Lu Chen, Yanbin Zhao'
     parts = [x.strip() for x in s1.split(",")]
-    if len(parts) >= 2 and re.fullmatch(r"(?:[A-Z]\.?\s*){1,3}", parts[1]):
+    if len(parts) >= 2 and _RE_INITIALS.fullmatch(parts[1]):
         return (parts[0] + ", " + parts[1]).strip()
     return parts[0].strip()
 
 
-def _ref_entry_score(text: str, m: re.Match, pat: str, first_author: str, year: int | None,
-                     surnames: list[str], short_name: str) -> int:
+def _ref_entry_score(text: str, m: re.Match, pat: str, fa_rx: re.Pattern | None, year: int | None,
+                     surname_rxs: list[re.Pattern], short_name: str, strong: bool) -> int:
     """评估某条参考文献匹配的可信度；<=0 表示不满足“标题 + 作者姓氏或年份”收紧条件或命中同组他文。"""
     seg_pre, entry = _extract_entry_window(text, m.start(), m.end())
-    fa_ok = bool(first_author and re.search(rf"\b{re.escape(first_author)}\b", entry, re.I))
-    any_au = fa_ok or any(re.search(rf"\b{re.escape(s)}\b", entry, re.I) for s in surnames)
+    fa_ok = bool(fa_rx and fa_rx.search(entry))
+    any_au = fa_ok or any(rx.search(entry) for rx in surname_rxs)
     yrs = [int(y) for y in _YEAR_RE.findall(entry)]
     yr_exact = bool(year and year in yrs)
     yr_near = bool(year and any(abs(y - year) <= 1 for y in yrs))
     # 必须同时对上标题以及作者姓氏或年份之一
     if not (any_au or yr_exact):
         return 0
-    strong = _is_strong_pattern(pat, short_name)
     # 编号清晰的条目：如果首位作者明显不是目标论文第一作者，拦截同课题组的另一篇论文（如 GMN 误配 LET [22]）
-    if first_author and seg_pre.strip():
+    if fa_rx and seg_pre.strip():
         lead = _first_author_chunk(seg_pre)
         # 仅当 seg_pre 看起来确实以作者名开头（短且像姓名，不含上一条的期刊/arXiv 残留）时执行首位作者约束
-        looks_like_author_start = bool(lead) and len(lead) <= 40 and not re.search(r"https?://|arxiv|proceedings|conference|journal|pp\.|\d{4}", lead, re.I)
-        if looks_like_author_start and not re.search(rf"\b{re.escape(first_author)}\b", lead, re.I):
+        looks_like_author_start = bool(lead) and len(lead) <= 40 and not _RE_NON_AUTHOR_START.search(lead)
+        if looks_like_author_start and not fa_rx.search(lead):
             # 首位作者对不上：只有命中极强标题（>=5 词或带连字符/数字的专属简称）且年份不冲突才允许放行
             if not strong or (yrs and not yr_exact):
                 return 0
@@ -320,13 +368,13 @@ def _ref_entry_score(text: str, m: re.Match, pat: str, first_author: str, year: 
     return score
 
 
-def _best_ref_match(text: str, pat_list: list[tuple[str, re.Pattern]], first_author: str,
-                    year: int | None, surnames: list[str], short_name: str) -> re.Match | None:
+def _best_ref_match(text: str, pat_list: list[tuple[str, re.Pattern, bool]], fa_rx: re.Pattern | None,
+                    year: int | None, surname_rxs: list[re.Pattern], short_name: str) -> re.Match | None:
     """在参考文献文本中挑选同时对上标题与作者/年份的最高分匹配。"""
     best_score, best_m = 0, None
-    for pat, rx in pat_list:
+    for pat, rx, strong in pat_list:
         for m in rx.finditer(text):
-            sc = _ref_entry_score(text, m, pat, first_author, year, surnames, short_name)
+            sc = _ref_entry_score(text, m, pat, fa_rx, year, surname_rxs, short_name, strong)
             if sc > best_score:
                 best_score, best_m = sc, m
     return best_m
@@ -336,7 +384,8 @@ def _find_all_matches(text: str, rxs: list[re.Pattern]) -> list[re.Match]:
     hits = []
     for rx in rxs:
         hits.extend(rx.finditer(text))
-    hits.sort(key=lambda m: m.start())
+    if len(hits) > 1:
+        hits.sort(key=lambda m: m.start())
     return hits
 
 
@@ -347,17 +396,19 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
     raw_pats = [p for p in (patterns or []) if (p or "").strip()]
     if not raw_pats and short_name:
         raw_pats = [re.escape(short_name)]
-    pat_list = [(p, _pat_to_regex(p)) for p in raw_pats]
+    pat_list = [(p, _pat_to_regex(p), _is_strong_pattern(p, short_name)) for p in raw_pats]
     surnames = list(dict.fromkeys(a.split()[-1] for a in (authors or []) if a and a.split()))
     if first_author and first_author not in surnames:
         surnames.insert(0, first_author)
+    fa_rx = re.compile(rf"\b{re.escape(first_author)}\b", re.I) if first_author else None
+    surname_rxs = [re.compile(rf"\b{re.escape(s)}\b", re.I) for s in surnames]
 
     # 在 doc.refs 中收紧匹配：必须同时对上标题与作者姓氏或年份之一，取最高分条目
     best_ref_id, best_ref_sc = None, 0
     for k, v in doc.refs.items():
-        for pat, rx in pat_list:
+        for pat, rx, strong in pat_list:
             for m in rx.finditer(v):
-                sc = _ref_entry_score(v, m, pat, first_author, year, surnames, short_name)
+                sc = _ref_entry_score(v, m, pat, fa_rx, year, surname_rxs, short_name, strong)
                 if sc > best_ref_sc:
                     best_ref_sc, best_ref_id = sc, k
     ref_id = best_ref_id
@@ -374,15 +425,16 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
     if doc.kind == "arxiv_html":
         if ref_id:
             info["marker"] = f"#{ref_id}"
+            href_needle = f'#{ref_id}"'
             cite_rx = re.compile(r'<cite[^>]*>(?:(?!</cite>).)*?href="#' + re.escape(ref_id) + r'"(?:(?!</cite>).)*?</cite>', re.S)
             for p in doc.paras:
-                if f'#{ref_id}"' not in p["raw"]:
+                if href_needle not in p["raw"]:
                     continue
                 marked = strip_tags(cite_rx.sub(lambda m: SENT + strip_tags(m.group(0)), p["raw"]))
                 sents = [s for s in split_sentences(marked) if SENT in s]
                 add("cite", p, " … ".join(s.replace(SENT, "") for s in sents) or p["text"])
             for t in doc.tables:
-                if f'#{ref_id}"' in t["raw"] or (mention_rxs and any(any(rx.search(r) for rx in mention_rxs) for r in t["rows"])):
+                if href_needle in t["raw"] or (mention_rxs and any(any(rx.search(r) for rx in mention_rxs) for r in t["rows"])):
                     rows = [r for r in t["rows"] if (mention_rxs and any(rx.search(r) for rx in mention_rxs))] or t["rows"][:3]
                     occ.append({"occ": f"o{len(occ) + 1}", "kind": "table", "para": None, "section": t["section"],
                                 "sentence": "表格行：" + " / ".join(rows[:8])[:2000],
@@ -392,19 +444,19 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
         #    用“标题前 300 字内出现代表作至少两位作者姓氏（单作者一位）”认出并排除（不当作引用处），有编号则借该编号定位正文。
         n, n_via = None, ""
         refs_all = "\n".join(doc.refs.values())
-        m = _best_ref_match(refs_all, pat_list, first_author, year, surnames, short_name)
+        m = _best_ref_match(refs_all, pat_list, fa_rx, year, surname_rxs, short_name)
         if m and (len(_NUM_BRACKET.findall(refs_all)) >= 3 or len(_NUM_DOT.findall(refs_all)) >= 3):
             n = _entry_num(refs_all, m.start())
             n_via = "参考文献编号" if n is not None else ""
         bib_paras = set()
-        bib_rxs = [rx for _, rx in pat_list] + ([short_rx] if short_rx else [])
+        bib_rxs = [rx for _, rx, _ in pat_list] + ([short_rx] if short_rx else [])
         for p in doc.paras:
             for mm in _find_all_matches(p["text"], bib_rxs):
-                if _bib_like(p["text"], mm.start(), surnames):
+                if _bib_like(p["text"], mm.start(), surname_rxs):
                     bib_paras.add(p["i"])
                     if n is None:
-                        bm = _best_ref_match(p["text"], pat_list, first_author, year, surnames, short_name)
-                        if bm and _bib_like(p["text"], bm.start(), surnames):
+                        bm = _best_ref_match(p["text"], pat_list, fa_rx, year, surname_rxs, short_name)
+                        if bm and _bib_like(p["text"], bm.start(), surname_rxs):
                             cand_n = _entry_num(p["text"], bm.start())
                             if cand_n is not None:
                                 n = cand_n
@@ -415,16 +467,16 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
             by_i = {p["i"]: p["text"] for p in doc.paras}
             for bi in list(bib_paras):
                 nxt = by_i.get(bi + 1, "").strip()
-                if nxt and len(nxt) < 350 and (nxt[0].islower() or re.search(r"\b(?:arXiv|Proceedings|EMNLP|ACL|AAAI|NeurIPS|ICLR|ICML|IEEE|doi:|pp\.|vol\.)\b", nxt, re.I)):
+                if nxt and len(nxt) < 350 and (nxt[0].islower() or _RE_BIB_CONT.search(nxt)):
                     bib_paras.add(bi + 1)
         info["bib_paras"] = sorted(bib_paras)
 
         def numbered(k: int, via: str) -> int:
             got = 0
             for p in doc.paras:
-                if p["i"] in bib_paras:
+                if p["i"] in bib_paras or "[" not in p["text"]:
                     continue
-                hits = [h for h in re.finditer(r"\[([0-9,;\s–\-]+)\]", p["text"]) if k in _expand_nums(h.group(1))]
+                hits = [h for h in _RE_BRACKET_CITE.finditer(p["text"]) if k in _expand_nums(h.group(1))]
                 if hits:
                     sents = [s for s in split_sentences(p["text"]) if any(h.group(0) in s for h in hits)]
                     add("cite", p, " … ".join(sents) or p["text"], {"via": via})
@@ -436,12 +488,8 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
         elif first_author:
             # 2) 作者 + 年份（支持多年份并列如 “Zhang et al., 2024b, 2023”，支持 “X and Y” / “X & Y”；
             #    不采用“作者 et al. [编号]”兜底，避免常见姓氏误配他人论文）
-            # 同一篇代表作各家写的年份可能不同（如 arXiv 2024 / 会议 2025、期刊在线 2009 / 刊出 2010）。
-            # 以本文参考文献条目里写的年份为准（含 a/b 后缀：2024a 与 2024b 是同一作者的两篇不同论文，必须对上）；
-            # 没找到参考文献条目时退回代表作年份（后缀不限，与旧行为一致）
-            ref_years = sorted({(y, suf) for y, suf in re.findall(r"\b((?:19|20)\d{2})([a-z]?)\b", info.get("ref_text") or "")
+            ref_years = sorted({(y, suf) for y, suf in _RE_REF_YEAR_SUF.findall(info.get("ref_text") or "")
                                 if year and abs(int(y) - int(year)) <= 2})
-            # 条目里同一年既有带后缀的（2025b，作者年份制的消歧写法）又有不带的（多半是会议名里的年份，如 ACL 2025）：只认带后缀的
             ref_years = [(y, suf) for y, suf in ref_years if suf or not any(y2 == y and s2 for y2, s2 in ref_years)]
             if ref_years:
                 yr = "(?:" + "|".join(f"{y}{suf}" if suf else f"{y}(?![a-z])" for y, suf in ref_years) + ")"
@@ -469,7 +517,7 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
         for p in doc.paras:
             if p["i"] in cited or p["i"] in skip:
                 continue
-            ms = [mm for mm in _find_all_matches(p["text"], mention_rxs) if not _bib_like(p["text"], mm.start(), surnames)]
+            ms = [mm for mm in _find_all_matches(p["text"], mention_rxs) if not _bib_like(p["text"], mm.start(), surname_rxs)]
             if ms:
                 sents = [s for s in split_sentences(p["text"]) if any(rx.search(s) for rx in mention_rxs)]
                 add("mention", p, " … ".join(sents) or p["text"])
@@ -477,8 +525,7 @@ def locate(doc: Doc, patterns: list[str], first_author: str, year: int, short_na
 
 
 def _snorm(s: str) -> str:
-    import unicodedata
-    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKC", s or "").lower())
+    return _RE_SNORM.sub("", unicodedata.normalize("NFKC", s or "").lower())
 
 
 def relocate_by_sentences(doc: Doc, info: dict, sentences: list[str]) -> int:
@@ -508,4 +555,3 @@ def relocate_by_sentences(doc: Doc, info: dict, sentences: list[str]) -> int:
     if added and not info.get("marker"):
         info["marker"] = "S2 原句"
     return added
-
