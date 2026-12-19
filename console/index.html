@@ -1296,19 +1296,89 @@ function stageLimits(n){
     maxY: Math.max(H / 2, H - pb),
   };
 }
-function treeBottomY(){
+// 障碍物：左下角图例（固定）和 Blackboard 卡片（可拖）当作有体积的节点，其他节点及其下方的名字都绕开它们。
+// 节点名字和状态画在节点下方约 33 px，所以障碍物上方要多留出这段高度。
+const BELOW_LABEL_H = 40;
+let legendBox = null;   // 图例在舞台坐标中的矩形（原始大小）
+const BB_HALF_W = 118, BB_HALF_H = 36;
+function bbRect(){
   const bb = S && S.nodes.get("blackboard");
-  const bbY = H - 50;
-  return (bb && !bbPinned) ? Math.max(220, bbY - 54) : (H - 34);
+  if(!bb) return null;
+  const x = Number.isFinite(bb.x) ? bb.x : (Number.isFinite(bb._treeX) ? bb._treeX : W - 150);
+  const y = Number.isFinite(bb.y) ? bb.y : (Number.isFinite(bb._treeY) ? bb._treeY : H - 50);
+  return {x0: x - BB_HALF_W, x1: x + BB_HALF_W, y0: y - BB_HALF_H, y1: y + BB_HALF_H};
+}
+// 节点画出来的范围（相对节点中心，含名字和状态文字；Red Team 类名字写在右侧）
+function nodeExtent(n){
+  const now = performance.now();
+  if(n._ext && now - n._extT < 1500) return n._ext;
+  let e = null;
+  const el = n._el;
+  if(el && el.isConnected){
+    let l = 0, r = 0, t = 0, b = 0, got = false;
+    for(const p of el.querySelectorAll(".core,.nm,.st,.cl-face,.cl-role,.cl-sub")){
+      let bb; try{ bb = p.getBBox(); }catch(_){ continue; }
+      if(!bb || (!bb.width && !bb.height)) continue;
+      got = true;
+      l = Math.min(l, bb.x); r = Math.max(r, bb.x + bb.width);
+      t = Math.min(t, bb.y); b = Math.max(b, bb.y + bb.height);
+    }
+    if(got){ const k = n._k || 1; e = {l: l * k - 3, r: r * k + 3, t: t * k - 3, b: b * k + 3}; }
+  }
+  if(!e){
+    const rr = ROLE[n.role]?.r || 8;
+    if(n.role === "redteam" || n.role === "eco_redteam") e = {l: -rr - 6, r: rr + 110, t: -rr - 6, b: rr + 8};
+    else if(n.isCluster){ const hw = Math.ceil((n._clW || 86) / 2); e = {l: -hw, r: hw, t: -22, b: 50}; }
+    else e = {l: -Math.max(rr + 4, 30), r: Math.max(rr + 4, 30), t: -rr - 6, b: rr + 30};
+  }
+  n._ext = e; n._extT = now;
+  return e;
+}
+function obstacleRects(){
+  const out = [];
+  if(legendBox) out.push(legendBox);
+  const b = bbRect(); if(b) out.push(b);
+  return out;
+}
+// 横向区间 [x0, x1] 内可用的下边界：只有停在舞台下半部的障碍物才压低下边界，别处照常用满高度
+function bottomAt(x0, x1){
+  let b = H - 34;
+  for(const r of obstacleRects()){
+    if(r.y0 < H * 0.5) continue;
+    if(x1 > r.x0 - 12 && x0 < r.x1 + 12) b = Math.min(b, r.y0 - BELOW_LABEL_H);
+  }
+  return Math.max(Math.min(200, H - 34), b);
+}
+function treeBottomY(){
+  return Math.max(200, H - 34);
 }
 function baseX(){
   const limX = Math.min(W * 0.25, 130);
   return Math.max(limX, Math.min(W - limX, W / 2 + treeOffset.x));
 }
+// 锚点（Commander、“你”）换位置时平滑滑过去，整棵树一起移动；拖动、改窗口大小、首次出现时直接到位
+let anchorSnap = false;
+const ANCHOR_EASE = 0.12;   // 每帧走剩余距离的 12%，约 0.5 s 到位
+function setAnchorGoal(n, x, y){
+  n._goalX = x; n._goalY = y;
+  if(anchorSnap || dragWhole || !Number.isFinite(n.fx) || !Number.isFinite(n.fy)){ n.fx = x; n.fy = y; return; }
+  if(Math.abs(n.fx - x) + Math.abs(n.fy - y) > 0.5){ try{ sim.alpha(Math.max(sim.alpha(), 0.1)).restart(); }catch(_){} }
+}
+function easeAnchors(){
+  if(!S) return;
+  for(const id of ["commander", "user"]){
+    const n = S.nodes.get(id);
+    if(!n || !Number.isFinite(n._goalX) || !Number.isFinite(n._goalY) || !Number.isFinite(n.fx) || !Number.isFinite(n.fy)) continue;
+    if(id === "user" && n._detached) continue;
+    const dx = n._goalX - n.fx, dy = n._goalY - n.fy;
+    if(Math.abs(dx) + Math.abs(dy) < 0.5){ n.fx = n._goalX; n.fy = n._goalY; }
+    else { n.fx += dx * ANCHOR_EASE; n.fy += dy * ANCHOR_EASE; }
+  }
+}
 function baseY(){
   const topY = 34;
   const botY = treeBottomY();
-  const midY = (topY + botY) * 0.5;
+  const midY = (topY + botY) * 0.5;   // Commander 默认锁在上下边界的中点
   const guard = Math.min(148, Math.max(72, (botY - topY) * 0.26));
   const lo = Math.min(midY, topY + guard);
   const hi = Math.max(midY, botY - guard);
@@ -1425,12 +1495,15 @@ function zoneLimits(n, opts){
     const hasKids = visibleGraphNodes().some(x => x.parent === n.id && nodeZone(x) === "south_leaf");
     if(triagePartner(n)) minX = Math.max(st.minX, triageOffsetX() + 38);
     if(ecoPartner(n)) maxX = Math.min(st.maxX, W - triageOffsetX() - 38);
-    minY = Math.max(st.minY, cy + southGapY);
-    maxY = Math.min(st.maxY, botY);
+    const hx = Number.isFinite(n._treeX) ? n._treeX : (Number.isFinite(n.x) ? n.x : W / 2);
+    const lx = triagePartner(n) ? triageOffsetX() + 28 : 40, rx = ecoPartner(n) ? triageOffsetX() + 28 : 40;
+    const hubBot = bottomAt(hx - lx, hx + rx);
+    maxY = Math.min(st.maxY, hubBot);
+    minY = Math.min(maxY, Math.max(st.minY, cy + southGapY));
     if(hasKids){
       const hasDeepEco = visibleGraphNodes().some(x => x.role === "eco_analyst");
       const reserveBot = Math.min(hasDeepEco ? 132 : 92, Math.max(62, downSpace * (hasDeepEco ? 0.44 : 0.34)));
-      maxY = Math.min(maxY, Math.max(minY + 10, botY - reserveBot));
+      maxY = Math.min(maxY, Math.max(minY + 10, hubBot - reserveBot));
     }
   } else if(z === "south_triage"){
     const p = !ignoreParentRef && n.parent && S?.nodes.get(n.parent);
@@ -1453,9 +1526,11 @@ function zoneLimits(n, opts){
     const refY = (p && Number.isFinite(p.y)) ? p.y : (cy + southGapY);
     const leafGap = (p && p.role === "ecoscout") ? 38 : Math.max(44, Math.min(56, downSpace * 0.20));
     minY = Math.max(st.minY, refY + leafGap);
-    maxY = Math.min(st.maxY, botY);
+    const lxx = Number.isFinite(n.x) ? n.x : (Number.isFinite(n._treeX) ? n._treeX : W / 2);
+    const leafBot = bottomAt(lxx - 16, lxx + 16);
+    maxY = Math.min(st.maxY, leafBot);
     if(n.role === "ecoscout" && visibleGraphNodes().some(x => x.parent === n.id)){
-      maxY = Math.min(maxY, Math.max(minY + 4, botY - 46));
+      maxY = Math.min(maxY, Math.max(minY + 4, leafBot - 46));
     }
   } else if(z === "west"){
     maxX = Math.min(st.maxX, cx - wingGapX);
@@ -1512,6 +1587,43 @@ function everKids(pid){
   let k = 0;
   if(S) for(const n of S.nodes.values()) if(n.parent === pid && GRID_LEAF_ROLES.has(n.role)) k++;
   return k;
+}
+
+// PaperLead 左右顺序：要看的篇数（名下派出过的成员总数）最多的放正中，越少越靠两边。
+// 只有后面的明显超过前面的（多 15% 且多 3 篇以上）才重排，避免篇数边涨边换位置；回放往回拖时重新排
+// 各篇的计划篇数是陆续出来的：等所有 PaperLead 都有了篇数再排（只换一次位置）；第一个篇数出现满 120 秒运行时间仍有缺的，也照常排
+let PL_RANK = [], PL_RANK_T = -1, PL_FIRST_T = null;
+function orderPaperLeads(list){
+  const hubs = list.filter(n => n.role === "paperlead");
+  if(hubs.length < 2) return list;
+  const t = (S && Number.isFinite(S.t)) ? S.t : 0;
+  if(t < PL_RANK_T - 1){ PL_RANK = []; PL_FIRST_T = null; }
+  PL_RANK_T = t;
+  const size = new Map(hubs.map(h => [h.id, everKids(h.id)]));
+  const known = [...size.values()].filter(v => v > 0).length;
+  if(known && PL_FIRST_T == null) PL_FIRST_T = t;
+  const ready = known === hubs.length || (PL_FIRST_T != null && t - PL_FIRST_T >= 120);
+  const byId = (a, b) => a.localeCompare(b, undefined, {numeric: true});
+  let rank = PL_RANK.filter(id => size.has(id));
+  for(const h of hubs.slice().sort((a, b) => byId(a.id, b.id))) if(!rank.includes(h.id)) rank.push(h.id);
+  let resort = false;
+  for(let i = 0; i < rank.length && !resort && ready; i++)
+    for(let j = i + 1; j < rank.length; j++)
+      if(size.get(rank[j]) > size.get(rank[i]) * 1.15 + 3){ resort = true; break; }
+  if(resort) rank = rank.slice().sort((a, b) => (size.get(b) - size.get(a)) || byId(a, b));
+  PL_RANK = rank;
+  // 从中间往两边放：正中、右、左、右、左……
+  const n = rank.length, slots = new Array(n), c = Math.floor((n - 1) / 2);
+  let k = 0;
+  for(let d = 0; k < n; d++){
+    for(const pos of (d === 0 ? [c] : [c + d, c - d])){
+      if(pos >= 0 && pos < n && k < n) slots[pos] = rank[k++];
+    }
+  }
+  const ordered = slots.map(id => hubs.find(h => h.id === id));
+  // 只替换 PaperLead 所在的位置，其他节点保持原位
+  let qi = 0;
+  return list.map(x => x.role === "paperlead" ? ordered[qi++] : x);
 }
 
 // 成员格位：按稳定格位号排序后紧凑编号，每行居中、等间距，不留空位（避免少量节点被旧格位甩得很远）
@@ -1584,7 +1696,7 @@ function computeTreeGuides(){
 
   if(cmd){
     cmd._treeX = cxRoot; cmd._treeY = cyRoot;
-    cmd.fx = cxRoot; cmd.fy = cyRoot;
+    setAnchorGoal(cmd, cxRoot, cyRoot);
     if(!Number.isFinite(cmd.x) || !Number.isFinite(cmd.y)){ cmd.x = cxRoot; cmd.y = cyRoot; }
   }
   if(usr){
@@ -1593,11 +1705,14 @@ function computeTreeGuides(){
     const ux = usr._detached ? (usr.x ?? defUx) : defUx;
     const uy = usr._detached ? (usr.y ?? defUy) : defUy;
     usr._treeX = ux; usr._treeY = uy;
-    if(!usr._detached){ usr.fx = ux; usr.fy = uy; }
+    if(!usr._detached) setAnchorGoal(usr, ux, uy);
+    else usr._goalX = usr._goalY = null;
   }
   if(bb){
-    bb._treeX = W / 2; bb._treeY = bbY;
-    if(!bbPinned){ bb.fx = W / 2; bb.fy = bbY; }
+    // 默认停在右下角，与固定在左下角的图例对称，把底部中间留给成员网格；拖动后停在拖到的位置
+    const bbX = Math.max(W / 2, W - padSide - BB_HALF_W + 6);
+    bb._treeX = bbX; bb._treeY = bbY;
+    if(!bbPinned){ bb.fx = bbX; bb.fy = bbY; }
   }
 
   // 网关：独立的根，固定停靠右上方（不再跟随 Commander 的居中纵坐标），下挂两台机器
@@ -1727,6 +1842,7 @@ function computeTreeGuides(){
 
   // 2) 下方区（South）：PaperLead 按子树规模加权铺在 Commander 下方，Triage 水平绑在其正左侧，其余子代理朝下大张角展开
   if(southD1.length){
+    { const ord = orderPaperLeads(southD1); southD1.length = 0; southD1.push(...ord); }
     const fanKidsOf = p => (kidsMap.get(p.id) || []).filter(c => !isBoundTriage(c));
     const w1 = southD1.map(n => {
       const k = Math.max(fanKidsOf(n).length, Math.round(Math.sqrt(everKids(n.id)) * 3));
@@ -1754,6 +1870,8 @@ function computeTreeGuides(){
       n._treeY = Math.max(lim.minY, Math.min(lim.maxY, hubY));
       curX += cellW;
     }
+    // PaperLead 整排同一高度：取各自允许位置中最高的那个（手动拖过的不动）
+    alignPaperLeadRow(southD1, false);
 
     const dW = new Map(groups.map(g => [g.p.id, Math.max(g.kids.length, Math.sqrt(everKids(g.p.id)) * 3, 1)]));
     const totalDW = groups.reduce((s, g) => s + dW.get(g.p.id), 0);
@@ -1771,9 +1889,29 @@ function computeTreeGuides(){
         const ecoUnder = !!(ecoPartner(g.p) && (kidsMap.get(ecoPartner(g.p).id) || []).length);
         const leafBaseY = g.p._treeY + (ecoUnder ? Math.max(80, Math.min(96, downSpace * 0.3)) : Math.max(56, Math.min(100, downSpace * 0.3)));
         const maxPer = Math.floor(Math.max(usableW * 0.45, spanW * (dW.get(g.p.id) / totalDW)) / GSP);
-        const perRow = compactPerRow(gridKids.length, maxPer, Math.floor((botY - 12 - leafBaseY) / 24) + 1);
+        const pcx = Number.isFinite(g.p._treeX) ? g.p._treeX : W / 2;
+        const halfSpan = Math.min(gridKids.length, Math.max(1, maxPer)) * GSP / 2;
+        const gBot = bottomAt(pcx - halfSpan, pcx + halfSpan);
+        const perRow = compactPerRow(gridKids.length, maxPer, Math.floor((gBot - 12 - leafBaseY) / 24) + 1);
         const rowW = gridKids.length ? Math.min(gridKids.length, perRow) * GSP : 0;
-        plan.set(g.p.id, {gridKids, leafBaseY, perRow, rowW, cx: Number.isFinite(g.p._treeX) ? g.p._treeX : W / 2});
+        plan.set(g.p.id, {gridKids, leafBaseY, perRow, rowW, gBot, cx: Number.isFinite(g.p._treeX) ? g.p._treeX : W / 2});
+      }
+      // 成员块放不进底部障碍物（Blackboard、图例）上方时，整块横向挪到障碍物旁边，再按新位置重算行数
+      for(const q of plan.values()){
+        if(!q.rowW) continue;
+        const rowsH = (Math.ceil(q.gridKids.length / q.perRow) - 1) * 24 + 22;
+        for(const r of obstacleRects()){
+          if(r.y0 < H * 0.5) continue;
+          const x0 = q.cx - q.rowW / 2, x1 = q.cx + q.rowW / 2;
+          if(x1 <= r.x0 - 10 || x0 >= r.x1 + 10 || q.leafBaseY + rowsH <= r.y0 - 20) continue;
+          const toL = x1 - (r.x0 - 10), toR = (r.x1 + 10) - x0;
+          const canL = x0 - toL >= padSide, canR = x1 + toR <= W - padSide;
+          if(canL && (!canR || toL <= toR)) q.cx -= toL; else if(canR) q.cx += toR;
+          else continue;
+          q.gBot = bottomAt(q.cx - q.rowW / 2, q.cx + q.rowW / 2);
+          q.perRow = compactPerRow(q.gridKids.length, Math.max(q.perRow, Math.floor(q.rowW / GSP)), Math.floor((q.gBot - 12 - q.leafBaseY) / 24) + 1);
+          q.rowW = Math.min(q.gridKids.length, q.perRow) * GSP;
+        }
       }
       {
         const order = groups.map(g => plan.get(g.p.id)).filter(q => q.rowW > 0).sort((a, b) => a.cx - b.cx);
@@ -1789,14 +1927,14 @@ function computeTreeGuides(){
         const centerX = gx + gw / 2 + treeOffset.x * 0.35;
         const archDip = k >= 5 ? Math.min(28, downSpace * 0.09) : (k >= 2 ? 8 : 0);
         // 网格分层（朝下）：每层按固定间距排满再往下加一层；格位稳定，进出不挤动别人
-        const {gridKids, leafBaseY, perRow} = plan.get(g.p.id);
+        const {gridKids, leafBaseY, perRow, gBot} = plan.get(g.p.id);
         const slots = gridSlots(g.p.id, gridKids);
         const nRows = gridKids.length ? Math.ceil(gridKids.length / perRow) : 1;
         const packed = packedRows(gridKids, slots, perRow, GSP);
         // 成员块以自己的 PaperLead 为中心（只为避开相邻块做最小挪动），连线基本左右对称
         const kidCX = plan.get(g.p.id).cx;
         groupCenters.set(g.p.id, Number.isFinite(g.p._treeX) ? g.p._treeX : centerX);
-        const rowGap = nRows > 1 ? Math.max(22, Math.min(GROW, (botY - 12 - leafBaseY) / (nRows - 1))) : 0;
+        const rowGap = nRows > 1 ? Math.max(22, Math.min(GROW, (gBot - 12 - leafBaseY) / (nRows - 1))) : 0;
         const cellW = gw / perRow;
         for(let j=0; j<k; j++){
           const c = g.kids[j];
@@ -1819,7 +1957,8 @@ function computeTreeGuides(){
           if(c.role === "ecoscout"){
             const ecoKids = kidsMap.get(c.id) || [];
             if(ecoKids.length){
-              c._treeY = Math.min(c._treeY, Math.max(g.p._treeY + 50, botY - 58));
+              const eBot = bottomAt(c._treeX - 60, c._treeX + 60);
+              c._treeY = Math.min(c._treeY, Math.max(g.p._treeY + 50, eBot - 58));
               const ek = ecoKids.length;
               const ecoSpan = Math.min(Math.max(76, ek * 44), Math.max(88, gw * 0.85));
               for(let ej=0; ej<ek; ej++){
@@ -1827,7 +1966,7 @@ function computeTreeGuides(){
                 const ef = ek === 1 ? 0 : (ej / (ek - 1) - 0.5);
                 const elim = zoneLimits(ec, {ignoreParentRef: true});
                 ec._treeX = Math.max(elim.minX, Math.min(elim.maxX, c._treeX + ef * ecoSpan));
-                ec._treeY = Math.max(Math.max(elim.minY, c._treeY + 42), Math.min(elim.maxY, Math.min(botY - 6, c._treeY + 54)));
+                ec._treeY = Math.max(Math.max(elim.minY, c._treeY + 42), Math.min(elim.maxY, Math.min(eBot - 6, c._treeY + 54)));
               }
             }
           }
@@ -1934,6 +2073,59 @@ function computeTreeGuides(){
       n._treeY = Math.max(lim.minY, Math.min(lim.maxY, rawY));
     }
   }
+  pushGuidesOutOfObstacles(vis);
+}
+
+// 让 PaperLead 一排停在同一高度（取最高的那个）；withBound 为真时绑定的 Triage / EcoScout / 收纳块一起移
+function alignPaperLeadRow(nodes, withBound){
+  const hubs = nodes.filter(n => n.role === "paperlead" && !n._userPinned && Number.isFinite(n._treeY));
+  if(hubs.length < 2) return;
+  const rowY = Math.min(...hubs.map(n => n._treeY));
+  for(const h of hubs){
+    const dy = rowY - h._treeY;
+    if(Math.abs(dy) < 0.01) continue;
+    h._treeY = rowY;
+    if(withBound) for(const c of nodes) if(c.parent === h.id && (isBoundTriage(c) || anchoredStackKind(c)) && Number.isFinite(c._treeY)) c._treeY += dy;
+  }
+}
+// 节点（含下方名字）占的矩形与障碍物相交时，引导位往上、往左或往右挪最短的距离；不往下挪（下面是舞台底边）
+function pushGuidesOutOfObstacles(vis){
+  const obs = obstacleRects();
+  if(!obs.length) return;
+  const boundTo = new Map();
+  for(const c of vis){
+    if(c.parent && (isBoundTriage(c) || anchoredStackKind(c))){
+      if(!boundTo.has(c.parent)) boundTo.set(c.parent, []);
+      boundTo.get(c.parent).push(c);
+    }
+  }
+  for(const n of vis){
+    if(n.role === "blackboard" || n.role === "user" || n.role === "commander" || n._userPinned) continue;
+    if(isBoundTriage(n) || anchoredStackKind(n)) continue;          // 跟着所属 PaperLead 一起移
+    if(!Number.isFinite(n._treeX) || !Number.isFinite(n._treeY)) continue;
+    const group = [n, ...(boundTo.get(n.id) || [])].filter(m => Number.isFinite(m._treeX) && Number.isFinite(m._treeY));
+    let gx0 = Infinity, gx1 = -Infinity, gy0 = Infinity, gy1 = -Infinity;
+    for(const m of group){
+      const e = nodeExtent(m);
+      gx0 = Math.min(gx0, m._treeX + e.l); gx1 = Math.max(gx1, m._treeX + e.r);
+      gy0 = Math.min(gy0, m._treeY + e.t); gy1 = Math.max(gy1, m._treeY + e.b);
+    }
+    for(const r of obs){
+      if(gx1 <= r.x0 - 6 || gx0 >= r.x1 + 6 || gy1 <= r.y0 || gy0 >= r.y1 + 8) continue;
+      const up = gy1 - r.y0, left = gx1 - (r.x0 - 6), right = (r.x1 + 6) - gx0;
+      let dx = 0, dy = 0;
+      if(n._grid && nodeZone(n) === "south_leaf"){
+        if(left <= right && gx0 - left > 8) dx = -left; else if(gx1 + right < W - 8) dx = right; else dx = -left;
+      } else if(up <= left && up <= right) dy = -up;
+      else if(left <= right && gx0 - left > 8) dx = -left;
+      else if(gx1 + right < W - 8) dx = right;
+      else dy = -up;
+      for(const m of group){ m._treeX += dx; m._treeY += dy; }
+      gx0 += dx; gx1 += dx; gy0 += dy; gy1 += dy;
+    }
+  }
+  // 某个 PaperLead 被推高后，整排一起对齐到同一高度
+  alignPaperLeadRow(vis, true);
 }
 
 // 同父同方位兄弟净距：上下方位沿 X 轴、左右方位沿 Y 轴做随 alpha 衰减的温和分离，冷却后自然退出
@@ -2048,18 +2240,24 @@ function hubLockForce(){
 }
 
 // 方位盒 + 画布边墙柔缓冲 + 避让底部告示板：随 alpha 衰减，冷却后零抖动
+// 左下角图例占的区域（舞台坐标）见 legendBox（声明在 treeBottomY 前）；resize 与切换视图时重新量
+function measureLegend(){
+  const lg = document.querySelector("#stage > .legend"), st = document.getElementById("stage");
+  if(!lg || !st || getComputedStyle(lg).display === "none"){ legendBox = null; return; }
+  const a = lg.getBoundingClientRect(), b = st.getBoundingClientRect();
+  if(a.width < 2){ legendBox = null; return; }
+  legendBox = {x0: a.left - b.left, x1: a.right - b.left, y0: a.top - b.top, y1: a.bottom - b.top};
+}
 function softBoundsAndBoardForce(){
   let nodes = [];
   function force(alpha){
-    const bb = S && S.nodes.get("blackboard");
-    const bbX = bb && Number.isFinite(bb.x) ? bb.x : W / 2;
-    const bbY = bb && Number.isFinite(bb.y) ? bb.y : H - 50;
-    const bbHalfW = 134, bbHalfH = 58;
+    const obs = obstacleRects();
     const margin = 12;
     const k = Math.min(1, alpha * 3.5);
-    if(k <= 0) return;
     for(const n of nodes){
       if(n.role === "blackboard" || n.fx != null || isBoundTriage(n)) continue;
+      // PaperLead 由锁定力拉到整排共同的目标高度，目标已考虑上下限和障碍物；这里再推会让它们在移动中高低错开
+      if(n.role === "paperlead" && !n._userPinned) continue;
       const lim = zoneLimits(n);
       if(lim.maxX - lim.minX > margin * 2){
         if(n.x < lim.minX + margin) n.vx += (lim.minX + margin - n.x) * 0.08 * k;
@@ -2069,17 +2267,16 @@ function softBoundsAndBoardForce(){
         if(n.y < lim.minY + margin) n.vy += (lim.minY + margin - n.y) * 0.08 * k;
         else if(n.y > lim.maxY - margin) n.vy -= (n.y - (lim.maxY - margin)) * 0.08 * k;
       }
-      if(bb){
-        const dx = n.x - bbX, dy = n.y - bbY;
-        if(Math.abs(dx) < bbHalfW && Math.abs(dy) < bbHalfH){
-          const overlapX = bbHalfW - Math.abs(dx);
-          const overlapY = bbHalfH - Math.abs(dy);
-          if(overlapY <= overlapX){
-            n.vy += (dy <= 0 ? -1 : 1) * Math.min(2.2, overlapY * 0.12) * k;
-          } else {
-            n.vx += (dx < 0 ? -1 : 1) * Math.min(2.2, overlapX * 0.12) * k;
-          }
-        }
+      // 障碍物（图例、Blackboard）：节点连同下方名字被推出；静止时也起作用
+      const e = nodeExtent(n);
+      for(const r of obs){
+        const x0 = r.x0 - e.r, x1 = r.x1 - e.l, y0 = r.y0 - e.b, y1 = r.y1 - e.t;
+        if(n.x <= x0 || n.x >= x1 || n.y <= y0 || n.y >= y1) continue;
+        const upD = n.y - y0, leftD = n.x - x0, rightD = x1 - n.x;
+        const s = Math.max(k, 0.25);
+        if(upD <= leftD && upD <= rightD) n.vy -= Math.min(3, upD * 0.15 + 0.4) * s;
+        else if(leftD <= rightD) n.vx -= Math.min(3, leftD * 0.15 + 0.4) * s;
+        else n.vx += Math.min(3, rightD * 0.15 + 0.4) * s;
       }
     }
   }
@@ -2145,6 +2342,7 @@ function resize(snapNow){
   const oldW = prevW || W, oldH = prevH || H;
   W = r.width; H = r.height;
   svg.attr("viewBox", [0, 0, W, H]);
+  measureLegend();
 
   if((changed || snapNow) && S && S.nodes.size){
     const sx = oldW > 20 ? W / oldW : 1;
@@ -2164,7 +2362,9 @@ function resize(snapNow){
         }
       }
     }
+    anchorSnap = true;
     computeTreeGuides();
+    anchorSnap = false;
     refreshSimForces();
     // 先锁定锚点（Commander / Gateway / User / Blackboard），再按新锚点方位盒夹紧其余节点
     for(const n of S.nodes.values()){
@@ -2213,9 +2413,17 @@ const sim=d3.forceSimulation()
   .force("bounds", softBoundsAndBoardForce())
   .on("tick", ()=>{
     lastTickTs = performance.now();
-    for(const n of sim.nodes()) if(!isBoundTriage(n)) clampNodeToStage(n);
+    easeAnchors();
+    // PaperLead 的目标已含各自上下限，只夹舞台边界；按各自上下限夹会让某个 PaperLead 瞬间跳过去、与整排错开
+    for(const n of sim.nodes()) if(!isBoundTriage(n)) clampNodeToStage(n, n.role === "paperlead" && !n._userPinned);
     syncTriagePeers();
     draw();
+    // 通信线端点跟着两端节点移动
+    gFlash.selectAll("line.flash").each(function(d){
+      if(!d || !d.A || !d.B) return;
+      this.setAttribute("x1", d.A.x); this.setAttribute("y1", d.A.y);
+      this.setAttribute("x2", d.B.x); this.setAttribute("y2", d.B.y);
+    });
   });
 
 resize(false);
@@ -2340,7 +2548,8 @@ function makeNodeDrag(){
       ev.sourceEvent.stopPropagation();
       p0 = d3.pointer(ev.sourceEvent, svg.node());
       moved = false;
-      wholeTree = (n.role==="commander" || n.role==="user");
+      // 拖 Commander 整树（含“你”）一起移；拖“你”只移它自己，用来调整两者间距
+      wholeTree = (n.role==="commander");
       gwDrag = (n.role==="gateway");
       offset0 = {x: treeOffset.x, y: treeOffset.y};
       gwOff0 = {x: gwOffset.x, y: gwOffset.y};
@@ -2412,7 +2621,8 @@ function makeNodeDrag(){
         n.y = Math.max(lim.minY, Math.min(lim.maxY, s.y + rawDy));
         n.fx = n.x; n.fy = n.y;
         n.vx = 0; n.vy = 0;
-        if(n.role === "blackboard") bbPinned = true;
+        if(n.role === "blackboard"){ bbPinned = true; computeTreeGuides(); }
+        else if(n.role === "user") n._detached = true;
         else n._userPinned = true;
       }
       if(wholeTree) syncTriagePeers();
@@ -2638,6 +2848,8 @@ function fanAngleForce(){
     const groups = new Map();
     for(const n of nodes){
       if(n.role === "blackboard" || !n.parent || !Number.isFinite(n.x) || isBoundTriage(n) || n._grid) continue;
+      // 由锁定力管理的 Hub（PaperLead、Red Team 等，未手动拖过）横向间距已由排布保证；这里再转角度会和锁定力互相抵消，卡在错位处
+      if(ROLE[n.role]?.station && !n.isCluster && n.fx == null && !n._userPinned) continue;
       const p = S.nodes.get(n.parent);
       if(!p || !Number.isFinite(p.x)) continue;
       const dir = edgeDirection(p, n);
@@ -2988,12 +3200,14 @@ function draw(){
     .on("dblclick", (ev, n)=>{
       ev.stopPropagation();
       if(n.role==="blackboard"){ bbPinned=false; computeTreeGuides(); }
+      else if(n.role==="user" && n._detached){ n._detached=false; computeTreeGuides(); }
       else if(n._userPinned){ n._userPinned=false; n.fx=null; n.fy=null; computeTreeGuides(); refreshSimForces(); }
       sim.alpha(0.32).alphaTarget(LIVE_ALPHA_TARGET).restart();
       draw();
     });
 
   en.each(function(n){
+    n._el = this; n._ext = null;
     const g = d3.select(this);
     if(n.isCluster){
       // 叠片：三张错开的圆片 + 外圈分段环（排队灰 / 完成绿 / 失败红）+ 中间总数 + 下方说明
@@ -3085,6 +3299,8 @@ function draw(){
   ns.exit().remove();
 
   const all = en.merge(ns);
+  // 数据对象会在拖动进度条后重建，而页面元素被复用：每次绘制都把元素挂回数据上，供 nodeExtent 量实际范围
+  all.each(function(n){ if(n._el !== this){ n._el = this; n._ext = null; } });
   svg.classed("compact", COMPACT);
   all.filter(n => ROLE[n.role]?.station).each(function(n){
     const g = d3.select(this), r = ROLE[n.role].r, cl = n._stack;
@@ -3170,15 +3386,25 @@ function draw(){
 function fitSvgText(el, txt, maxW){
   if(!el) return;
   if(el.__full === txt) return;
-  el.__full = txt; el.textContent = txt;
-  if(el.getComputedTextLength() <= maxW) return;
+  el.textContent = txt;
+  const w0 = el.getComputedTextLength();
+  if(!w0 && txt){
+    // 画布隐藏时量不出宽度：按字数估算截断，且不缓存，下次可见时重新量
+    el.__full = null;
+    let w = 0, i = 0;
+    for(; i < txt.length; i++){ w += txt.charCodeAt(i) > 255 ? 10.5 : 6; if(w > maxW - 8) break; }
+    if(i < txt.length) el.textContent = txt.slice(0, i) + "…";
+    return;
+  }
+  el.__full = txt;
+  if(w0 <= maxW) return;
   let lo = 0, hi = txt.length;
   while(lo < hi){ const mid = (lo + hi + 1) >> 1; el.textContent = txt.slice(0, mid) + "…"; if(el.getComputedTextLength() <= maxW) lo = mid; else hi = mid - 1; }
   el.textContent = txt.slice(0, lo) + "…";
 }
 function pulse(a,b,color,kind){
   const A=node(a), B=node(b); if(!A||!B||A.x===undefined||B.x===undefined) return;
-  const line=gFlash.append("line").attr("class","flash").attr("stroke",color).attr("opacity",kind==="board"?.35:.8)
+  const line=gFlash.append("line").datum({A,B}).attr("class","flash").attr("stroke",color).attr("opacity",kind==="board"?.35:.8)
     .attr("x1",A.x).attr("y1",A.y).attr("x2",B.x).attr("y2",B.y);
   const dot=gFlash.append("circle").attr("r",kind==="board"?2:3).attr("fill",color);
   const dur=Math.max(350, 900/Math.sqrt(speed));
